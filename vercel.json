@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/vs/(.*)", "destination": "/index.html" },
+    { "source": "/galaxy/(.*)", "destination": "/index.html" },
+    { "source": "/brand/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(config|db|app)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(jpg|jpeg|png|webp|svg|css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    }
+  ]
+}

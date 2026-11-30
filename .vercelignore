@@ -1,0 +1,9 @@
+server.py
+sync_live_trends.py
+supabase_schema.sql
+auragravity.db
+auragravity.db-wal
+auragravity.db-shm
+__pycache__
+.github
+README.md
