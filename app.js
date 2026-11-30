@@ -1400,7 +1400,7 @@
 
   document.getElementById('dockBrandSim').addEventListener('click', (e) => {
     setActiveDock(e.currentTarget);
-    updateRevenueCalc();
+    updateWhatsAppEnquiryLink();
     openModal('brandSimModal');
   });
 
@@ -1671,8 +1671,26 @@
     }
   });
 
-  // --- BRAND AD STUDIO (SUPERNOVA TAKEOVER + SPONSORED METEOR ENTRY INTO TOP 12!) ---
+  // --- BRAND AD STUDIO (LOCAL DEMO PREVIEW ONLY + WHATSAPP ENQUIRY) ---
   let chosenSimColor = '#FF5E3A';
+  function updateWhatsAppEnquiryLink() {
+    const waBtn = document.getElementById('whatsappEnquiryBtn');
+    if (!waBtn) return;
+    const brandName = (document.getElementById('simBrandInput')?.value || 'My Brand').trim();
+    const placementSel = document.getElementById('simPlacementSelect');
+    const placementLabel = placementSel?.options[placementSel.selectedIndex]?.text || 'Center Supernova Vault';
+    const offer = (document.getElementById('simOfferInput')?.value || '').trim();
+    const code = (document.getElementById('simCodeInput')?.value || '').trim();
+    const msg = `Hi AuraGravity Team! I want to advertise my brand on AuraGravity:\n• Brand: ${brandName}\n• Placement: ${placementLabel}\n• Offer: ${offer}\n• Code: ${code}`;
+    waBtn.href = `https://wa.me/917417174025?text=${encodeURIComponent(msg)}`;
+  }
+
+  ['simBrandInput', 'simPlacementSelect', 'simOfferInput', 'simCodeInput'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateWhatsAppEnquiryLink);
+  });
+  updateWhatsAppEnquiryLink();
+
   document.getElementById('simColorSwatches').addEventListener('click', (e) => {
     const sw = e.target.closest('.swatch');
     if (!sw) return;
@@ -1691,26 +1709,46 @@
     closeAllModals();
 
     if (placement === 'meteor') {
-      // Inject Brand directly into the Global Top-12 VIP Orbit with a fiery Meteor entrance!
+      // Local Demo Preview Only (does not overwrite global DB)
       viewMode = 'cosmos';
       activeCategory = 'all';
-      const created = createOrUpdateBrand(brandName, 'auto', chosenSimColor, true);
+      const id = brandName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'demobrand';
+      let demoBrand = ALL_BRANDS.find((b) => b.id === id);
+      if (!demoBrand) {
+        demoBrand = {
+          id,
+          name: brandName,
+          sym: brandName.slice(0, 3).toUpperCase(),
+          cat: 'auto',
+          vip: true,
+          sponsored: true,
+          color: chosenSimColor,
+          score: 9520,
+          hype: 96,
+          tagline: 'Demo Preview Brand • Contact on WhatsApp to Go Live',
+          rivals: ['apple', 'thar'],
+          moons: [`${brandName} Flagship`, `${brandName} VIP Pass`, `${brandName} 2026`]
+        };
+        ALL_BRANDS.push(demoBrand);
+      } else {
+        demoBrand.vip = true;
+        demoBrand.sponsored = true;
+        demoBrand.color = chosenSimColor;
+        demoBrand.score = Math.max(demoBrand.score, 9520);
+      }
       triggerHyperspaceFX(chosenSimColor);
-      rebuildActiveNodes(created.id);
+      rebuildActiveNodes(demoBrand.id);
       spawnBurst(W / 2, H * 0.52, chosenSimColor, 55);
       sfx.playSupernovaBoom();
     } else {
-      // Center Supernova Takeover!
+      // Local Center Supernova Demo Preview Only
       viewMode = 'cosmos';
       sponsorState.brand = brandName.toUpperCase();
       sponsorState.sub = offer.slice(0, 32) + (offer.length > 32 ? '…' : '');
       sponsorState.color = chosenSimColor;
-      sponsorState.vaultTitle = `${brandName.toUpperCase()} — EXCLUSIVE DROP`;
+      sponsorState.vaultTitle = `${brandName.toUpperCase()} — DEMO PREVIEW`;
       sponsorState.vaultOffer = offer;
       sponsorState.vaultCode = code.toUpperCase();
-      if (window.AuraDB) {
-        window.AuraDB.saveSupernova(sponsorState);
-      }
       rebuildActiveNodes();
       spawnRipple(W / 2, H * 0.52, chosenSimColor, 440);
       spawnBurst(W / 2, H * 0.52, chosenSimColor, 55);
@@ -1797,26 +1835,4 @@
     });
   }
 
-  const dauSlider = document.getElementById('dauSlider');
-  function formatINR(num) {
-    if (num >= 10000000) return `₹${(num / 10000000).toFixed(2)} Cr / mo`;
-    return `₹${(num / 100000).toFixed(1)}L / mo`;
-  }
-
-  function updateRevenueCalc() {
-    const dau = Number(dauSlider.value);
-    document.getElementById('dauReadout').textContent = `${dau.toLocaleString()} / day`;
-    const monthlyVisits = dau * 30;
-    const boringMonthly = (monthlyVisits / 1000) * 160;
-    // Supernova + Paid Meteor Orbit Boosters across 6 Category Galaxies + Vault Leads
-    const supernovaDailyRate = Math.max(15000, dau * 1.4);
-    const orbitBoostersMonthly = Math.max(220000, dau * 24);
-    const vaultLeadCpaMonthly = dau * 0.035 * 45 * 30 * 0.18;
-    const gravityMonthly = supernovaDailyRate * 30 + orbitBoostersMonthly + vaultLeadCpaMonthly;
-
-    document.getElementById('boringRevText').textContent = formatINR(boringMonthly);
-    document.getElementById('gravityRevText').textContent = formatINR(gravityMonthly);
-  }
-  dauSlider.addEventListener('input', updateRevenueCalc);
-  updateRevenueCalc();
 })();

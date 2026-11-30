@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <!-- Full-Viewport Reactive Spacetime Gravity Canvas -->
@@ -286,20 +286,20 @@
     </div>
   </div>
 
-  <!-- MODAL 4: Brand Ad Studio & Paid Orbit Warp Simulator -->
+  <!-- MODAL 4: Brand Ad Studio (Live Demo Preview + Direct WhatsApp Enquiry, Zero Public Pricing) -->
   <div class="overlay-backdrop hidden" id="brandSimModal">
     <div class="glass-sheet wide-sheet">
       <button class="modal-close" data-close="brandSimModal" aria-label="Close">✕</button>
       <div class="sheet-header">
-        <span class="eyebrow-pill gold-pill">💎 SCARCITY = MASSIVE AD DEMAND</span>
-        <h2>Brand Ad Studio: Supernova Vault &amp; Paid Top-12 Warp</h2>
-        <p>Only <strong>12 VIP Orbs</strong> fit on the main screen! Challenger brands can either pay for the <strong>Center Supernova</strong> or buy a <strong>☄️ Meteor Warp Slot</strong> into the Top 12!</p>
+        <span class="eyebrow-pill gold-pill">💎 LIVE DEMO PREVIEW &amp; BRAND ENQUIRY</span>
+        <h2>Brand Ad Studio: Test Your Brand Live</h2>
+        <p>Enter your brand details below to <strong>preview how your campaign looks live in the Cosmos</strong>, or contact us directly on WhatsApp to book your slot!</p>
       </div>
 
       <div class="sim-grid">
-        <!-- Left: Live Campaign Builder -->
+        <!-- Left: Local Demo Campaign Preview Builder -->
         <form class="sim-form" id="brandSimForm">
-          <h3>🚀 Test Injecting Any Brand Live</h3>
+          <h3>🚀 Preview Your Brand in Live Cosmos</h3>
           <label>
             Brand Name
             <input type="text" id="simBrandInput" value="CAREMYVEHICLE" maxlength="24" required />
@@ -307,8 +307,8 @@
           <label>
             Placement Type
             <select id="simPlacementSelect" class="sim-select">
-              <option value="supernova">★ Center Supernova Takeover (₹1.2L / day)</option>
-              <option value="meteor">☄️ Sponsored Meteor Entry into Top-12 Orbit (₹25k / day)</option>
+              <option value="supernova">★ Center Supernova Vault Takeover</option>
+              <option value="meteor">☄️ Sponsored Meteor Entry into Top-12 Orbit</option>
             </select>
           </label>
           <label>
@@ -329,39 +329,44 @@
               <button type="button" class="swatch" data-color="#FFD166" style="background:#FFD166"></button>
             </div>
           </label>
-          <button type="submit" class="primary-glow-btn full-w">⚡ Launch Campaign in Live Cosmos</button>
+          <button type="submit" class="primary-glow-btn full-w">⚡ Preview Live Demo in Cosmos</button>
         </form>
 
-        <!-- Right: Interactive Revenue & Ad Comparison Calculator -->
-        <div class="revenue-calc-box">
-          <h3>💰 Monthly Ad Revenue Calculator</h3>
-          <div class="slider-row">
-            <div class="slider-top">
-              <span>Daily Active Visitors</span>
-              <strong id="dauReadout">25,000 / day</strong>
-            </div>
-            <input type="range" id="dauSlider" min="5000" max="250000" step="5000" value="25000" />
+        <!-- Right: Direct WhatsApp Brand Enquiry -->
+        <div class="revenue-calc-box whatsapp-enquiry-box">
+          <h3>💬 Book This Slot / Contact Directly</h3>
+          <p class="wa-intro">
+            Want your brand featured in the <strong>Center Supernova Vault</strong>, <strong>Top-12 Meteor Orbit</strong>, or a <strong>Live Rivalry Battle</strong>? Message us directly on WhatsApp!
+          </p>
+
+          <div class="monetization-pillars" style="margin-bottom:14px">
+            <div class="m-pillar"><strong>★ Center Supernova Vault:</strong> 100% full-screen interactive brand drop</div>
+            <div class="m-pillar"><strong>☄️ Meteor Orbit Boost:</strong> Guaranteed seat alongside Top-12 giants</div>
+            <div class="m-pillar"><strong>⚔️ Rivalry Sponsorship:</strong> Custom "X vs Y" Google SEO &amp; Reels battle</div>
           </div>
 
-          <div class="rev-compare-cards">
-            <div class="rev-card rev-boring">
-              <span class="rev-badge">BORING WEBSITE (ADSENSE BANNERS)</span>
-              <div class="rev-amount" id="boringRevText">₹1.2L / mo</div>
-              <p>99.8% users ignore banners • Ad-blockers kill 40% revenue • Zero brand prestige</p>
-            </div>
-            <div class="rev-card rev-gravity">
-              <span class="rev-badge">AURAGRAVITY (SUPERNOVA + ORBIT SLOTS)</span>
-              <div class="rev-amount" id="gravityRevText">₹22.4L / mo</div>
-              <p>1 Supernova + 12 Category Galaxies × 3 Paid Warp Orbs + Vault CPA Leads</p>
-            </div>
-          </div>
+          <a
+            id="whatsappEnquiryBtn"
+            href="https://wa.me/917417174025?text=Hi%20AuraGravity%20Team%2C%20I%20want%20to%20enquire%20about%20promoting%20my%20brand%20on%20AuraGravity!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-cta-btn"
+          >
+            <span>💬 Send Brand Enquiry on WhatsApp</span>
+            <small>+91 74171 74025 • Pre-fills your demo details</small>
+          </a>
 
-          <div class="monetization-pillars">
-            <div class="m-pillar"><strong>1. Real DB Connected:</strong> Votes &amp; brands persist in SQLite / Supabase Free Tier</div>
-            <div class="m-pillar"><strong>2. Free Auto-Data:</strong> Pulls live Google Trends &amp; News RSS automatically</div>
-          </div>
-          <button type="button" class="secondary-glass-btn" id="syncTrendsBtn" style="margin-top:10px">📡 Fetch Live Google Trends &amp; Boost DB Now</button>
-          <div id="syncTrendsOutput" style="font-family:var(--font-mono);font-size:0.68rem;color:#b8ff01;margin-top:6px"></div>
+          <a
+            href="https://wa.me/917417174025?text=Hi%2C%20I%20want%20to%20contact%20directly%20for%20Brand%20Ads%20on%20AuraGravity."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-glass-btn wa-direct-link"
+          >
+            📞 Chat Directly on WhatsApp for Brand Ads
+          </a>
+
+          <button type="button" class="secondary-glass-btn" id="syncTrendsBtn" style="margin-top:8px;font-size:0.76rem;padding:9px 12px">📡 Refresh Live Google Trends Buzz</button>
+          <div id="syncTrendsOutput" style="font-family:var(--font-mono);font-size:0.66rem;color:#b8ff01;margin-top:6px"></div>
         </div>
       </div>
     </div>
@@ -391,6 +396,6 @@
 
   <script src="config.js?v=4"></script>
   <script src="db.js?v=4"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -1317,7 +1317,35 @@ html, body {
 .rev-gravity .rev-amount { color: var(--accent-lime); }
 .rev-card p { font-size: 0.68rem; color: var(--text-muted); line-height: 1.35; }
 .monetization-pillars { display: flex; flex-direction: column; gap: 6px; font-size: 0.73rem; color: #dce3ff; }
-.m-pillar { background: rgba(0, 0, 0, 0.3); padding: 6px 9px; border-radius: 8px; }
+.m-pillar { background: rgba(0, 0, 0, 0.3); padding: 7px 10px; border-radius: 8px; }
+.whatsapp-enquiry-box { display: flex; flex-direction: column; justify-content: space-between; }
+.wa-intro { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px; }
+.whatsapp-cta-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 13px 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.32);
+  margin-bottom: 9px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.whatsapp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45); }
+.whatsapp-cta-btn small { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; opacity: 0.92; }
+.wa-direct-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 10px 14px;
+}
 
 /* MOBILE OPTIMIZATION (ZERO-SCROLL MODALS & CLEAN ORBITAL VIEWPORT) */
 @media (max-width: 920px) {
