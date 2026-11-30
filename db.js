@@ -11,11 +11,12 @@
   const cfg = window.AURAGRAVITY_CONFIG || {};
   const isSupabaseConfigured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
   const sbBase = (cfg.SUPABASE_URL || '').replace(/\/+$/, '');
+  const isJwtKey = (cfg.SUPABASE_ANON_KEY || '').startsWith('eyJ');
   const sbHeaders = isSupabaseConfigured
     ? {
         'Content-Type': 'application/json',
         apikey: cfg.SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`
+        ...(isJwtKey ? { Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` } : {})
       }
     : {};
 
@@ -71,6 +72,9 @@
             fetch(`${sbBase}/rest/v1/rivalries?select=*`, { headers: sbHeaders }),
             fetch(`${sbBase}/rest/v1/supernova_campaigns?select=*&is_active=eq.true&order=id.desc&limit=1`, { headers: sbHeaders })
           ]);
+          if (!bRes.ok || !rRes.ok || !sRes.ok) {
+            throw new Error(`Supabase schema not ready (${bRes.status})`);
+          }
           const [bRows, rRows, sRows] = await Promise.all([bRes.json(), rRes.json(), sRes.json()]);
           notifyStatus('🟢 SUPABASE LIVE');
           return {
