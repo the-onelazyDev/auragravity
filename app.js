@@ -1817,22 +1817,4 @@
 
   syncFromDatabase(true);
   setInterval(() => syncFromDatabase(false), 6000);
-
-  const syncTrendsBtn = document.getElementById('syncTrendsBtn');
-  if (syncTrendsBtn) {
-    syncTrendsBtn.addEventListener('click', async () => {
-      const out = document.getElementById('syncTrendsOutput');
-      syncTrendsBtn.textContent = '📡 Scanning Live Google Trends & News...';
-      const res = await (window.AuraDB ? window.AuraDB.syncLiveGoogleTrends() : null);
-      syncTrendsBtn.textContent = '📡 Fetch Live Google Trends & Boost DB Now';
-      if (res && out) {
-        const names = (res.updated || []).slice(0, 4).map((u) => `${u.name} (+${u.delta}⚡)`).join(', ');
-        out.textContent = names
-          ? `✅ Scanned ${res.headlines_scanned} live headlines → Boosted: ${names}`
-          : `✅ Scanned ${res.headlines_scanned} live headlines (DB up to date)`;
-        await syncFromDatabase(false);
-      }
-    });
-  }
-
 })();
