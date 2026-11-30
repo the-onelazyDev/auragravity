@@ -1,0 +1,1822 @@
+(() => {
+  'use strict';
+
+  // --- PROCEDURAL WEB AUDIO SYNTHESIZER ---
+  class TactileAudio {
+    constructor() {
+      this.enabled = true;
+      this.ctx = null;
+      this.chargeOsc = null;
+      this.chargeGain = null;
+    }
+
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    }
+
+    playPulse(pitchMultiplier = 1) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(330 * pitchMultiplier, now);
+      osc.frequency.exponentialRampToValueAtTime(820 * pitchMultiplier, now + 0.11);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain).connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    playWarp() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.52);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc.connect(gain).connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.56);
+    }
+
+    startCharge() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx || this.chargeOsc) return;
+      const now = this.ctx.currentTime;
+      this.chargeOsc = this.ctx.createOscillator();
+      this.chargeGain = this.ctx.createGain();
+      this.chargeOsc.type = 'triangle';
+      oscFreqRamp(this.chargeOsc, 110, 620, now, 1.25);
+      this.chargeGain.gain.setValueAtTime(0.02, now);
+      this.chargeGain.gain.linearRampToValueAtTime(0.14, now + 1.1);
+      this.chargeOsc.connect(this.chargeGain).connect(this.ctx.destination);
+      this.chargeOsc.start(now);
+    }
+
+    stopCharge() {
+      if (this.chargeOsc && this.ctx) {
+        try {
+          this.chargeGain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+          this.chargeOsc.stop(this.ctx.currentTime + 0.09);
+        } catch (_) {}
+      }
+      this.chargeOsc = null;
+      this.chargeGain = null;
+    }
+
+    playSupernovaBoom() {
+      this.stopCharge();
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      [261.63, 329.63, 392.0, 523.25, 659.25].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        osc.connect(gain).connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.9);
+      });
+    }
+  }
+
+  function oscFreqRamp(osc, f1, f2, now, dur) {
+    osc.frequency.setValueAtTime(f1, now);
+    osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+  }
+
+  const sfx = new TactileAudio();
+
+  // --- MULTI-TIER BRAND CATALOG (TOP 12 VIP ORBIT + CHALLENGER STARS + PRODUCT MOONS) ---
+  const ALL_BRANDS = [
+    // TOP 12 VIP MAIN STAGE BRANDS (vip: true)
+    {
+      id: 'apple', name: 'Apple', sym: '', cat: 'tech', vip: true, color: '#00F0FF', score: 9840, hype: 94,
+      tagline: 'Spatial ecosystem & flagship silicon', rivals: ['samsung', 'nothing'],
+      moons: ['iPhone 17 Pro', 'MacBook Pro M4', 'AirPods Pro 3', 'Watch Ultra 3', 'Vision Air']
+    },
+    {
+      id: 'porsche', name: 'Porsche', sym: '911', cat: 'auto', vip: true, color: '#FF2E93', score: 9560, hype: 98,
+      tagline: 'Precision engineering dream machine', rivals: ['thar', 'tata'],
+      moons: ['911 GT3 RS', 'Taycan Turbo GT', 'Cayenne Coupe', 'Macan Electric']
+    },
+    {
+      id: 'zomato', name: 'Zomato', sym: 'Z!', cat: 'lifestyle', vip: true, color: '#FF3355', score: 9420, hype: 95,
+      tagline: 'Food culture, Blinkit & District live events', rivals: ['zepto', 'nykaa'],
+      moons: ['Zomato Food', 'Blinkit 10-Min', 'District Events', 'Zomato Gold', 'Hyperpure']
+    },
+    {
+      id: 'thar', name: 'Mahindra', sym: '4×4', cat: 'auto', vip: true, color: '#FF7A00', score: 9290, hype: 96,
+      tagline: 'Iconic Indian SUV & EV powerhouse', rivals: ['creta', 'tata'],
+      moons: ['Thar Roxx', 'Scorpio-N', 'XUV700', 'BE 6e Electric', 'XUV 9e']
+    },
+    {
+      id: 'zepto', name: 'Zepto', sym: '⚡Z', cat: 'lifestyle', vip: true, color: '#B042FF', score: 9180, hype: 93,
+      tagline: '10-minute hyper-speed quick commerce', rivals: ['zomato', 'nykaa'],
+      moons: ['Zepto 10-Min', 'Zepto Cafe', 'Zepto Pass', 'SuperSaver']
+    },
+    {
+      id: 'nike', name: 'Nike', sym: '✓', cat: 'lifestyle', vip: true, color: '#B8FF01', score: 9100, hype: 92,
+      tagline: 'Air culture & street performance icon', rivals: ['newbalance', 'comet'],
+      moons: ['Air Jordan 1 High', 'Dunk Low Panda', 'Alphafly 3', 'Air Max Dn']
+    },
+    {
+      id: 'samsung', name: 'Samsung', sym: 'S✦', cat: 'tech', vip: true, color: '#5B8CFF', score: 8910, hype: 91,
+      tagline: 'Galaxy AI Ultra & foldable pioneer', rivals: ['apple', 'nothing'],
+      moons: ['Galaxy S26 Ultra', 'Z Fold 7', 'Galaxy Ring', 'Buds 3 Pro']
+    },
+    {
+      id: 'newbalance', name: 'New Balance', sym: 'NB', cat: 'lifestyle', vip: true, color: '#FFD166', score: 8790, hype: 94,
+      tagline: 'Cult dad-shoe luxury & street collabs', rivals: ['nike', 'comet'],
+      moons: ['NB 9060', 'NB 550', 'NB 1906R', 'NB 2002R']
+    },
+    {
+      id: 'nothing', name: 'Nothing', sym: '◌', cat: 'tech', vip: true, color: '#FF5E3A', score: 8740, hype: 95,
+      tagline: 'Glyph interface & transparent industrial tech', rivals: ['apple', 'cred'],
+      moons: ['Phone (3a) Pro', 'Ear (open)', 'CMF Phone 2', 'Nothing OS 3.5']
+    },
+    {
+      id: 'creta', name: 'Hyundai', sym: 'H⚡', cat: 'auto', vip: true, color: '#00D4AA', score: 8640, hype: 89,
+      tagline: 'Tech-loaded urban SUV & EV leader', rivals: ['thar', 'maruti'],
+      moons: ['Creta N-Line', 'Ioniq 5', 'Verna Turbo', 'Creta EV']
+    },
+    {
+      id: 'cred', name: 'CRED', sym: '◈', cat: 'tech', vip: true, color: '#EAEFFF', score: 8520, hype: 90,
+      tagline: 'Design-obsessed fintech & Garage club', rivals: ['zerodha', 'nothing'],
+      moons: ['CRED Garage', 'CRED Mint', 'CRED Pay', 'CRED Escapes']
+    },
+    {
+      id: 'sony', name: 'Sony', sym: 'PS5', cat: 'tech', vip: true, color: '#38B6FF', score: 8480, hype: 91,
+      tagline: 'PlayStation gaming & studio audio king', rivals: ['boat', 'apple'],
+      moons: ['PS5 Pro', 'WH-1000XM6', 'Alpha A7 IV', 'Pulse Explore']
+    },
+
+    // CHALLENGER / BACKGROUND STAR BRANDS (Rank #13+ — Discoverable via Category Zoom, Warp Search, or Fast Swipe!)
+    {
+      id: 'maruti', name: 'Maruti Suzuki', sym: 'MS', cat: 'auto', vip: false, color: '#38BDF8', score: 8410, hype: 92,
+      tagline: 'India’s #1 volume & hybrid SUV maker', rivals: ['creta', 'tata'],
+      moons: ['Grand Vitara', 'Fronx Turbo', 'Brezza', 'Swift ZXi+', 'Jimny 4×4']
+    },
+    {
+      id: 'tata', name: 'Tata Motors', sym: 'TATA', cat: 'auto', vip: false, color: '#2DD4BF', score: 8390, hype: 94,
+      tagline: '5-star safety & India EV revolution', rivals: ['thar', 'maruti'],
+      moons: ['Curvv EV', 'Harrier EV', 'Safari Dark', 'Nexon.ev', 'Punch']
+    },
+    {
+      id: 'zerodha', name: 'Zerodha', sym: 'Z◢', cat: 'tech', vip: false, color: '#60A5FA', score: 8320, hype: 96,
+      tagline: 'Bootstrapped fintech & investing giant', rivals: ['cred', 'apple'],
+      moons: ['Kite Trading', 'Coin Mutual Funds', 'Varsity', 'Sensibull']
+    },
+    {
+      id: 'nykaa', name: 'Nykaa', sym: 'NYK', cat: 'lifestyle', vip: false, color: '#FB7185', score: 8190, hype: 88,
+      tagline: 'Beauty, luxury cosmetics & D2C house', rivals: ['minimalist', 'zomato'],
+      moons: ['Nykaa Luxe', 'Kay Beauty', 'Nykaa Cosmetics', 'Nykaa Man']
+    },
+    {
+      id: 'boat', name: 'boAt', sym: '🎧', cat: 'tech', vip: false, color: '#F87171', score: 8050, hype: 86,
+      tagline: 'Mass audio, wearables & Indian youth drip', rivals: ['sony', 'nothing'],
+      moons: ['Nirvana Ion ANC', 'Lunar Smart Ring', 'Aavante Soundbar', 'Immortal Gaming']
+    },
+    {
+      id: 'mokobara', name: 'Mokobara', sym: '🧳', cat: 'lifestyle', vip: false, color: '#FACC15', score: 7920, hype: 95,
+      tagline: 'Airport flex & design-first travel luggage', rivals: ['nashermiles', 'nike'],
+      moons: ['The Cabin Pro', 'Transit Backpack', 'The Check-In Lug', 'Work Tote']
+    },
+    {
+      id: 'minimalist', name: 'Minimalist', sym: '🧪', cat: 'lifestyle', vip: false, color: '#A3E635', score: 7860, hype: 96,
+      tagline: 'Clinical ingredient-transparent skincare', rivals: ['nykaa', 'mokobara'],
+      moons: ['10% Niacinamide', 'SPF 50 Sunscreen', '2% Salicylic Wash', 'Glycolic Toner']
+    },
+    {
+      id: 'atomberg', name: 'Atomberg', sym: '🌀', cat: 'tech', vip: false, color: '#FBBF24', score: 7690, hype: 94,
+      tagline: 'BLDC smart appliances disrupting homes', rivals: ['sony', 'nothing'],
+      moons: ['Renesa Smart Fan', 'Aris Starlight', 'Zenova Mixer', 'Intellon RO']
+    },
+    {
+      id: 'comet', name: 'Comet', sym: '☄️', cat: 'lifestyle', vip: false, color: '#FB923C', score: 7540, hype: 95,
+      tagline: 'Homegrown sneaker drops that sell out fast', rivals: ['nike', 'newbalance'],
+      moons: ['X Lows Madagascar', 'Aeon V2', 'Crater Limited', 'Alter Ego']
+    },
+    {
+      id: 'nashermiles', name: 'Nasher Miles', sym: '✈️', cat: 'lifestyle', vip: false, color: '#C084FC', score: 6840, hype: 85,
+      tagline: 'Colorful hardside travel bags & Shark Tank hit', rivals: ['mokobara', 'comet'],
+      moons: ['Silicon Valley Pro', 'Paris Hardside', ' Kingston Backpack', 'Trooper Set']
+    }
+  ];
+
+  const RIVALRIES = [
+    { id: 'apple-vs-samsung', leftId: 'apple', rightId: 'samsung', question: '"Which 2026 Flagship Ecosystem Truly Wins?"', slug: 'apple-iphone-17-pro-vs-samsung-s26-ultra', leftVotes: 18420, rightVotes: 15690 },
+    { id: 'zomato-vs-zepto', leftId: 'zomato', rightId: 'zepto', question: '"India’s Ultimate Instant Craving App?"', slug: 'zomato-blinkit-vs-zepto-10-min-battle', leftVotes: 24190, rightVotes: 22850 },
+    { id: 'thar-vs-creta', leftId: 'thar', rightId: 'creta', question: '"₹20 Lakh SUV Crown: Mahindra Road Presence vs Hyundai Tech?"', slug: 'mahindra-thar-roxx-vs-hyundai-creta-n-line', leftVotes: 19840, rightVotes: 16410 },
+    { id: 'nike-vs-nb', leftId: 'nike', rightId: 'newbalance', question: '"2026 Sneaker Rotation King?"', slug: 'nike-vs-new-balance-sneaker-hype-index', leftVotes: 14920, rightVotes: 14380 },
+    { id: 'mokobara-vs-nasher', leftId: 'mokobara', rightId: 'nashermiles', question: '"India’s Airport Travel Flex Winner?"', slug: 'mokobara-vs-nasher-miles-cabin-luggage-review', leftVotes: 9420, rightVotes: 6180 }
+  ];
+
+  const SWIPE_DECK = [
+    { cat: 'D2C LUGGAGE CLASH', prompt: '"Which airport cabin bag has higher 2026 street flex?"', leftId: 'mokobara', rightId: 'nashermiles' },
+    { cat: 'HOMEGROWN SNEAKER WAR', prompt: '"Can India’s Comet challenge Nike in everyday drip?"', leftId: 'comet', rightId: 'nike' },
+    { cat: 'INDIAN SUV TITANS', prompt: '"Tata EV Tech vs Maruti Hybrid Efficiency — Who wins?"', leftId: 'tata', rightId: 'maruti' },
+    { cat: 'CLEAN SKINCARE vs BEAUTY GIANT', prompt: '"Clinical Minimalist serums or Nykaa Luxe?"', leftId: 'minimalist', rightId: 'nykaa' },
+    { cat: 'AUDIO CHALLENGER BATTLE', prompt: '"boAt value king vs Sony flagship ANC?"', leftId: 'boat', rightId: 'sony' },
+    { cat: 'BOOTSTRAPPED FINTECH CLASH', prompt: '"Zerodha simplicity vs CRED luxury rewards?"', leftId: 'zerodha', rightId: 'cred' }
+  ];
+
+  // --- CANVAS & MULTI-ZOOM STATE ---
+  const canvas = document.getElementById('cosmosCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Zoom Modes: 'cosmos' (Level 1 Top 12 or Level 2 Category Galaxy) | 'brand' (Level 3 Product Moons inside a Brand!)
+  let viewMode = 'cosmos';
+  let activeCategory = 'all';
+  let zoomedBrand = null;
+
+  let activeNodes = []; // Currently simulated floating orbs (either Brand Orbs or Product Moon Orbs!)
+  let selectedOrb = null;
+  let draggedOrb = null;
+  let pointerDownPos = { x: 0, y: 0 };
+  let pointerMoved = false;
+  let lastClickTime = 0;
+  let lastClickedId = null;
+  const pointer = { x: W / 2, y: H / 2, active: false };
+
+  // Supernova State (preserved when zooming in/out)
+  const sponsorState = {
+    brand: 'NOTHING × CRED',
+    sub: '14,820 Unlocked • ₹1,000 Drop',
+    color: '#FF5E3A',
+    vaultTitle: 'NOTHING PHONE (3a) PRO × CRED',
+    vaultOffer: 'Priority Pass + Flat ₹2,500 Instant Drop Credit',
+    vaultCode: 'GRAVITY-VIP-2026'
+  };
+
+  let isCharging = false;
+  let chargeProgress = 0;
+
+  // FX Arrays
+  const ripples = [];
+  const particles = [];
+  const floatingTexts = [];
+  const warpStreaks = [];
+  const userVotedBrands = [];
+  let activeRivalryIdx = 0;
+  let swipeIdx = 0;
+  let lastSwipeWinnerId = 'mokobara';
+
+  // Background Starfield (#13 to #10,000 Challenger Stars!)
+  const stars = Array.from({ length: 120 }, (_, idx) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: idx < 18 ? 2.1 : Math.random() * 1.3 + 0.4,
+    alpha: idx < 18 ? 0.78 : Math.random() * 0.5 + 0.14,
+    twinkle: Math.random() * Math.PI * 2,
+    isChallengerStar: idx < 18
+  }));
+
+  function resize() {
+    W = document.documentElement.clientWidth || window.innerWidth;
+    H = (window.visualViewport ? window.visualViewport.height : window.innerHeight) || document.documentElement.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resize);
+  }
+  resize();
+
+  // --- BUILD VISIBLE ORBS FOR CURRENT ZOOM LEVEL ---
+  function rebuildActiveNodes(withMeteorBrandId = null) {
+    selectedOrb = null;
+    document.getElementById('orbPopover').classList.add('hidden');
+
+    const minDim = Math.min(W, H);
+    const isMobile = W < 600;
+    document.body.classList.toggle('is-zoomed', viewMode === 'brand' || activeCategory !== 'all');
+
+    if (viewMode === 'cosmos') {
+      // Level 1 (All -> Top 10 on mobile / Top 12 on desktop) or Level 2 (Category Galaxy)
+      let list;
+      if (activeCategory === 'all') {
+        list = [...ALL_BRANDS]
+          .filter((b) => b.vip)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, isMobile ? 10 : 12);
+      } else {
+        list = [...ALL_BRANDS]
+          .filter((b) => b.cat === activeCategory)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, isMobile ? 10 : 14);
+      }
+
+      activeNodes = list.map((b, i) => {
+        const angle = (Math.PI * 2 * i) / list.length - Math.PI / 2;
+        const ringRatio = i % 2 === 0 ? (isMobile ? 0.34 : 0.29) : (isMobile ? 0.43 : 0.4);
+        const dist = Math.max(isMobile ? 106 : 155, ringRatio * minDim);
+        const isMeteor = b.id === withMeteorBrandId;
+
+        return {
+          kind: 'brand',
+          refBrand: b,
+          id: b.id,
+          name: b.name,
+          sym: b.sym,
+          cat: b.cat,
+          color: b.color,
+          score: b.score,
+          hype: b.hype,
+          tagline: b.tagline,
+          sponsored: Boolean(b.sponsored),
+          x: isMeteor ? W - 40 : W / 2 + Math.cos(angle) * dist * (isMobile ? 0.92 : W / minDim * 0.7),
+          y: isMeteor ? 70 : H * 0.53 + Math.sin(angle) * dist * (isMobile ? 1.32 : 0.85),
+          vx: isMeteor ? -12 : 0,
+          vy: isMeteor ? 9 : 0,
+          orbitR: ringRatio,
+          baseR: isMobile ? 24 : Math.min(48, 29 + (b.score - 7500) / 150),
+          r: isMobile ? 24 : 33,
+          pulseScale: isMeteor ? 1.5 : 1,
+          orbitSpeed: (0.00022 + (i % 3) * 0.00008) * (i % 2 === 0 ? 1 : -1)
+        };
+      });
+
+      // Restore Center Supernova Core UI
+      document.documentElement.style.setProperty('--supernova-color', sponsorState.color);
+      document.getElementById('centerCoreBadge').textContent = isMobile ? '★ SPONSOR' : '★ TODAY’S SUPERNOVA SPONSOR';
+      document.getElementById('supernovaBrandName').textContent = sponsorState.brand;
+      document.getElementById('supernovaCtaText').textContent = isMobile ? 'HOLD TO CRACK' : 'HOLD TO CRACK VAULT';
+      document.getElementById('supernovaSubText').textContent = isMobile ? '₹1,000 Secret Drop' : sponsorState.sub;
+
+      // Update Breadcrumb
+      const catNames = { all: '🌍 Level 1: Top VIP Orbit', tech: '📱 Tech Galaxy', auto: '🚗 Auto Galaxy', lifestyle: '👟 D2C & Apps Galaxy' };
+      document.getElementById('crumbTrail').innerHTML = `
+        <span class="crumb-active">${catNames[activeCategory]}</span>
+        <span class="crumb-meta">• Showing ${list.length} Orbit Seats</span>
+      `;
+      document.getElementById('zoomOutBtn').classList.toggle('hidden', activeCategory === 'all');
+      document.getElementById('dockZoomLabel').textContent = activeCategory === 'all' ? 'Level 1' : 'Level 2';
+    } else if (viewMode === 'brand' && zoomedBrand) {
+      // Level 3: Inside a Brand's Solar System -> Product Moons + 2 Rival Satellites!
+      const moons = zoomedBrand.moons || ['Flagship Pro', 'Core Edition', 'Studio Series', 'Next-Gen Drop'];
+      const moonNodes = moons.map((mName, idx) => {
+        const angle = (Math.PI * 2 * idx) / moons.length - Math.PI / 2;
+        const dist = Math.max(isMobile ? 108 : 165, 0.29 * minDim);
+        const mScore = Math.round(zoomedBrand.score * (0.42 - idx * 0.04));
+        return {
+          kind: 'moon',
+          parentBrand: zoomedBrand,
+          id: `${zoomedBrand.id}-moon-${idx}`,
+          name: mName,
+          sym: `M${idx + 1}`,
+          cat: zoomedBrand.cat,
+          color: zoomedBrand.color,
+          score: mScore,
+          hype: Math.min(99, zoomedBrand.hype + (idx === 0 ? 2 : -idx)),
+          tagline: `${zoomedBrand.name} Product Moon • Tap to boost product rank`,
+          x: W / 2 + Math.cos(angle) * dist * (isMobile ? 0.95 : 1.12),
+          y: H * 0.53 + Math.sin(angle) * dist * (isMobile ? 1.25 : 0.92),
+          vx: 0,
+          vy: 0,
+          orbitR: 0.3,
+          baseR: isMobile ? 24 : 33 - idx * 1.5,
+          r: isMobile ? 24 : 32,
+          pulseScale: 1.2,
+          orbitSpeed: 0.00042
+        };
+      });
+
+      // Add 2 Rival Challenger Satellites on Outer Ring so user can jump across brand graph!
+      const rivalNodes = (zoomedBrand.rivals || [])
+        .map((rid) => ALL_BRANDS.find((b) => b.id === rid))
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((rb, idx) => {
+          const angle = idx === 0 ? -0.9 : Math.PI - 0.9;
+          const dist = Math.max(isMobile ? 142 : 245, 0.43 * minDim);
+          return {
+            kind: 'rival',
+            refBrand: rb,
+            id: rb.id,
+            name: `⚔️ ${rb.name}`,
+            sym: rb.sym,
+            cat: rb.cat,
+            color: rb.color,
+            score: rb.score,
+            hype: rb.hype,
+            tagline: `Direct Rival to ${zoomedBrand.name} • Double-tap to warp`,
+            x: W / 2 + Math.cos(angle) * dist * (isMobile ? 0.88 : 1.25),
+            y: H * 0.53 + Math.sin(angle) * dist * (isMobile ? 1.28 : 0.9),
+            vx: 0,
+            vy: 0,
+            orbitR: 0.42,
+            baseR: isMobile ? 22 : 28,
+            r: isMobile ? 22 : 28,
+            pulseScale: 1,
+            orbitSpeed: -0.00024
+          };
+        });
+
+      activeNodes = [...moonNodes, ...rivalNodes];
+
+      // Center Core becomes the Zoomed Brand Planet!
+      const rank = getBrandRank(zoomedBrand.id);
+      document.documentElement.style.setProperty('--supernova-color', zoomedBrand.color);
+      document.getElementById('centerCoreBadge').textContent = isMobile ? `🪐 RANK #${rank}` : `🪐 LEVEL 3 BRAND PLANET • RANK #${rank}`;
+      document.getElementById('supernovaBrandName').textContent = `${zoomedBrand.sym} ${zoomedBrand.name.toUpperCase()}`;
+      document.getElementById('supernovaCtaText').textContent = isMobile ? 'HOLD FOR DROP' : 'HOLD FOR BRAND DROP';
+      document.getElementById('supernovaSubText').textContent = `${moons.length} Product Moons`;
+
+      document.getElementById('crumbTrail').innerHTML = `
+        <span class="crumb-meta">🌍 ›</span>
+        <span class="crumb-active">🪐 ${zoomedBrand.name} (${moons.length} Moons)</span>
+      `;
+      document.getElementById('zoomOutBtn').classList.remove('hidden');
+      document.getElementById('dockZoomLabel').textContent = 'Level 3 Moons';
+    }
+  }
+
+  function getBrandRank(brandId) {
+    const sorted = [...ALL_BRANDS].sort((a, b) => b.score - a.score);
+    return sorted.findIndex((b) => b.id === brandId) + 1;
+  }
+
+  // --- HYPERSPACE ZOOM TRANSITIONS ---
+  function triggerHyperspaceFX(color = '#00F0FF') {
+    sfx.playWarp();
+    for (let i = 0; i < 48; i++) {
+      const ang = (Math.PI * 2 * i) / 48 + Math.random() * 0.1;
+      warpStreaks.push({
+        ang,
+        dist: 30 + Math.random() * 80,
+        len: 40 + Math.random() * 90,
+        spd: 14 + Math.random() * 16,
+        life: 1,
+        color
+      });
+    }
+    spawnRipple(W / 2, H / 2, color, 420);
+  }
+
+  function zoomIntoBrand(brand) {
+    if (!brand) return;
+    closeAllModals();
+    viewMode = 'brand';
+    zoomedBrand = brand;
+    triggerHyperspaceFX(brand.color);
+    rebuildActiveNodes();
+  }
+
+  function zoomOutToCosmos(cat = 'all') {
+    viewMode = 'cosmos';
+    zoomedBrand = null;
+    activeCategory = cat;
+    document.querySelectorAll('.cat-pill').forEach((b) => {
+      b.classList.toggle('active', b.dataset.cat === cat);
+    });
+    triggerHyperspaceFX('#00F0FF');
+    rebuildActiveNodes();
+  }
+
+  document.getElementById('zoomOutBtn').addEventListener('click', () => zoomOutToCosmos('all'));
+  document.getElementById('homeLogoBtn').addEventListener('click', () => zoomOutToCosmos('all'));
+
+  // --- INSTANT WARP SEARCH (10,000+ BRAND SCALABILITY) ---
+  const searchInput = document.getElementById('warpSearchInput');
+  const warpResults = document.getElementById('warpResults');
+
+  function renderSearchResults(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      // Show featured Challenger brands waiting outside Top 12 so user sees hidden gems right away!
+      const suggested = ALL_BRANDS.filter((b) => !b.vip).slice(0, 6);
+      populateWarpDropdown(suggested, '✨ CHALLENGER BRANDS OUTSIDE TOP 12 (CLICK TO WARP):');
+      return;
+    }
+
+    const matches = ALL_BRANDS.filter(
+      (b) =>
+        b.name.toLowerCase().includes(q) ||
+        b.cat.toLowerCase().includes(q) ||
+        b.tagline.toLowerCase().includes(q) ||
+        (b.moons && b.moons.some((m) => m.toLowerCase().includes(q)))
+    );
+
+    if (matches.length === 0) {
+      // Dynamic On-The-Fly Brand Creation! Proves ANY of 50,000+ brands works seamlessly!
+      const cleanName = query.trim();
+      warpResults.innerHTML = `
+        <div class="warp-item" id="dynamicBrandCreateItem">
+          <div class="warp-item-left">
+            <div class="warp-sym" style="background:#00F0FF22;border:1px solid #00F0FF">✦</div>
+            <div>
+              <div class="warp-title">Warp to "${cleanName}" (Challenger Star #412)</div>
+              <div class="warp-meta">Auto-build live Solar System &amp; Product Moons</div>
+            </div>
+          </div>
+          <span class="warp-action-pill">☄️ Warp Now</span>
+        </div>
+      `;
+      warpResults.classList.remove('hidden');
+      document.getElementById('dynamicBrandCreateItem').addEventListener('click', () => {
+        const customBrand = createOrUpdateBrand(cleanName, 'lifestyle', '#00F0FF', false);
+        warpResults.classList.add('hidden');
+        searchInput.value = '';
+        zoomIntoBrand(customBrand);
+      });
+      return;
+    }
+
+    populateWarpDropdown(matches.slice(0, 7), null);
+  }
+
+  function populateWarpDropdown(items, headingText) {
+    warpResults.innerHTML = headingText
+      ? `<div style="font-family:var(--font-mono);font-size:0.6rem;color:#939bb8;padding:4px 10px 6px">${headingText}</div>`
+      : '';
+
+    items.forEach((b) => {
+      const rank = getBrandRank(b.id);
+      const row = document.createElement('div');
+      row.className = 'warp-item';
+      row.innerHTML = `
+        <div class="warp-item-left">
+          <div class="warp-sym" style="background:${b.color}25;border:1px solid ${b.color};color:#fff">${b.sym}</div>
+          <div>
+            <div class="warp-title">${b.name} <span style="font-size:0.68rem;color:${b.color}">#${rank}</span></div>
+            <div class="warp-meta">${b.moons.slice(0, 3).join(' • ')}</div>
+          </div>
+        </div>
+        <span class="warp-action-pill">🔭 ${b.moons.length} Moons</span>
+      `;
+      row.addEventListener('click', () => {
+        warpResults.classList.add('hidden');
+        searchInput.value = '';
+        zoomIntoBrand(b);
+      });
+      warpResults.appendChild(row);
+    });
+    warpResults.classList.remove('hidden');
+  }
+
+  searchInput.addEventListener('focus', () => renderSearchResults(searchInput.value));
+  searchInput.addEventListener('input', () => renderSearchResults(searchInput.value));
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const firstItem = warpResults.querySelector('.warp-item');
+      if (firstItem) firstItem.click();
+    } else if (e.key === 'Escape') {
+      warpResults.classList.add('hidden');
+      searchInput.blur();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#warpSearchWrap')) {
+      warpResults.classList.add('hidden');
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === 'Escape' && viewMode === 'brand') {
+      const anyModalOpen = [...document.querySelectorAll('.overlay-backdrop')].some(
+        (m) => !m.classList.contains('hidden')
+      );
+      if (!anyModalOpen) zoomOutToCosmos('all');
+    }
+  });
+
+  function createOrUpdateBrand(name, cat, color, makeVip = true) {
+    const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') || 'custombrand';
+    let existing = ALL_BRANDS.find((b) => b.id === id);
+    if (!existing) {
+      existing = {
+        id,
+        name,
+        sym: name.slice(0, 3).toUpperCase(),
+        cat,
+        vip: makeVip,
+        sponsored: makeVip,
+        color,
+        score: makeVip ? 9480 : 7620,
+        hype: 96,
+        tagline: 'Live Challenger Brand • Rising in Gravity Index',
+        rivals: ['apple', 'thar'],
+        moons: [`${name} Flagship`, `${name} Pro Pass`, `${name} Community`, `${name} 2026 Edition`]
+      };
+      ALL_BRANDS.push(existing);
+    } else {
+      existing.color = color;
+      if (makeVip) {
+        existing.vip = true;
+        existing.sponsored = true;
+        existing.score = Math.max(existing.score, 9500);
+      }
+    }
+    if (window.AuraDB) {
+      window.AuraDB.upsertBrand(existing);
+    }
+    return existing;
+  }
+
+  // --- HELPER FX ---
+  function spawnRipple(x, y, color, maxR = 165) {
+    ripples.push({ x, y, r: 16, maxR, alpha: 0.85, color });
+  }
+
+  function spawnBurst(x, y, color, count = 22) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+      const spd = 2 + Math.random() * 6.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1,
+        decay: 0.018 + Math.random() * 0.02,
+        color,
+        size: 2 + Math.random() * 3
+      });
+    }
+  }
+
+  function spawnFloatingText(x, y, text, color) {
+    floatingTexts.push({ x, y, text, color, life: 1 });
+  }
+
+  function boostNode(node, amount = 10) {
+    node.score += amount;
+    node.pulseScale = 1.3;
+    if (node.refBrand) {
+      node.refBrand.score += amount;
+    } else if (node.parentBrand) {
+      node.parentBrand.score += amount;
+      document.getElementById('supernovaSubText').textContent = `${node.parentBrand.score.toLocaleString()}⚡ • ${node.parentBrand.moons.length} Product Moons`;
+    }
+
+    spawnRipple(node.x, node.y, node.color, 175);
+    spawnBurst(node.x, node.y, node.color, 18);
+    spawnFloatingText(node.x, node.y - node.r - 8, `+${amount}⚡`, node.color);
+    sfx.playPulse(0.95 + Math.random() * 0.25);
+
+    const trackId = node.refBrand ? node.refBrand.id : node.parentBrand ? node.parentBrand.id : null;
+    if (trackId && window.AuraDB) {
+      window.AuraDB.queuePulse(trackId, amount);
+    }
+    if (trackId && !userVotedBrands.includes(trackId)) {
+      userVotedBrands.push(trackId);
+      updateAuraBadge();
+    }
+    if (selectedOrb && selectedOrb.id === node.id) {
+      renderOrbPopover(node);
+    }
+    drawStoryPoster();
+  }
+
+  function updateAuraBadge() {
+    const badge = document.getElementById('auraCountBadge');
+    const count = userVotedBrands.length;
+    if (count >= 3) {
+      badge.textContent = 'READY ✨';
+      badge.style.color = '#B8FF01';
+    } else {
+      badge.textContent = `${count}/3 Votes`;
+    }
+  }
+
+  // --- SPACETIME GRID + COSMOS RENDER LOOP ---
+  let time = 0;
+
+  function drawSpacetimeGrid() {
+    const step = 58;
+    const cx = W / 2;
+    const cy = H * 0.52;
+    const centerPull = isCharging ? 72 + chargeProgress * 95 : viewMode === 'brand' ? 42 : 28;
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = viewMode === 'brand' ? 'rgba(0, 240, 255, 0.095)' : 'rgba(90, 125, 255, 0.08)';
+
+    for (let y = 0; y <= H + step; y += step) {
+      ctx.beginPath();
+      for (let x = 0; x <= W + step; x += 29) {
+        const p = warpPoint(x, y, cx, cy, centerPull);
+        if (x === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+
+    for (let x = 0; x <= W + step; x += step) {
+      ctx.beginPath();
+      for (let y = 0; y <= H + step; y += 29) {
+        const p = warpPoint(x, y, cx, cy, centerPull);
+        if (y === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function warpPoint(x, y, cx, cy, centerPull) {
+    let wx = x;
+    let wy = y;
+    const dxC = cx - x;
+    const dyC = cy - y;
+    const distC = Math.hypot(dxC, dyC) + 1;
+    if (distC < 360) {
+      const f = ((360 - distC) / 360) ** 2 * (centerPull / distC);
+      wx += dxC * f;
+      wy += dyC * f;
+    }
+    if (pointer.active) {
+      const dxP = pointer.x - x;
+      const dyP = pointer.y - y;
+      const distP = Math.hypot(dxP, dyP) + 1;
+      if (distP < 200) {
+        const fp = ((200 - distP) / 200) ** 2 * (18 / distP);
+        wx -= dxP * fp;
+        wy -= dyP * fp;
+      }
+    }
+    return { x: wx, y: wy };
+  }
+
+  function stepPhysics() {
+    const cx = W / 2;
+    const isMobile = W < 600;
+    const cy = H * 0.53;
+    const minKeepOut = isMobile ? 76 : 136;
+    const isZoomedMobile = isMobile && (viewMode === 'brand' || activeCategory !== 'all');
+    const safeTop = isMobile ? (isZoomedMobile ? 162 : 130) : 112;
+    const safeBot = isMobile ? 88 : 96;
+
+    for (let i = 0; i < activeNodes.length; i++) {
+      const o = activeNodes[i];
+      o.pulseScale += (1 - o.pulseScale) * 0.12;
+      o.r = o.baseR * o.pulseScale;
+
+      if (draggedOrb === o) continue;
+
+      const dx = o.x - cx;
+      const dy = (o.y - cy) / (isMobile ? 1.28 : 1);
+      const dist = Math.hypot(dx, dy) || 1;
+      const targetDist = Math.max(minKeepOut + o.r, o.orbitR * Math.min(W, H) * (isMobile ? 0.96 : 0.96));
+
+      const tx = -dy / dist;
+      const ty = dx / dist;
+      o.vx += tx * o.orbitSpeed * 55;
+      o.vy += ty * o.orbitSpeed * 55 * (isMobile ? 1.25 : 1);
+
+      const desired = isCharging ? minKeepOut + 18 : targetDist;
+      const radialForce = (desired - dist) * (isCharging ? 0.0042 : 0.0014);
+      o.vx += (dx / dist) * radialForce;
+      o.vy += (dy / dist) * radialForce * (isMobile ? 1.25 : 1);
+
+      const marginX = o.r + (isMobile ? 14 : 22);
+      const topBound = o.r + safeTop;
+      const botBound = H - o.r - safeBot;
+      if (o.x < marginX) o.vx += (marginX - o.x) * 0.055;
+      if (o.x > W - marginX) o.vx -= (o.x - (W - marginX)) * 0.055;
+      if (o.y < topBound) o.vy += (topBound - o.y) * 0.055;
+      if (o.y > botBound) o.vy -= (o.y - botBound) * 0.055;
+
+      const rawDist = Math.hypot(o.x - cx, o.y - cy) || 1;
+      if (rawDist < minKeepOut + o.r) {
+        const push = (minKeepOut + o.r - rawDist) * 0.075;
+        o.vx += ((o.x - cx) / rawDist) * push;
+        o.vy += ((o.y - cy) / rawDist) * push;
+      }
+
+      for (let j = i + 1; j < activeNodes.length; j++) {
+        const b = activeNodes[j];
+        const ox = b.x - o.x;
+        const oy = b.y - o.y;
+        const od = Math.hypot(ox, oy) || 1;
+        const minSep = o.r + b.r + (isMobile ? 24 : 18);
+        if (od < minSep) {
+          const overlap = (minSep - od) * 0.045;
+          const nx = ox / od;
+          const ny = oy / od;
+          o.vx -= nx * overlap;
+          o.vy -= ny * overlap;
+          b.vx += nx * overlap;
+          b.vy += ny * overlap;
+        }
+      }
+
+      o.vx *= 0.91;
+      o.vy *= 0.91;
+      o.x += o.vx;
+      o.y += o.vy;
+    }
+  }
+
+  function drawConnections() {
+    const cx = W / 2;
+    const cy = H * 0.52;
+
+    if (viewMode === 'brand') {
+      // Draw gravitational spokes from Brand Planet Center to each Product Moon!
+      activeNodes.forEach((node) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash(node.kind === 'rival' ? [4, 7] : [3, 5]);
+        ctx.lineDashOffset = -time * 24;
+        ctx.strokeStyle = node.kind === 'rival' ? 'rgba(255, 46, 147, 0.32)' : node.color + '55';
+        ctx.lineWidth = node.kind === 'rival' ? 1.4 : 2;
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(node.x, node.y);
+        ctx.stroke();
+        ctx.restore();
+      });
+      return;
+    }
+
+    // In Cosmos Mode: Draw Live Rivalry Tethers
+    RIVALRIES.forEach((riv, idx) => {
+      const left = activeNodes.find((o) => o.id === riv.leftId);
+      const right = activeNodes.find((o) => o.id === riv.rightId);
+      if (!left || !right) return;
+
+      const grad = ctx.createLinearGradient(left.x, left.y, right.x, right.y);
+      grad.addColorStop(0, left.color + '88');
+      grad.addColorStop(0.5, '#ffffff55');
+      grad.addColorStop(1, right.color + '88');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([6, 6]);
+      ctx.lineDashOffset = -time * 28;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.moveTo(left.x, left.y);
+      ctx.lineTo(right.x, right.y);
+      ctx.stroke();
+      ctx.restore();
+
+      const t = (Math.sin(time * 2.2 + idx) + 1) / 2;
+      const px = left.x + (right.x - left.x) * t;
+      const py = left.y + (right.y - left.y) * t;
+      ctx.beginPath();
+      ctx.fillStyle = '#fff';
+      ctx.arc(px, py, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      const mx = (left.x + right.x) / 2;
+      const my = (left.y + right.y) / 2;
+      const overlapsCenter = Math.hypot(mx - cx, my - cy) < (W < 600 ? 92 : 118);
+      const overlapsOrb = activeNodes.some((n) => Math.hypot(mx - n.x, my - n.y) < n.r + 24);
+      if (overlapsCenter || overlapsOrb) return;
+
+      const total = riv.leftVotes + riv.rightVotes;
+      const lPct = Math.round((riv.leftVotes / total) * 100);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(8, 11, 22, 0.88)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 1;
+      roundRect(ctx, mx - 28, my - 9, 56, 18, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#e5ecff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`⚡${lPct}:${100 - lPct}`, mx, my + 0.5);
+      ctx.restore();
+    });
+  }
+
+  function drawNodes() {
+    activeNodes.forEach((o) => {
+      const isSelected = selectedOrb && selectedOrb.id === o.id;
+
+      ctx.save();
+      const halo = ctx.createRadialGradient(o.x, o.y, o.r * 0.35, o.x, o.y, o.r * 1.95);
+      halo.addColorStop(0, o.color + '44');
+      halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r * 1.95, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bodyGrad = ctx.createRadialGradient(
+        o.x - o.r * 0.32,
+        o.y - o.r * 0.35,
+        o.r * 0.1,
+        o.x,
+        o.y,
+        o.r
+      );
+      bodyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+      bodyGrad.addColorStop(0.35, o.color + '58');
+      bodyGrad.addColorStop(1, 'rgba(10, 13, 26, 0.94)');
+
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+
+      ctx.lineWidth = isSelected ? 2.8 : o.sponsored ? 2.4 : 1.6;
+      ctx.strokeStyle = isSelected ? '#ffffff' : o.sponsored ? '#FFD166' : o.color;
+      ctx.stroke();
+
+      // Sponsored Meteor Crown Tag
+      if (o.sponsored) {
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#FFD166';
+        ctx.textAlign = 'center';
+        ctx.fillText('★ BOOSTED', o.x, o.y - o.r - 8);
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `800 ${Math.round(o.r * 0.4)}px "Syne", "Space Grotesk", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(o.sym, o.x, o.y - (o.r < 28 ? 4 : 3));
+
+      ctx.font = o.r < 28 ? '600 10px "Space Grotesk", sans-serif' : '600 11px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#f2f5ff';
+      ctx.fillText(o.name, o.x, o.y + o.r + 12);
+
+      const compactScore = o.r < 28 ? `${(o.score / 1000).toFixed(1)}k⚡` : `${o.score.toLocaleString()}⚡`;
+      ctx.font = o.r < 28 ? '600 8px "JetBrains Mono", monospace' : '500 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = o.color;
+      ctx.fillText(compactScore, o.x, o.y + o.r * 0.42);
+
+      ctx.restore();
+    });
+  }
+
+  function drawFX() {
+    // Twinkling Background Challenger Stars (#13 to #10,000)
+    stars.forEach((s) => {
+      const a = s.alpha * (0.62 + 0.38 * Math.sin(time * 1.8 + s.twinkle));
+      ctx.fillStyle = s.isChallengerStar ? `rgba(0, 240, 255, ${a * 0.65})` : `rgba(210, 225, 255, ${a})`;
+      ctx.beginPath();
+      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Hyperspace Warp Streaks
+    const cx = W / 2;
+    const cy = H * 0.52;
+    for (let i = warpStreaks.length - 1; i >= 0; i--) {
+      const ws = warpStreaks[i];
+      ws.dist += ws.spd;
+      ws.life -= 0.032;
+      if (ws.life <= 0) {
+        warpStreaks.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = ws.life;
+      ctx.strokeStyle = ws.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ws.ang) * ws.dist, cy + Math.sin(ws.ang) * ws.dist);
+      ctx.lineTo(cx + Math.cos(ws.ang) * (ws.dist + ws.len), cy + Math.sin(ws.ang) * (ws.dist + ws.len));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 4.4;
+      rp.alpha *= 0.94;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.color;
+      ctx.globalAlpha = rp.alpha;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+      if (rp.alpha < 0.03 || rp.r > rp.maxR) ripples.splice(i, 1);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.96;
+      p.vy *= 0.96;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Floating +10⚡ labels
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 1.2;
+      ft.life -= 0.022;
+      if (ft.life <= 0) {
+        floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = ft.life;
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillStyle = ft.color;
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
+
+  function roundRect(context, x, y, w, h, r) {
+    context.beginPath();
+    context.moveTo(x + r, y);
+    context.arcTo(x + w, y, x + w, y + h, r);
+    context.arcTo(x + w, y + h, x, y + h, r);
+    context.arcTo(x, y + h, x, y, r);
+    context.arcTo(x, y, x + w, y, r);
+    context.closePath();
+  }
+
+  // --- SUPERNOVA HOLD LOOP ---
+  const chargeBar = document.getElementById('chargeBar');
+  const supernovaBtn = document.getElementById('supernovaBtn');
+  const CIRCUMFERENCE = 459;
+
+  function updateSupernovaCharge() {
+    const activeColor = viewMode === 'brand' && zoomedBrand ? zoomedBrand.color : sponsorState.color;
+    if (isCharging) {
+      chargeProgress = Math.min(1, chargeProgress + 0.022);
+      if (Math.random() > 0.4) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * 50;
+        particles.push({
+          x: W / 2 + Math.cos(ang) * dist,
+          y: H * 0.52 + Math.sin(ang) * dist,
+          vx: -Math.cos(ang) * 4.2,
+          vy: -Math.sin(ang) * 4.2,
+          life: 0.7,
+          decay: 0.035,
+          color: activeColor,
+          size: 2.5
+        });
+      }
+      if (chargeProgress >= 1) {
+        isCharging = false;
+        supernovaBtn.classList.remove('charging');
+        chargeProgress = 0;
+        triggerSupernovaUnlock();
+      }
+    } else if (chargeProgress > 0) {
+      chargeProgress = Math.max(0, chargeProgress - 0.04);
+    }
+    chargeBar.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - chargeProgress));
+  }
+
+  function triggerSupernovaUnlock() {
+    const activeColor = viewMode === 'brand' && zoomedBrand ? zoomedBrand.color : sponsorState.color;
+    if (viewMode === 'brand' && zoomedBrand) {
+      document.getElementById('vaultTitle').textContent = `${zoomedBrand.name.toUpperCase()} — VIP FAN VAULT`;
+      document.getElementById('vaultOffer').textContent = `Exclusive Priority Drop on ${zoomedBrand.moons[0]}`;
+      document.getElementById('vaultCode').textContent = `${zoomedBrand.id.toUpperCase().slice(0, 6)}-2026`;
+    } else {
+      document.getElementById('vaultTitle').textContent = sponsorState.vaultTitle;
+      document.getElementById('vaultOffer').textContent = sponsorState.vaultOffer;
+      document.getElementById('vaultCode').textContent = sponsorState.vaultCode;
+    }
+
+    sfx.playSupernovaBoom();
+    spawnRipple(W / 2, H * 0.52, activeColor, 420);
+    spawnBurst(W / 2, H * 0.52, activeColor, 55);
+    spawnBurst(W / 2, H * 0.52, '#FFD166', 35);
+    openModal('vaultModal');
+  }
+
+  // Init Level 1 Cosmos
+  rebuildActiveNodes();
+
+  function animate() {
+    time += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    drawSpacetimeGrid();
+    drawFX();
+    stepPhysics();
+    drawConnections();
+    drawNodes();
+    updateSupernovaCharge();
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // --- CANVAS INTERACTION (SINGLE TAP = BOOST, DOUBLE TAP = ZOOM INTO PRODUCT MOONS!) ---
+  function findNodeAt(x, y) {
+    for (let i = activeNodes.length - 1; i >= 0; i--) {
+      const o = activeNodes[i];
+      if (Math.hypot(x - o.x, y - o.y) <= o.r + 8) return o;
+    }
+    return null;
+  }
+
+  function findRivalryMidpointAt(x, y) {
+    if (viewMode !== 'cosmos') return -1;
+    for (let i = 0; i < RIVALRIES.length; i++) {
+      const riv = RIVALRIES[i];
+      const l = activeNodes.find((o) => o.id === riv.leftId);
+      const r = activeNodes.find((o) => o.id === riv.rightId);
+      if (!l || !r) continue;
+      const mx = (l.x + r.x) / 2;
+      const my = (l.y + r.y) / 2;
+      if (Math.hypot(x - mx, y - my) <= 34) return i;
+    }
+    return -1;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    pointerDownPos = { x: e.clientX, y: e.clientY };
+    pointerMoved = false;
+
+    const hit = findNodeAt(e.clientX, e.clientY);
+    if (hit) draggedOrb = hit;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 7) {
+      pointerMoved = true;
+    }
+    if (draggedOrb) {
+      draggedOrb.vx = (e.clientX - draggedOrb.x) * 0.35;
+      draggedOrb.vy = (e.clientY - draggedOrb.y) * 0.35;
+      draggedOrb.x = e.clientX;
+      draggedOrb.y = e.clientY;
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (draggedOrb && !pointerMoved) {
+      const now = performance.now();
+      const isDoubleTap = lastClickedId === draggedOrb.id && now - lastClickTime < 360;
+      lastClickTime = now;
+      lastClickedId = draggedOrb.id;
+
+      if (isDoubleTap && draggedOrb.refBrand) {
+        const targetBrand = draggedOrb.refBrand;
+        draggedOrb = null;
+        zoomIntoBrand(targetBrand);
+        return;
+      }
+
+      selectedOrb = draggedOrb;
+      boostNode(draggedOrb, 10);
+      renderOrbPopover(draggedOrb);
+    } else if (!draggedOrb && !pointerMoved && e.target === canvas) {
+      const rivIdx = findRivalryMidpointAt(e.clientX, e.clientY);
+      if (rivIdx !== -1) {
+        activeRivalryIdx = rivIdx;
+        renderClashModal();
+        openModal('clashModal');
+      } else {
+        spawnRipple(e.clientX, e.clientY, 'rgba(0, 240, 255, 0.45)', 95);
+      }
+    }
+    draggedOrb = null;
+  });
+
+  // --- SUPERNOVA HOLD ---
+  function beginHold(e) {
+    e.preventDefault();
+    isCharging = true;
+    supernovaBtn.classList.add('charging');
+    sfx.startCharge();
+  }
+
+  function endHold() {
+    if (isCharging && chargeProgress < 0.35) {
+      chargeProgress = 0.48;
+      spawnRipple(W / 2, H * 0.52, sponsorState.color, 200);
+      document.getElementById('supernovaCtaText').textContent = 'KEEP HOLDING 1s! ⚡';
+      setTimeout(() => {
+        document.getElementById('supernovaCtaText').textContent =
+          viewMode === 'brand' ? 'HOLD FOR BRAND DROP' : 'HOLD TO CRACK VAULT';
+      }, 1400);
+    }
+    isCharging = false;
+    supernovaBtn.classList.remove('charging');
+    sfx.stopCharge();
+  }
+
+  supernovaBtn.addEventListener('pointerdown', beginHold);
+  supernovaBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  window.addEventListener('pointerup', endHold);
+  supernovaBtn.addEventListener('pointercancel', endHold);
+
+  // 3D Tilt on Vault Card
+  const holoWrapper = document.getElementById('holoCardWrapper');
+  const holoCard = document.getElementById('holoCard');
+  const holoGlare = document.getElementById('holoGlare');
+
+  holoWrapper.addEventListener('pointermove', (e) => {
+    const rect = holoCard.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    holoCard.style.transform = `rotateX(${(0.5 - py) * 18}deg) rotateY(${(px - 0.5) * 18}deg)`;
+    holoGlare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.26), transparent 58%)`;
+  });
+  holoWrapper.addEventListener('pointerleave', () => {
+    holoCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+
+  document.getElementById('copyVaultCode').addEventListener('click', (e) => {
+    const code = document.getElementById('vaultCode').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+    e.currentTarget.textContent = 'Copied ✓';
+    sfx.playPulse(1.3);
+    setTimeout(() => {
+      const btn = document.getElementById('copyVaultCode');
+      if (btn) btn.textContent = 'Copy';
+    }, 1600);
+  });
+
+  document.getElementById('claimDropBtn').addEventListener('click', () => {
+    closeAllModals();
+    spawnBurst(W / 2, H * 0.52, '#B8FF01', 45);
+    sfx.playSupernovaBoom();
+  });
+
+  // --- POPOVER ---
+  const popoverEl = document.getElementById('orbPopover');
+  function renderOrbPopover(node) {
+    document.getElementById('popCat').textContent = node.kind === 'moon' ? 'PRODUCT MOON' : node.cat.toUpperCase();
+    document.getElementById('popRank').textContent =
+      node.refBrand ? `#${getBrandRank(node.refBrand.id)} GLOBAL` : 'SOLAR ORBIT';
+    document.getElementById('popName').textContent = node.name.replace('⚔️ ', '');
+    document.getElementById('popTagline').textContent = node.tagline;
+    document.getElementById('popScore').textContent = node.score.toLocaleString();
+    document.getElementById('popHype').textContent = `${node.hype}%`;
+
+    const zoomBtn = document.getElementById('popZoomBtn');
+    if (node.refBrand) {
+      zoomBtn.classList.remove('hidden');
+      zoomBtn.textContent = `🔭 Zoom Inside ${node.refBrand.name} (${node.refBrand.moons.length} Moons)`;
+    } else {
+      zoomBtn.classList.add('hidden');
+    }
+    popoverEl.classList.remove('hidden');
+  }
+
+  document.getElementById('closePopover').addEventListener('click', () => {
+    popoverEl.classList.add('hidden');
+    selectedOrb = null;
+  });
+
+  document.getElementById('popZoomBtn').addEventListener('click', () => {
+    if (selectedOrb && selectedOrb.refBrand) {
+      zoomIntoBrand(selectedOrb.refBrand);
+    }
+  });
+
+  document.getElementById('popBoostBtn').addEventListener('click', () => {
+    if (selectedOrb) boostNode(selectedOrb, 10);
+  });
+
+  document.getElementById('popClashBtn').addEventListener('click', () => {
+    renderClashModal();
+    openModal('clashModal');
+  });
+
+  // --- CATEGORY GALAXY SWITCHING (LEVEL 1 <-> LEVEL 2) ---
+  document.getElementById('categoryPills').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-pill');
+    if (!btn) return;
+    viewMode = 'cosmos';
+    zoomedBrand = null;
+    activeCategory = btn.dataset.cat;
+    document.querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    triggerHyperspaceFX('#00F0FF');
+    rebuildActiveNodes();
+  });
+
+  function toggleSound() {
+    sfx.enabled = !sfx.enabled;
+    const html = sfx.enabled
+      ? '🔊 <span class="btn-mini-label">SFX</span>'
+      : '🔇 <span class="btn-mini-label">OFF</span>';
+    const dBtn = document.getElementById('soundToggle');
+    const mBtn = document.getElementById('soundToggleMobile');
+    if (dBtn) dBtn.innerHTML = html;
+    if (mBtn) mBtn.innerHTML = html;
+  }
+  document.getElementById('soundToggle').addEventListener('click', toggleSound);
+  const mobileSfxBtn = document.getElementById('soundToggleMobile');
+  if (mobileSfxBtn) mobileSfxBtn.addEventListener('click', toggleSound);
+
+  // --- MODALS & DOCK ---
+  function closeAllModals() {
+    document.querySelectorAll('.overlay-backdrop').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('active'));
+    document.getElementById('dockCosmos').classList.add('active');
+  }
+
+  function openModal(id) {
+    document.querySelectorAll('.overlay-backdrop').forEach((m) => m.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  document.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', closeAllModals));
+  document.querySelectorAll('.overlay-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeAllModals();
+    });
+  });
+
+  function setActiveDock(btn) {
+    document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    sfx.playPulse(1.15);
+  }
+
+  document.getElementById('dockCosmos').addEventListener('click', closeAllModals);
+
+  document.getElementById('dockSwipe').addEventListener('click', (e) => {
+    setActiveDock(e.currentTarget);
+    renderSwipeCard();
+    openModal('swipeModal');
+  });
+
+  document.getElementById('dockClash').addEventListener('click', (e) => {
+    setActiveDock(e.currentTarget);
+    renderClashModal();
+    openModal('clashModal');
+  });
+
+  document.getElementById('dockAura').addEventListener('click', (e) => {
+    setActiveDock(e.currentTarget);
+    drawStoryPoster();
+    openModal('auraModal');
+  });
+
+  document.getElementById('dockBrandSim').addEventListener('click', (e) => {
+    setActiveDock(e.currentTarget);
+    updateRevenueCalc();
+    openModal('brandSimModal');
+  });
+
+  // --- REELS-STYLE FAST SWIPE CLASH DECK (CHALLENGER DISCOVERY) ---
+  function renderSwipeCard() {
+    const match = SWIPE_DECK[swipeIdx % SWIPE_DECK.length];
+    const left = ALL_BRANDS.find((b) => b.id === match.leftId);
+    const right = ALL_BRANDS.find((b) => b.id === match.rightId);
+    lastSwipeWinnerId = left.id;
+
+    document.getElementById('swipeCatTag').textContent = `${match.cat} • MATCH #${(swipeIdx % SWIPE_DECK.length) + 1} OF ${SWIPE_DECK.length}`;
+    document.getElementById('swipePrompt').textContent = match.prompt;
+
+    document.getElementById('swipeLeftSym').textContent = left.sym;
+    document.getElementById('swipeLeftName').textContent = left.name;
+    document.getElementById('swipeLeftRank').textContent = `Global Rank #${getBrandRank(left.id)} • ${left.score.toLocaleString()}⚡`;
+
+    document.getElementById('swipeRightSym').textContent = right.sym;
+    document.getElementById('swipeRightName').textContent = right.name;
+    document.getElementById('swipeRightRank').textContent = `Global Rank #${getBrandRank(right.id)} • ${right.score.toLocaleString()}⚡`;
+  }
+
+  function handleSwipeVote(brandId) {
+    const brand = ALL_BRANDS.find((b) => b.id === brandId);
+    if (brand) {
+      brand.score += 25;
+      if (window.AuraDB) window.AuraDB.queuePulse(brand.id, 25);
+      lastSwipeWinnerId = brand.id;
+      if (!userVotedBrands.includes(brand.id)) {
+        userVotedBrands.push(brand.id);
+        updateAuraBadge();
+      }
+      sfx.playPulse(1.25);
+    }
+    swipeIdx++;
+    renderSwipeCard();
+  }
+
+  document.getElementById('swipeLeftCard').addEventListener('click', () => {
+    handleSwipeVote(SWIPE_DECK[swipeIdx % SWIPE_DECK.length].leftId);
+  });
+  document.getElementById('swipeRightCard').addEventListener('click', () => {
+    handleSwipeVote(SWIPE_DECK[swipeIdx % SWIPE_DECK.length].rightId);
+  });
+  document.getElementById('skipSwipeBtn').addEventListener('click', () => {
+    swipeIdx++;
+    sfx.playPulse(0.9);
+    renderSwipeCard();
+  });
+  document.getElementById('warpFromSwipeBtn').addEventListener('click', () => {
+    const b = ALL_BRANDS.find((x) => x.id === lastSwipeWinnerId);
+    if (b) zoomIntoBrand(b);
+  });
+
+  // --- RIVALRY CLASH ARENA + GOOGLE SEO PREVIEW ---
+  function renderClashModal() {
+    const tabsEl = document.getElementById('rivalryTabs');
+    tabsEl.innerHTML = '';
+    RIVALRIES.forEach((r, idx) => {
+      const l = ALL_BRANDS.find((o) => o.id === r.leftId);
+      const rt = ALL_BRANDS.find((o) => o.id === r.rightId);
+      const tab = document.createElement('button');
+      tab.className = `riv-tab ${idx === activeRivalryIdx ? 'active' : ''}`;
+      tab.textContent = `${l.name} ⚡ ${rt.name}`;
+      tab.addEventListener('click', () => {
+        activeRivalryIdx = idx;
+        sfx.playPulse(1.1);
+        renderClashModal();
+      });
+      tabsEl.appendChild(tab);
+    });
+
+    const riv = RIVALRIES[activeRivalryIdx];
+    const left = ALL_BRANDS.find((o) => o.id === riv.leftId);
+    const right = ALL_BRANDS.find((o) => o.id === riv.rightId);
+    const total = riv.leftVotes + riv.rightVotes;
+    const lPct = Math.round((riv.leftVotes / total) * 100);
+    const rPct = 100 - lPct;
+
+    const lb = document.getElementById('leftBadge');
+    lb.textContent = left.sym;
+    lb.style.background = left.color + '28';
+    lb.style.border = `1.5px solid ${left.color}`;
+    document.getElementById('leftName').textContent = left.name;
+    document.getElementById('leftTag').textContent = left.tagline;
+    document.getElementById('leftPct').textContent = `${lPct}%`;
+    document.getElementById('leftVotes').textContent = `${riv.leftVotes.toLocaleString()} Pulses`;
+
+    const rb = document.getElementById('rightBadge');
+    rb.textContent = right.sym;
+    rb.style.background = right.color + '28';
+    rb.style.border = `1.5px solid ${right.color}`;
+    document.getElementById('rightName').textContent = right.name;
+    document.getElementById('rightTag').textContent = right.tagline;
+    document.getElementById('rightPct').textContent = `${rPct}%`;
+    document.getElementById('rightVotes').textContent = `${riv.rightVotes.toLocaleString()} Pulses`;
+
+    document.getElementById('tugBarFill').style.width = `${lPct}%`;
+    document.getElementById('tugSpark').style.left = `${lPct}%`;
+    document.getElementById('clashQuestion').textContent = riv.question;
+    document.getElementById('voteLeftBtn').textContent = `⚡ Boost ${left.name}`;
+    document.getElementById('voteRightBtn').textContent = `⚡ Boost ${right.name}`;
+
+    document.getElementById('seoSlug').textContent = riv.slug;
+    document.getElementById('seoTitle').textContent = `${left.name} vs ${right.name} (Live 2026 Verdict) — ${total.toLocaleString()} Real Buyer Votes | AURAGRAVITY`;
+    document.getElementById('seoDesc').textContent = `★★★★★ Rating: 4.9/5 (${total.toLocaleString()} votes) • Live real-time pulse: ${lPct}% choose ${left.name} vs ${rPct}% ${right.name}. Explore ${left.moons[0]} vs ${right.moons[0]} & unlock active brand drops.`;
+  }
+
+  document.getElementById('voteLeftBtn').addEventListener('click', () => {
+    const riv = RIVALRIES[activeRivalryIdx];
+    riv.leftVotes += 25;
+    const b = ALL_BRANDS.find((x) => x.id === riv.leftId);
+    if (b) {
+      b.score += 15;
+      if (window.AuraDB) window.AuraDB.queuePulse(b.id, 15);
+    }
+    if (window.AuraDB) window.AuraDB.voteRivalry(riv.id, 'left', 25);
+    sfx.playPulse(1.15);
+    renderClashModal();
+  });
+
+  document.getElementById('voteRightBtn').addEventListener('click', () => {
+    const riv = RIVALRIES[activeRivalryIdx];
+    riv.rightVotes += 25;
+    const b = ALL_BRANDS.find((x) => x.id === riv.rightId);
+    if (b) {
+      b.score += 15;
+      if (window.AuraDB) window.AuraDB.queuePulse(b.id, 15);
+    }
+    if (window.AuraDB) window.AuraDB.voteRivalry(riv.id, 'right', 25);
+    sfx.playPulse(1.15);
+    renderClashModal();
+  });
+
+  // --- INSTAGRAM 9:16 "TASTE AURA" POSTER ---
+  const ARCHETYPES = [
+    { title: 'CYBER-LUXE MAVERICK', rarity: 'TOP 0.7% GLOBAL TASTE AURA', c1: '#00F0FF', c2: '#FF2E93' },
+    { title: 'D2C CULT HUNTER', rarity: 'TOP 1.1% EARLY ADOPTER', c1: '#B8FF01', c2: '#00B8FF' },
+    { title: 'DESIGN PURIST ARCHITECT', rarity: 'TOP 0.4% AESTHETIC AURA', c1: '#FF5E3A', c2: '#FFD166' }
+  ];
+  let archetypeIdx = 0;
+
+  function drawStoryPoster() {
+    const sc = document.getElementById('storyCanvas');
+    const sctx = sc.getContext('2d');
+    const arch = ARCHETYPES[archetypeIdx % ARCHETYPES.length];
+
+    const bg = sctx.createLinearGradient(0, 0, 540, 960);
+    bg.addColorStop(0, '#070914');
+    bg.addColorStop(0.5, '#10142c');
+    bg.addColorStop(1, '#06070f');
+    sctx.fillStyle = bg;
+    sctx.fillRect(0, 0, 540, 960);
+
+    const glow1 = sctx.createRadialGradient(270, 310, 20, 270, 310, 250);
+    glow1.addColorStop(0, arch.c1 + '66');
+    glow1.addColorStop(0.55, arch.c2 + '33');
+    glow1.addColorStop(1, 'transparent');
+    sctx.fillStyle = glow1;
+    sctx.fillRect(0, 0, 540, 960);
+
+    sctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    sctx.lineWidth = 2;
+    roundRect(sctx, 26, 26, 488, 908, 30);
+    sctx.stroke();
+
+    sctx.fillStyle = '#00F0FF';
+    sctx.font = '700 16px "JetBrains Mono", monospace';
+    sctx.textAlign = 'center';
+    sctx.fillText('✦ AURAGRAVITY • 2026 TASTE RECEIPT ✦', 270, 78);
+
+    sctx.strokeStyle = arch.c1;
+    sctx.lineWidth = 3;
+    sctx.beginPath();
+    sctx.arc(270, 285, 108, 0, Math.PI * 2);
+    sctx.stroke();
+
+    sctx.fillStyle = '#ffffff';
+    sctx.font = '800 54px "Syne", sans-serif';
+    sctx.fillText('98.4', 270, 294);
+    sctx.font = '600 14px "JetBrains Mono", monospace';
+    sctx.fillStyle = arch.c1;
+    sctx.fillText('AURA GRAVITY SCORE', 270, 330);
+
+    sctx.fillStyle = '#FFD166';
+    sctx.font = '700 14px "JetBrains Mono", monospace';
+    sctx.fillText(arch.rarity, 270, 466);
+
+    sctx.fillStyle = '#ffffff';
+    let titleSize = 28;
+    sctx.font = `800 ${titleSize}px "Syne", "Space Grotesk", sans-serif`;
+    while (sctx.measureText(arch.title).width > 432 && titleSize > 16) {
+      titleSize -= 1;
+      sctx.font = `800 ${titleSize}px "Syne", "Space Grotesk", sans-serif`;
+    }
+    sctx.fillText(arch.title, 270, 510);
+
+    const pickedIds = userVotedBrands.length > 0 ? userVotedBrands.slice(-3) : ['apple', 'mokobara', 'thar'];
+    const pickedBrands = pickedIds.map((id) => ALL_BRANDS.find((o) => o.id === id)).filter(Boolean);
+
+    sctx.font = '600 14px "JetBrains Mono", monospace';
+    sctx.fillStyle = '#9aa5cc';
+    sctx.fillText('MY GRAVITY POWER PICKS:', 270, 575);
+
+    pickedBrands.forEach((po, idx) => {
+      const y = 605 + idx * 68;
+      sctx.fillStyle = 'rgba(255,255,255,0.07)';
+      sctx.strokeStyle = po.color + '88';
+      sctx.lineWidth = 1.5;
+      roundRect(sctx, 66, y, 408, 54, 14);
+      sctx.fill();
+      sctx.stroke();
+
+      sctx.textAlign = 'left';
+      sctx.fillStyle = '#ffffff';
+      sctx.font = '700 20px "Space Grotesk", sans-serif';
+      sctx.fillText(`${po.sym}  ${po.name}`, 90, y + 33);
+
+      sctx.textAlign = 'right';
+      sctx.fillStyle = po.color;
+      sctx.font = '700 16px "JetBrains Mono", monospace';
+      sctx.fillText(`${po.score.toLocaleString()}⚡`, 452, y + 33);
+    });
+
+    sctx.textAlign = 'center';
+    sctx.fillStyle = '#ffffff';
+    sctx.font = '700 17px "Space Grotesk", sans-serif';
+    sctx.fillText('Check Your Brand Aura → auragravity.com', 270, 868);
+  }
+
+  document.getElementById('shuffleAuraBtn').addEventListener('click', () => {
+    archetypeIdx++;
+    const rand = ALL_BRANDS[Math.floor(Math.random() * ALL_BRANDS.length)];
+    if (!userVotedBrands.includes(rand.id)) userVotedBrands.push(rand.id);
+    updateAuraBadge();
+    sfx.playPulse(1.2);
+    drawStoryPoster();
+  });
+
+  document.getElementById('downloadStoryBtn').addEventListener('click', () => {
+    drawStoryPoster();
+    const sc = document.getElementById('storyCanvas');
+    sfx.playSupernovaBoom();
+    if (sc.toBlob) {
+      sc.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'my-gravity-taste-aura-2026.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'My 2026 Brand Taste Aura' });
+            return;
+          } catch (_) {}
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'my-gravity-taste-aura-2026.png';
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, 'image/png');
+    } else {
+      const link = document.createElement('a');
+      link.download = 'my-gravity-taste-aura-2026.png';
+      link.href = sc.toDataURL('image/png');
+      link.click();
+    }
+  });
+
+  // --- BRAND AD STUDIO (SUPERNOVA TAKEOVER + SPONSORED METEOR ENTRY INTO TOP 12!) ---
+  let chosenSimColor = '#FF5E3A';
+  document.getElementById('simColorSwatches').addEventListener('click', (e) => {
+    const sw = e.target.closest('.swatch');
+    if (!sw) return;
+    document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+    sw.classList.add('active');
+    chosenSimColor = sw.dataset.color;
+  });
+
+  document.getElementById('brandSimForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const brandName = document.getElementById('simBrandInput').value.trim() || 'CAREMYVEHICLE';
+    const placement = document.getElementById('simPlacementSelect').value;
+    const offer = document.getElementById('simOfferInput').value.trim() || 'Exclusive VIP Drop';
+    const code = document.getElementById('simCodeInput').value.trim() || 'VIP-2026';
+
+    closeAllModals();
+
+    if (placement === 'meteor') {
+      // Inject Brand directly into the Global Top-12 VIP Orbit with a fiery Meteor entrance!
+      viewMode = 'cosmos';
+      activeCategory = 'all';
+      const created = createOrUpdateBrand(brandName, 'auto', chosenSimColor, true);
+      triggerHyperspaceFX(chosenSimColor);
+      rebuildActiveNodes(created.id);
+      spawnBurst(W / 2, H * 0.52, chosenSimColor, 55);
+      sfx.playSupernovaBoom();
+    } else {
+      // Center Supernova Takeover!
+      viewMode = 'cosmos';
+      sponsorState.brand = brandName.toUpperCase();
+      sponsorState.sub = offer.slice(0, 32) + (offer.length > 32 ? '…' : '');
+      sponsorState.color = chosenSimColor;
+      sponsorState.vaultTitle = `${brandName.toUpperCase()} — EXCLUSIVE DROP`;
+      sponsorState.vaultOffer = offer;
+      sponsorState.vaultCode = code.toUpperCase();
+      if (window.AuraDB) {
+        window.AuraDB.saveSupernova(sponsorState);
+      }
+      rebuildActiveNodes();
+      spawnRipple(W / 2, H * 0.52, chosenSimColor, 440);
+      spawnBurst(W / 2, H * 0.52, chosenSimColor, 55);
+      sfx.playSupernovaBoom();
+    }
+  });
+
+  // --- LIVE DATABASE HYDRATION & MULTI-DEVICE SYNC ---
+  async function syncFromDatabase(isInitial = false) {
+    if (!window.AuraDB) return;
+    const data = await window.AuraDB.loadState();
+    if (!data) return;
+
+    if (Array.isArray(data.brands) && data.brands.length > 0) {
+      data.brands.forEach((dbBrand) => {
+        const local = ALL_BRANDS.find((b) => b.id === dbBrand.id);
+        if (local) {
+          local.score = Math.max(local.score, Number(dbBrand.score) || local.score);
+          local.vip = Boolean(dbBrand.vip);
+          local.sponsored = Boolean(dbBrand.sponsored);
+          local.color = dbBrand.color || local.color;
+          if (Array.isArray(dbBrand.moons) && dbBrand.moons.length > 0) local.moons = dbBrand.moons;
+        } else {
+          ALL_BRANDS.push({
+            id: dbBrand.id,
+            name: dbBrand.name,
+            sym: dbBrand.sym || dbBrand.name.slice(0, 3).toUpperCase(),
+            cat: dbBrand.cat || 'lifestyle',
+            vip: Boolean(dbBrand.vip),
+            sponsored: Boolean(dbBrand.sponsored),
+            color: dbBrand.color || '#00F0FF',
+            score: Number(dbBrand.score) || 7600,
+            hype: Number(dbBrand.hype) || 94,
+            tagline: dbBrand.tagline || 'Live Brand in AuraGravity',
+            rivals: dbBrand.rivals || ['apple', 'thar'],
+            moons: dbBrand.moons || [`${dbBrand.name} Pro`]
+          });
+        }
+      });
+
+      // Update live scores of visible floating orbs smoothly without resetting positions!
+      activeNodes.forEach((node) => {
+        if (node.refBrand) {
+          node.score = node.refBrand.score;
+        }
+      });
+      if (isInitial) rebuildActiveNodes();
+    }
+
+    if (Array.isArray(data.rivalries)) {
+      data.rivalries.forEach((dr) => {
+        const localRiv = RIVALRIES.find((r) => r.id === dr.id);
+        if (localRiv) {
+          localRiv.leftVotes = Math.max(localRiv.leftVotes, Number(dr.leftVotes) || localRiv.leftVotes);
+          localRiv.rightVotes = Math.max(localRiv.rightVotes, Number(dr.rightVotes) || localRiv.rightVotes);
+        }
+      });
+    }
+
+    if (data.supernova && data.supernova.brand) {
+      const changed = sponsorState.brand !== data.supernova.brand || sponsorState.color !== data.supernova.color;
+      Object.assign(sponsorState, data.supernova);
+      if (changed && viewMode === 'cosmos') rebuildActiveNodes();
+    }
+  }
+
+  syncFromDatabase(true);
+  setInterval(() => syncFromDatabase(false), 6000);
+
+  const syncTrendsBtn = document.getElementById('syncTrendsBtn');
+  if (syncTrendsBtn) {
+    syncTrendsBtn.addEventListener('click', async () => {
+      const out = document.getElementById('syncTrendsOutput');
+      syncTrendsBtn.textContent = '📡 Scanning Live Google Trends & News...';
+      const res = await (window.AuraDB ? window.AuraDB.syncLiveGoogleTrends() : null);
+      syncTrendsBtn.textContent = '📡 Fetch Live Google Trends & Boost DB Now';
+      if (res && out) {
+        const names = (res.updated || []).slice(0, 4).map((u) => `${u.name} (+${u.delta}⚡)`).join(', ');
+        out.textContent = names
+          ? `✅ Scanned ${res.headlines_scanned} live headlines → Boosted: ${names}`
+          : `✅ Scanned ${res.headlines_scanned} live headlines (DB up to date)`;
+        await syncFromDatabase(false);
+      }
+    });
+  }
+
+  const dauSlider = document.getElementById('dauSlider');
+  function formatINR(num) {
+    if (num >= 10000000) return `₹${(num / 10000000).toFixed(2)} Cr / mo`;
+    return `₹${(num / 100000).toFixed(1)}L / mo`;
+  }
+
+  function updateRevenueCalc() {
+    const dau = Number(dauSlider.value);
+    document.getElementById('dauReadout').textContent = `${dau.toLocaleString()} / day`;
+    const monthlyVisits = dau * 30;
+    const boringMonthly = (monthlyVisits / 1000) * 160;
+    // Supernova + Paid Meteor Orbit Boosters across 6 Category Galaxies + Vault Leads
+    const supernovaDailyRate = Math.max(15000, dau * 1.4);
+    const orbitBoostersMonthly = Math.max(220000, dau * 24);
+    const vaultLeadCpaMonthly = dau * 0.035 * 45 * 30 * 0.18;
+    const gravityMonthly = supernovaDailyRate * 30 + orbitBoostersMonthly + vaultLeadCpaMonthly;
+
+    document.getElementById('boringRevText').textContent = formatINR(boringMonthly);
+    document.getElementById('gravityRevText').textContent = formatINR(gravityMonthly);
+  }
+  dauSlider.addEventListener('input', updateRevenueCalc);
+  updateRevenueCalc();
+})();

@@ -1,0 +1,342 @@
+"""
+AuraGravity — Local Real-Database Server (SQLite + Static HTTP on 0.0.0.0:8484)
+Zero external pip packages required! Uses Python's built-in `sqlite3` + `http.server`.
+Stores all brands, product moons, rivalries, live votes, and Supernova campaigns
+permanently in `auragravity.db` while mirroring the exact Supabase schema.
+"""
+
+import json
+import os
+import sqlite3
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+from sync_live_trends import sync_trends_to_sqlite
+
+BASE_DIR = Path(__file__).parent.resolve()
+DB_PATH = BASE_DIR / "auragravity.db"
+PORT = int(os.environ.get("PORT", "8484"))
+
+SEED_BRANDS = [
+    ("apple", "Apple", "", "tech", 1, 0, "#00F0FF", 9840, 94, "Spatial ecosystem & flagship silicon", ["samsung", "nothing"], ["iPhone 17 Pro", "MacBook Pro M4", "AirPods Pro 3", "Watch Ultra 3", "Vision Air"]),
+    ("porsche", "Porsche", "911", "auto", 1, 0, "#FF2E93", 9560, 98, "Precision engineering dream machine", ["thar", "tata"], ["911 GT3 RS", "Taycan Turbo GT", "Cayenne Coupe", "Macan Electric"]),
+    ("zomato", "Zomato", "Z!", "lifestyle", 1, 0, "#FF3355", 9420, 95, "Food culture, Blinkit & District live events", ["zepto", "nykaa"], ["Zomato Food", "Blinkit 10-Min", "District Events", "Zomato Gold", "Hyperpure"]),
+    ("thar", "Mahindra", "4×4", "auto", 1, 0, "#FF7A00", 9290, 96, "Iconic Indian SUV & EV powerhouse", ["creta", "tata"], ["Thar Roxx", "Scorpio-N", "XUV700", "BE 6e Electric", "XUV 9e"]),
+    ("zepto", "Zepto", "⚡Z", "lifestyle", 1, 0, "#B042FF", 9180, 93, "10-minute hyper-speed quick commerce", ["zomato", "nykaa"], ["Zepto 10-Min", "Zepto Cafe", "Zepto Pass", "SuperSaver"]),
+    ("nike", "Nike", "✓", "lifestyle", 1, 0, "#B8FF01", 9100, 92, "Air culture & street performance icon", ["newbalance", "comet"], ["Air Jordan 1 High", "Dunk Low Panda", "Alphafly 3", "Air Max Dn"]),
+    ("samsung", "Samsung", "S✦", "tech", 1, 0, "#5B8CFF", 8910, 91, "Galaxy AI Ultra & foldable pioneer", ["apple", "nothing"], ["Galaxy S26 Ultra", "Z Fold 7", "Galaxy Ring", "Buds 3 Pro"]),
+    ("newbalance", "New Balance", "NB", "lifestyle", 1, 0, "#FFD166", 8790, 94, "Cult dad-shoe luxury & street collabs", ["nike", "comet"], ["NB 9060", "NB 550", "NB 1906R", "NB 2002R"]),
+    ("nothing", "Nothing", "◌", "tech", 1, 0, "#FF5E3A", 8740, 95, "Glyph interface & transparent industrial tech", ["apple", "cred"], ["Phone (3a) Pro", "Ear (open)", "CMF Phone 2", "Nothing OS 3.5"]),
+    ("creta", "Hyundai", "H⚡", "auto", 1, 0, "#00D4AA", 8640, 89, "Tech-loaded urban SUV & EV leader", ["thar", "maruti"], ["Creta N-Line", "Ioniq 5", "Verna Turbo", "Creta EV"]),
+    ("cred", "CRED", "◈", "tech", 1, 0, "#EAEFFF", 8520, 90, "Design-obsessed fintech & Garage club", ["zerodha", "nothing"], ["CRED Garage", "CRED Mint", "CRED Pay", "CRED Escapes"]),
+    ("sony", "Sony", "PS5", "tech", 1, 0, "#38B6FF", 8480, 91, "PlayStation gaming & studio audio king", ["boat", "apple"], ["PS5 Pro", "WH-1000XM6", "Alpha A7 IV", "Pulse Explore"]),
+    ("maruti", "Maruti Suzuki", "MS", "auto", 0, 0, "#38BDF8", 8410, 92, "India’s #1 volume & hybrid SUV maker", ["creta", "tata"], ["Grand Vitara", "Fronx Turbo", "Brezza", "Swift ZXi+", "Jimny 4×4"]),
+    ("tata", "Tata Motors", "TATA", "auto", 0, 0, "#2DD4BF", 8390, 94, "5-star safety & India EV revolution", ["thar", "maruti"], ["Curvv EV", "Harrier EV", "Safari Dark", "Nexon.ev", "Punch"]),
+    ("zerodha", "Zerodha", "Z◢", "tech", 0, 0, "#60A5FA", 8320, 96, "Bootstrapped fintech & investing giant", ["cred", "apple"], ["Kite Trading", "Coin Mutual Funds", "Varsity", "Sensibull"]),
+    ("nykaa", "Nykaa", "NYK", "lifestyle", 0, 0, "#FB7185", 8190, 88, "Beauty, luxury cosmetics & D2C house", ["minimalist", "zomato"], ["Nykaa Luxe", "Kay Beauty", "Nykaa Cosmetics", "Nykaa Man"]),
+    ("boat", "boAt", "🎧", "tech", 0, 0, "#F87171", 8050, 86, "Mass audio, wearables & Indian youth drip", ["sony", "nothing"], ["Nirvana Ion ANC", "Lunar Smart Ring", "Aavante Soundbar", "Immortal Gaming"]),
+    ("mokobara", "Mokobara", "🧳", "lifestyle", 0, 0, "#FACC15", 7920, 95, "Airport flex & design-first travel luggage", ["nashermiles", "nike"], ["The Cabin Pro", "Transit Backpack", "The Check-In Lug", "Work Tote"]),
+    ("minimalist", "Minimalist", "🧪", "lifestyle", 0, 0, "#A3E635", 7860, 96, "Clinical ingredient-transparent skincare", ["nykaa", "mokobara"], ["10% Niacinamide", "SPF 50 Sunscreen", "2% Salicylic Wash", "Glycolic Toner"]),
+    ("atomberg", "Atomberg", "🌀", "tech", 0, 0, "#FBBF24", 7690, 94, "BLDC smart appliances disrupting homes", ["sony", "nothing"], ["Renesa Smart Fan", "Aris Starlight", "Zenova Mixer", "Intellon RO"]),
+    ("comet", "Comet", "☄️", "lifestyle", 0, 0, "#FB923C", 7540, 95, "Homegrown sneaker drops that sell out fast", ["nike", "newbalance"], ["X Lows Madagascar", "Aeon V2", "Crater Limited", "Alter Ego"]),
+    ("nashermiles", "Nasher Miles", "✈️", "lifestyle", 0, 0, "#C084FC", 6840, 85, "Colorful hardside travel bags & Shark Tank hit", ["mokobara", "comet"], ["Silicon Valley Pro", "Paris Hardside", "Kingston Backpack", "Trooper Set"]),
+]
+
+SEED_RIVALRIES = [
+    ("apple-vs-samsung", "apple", "samsung", '"Which 2026 Flagship Ecosystem Truly Wins?"', "apple-iphone-17-pro-vs-samsung-s26-ultra", 18420, 15690),
+    ("zomato-vs-zepto", "zomato", "zepto", '"India’s Ultimate Instant Craving App?"', "zomato-blinkit-vs-zepto-10-min-battle", 24190, 22850),
+    ("thar-vs-creta", "thar", "creta", '"₹20 Lakh SUV Crown: Mahindra Presence vs Hyundai Tech?"', "mahindra-thar-roxx-vs-hyundai-creta-n-line", 19840, 16410),
+    ("nike-vs-nb", "nike", "newbalance", '"2026 Sneaker Rotation King?"', "nike-vs-new-balance-sneaker-hype-index", 14920, 14380),
+    ("mokobara-vs-nasher", "mokobara", "nashermiles", '"India’s Airport Travel Flex Winner?"', "mokobara-vs-nasher-miles-cabin-luggage-review", 9420, 6180),
+]
+
+
+def get_conn() -> sqlite3.Connection:
+    conn = sqlite3.connect(str(DB_PATH), timeout=10)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db() -> None:
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.executescript(
+        """
+        PRAGMA journal_mode=WAL;
+        CREATE TABLE IF NOT EXISTS brands (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            sym TEXT NOT NULL,
+            cat TEXT NOT NULL,
+            vip INTEGER NOT NULL DEFAULT 0,
+            sponsored INTEGER NOT NULL DEFAULT 0,
+            color TEXT NOT NULL,
+            score INTEGER NOT NULL DEFAULT 7500,
+            hype INTEGER NOT NULL DEFAULT 90,
+            tagline TEXT NOT NULL DEFAULT '',
+            rivals_json TEXT NOT NULL DEFAULT '[]',
+            moons_json TEXT NOT NULL DEFAULT '[]'
+        );
+
+        CREATE TABLE IF NOT EXISTS rivalries (
+            id TEXT PRIMARY KEY,
+            left_id TEXT NOT NULL,
+            right_id TEXT NOT NULL,
+            question TEXT NOT NULL,
+            slug TEXT NOT NULL,
+            left_votes INTEGER NOT NULL DEFAULT 1000,
+            right_votes INTEGER NOT NULL DEFAULT 1000
+        );
+
+        CREATE TABLE IF NOT EXISTS supernova_campaigns (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            brand_name TEXT NOT NULL,
+            sub_label TEXT NOT NULL,
+            color TEXT NOT NULL,
+            vault_title TEXT NOT NULL,
+            vault_offer TEXT NOT NULL,
+            vault_code TEXT NOT NULL,
+            unlock_count INTEGER NOT NULL DEFAULT 14820,
+            is_active INTEGER NOT NULL DEFAULT 1
+        );
+        """
+    )
+
+    if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
+        for b in SEED_BRANDS:
+            cur.execute(
+                """
+                INSERT INTO brands (id, name, sym, cat, vip, sponsored, color, score, hype, tagline, rivals_json, moons_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], json.dumps(b[10]), json.dumps(b[11])),
+            )
+
+    if cur.execute("SELECT COUNT(*) FROM rivalries").fetchone()[0] == 0:
+        cur.executemany(
+            "INSERT INTO rivalries (id, left_id, right_id, question, slug, left_votes, right_votes) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            SEED_RIVALRIES,
+        )
+
+    if cur.execute("SELECT COUNT(*) FROM supernova_campaigns WHERE is_active = 1").fetchone()[0] == 0:
+        cur.execute(
+            """
+            INSERT INTO supernova_campaigns (brand_name, sub_label, color, vault_title, vault_offer, vault_code, unlock_count, is_active)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+            """,
+            (
+                "NOTHING × CRED",
+                "14,820 Unlocked • ₹1,000 Drop",
+                "#FF5E3A",
+                "NOTHING PHONE (3a) PRO × CRED",
+                "Priority Pass + Flat ₹2,500 Instant Drop Credit",
+                "AURAGRAVITY-26",
+                14820,
+            ),
+        )
+
+    conn.commit()
+    conn.close()
+
+
+def read_full_state() -> dict:
+    conn = get_conn()
+    cur = conn.cursor()
+    brand_rows = cur.execute("SELECT * FROM brands ORDER BY score DESC").fetchall()
+    rivalry_rows = cur.execute("SELECT * FROM rivalries").fetchall()
+    camp = cur.execute(
+        "SELECT * FROM supernova_campaigns WHERE is_active = 1 ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    conn.close()
+
+    brands = [
+        {
+            "id": r["id"],
+            "name": r["name"],
+            "sym": r["sym"],
+            "cat": r["cat"],
+            "vip": bool(r["vip"]),
+            "sponsored": bool(r["sponsored"]),
+            "color": r["color"],
+            "score": r["score"],
+            "hype": r["hype"],
+            "tagline": r["tagline"],
+            "rivals": json.loads(r["rivals_json"] or "[]"),
+            "moons": json.loads(r["moons_json"] or "[]"),
+        }
+        for r in brand_rows
+    ]
+
+    rivalries = [
+        {
+            "id": r["id"],
+            "leftId": r["left_id"],
+            "rightId": r["right_id"],
+            "question": r["question"],
+            "slug": r["slug"],
+            "leftVotes": r["left_votes"],
+            "rightVotes": r["right_votes"],
+        }
+        for r in rivalry_rows
+    ]
+
+    supernova = (
+        {
+            "brand": camp["brand_name"],
+            "sub": camp["sub_label"],
+            "color": camp["color"],
+            "vaultTitle": camp["vault_title"],
+            "vaultOffer": camp["vault_offer"],
+            "vaultCode": camp["vault_code"],
+            "unlockCount": camp["unlock_count"],
+        }
+        if camp
+        else None
+    )
+
+    return {"dbMode": "sqlite-local", "brands": brands, "rivalries": rivalries, "supernova": supernova}
+
+
+class AuraGravityHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(BASE_DIR), **kwargs)
+
+    def _send_json(self, payload: dict, status: int = 200) -> None:
+        raw = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _read_body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0:
+            return {}
+        return json.loads(self.rfile.read(length).decode("utf-8"))
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/state":
+            self._send_json(read_full_state())
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        body = self._read_body()
+
+        if parsed.path == "/api/pulse":
+            pulses = body.get("pulses")
+            conn = get_conn()
+            cur = conn.cursor()
+            if isinstance(pulses, dict):
+                for b_id, delta in pulses.items():
+                    capped = max(1, min(int(delta), 300))
+                    cur.execute("UPDATE brands SET score = score + ? WHERE id = ?", (capped, str(b_id)))
+            elif "id" in body:
+                capped = max(1, min(int(body.get("delta", 10)), 250))
+                cur.execute("UPDATE brands SET score = score + ? WHERE id = ?", (capped, str(body["id"])))
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/rivalry/vote":
+            riv_id = str(body.get("id", ""))
+            side = body.get("side", "left")
+            delta = max(1, min(int(body.get("delta", 25)), 100))
+            conn = get_conn()
+            cur = conn.cursor()
+            if side == "left":
+                cur.execute("UPDATE rivalries SET left_votes = left_votes + ? WHERE id = ?", (delta, riv_id))
+            else:
+                cur.execute("UPDATE rivalries SET right_votes = right_votes + ? WHERE id = ?", (delta, riv_id))
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/brand":
+            b_id = str(body.get("id", "")).strip()
+            name = str(body.get("name", "")).strip()
+            if not b_id or not name:
+                self._send_json({"error": "Missing brand id or name"}, 400)
+                return
+            sym = str(body.get("sym", name[:3].upper()))
+            cat = body.get("cat") if body.get("cat") in ("tech", "auto", "lifestyle") else "lifestyle"
+            vip = 1 if body.get("vip") else 0
+            sponsored = 1 if body.get("sponsored") else 0
+            color = str(body.get("color", "#00F0FF"))
+            score = int(body.get("score", 9500 if vip else 7620))
+            tagline = str(body.get("tagline", "Live Brand in AuraGravity Index"))
+            rivals = body.get("rivals") or ["apple", "thar"]
+            moons = body.get("moons") or [f"{name} Flagship", f"{name} Pro", f"{name} Studio", f"{name} 2026"]
+
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute(
+                """
+                INSERT INTO brands (id, name, sym, cat, vip, sponsored, color, score, hype, tagline, rivals_json, moons_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 96, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    name=excluded.name,
+                    color=excluded.color,
+                    vip=MAX(brands.vip, excluded.vip),
+                    sponsored=MAX(brands.sponsored, excluded.sponsored),
+                    score=MAX(brands.score, excluded.score),
+                    moons_json=excluded.moons_json
+                """,
+                (b_id, name, sym, cat, vip, sponsored, color, score, tagline, json.dumps(rivals), json.dumps(moons)),
+            )
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/supernova":
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute("UPDATE supernova_campaigns SET is_active = 0")
+            cur.execute(
+                """
+                INSERT INTO supernova_campaigns (brand_name, sub_label, color, vault_title, vault_offer, vault_code, unlock_count, is_active)
+                VALUES (?, ?, ?, ?, ?, ?, 14825, 1)
+                """,
+                (
+                    str(body.get("brand", "AURAGRAVITY")),
+                    str(body.get("sub", "Exclusive Secret Drop")),
+                    str(body.get("color", "#FF5E3A")),
+                    str(body.get("vaultTitle", "EXCLUSIVE VIP DROP")),
+                    str(body.get("vaultOffer", "Priority Reward Unlocked")),
+                    str(body.get("vaultCode", "AURA-2026")),
+                ),
+            )
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/sync-trends":
+            res = sync_trends_to_sqlite(DB_PATH)
+            self._send_json({"ok": True, **res})
+            return
+
+        self._send_json({"error": "Not found"}, 404)
+
+
+if __name__ == "__main__":
+    init_db()
+    print(f"🪐 AuraGravity Real-DB Server running on http://0.0.0.0:{PORT} (DB: {DB_PATH})")
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), AuraGravityHandler)
+    server.serve_forever()

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AURAGRAVITY — Live Brand Aura &amp; Battles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <!-- Full-Viewport Reactive Spacetime Gravity Canvas -->
+  <canvas id="cosmosCanvas"></canvas>
+
+  <!-- Ambient Vignette Overlay -->
+  <div class="cosmos-vignette"></div>
+
+  <!-- Top Floating Telemetry HUD -->
+  <header class="top-hud" id="topHud">
+    <div class="top-hud-brand-row">
+      <div class="brand-ident" id="homeLogoBtn" title="Return to Global Top Orbit">
+        <div class="logo-pulse-ring">
+          <span class="logo-core"></span>
+        </div>
+        <div>
+          <div class="logo-title">AURA<span>GRAVITY</span></div>
+          <div class="logo-sub"><span id="dbStatusBadge">🟢 DB LIVE</span> • LIVE BRAND AURA</div>
+        </div>
+      </div>
+
+      <button class="icon-btn mobile-sfx-btn" id="soundToggleMobile" title="Toggle Tactile Synth Audio" aria-label="Toggle Sound">
+        🔊 <span class="btn-mini-label">SFX</span>
+      </button>
+    </div>
+
+    <!-- Instant Hyperspace Warp Search -->
+    <div class="warp-search-wrap" id="warpSearchWrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="warpSearchInput"
+        placeholder="Warp to any brand (Mokobara, Minimalist, Maruti, Tata)..."
+        autocomplete="off"
+      />
+      <kbd class="search-kbd">Ctrl K</kbd>
+      <div class="warp-results hidden" id="warpResults"></div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="all">🌍 Top Orbit</button>
+        <button class="cat-pill" data-cat="tech">📱 Tech</button>
+        <button class="cat-pill" data-cat="auto">🚗 Auto</button>
+        <button class="cat-pill" data-cat="lifestyle">👟 D2C &amp; Apps</button>
+      </div>
+      <button class="icon-btn desktop-sfx-btn" id="soundToggle" title="Toggle Tactile Synth Audio" aria-label="Toggle Sound">
+        🔊 <span class="btn-mini-label">SFX</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Semantic Zoom Breadcrumb Bar (Google-Earth Style Hierarchy) -->
+  <div class="zoom-breadcrumb-bar" id="zoomBreadcrumbBar">
+    <div class="crumb-trail" id="crumbTrail">
+      <span class="crumb-active">🌍 Level 1: India Top 12 Survival Orbit</span>
+      <span class="crumb-meta">• #13–#10,000 waiting in Background Stars</span>
+    </div>
+    <button class="zoom-out-btn hidden" id="zoomOutBtn">← Zoom Out to Main Cosmos</button>
+  </div>
+
+  <!-- Center Core: Dynamically switches between Supernova Sponsor (Level 1) & Zoomed Brand Planet (Level 3) -->
+  <div class="supernova-anchor" id="supernovaAnchor">
+    <div class="supernova-orbit-ring ring-1"></div>
+    <div class="supernova-orbit-ring ring-2"></div>
+    <button class="supernova-core" id="supernovaBtn" aria-label="Center Gravity Core">
+      <svg class="charge-progress-svg" viewBox="0 0 160 160">
+        <circle class="charge-bg" cx="80" cy="80" r="73" />
+        <circle class="charge-bar" id="chargeBar" cx="80" cy="80" r="73" />
+      </svg>
+      <div class="supernova-badge" id="centerCoreBadge">★ TODAY'S SUPERNOVA SPONSOR</div>
+      <div class="supernova-brand" id="supernovaBrandName">NOTHING × CRED</div>
+      <div class="supernova-cta" id="supernovaCtaText">HOLD TO CRACK VAULT</div>
+      <div class="supernova-sub" id="supernovaSubText">14,820 Unlocked • ₹1,000 Drop</div>
+    </button>
+  </div>
+
+  <!-- Floating Hint Toast -->
+  <div class="interaction-hint" id="interactionHint">
+    <span>🔭 <strong>Double-Click any Brand Orb</strong> (or use <strong>Warp Search</strong>) to zoom inside its Product Moons • <strong>Hold Center</strong> to crack Sponsored Drop</span>
+  </div>
+
+  <!-- Bottom Spatial Command Dock -->
+  <nav class="bottom-dock">
+    <button class="dock-btn active" data-panel="cosmos" id="dockCosmos">
+      <span class="dock-icon">🪐</span>
+      <span class="dock-label">Live Cosmos <small id="dockZoomLabel">Level 1</small></span>
+    </button>
+    <button class="dock-btn" data-panel="swipe" id="dockSwipe">
+      <span class="dock-icon">🔥</span>
+      <span class="dock-label">Fast Swipe <small>10k+ Brands</small></span>
+    </button>
+    <button class="dock-btn" data-panel="clash" id="dockClash">
+      <span class="dock-icon">⚡</span>
+      <span class="dock-label">Rivalry Arena <small>Google SEO</small></span>
+    </button>
+    <button class="dock-btn" data-panel="aura" id="dockAura">
+      <span class="dock-icon">📸</span>
+      <span class="dock-label">Taste Aura <small id="auraCountBadge">0/3 Votes</small></span>
+    </button>
+    <button class="dock-btn dock-btn-gold" data-panel="brandSim" id="dockBrandSim">
+      <span class="dock-icon">💎</span>
+      <span class="dock-label">Brand Ad Studio <small>Buy Orbit / Vault</small></span>
+    </button>
+  </nav>
+
+  <!-- MODAL 0: Reels-Style Fast Clash Swipe Mode (Discovering Niche & Challenger Brands) -->
+  <div class="overlay-backdrop hidden" id="swipeModal">
+    <div class="glass-sheet swipe-sheet">
+      <button class="modal-close" data-close="swipeModal" aria-label="Close">✕</button>
+      <div class="sheet-header">
+        <span class="eyebrow-pill">🔥 REELS-STYLE RAPID DISCOVERY • CHALLENGER ORBIT</span>
+        <h2>Fast Clash Deck (Rank #16 → #10,000)</h2>
+        <p>How smaller &amp; emerging D2C brands earn daily votes to break into the <strong>Homepage Top 12 VIP Orbit</strong>!</p>
+      </div>
+
+      <div class="swipe-card-container" id="swipeCardContainer">
+        <div class="swipe-cat-tag" id="swipeCatTag">D2C LUGGAGE CLASH • MATCH #1 OF 6</div>
+        <h3 class="swipe-prompt" id="swipePrompt">"Which travel gear brand has higher 2026 street flex?"</h3>
+
+        <div class="swipe-versus-grid">
+          <button class="swipe-choice-card" id="swipeLeftCard">
+            <div class="swipe-sym" id="swipeLeftSym">🧳</div>
+            <div class="swipe-name" id="swipeLeftName">Mokobara</div>
+            <div class="swipe-rank" id="swipeLeftRank">Orbit Rank #19 • 7,920⚡</div>
+            <span class="swipe-tap-cta">Tap to Boost +25⚡</span>
+          </button>
+
+          <div class="swipe-vs-pill">OR</div>
+
+          <button class="swipe-choice-card right" id="swipeRightCard">
+            <div class="swipe-sym" id="swipeRightSym">✈️</div>
+            <div class="swipe-name" id="swipeRightName">Nasher Miles</div>
+            <div class="swipe-rank" id="swipeRightRank">Orbit Rank #34 • 6,840⚡</div>
+            <span class="swipe-tap-cta">Tap to Boost +25⚡</span>
+          </button>
+        </div>
+
+        <div class="swipe-footer-actions">
+          <button class="secondary-glass-btn" id="skipSwipeBtn">⏭️ Next Brand Battle</button>
+          <button class="primary-glow-btn" id="warpFromSwipeBtn">🔭 Zoom Into Winner's Solar System</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Unlocked Supernova Brand Vault (3D Holographic Card) -->
+  <div class="overlay-backdrop hidden" id="vaultModal">
+    <div class="holo-card-wrapper" id="holoCardWrapper">
+      <div class="holo-card" id="holoCard">
+        <div class="holo-glare" id="holoGlare"></div>
+        <button class="modal-close" data-close="vaultModal" aria-label="Close">✕</button>
+        <div class="vault-tag">⚡ SUPERNOVA VAULT UNLOCKED • 100% HUMAN ATTENTION</div>
+        <h2 class="vault-title" id="vaultTitle">NOTHING PHONE (3a) PRO × CRED</h2>
+        <p class="vault-desc" id="vaultDesc">
+          Zero banner blindness. You physically charged this brand's gravitational core to unlock an exclusive drop.
+        </p>
+
+        <div class="vault-Perks">
+          <div class="perk-box">
+            <span class="perk-label">INSTANT REWARD CODE</span>
+            <div class="perk-code-row">
+              <code id="vaultCode">GRAVITY-VIP-2026</code>
+              <button class="copy-btn" id="copyVaultCode">Copy</button>
+            </div>
+          </div>
+          <div class="perk-offer" id="vaultOffer">Priority Pass + Flat ₹2,500 Instant Drop Credit</div>
+        </div>
+
+        <div class="brand-telemetry-strip">
+          <div class="telemetry-item">
+            <span class="t-val">98.6%</span>
+            <span class="t-lbl">Active Engagement</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-val">38.4s</span>
+            <span class="t-lbl">Avg Brand Dwell</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-val">24×</span>
+            <span class="t-lbl">Higher CTR vs Ads</span>
+          </div>
+        </div>
+
+        <div class="vault-actions">
+          <button class="primary-glow-btn" id="claimDropBtn">🚀 Claim Brand Drop &amp; Boost +50 Gravity</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Rivalry Clash Arena + Live Google SEO Engine -->
+  <div class="overlay-backdrop hidden" id="clashModal">
+    <div class="glass-sheet wide-sheet">
+      <button class="modal-close" data-close="clashModal" aria-label="Close">✕</button>
+      <div class="sheet-header">
+        <span class="eyebrow-pill">⚡ HIGH-INTENT GOOGLE SEO + LIVE BATTLES</span>
+        <h2>Live Brand Rivalry Arena</h2>
+        <p>Every rivalry auto-generates an indexable Google Search page for high-CPC commercial queries (<em>"X vs Y"</em>, <em>"Is X worth it?"</em>).</p>
+      </div>
+
+      <div class="rivalry-tabs" id="rivalryTabs"></div>
+
+      <div class="clash-stage" id="clashStage">
+        <div class="fighter-card left-fighter" id="fighterLeft">
+          <div class="fighter-orb-badge" id="leftBadge"></div>
+          <h3 id="leftName">Apple</h3>
+          <div class="fighter-tagline" id="leftTag">Ecosystem Titan</div>
+          <div class="fighter-pct" id="leftPct">54%</div>
+          <div class="fighter-votes" id="leftVotes">18,420 Pulses</div>
+          <button class="pulse-vote-btn" id="voteLeftBtn">⚡ Pulse Left (+1)</button>
+        </div>
+
+        <div class="clash-center-meter">
+          <div class="vs-circle">VS</div>
+          <div class="tug-bar-track">
+            <div class="tug-bar-fill" id="tugBarFill" style="width: 54%"></div>
+            <div class="tug-spark" id="tugSpark" style="left: 54%"></div>
+          </div>
+          <div class="clash-question" id="clashQuestion">"Which flagship wins 2026?"</div>
+          <div class="sponsored-bounty-box">
+            <span>🎁 <strong>Sponsored Milestone:</strong> First brand to hit <strong>60%</strong> unlocks a live 20% fan coupon!</span>
+          </div>
+        </div>
+
+        <div class="fighter-card right-fighter" id="fighterRight">
+          <div class="fighter-orb-badge" id="rightBadge"></div>
+          <h3 id="rightName">Samsung</h3>
+          <div class="fighter-tagline" id="rightTag">Galaxy AI Powerhouse</div>
+          <div class="fighter-pct" id="rightPct">46%</div>
+          <div class="fighter-votes" id="rightVotes">15,690 Pulses</div>
+          <button class="pulse-vote-btn right-btn" id="voteRightBtn">⚡ Pulse Right (+1)</button>
+        </div>
+      </div>
+
+      <!-- Google Search Snippet Preview -->
+      <div class="seo-preview-box">
+        <div class="seo-preview-label">🔍 HOW THIS AUTOMATICALLY RANKS ON GOOGLE SEARCH (PROGRAMMATIC SEO):</div>
+        <div class="google-snippet">
+          <div class="g-url">https://auragravity.com › vs › <span id="seoSlug">apple-iphone-17-vs-samsung-s26</span></div>
+          <div class="g-title" id="seoTitle">Apple vs Samsung (Live 2026 Verdict) — 34,110 Real Buyer Votes | AURAGRAVITY</div>
+          <div class="g-desc" id="seoDesc">★★★★★ Rating: 4.9/5 (34,110 votes) • Live real-time buyer verdict: 54% choose Apple vs 46% Samsung. Compare Worth-It scores, real owner pulse, and active brand drops.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Instagram 9:16 "Taste Aura" Viral Story Generator (Zero-Scroll First View!) -->
+  <div class="overlay-backdrop hidden" id="auraModal">
+    <div class="glass-sheet aura-sheet">
+      <div class="aura-mobile-topbar">
+        <span class="eyebrow-pill pink-pill aura-mobile-pill">📸 9:16 INSTAGRAM STORY READY</span>
+        <button class="modal-close aura-close-btn" data-close="auraModal" aria-label="Close">✕</button>
+      </div>
+      <div class="aura-layout">
+        <div class="aura-preview-col">
+          <canvas id="storyCanvas" width="540" height="960"></canvas>
+        </div>
+        <div class="aura-info-col">
+          <span class="eyebrow-pill pink-pill desktop-only-pill">📸 INSTAGRAM VIRAL ENGINE (9:16 STORY)</span>
+          <h2 class="aura-heading">Your 2026 Brand Taste Aura</h2>
+          <p class="aura-desc-text">
+            Just like <strong>Spotify Wrapped</strong> goes viral every year, every visitor on <strong>AURAGRAVITY</strong> gets a personalized holographic <strong>Taste Aura Receipt</strong> based on the brands they boost!
+          </p>
+          <ul class="viral-points">
+            <li>🔥 <strong>Zero CAC Growth:</strong> Users post their 9:16 Aura Card to Instagram Stories to flex their taste archetype.</li>
+            <li>🏷️ <strong>Brand Reposts:</strong> Official brand handles repost live rivalry leads to rally fans!</li>
+            <li>🎨 <strong>Try It Now:</strong> Tap any orbs in the cosmos (or click Shuffle below) and save your crisp PNG poster.</li>
+          </ul>
+          <div class="aura-actions">
+            <button class="primary-glow-btn" id="downloadStoryBtn">⬇️ Save 9:16 Story PNG</button>
+            <button class="secondary-glass-btn" id="shuffleAuraBtn">🎲 Shuffle Aura</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Brand Ad Studio & Paid Orbit Warp Simulator -->
+  <div class="overlay-backdrop hidden" id="brandSimModal">
+    <div class="glass-sheet wide-sheet">
+      <button class="modal-close" data-close="brandSimModal" aria-label="Close">✕</button>
+      <div class="sheet-header">
+        <span class="eyebrow-pill gold-pill">💎 SCARCITY = MASSIVE AD DEMAND</span>
+        <h2>Brand Ad Studio: Supernova Vault &amp; Paid Top-12 Warp</h2>
+        <p>Only <strong>12 VIP Orbs</strong> fit on the main screen! Challenger brands can either pay for the <strong>Center Supernova</strong> or buy a <strong>☄️ Meteor Warp Slot</strong> into the Top 12!</p>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left: Live Campaign Builder -->
+        <form class="sim-form" id="brandSimForm">
+          <h3>🚀 Test Injecting Any Brand Live</h3>
+          <label>
+            Brand Name
+            <input type="text" id="simBrandInput" value="CAREMYVEHICLE" maxlength="24" required />
+          </label>
+          <label>
+            Placement Type
+            <select id="simPlacementSelect" class="sim-select">
+              <option value="supernova">★ Center Supernova Takeover (₹1.2L / day)</option>
+              <option value="meteor">☄️ Sponsored Meteor Entry into Top-12 Orbit (₹25k / day)</option>
+            </select>
+          </label>
+          <label>
+            Secret Vault Drop / Offer Hook
+            <input type="text" id="simOfferInput" value="Free Ceramic Coating Voucher + ₹5,000 VIP Car Pass" maxlength="70" required />
+          </label>
+          <label>
+            Coupon / VIP Code
+            <input type="text" id="simCodeInput" value="CMV-SUPERNOVA-26" maxlength="22" required />
+          </label>
+          <label>
+            Brand Aura Color
+            <div class="color-swatches" id="simColorSwatches">
+              <button type="button" class="swatch active" data-color="#FF5E3A" style="background:#FF5E3A"></button>
+              <button type="button" class="swatch" data-color="#00F0FF" style="background:#00F0FF"></button>
+              <button type="button" class="swatch" data-color="#B8FF01" style="background:#B8FF01"></button>
+              <button type="button" class="swatch" data-color="#FF2E93" style="background:#FF2E93"></button>
+              <button type="button" class="swatch" data-color="#FFD166" style="background:#FFD166"></button>
+            </div>
+          </label>
+          <button type="submit" class="primary-glow-btn full-w">⚡ Launch Campaign in Live Cosmos</button>
+        </form>
+
+        <!-- Right: Interactive Revenue & Ad Comparison Calculator -->
+        <div class="revenue-calc-box">
+          <h3>💰 Monthly Ad Revenue Calculator</h3>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span>Daily Active Visitors</span>
+              <strong id="dauReadout">25,000 / day</strong>
+            </div>
+            <input type="range" id="dauSlider" min="5000" max="250000" step="5000" value="25000" />
+          </div>
+
+          <div class="rev-compare-cards">
+            <div class="rev-card rev-boring">
+              <span class="rev-badge">BORING WEBSITE (ADSENSE BANNERS)</span>
+              <div class="rev-amount" id="boringRevText">₹1.2L / mo</div>
+              <p>99.8% users ignore banners • Ad-blockers kill 40% revenue • Zero brand prestige</p>
+            </div>
+            <div class="rev-card rev-gravity">
+              <span class="rev-badge">AURAGRAVITY (SUPERNOVA + ORBIT SLOTS)</span>
+              <div class="rev-amount" id="gravityRevText">₹22.4L / mo</div>
+              <p>1 Supernova + 12 Category Galaxies × 3 Paid Warp Orbs + Vault CPA Leads</p>
+            </div>
+          </div>
+
+          <div class="monetization-pillars">
+            <div class="m-pillar"><strong>1. Real DB Connected:</strong> Votes &amp; brands persist in SQLite / Supabase Free Tier</div>
+            <div class="m-pillar"><strong>2. Free Auto-Data:</strong> Pulls live Google Trends &amp; News RSS automatically</div>
+          </div>
+          <button type="button" class="secondary-glass-btn" id="syncTrendsBtn" style="margin-top:10px">📡 Fetch Live Google Trends &amp; Boost DB Now</button>
+          <div id="syncTrendsOutput" style="font-family:var(--font-mono);font-size:0.68rem;color:#b8ff01;margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Brand Quick Popover -->
+  <div class="orb-popover hidden" id="orbPopover">
+    <button class="popover-close" id="closePopover">✕</button>
+    <div class="pop-header">
+      <span class="pop-cat" id="popCat">TECH</span>
+      <span class="pop-rank" id="popRank">#1 GRAVITY</span>
+    </div>
+    <h4 id="popName">Apple</h4>
+    <p id="popTagline">Spatial computing &amp; flagship ecosystem</p>
+    <div class="pop-stats">
+      <div><strong id="popScore">9,840</strong><span>Live Mass</span></div>
+      <div><strong id="popHype">94%</strong><span>Worth Hype</span></div>
+    </div>
+    <div class="pop-actions-stack">
+      <button class="pop-zoom-btn" id="popZoomBtn">🔭 Zoom Inside Product Moons</button>
+      <div class="pop-actions">
+        <button class="pop-boost-btn" id="popBoostBtn">⚡ Pulse (+10)</button>
+        <button class="pop-clash-btn" id="popClashBtn">⚔️ Rivalry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=4"></script>
+  <script src="db.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
