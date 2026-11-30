@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <!-- Full-Viewport Reactive Spacetime Gravity Canvas -->
@@ -296,7 +296,13 @@
         <p>Enter your brand details below to <strong>preview how your campaign looks live in the Cosmos</strong>, or contact us directly on WhatsApp to book your slot!</p>
       </div>
 
-      <div class="sim-grid">
+      <!-- Mobile Tab Switcher (Zero-Scroll Single-Screen Fit on Mobile) -->
+      <div class="sim-mobile-tabs" id="simMobileTabs">
+        <button type="button" class="sim-tab-btn active" data-sim-tab="demo">🚀 Test Demo</button>
+        <button type="button" class="sim-tab-btn" data-sim-tab="whatsapp">💬 WhatsApp Enquiry</button>
+      </div>
+
+      <div class="sim-grid" id="simGrid" data-active-tab="demo">
         <!-- Left: Local Demo Campaign Preview Builder -->
         <form class="sim-form" id="brandSimForm">
           <h3>🚀 Preview Your Brand in Live Cosmos</h3>
@@ -393,6 +399,6 @@
 
   <script src="config.js?v=4"></script>
   <script src="db.js?v=4"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

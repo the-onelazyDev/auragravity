@@ -1707,6 +1707,19 @@
   });
   updateWhatsAppEnquiryLink();
 
+  const simMobileTabs = document.getElementById('simMobileTabs');
+  const simGrid = document.getElementById('simGrid');
+  if (simMobileTabs && simGrid) {
+    simMobileTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sim-tab-btn');
+      if (!btn) return;
+      simMobileTabs.querySelectorAll('.sim-tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      simGrid.dataset.activeTab = btn.dataset.simTab;
+      sfx.playPulse(1.1);
+    });
+  }
+
   document.getElementById('simColorSwatches').addEventListener('click', (e) => {
     const sw = e.target.closest('.swatch');
     if (!sw) return;

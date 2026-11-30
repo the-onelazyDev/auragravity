@@ -1332,7 +1332,8 @@ button, a, input, select, canvas {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  text-align: center;
+  gap: 3px;
   text-decoration: none;
   background: linear-gradient(135deg, #25d366, #128c7e);
   color: #ffffff;
@@ -1581,7 +1582,54 @@ button, a, input, select, canvas {
   .g-title { font-size: 0.8rem; line-height: 1.25; }
   .g-desc { font-size: 0.68rem; line-height: 1.32; }
 
-  /* 4) BRAND AD STUDIO */
-  .sim-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* 4) BRAND AD STUDIO: ZERO-SCROLL TABBED MOBILE VIEW */
+  #brandSimModal { padding: 10px; }
+  #brandSimModal .glass-sheet {
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    padding: 14px 13px;
+  }
+  #brandSimModal .sheet-header { margin-bottom: 10px; }
+  #brandSimModal .sheet-header h2 { font-size: 1.12rem; margin-bottom: 0; }
+  #brandSimModal .sheet-header p { display: none; }
+  .sim-mobile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .sim-tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .sim-tab-btn.active {
+    background: linear-gradient(135deg, rgba(255, 184, 0, 0.22), rgba(255, 94, 58, 0.22));
+    color: #fff;
+    border: 1px solid rgba(255, 184, 0, 0.45);
+  }
+  .sim-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sim-form, .whatsapp-enquiry-box { padding: 14px 12px; border-radius: 16px; }
+  .sim-form h3, .whatsapp-enquiry-box h3 { font-size: 0.96rem; margin-bottom: 9px; }
+  .sim-form label { margin-bottom: 8px; font-size: 0.72rem; }
+  .sim-form input[type="text"], .sim-select { padding: 8px 10px; }
+  .sim-grid[data-active-tab="demo"] .whatsapp-enquiry-box { display: none; }
+  .sim-grid[data-active-tab="whatsapp"] .sim-form { display: none; }
+  .whatsapp-cta-btn { font-size: 0.84rem; padding: 11px 12px; }
+  .whatsapp-cta-btn small { font-size: 0.62rem; }
   .rev-compare-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (min-width: 921px) {
+  .sim-mobile-tabs { display: none; }
 }
