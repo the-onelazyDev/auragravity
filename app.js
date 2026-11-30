@@ -376,7 +376,7 @@
           baseR: isMobile ? 24 : Math.min(48, 29 + (b.score - 7500) / 150),
           r: isMobile ? 24 : 33,
           pulseScale: isMeteor ? 1.5 : 1,
-          orbitSpeed: (0.00022 + (i % 3) * 0.00008) * (i % 2 === 0 ? 1 : -1)
+          orbitSpeed: i % 2 === 0 ? 0.068 : -0.052
         };
       });
 
@@ -807,8 +807,9 @@
 
       const tx = -dy / dist;
       const ty = dx / dist;
-      o.vx += tx * o.orbitSpeed * 55;
-      o.vy += ty * o.orbitSpeed * 55 * (isMobile ? 1.25 : 1);
+      const speedScale = o.orbitSpeed > 0.01 || o.orbitSpeed < -0.01 ? 1 : 95;
+      o.vx += tx * o.orbitSpeed * speedScale + Math.cos(time * 1.3 + i) * 0.025;
+      o.vy += ty * o.orbitSpeed * speedScale * (isMobile ? 1.25 : 1) + Math.sin(time * 1.5 + i) * 0.025;
 
       const desired = isCharging ? minKeepOut + 18 : targetDist;
       const radialForce = (desired - dist) * (isCharging ? 0.0042 : 0.0014);
