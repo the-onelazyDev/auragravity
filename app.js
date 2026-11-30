@@ -774,8 +774,8 @@
     const cy = H * 0.53;
     const minKeepOut = isMobile ? 76 : 136;
     const isZoomedMobile = isMobile && (viewMode === 'brand' || activeCategory !== 'all');
-    const safeTop = isMobile ? (isZoomedMobile ? 162 : 130) : 112;
-    const safeBot = isMobile ? 88 : 96;
+    const safeTop = isMobile ? (isZoomedMobile ? 162 : 130) : 114;
+    const safeBot = isMobile ? 88 : 132;
 
     for (let i = 0; i < activeNodes.length; i++) {
       const o = activeNodes[i];
