@@ -1,4 +1,4 @@
-# 🪐 AuraGravity (`auragravity.com`)
+# 🪐 AuraGravity (`auragravity.in`)
 
 **The Living Brand Attention Cosmos** — Zero scrollbars, zero rectangular banner ads. Trending brands, gadgets, cars, sneakers, and apps float as liquid-glass orbs that physically grow, clash, and unlock daily sponsored drops based on real-time human pulses and live Google Trends velocity.
 

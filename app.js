@@ -1644,7 +1644,7 @@
     sctx.textAlign = 'center';
     sctx.fillStyle = '#ffffff';
     sctx.font = '700 17px "Space Grotesk", sans-serif';
-    sctx.fillText('Check Your Brand Aura → auragravity.com', 270, 868);
+    sctx.fillText('Check Your Brand Aura → auragravity.in', 270, 868);
   }
 
   document.getElementById('shuffleAuraBtn').addEventListener('click', () => {
