@@ -106,40 +106,40 @@ BEGIN
 END;
 $$;
 
--- 6. INITIAL SEED DATA (22 Top & Challenger Brands + Rivalries + Active Supernova)
+-- 6. INITIAL SEED DATA (22 Famous Global & Indian Brands + Rivalries + Active Supernova)
 INSERT INTO public.brands (id, name, sym, cat, vip, sponsored, color, score, hype, tagline, rivals, moons) VALUES
-('apple', 'Apple', '', 'tech', true, false, '#00F0FF', 9840, 94, 'Spatial ecosystem & flagship silicon', ARRAY['samsung','nothing'], ARRAY['iPhone 17 Pro','MacBook Pro M4','AirPods Pro 3','Watch Ultra 3','Vision Air']),
-('porsche', 'Porsche', '911', 'auto', true, false, '#FF2E93', 9560, 98, 'Precision engineering dream machine', ARRAY['thar','tata'], ARRAY['911 GT3 RS','Taycan Turbo GT','Cayenne Coupe','Macan Electric']),
-('zomato', 'Zomato', 'Z!', 'lifestyle', true, false, '#FF3355', 9420, 95, 'Food culture, Blinkit & District live events', ARRAY['zepto','nykaa'], ARRAY['Zomato Food','Blinkit 10-Min','District Events','Zomato Gold','Hyperpure']),
-('thar', 'Mahindra', '4×4', 'auto', true, false, '#FF7A00', 9290, 96, 'Iconic Indian SUV & EV powerhouse', ARRAY['creta','tata'], ARRAY['Thar Roxx','Scorpio-N','XUV700','BE 6e Electric','XUV 9e']),
-('zepto', 'Zepto', '⚡Z', 'lifestyle', true, false, '#B042FF', 9180, 93, '10-minute hyper-speed quick commerce', ARRAY['zomato','nykaa'], ARRAY['Zepto 10-Min','Zepto Cafe','Zepto Pass','SuperSaver']),
-('nike', 'Nike', '✓', 'lifestyle', true, false, '#B8FF01', 9100, 92, 'Air culture & street performance icon', ARRAY['newbalance','comet'], ARRAY['Air Jordan 1 High','Dunk Low Panda','Alphafly 3','Air Max Dn']),
-('samsung', 'Samsung', 'S✦', 'tech', true, false, '#5B8CFF', 8910, 91, 'Galaxy AI Ultra & foldable pioneer', ARRAY['apple','nothing'], ARRAY['Galaxy S26 Ultra','Z Fold 7','Galaxy Ring','Buds 3 Pro']),
-('newbalance', 'New Balance', 'NB', 'lifestyle', true, false, '#FFD166', 8790, 94, 'Cult dad-shoe luxury & street collabs', ARRAY['nike','comet'], ARRAY['NB 9060','NB 550','NB 1906R','NB 2002R']),
-('nothing', 'Nothing', '◌', 'tech', true, false, '#FF5E3A', 8740, 95, 'Glyph interface & transparent industrial tech', ARRAY['apple','cred'], ARRAY['Phone (3a) Pro','Ear (open)','CMF Phone 2','Nothing OS 3.5']),
-('creta', 'Hyundai', 'H⚡', 'auto', true, false, '#00D4AA', 8640, 89, 'Tech-loaded urban SUV & EV leader', ARRAY['thar','maruti'], ARRAY['Creta N-Line','Ioniq 5','Verna Turbo','Creta EV']),
-('cred', 'CRED', '◈', 'tech', true, false, '#EAEFFF', 8520, 90, 'Design-obsessed fintech & Garage club', ARRAY['zerodha','nothing'], ARRAY['CRED Garage','CRED Mint','CRED Pay','CRED Escapes']),
-('sony', 'Sony', 'PS5', 'tech', true, false, '#38B6FF', 8480, 91, 'PlayStation gaming & studio audio king', ARRAY['boat','apple'], ARRAY['PS5 Pro','WH-1000XM6','Alpha A7 IV','Pulse Explore']),
-('maruti', 'Maruti Suzuki', 'MS', 'auto', false, false, '#38BDF8', 8410, 92, 'India’s #1 volume & hybrid SUV maker', ARRAY['creta','tata'], ARRAY['Grand Vitara','Fronx Turbo','Brezza','Swift ZXi+','Jimny 4×4']),
-('tata', 'Tata Motors', 'TATA', 'auto', false, false, '#2DD4BF', 8390, 94, '5-star safety & India EV revolution', ARRAY['thar','maruti'], ARRAY['Curvv EV','Harrier EV','Safari Dark','Nexon.ev','Punch']),
-('zerodha', 'Zerodha', 'Z◢', 'tech', false, false, '#60A5FA', 8320, 96, 'Bootstrapped fintech & investing giant', ARRAY['cred','apple'], ARRAY['Kite Trading','Coin Mutual Funds','Varsity','Sensibull']),
-('nykaa', 'Nykaa', 'NYK', 'lifestyle', false, false, '#FB7185', 8190, 88, 'Beauty, luxury cosmetics & D2C house', ARRAY['minimalist','zomato'], ARRAY['Nykaa Luxe','Kay Beauty','Nykaa Cosmetics','Nykaa Man']),
-('boat', 'boAt', '🎧', 'tech', false, false, '#F87171', 8050, 86, 'Mass audio, wearables & Indian youth drip', ARRAY['sony','nothing'], ARRAY['Nirvana Ion ANC','Lunar Smart Ring','Aavante Soundbar','Immortal Gaming']),
-('mokobara', 'Mokobara', '🧳', 'lifestyle', false, false, '#FACC15', 7920, 95, 'Airport flex & design-first travel luggage', ARRAY['nashermiles','nike'], ARRAY['The Cabin Pro','Transit Backpack','The Check-In Lug','Work Tote']),
-('minimalist', 'Minimalist', '🧪', 'lifestyle', false, false, '#A3E635', 7860, 96, 'Clinical ingredient-transparent skincare', ARRAY['nykaa','mokobara'], ARRAY['10% Niacinamide','SPF 50 Sunscreen','2% Salicylic Wash','Glycolic Toner']),
-('atomberg', 'Atomberg', '🌀', 'tech', false, false, '#FBBF24', 7690, 94, 'BLDC smart appliances disrupting homes', ARRAY['sony','nothing'], ARRAY['Renesa Smart Fan','Aris Starlight','Zenova Mixer','Intellon RO']),
-('comet', 'Comet', '☄️', 'lifestyle', false, false, '#FB923C', 7540, 95, 'Homegrown sneaker drops that sell out fast', ARRAY['nike','newbalance'], ARRAY['X Lows Madagascar','Aeon V2','Crater Limited','Alter Ego']),
-('nashermiles', 'Nasher Miles', '✈️', 'lifestyle', false, false, '#C084FC', 6840, 85, 'Colorful hardside travel bags & Shark Tank hit', ARRAY['mokobara','comet'], ARRAY['Silicon Valley Pro','Paris Hardside','Kingston Backpack','Trooper Set'])
+('apple', 'Apple', '', 'tech', true, false, '#00F0FF', 9840, 98, 'Spatial ecosystem & flagship silicon', ARRAY['samsung','google'], ARRAY['iPhone 17 Pro','MacBook Pro M4','AirPods Pro 3','Watch Ultra 3','Vision Air']),
+('samsung', 'Samsung', 'S✦', 'tech', true, false, '#5B8CFF', 9690, 95, 'Galaxy AI Ultra & foldable pioneer', ARRAY['apple','oneplus'], ARRAY['Galaxy S26 Ultra','Galaxy Z Fold 8','Galaxy Ring','Buds 3 Pro']),
+('porsche', 'Porsche', '911', 'auto', true, false, '#FF2E93', 9560, 98, 'Precision engineering dream machine', ARRAY['ferrari','bmw'], ARRAY['911 GT3 RS','Taycan Turbo GT','Cayenne Coupe','Macan Electric']),
+('nike', 'Nike', '✓', 'lifestyle', true, false, '#B8FF01', 9480, 96, 'Air culture & global streetwear icon', ARRAY['adidas','puma'], ARRAY['Air Jordan 1 High','Dunk Low Panda','Air Force 1','Air Max Dn']),
+('zomato', 'Zomato', 'Z!', 'lifestyle', true, false, '#FF3355', 9420, 95, 'Food culture, Blinkit & District live events', ARRAY['swiggy','zepto'], ARRAY['Zomato Food','Blinkit 10-Min','District Events','Zomato Gold']),
+('thar', 'Mahindra', '4×4', 'auto', true, false, '#FF7A00', 9290, 96, 'Iconic Indian SUV & EV powerhouse', ARRAY['tata','creta'], ARRAY['Thar Roxx','Scorpio-N','XUV700','BE 6e Electric','XUV 9e']),
+('tesla', 'Tesla', 'T⚡', 'auto', true, false, '#E11D48', 9180, 97, 'Autonomous EVs & futuristic mobility', ARRAY['bmw','porsche'], ARRAY['Model 3 Highland','Model Y','Cybertruck','Roadster']),
+('bmw', 'BMW', 'BMW', 'auto', true, false, '#38BDF8', 9090, 95, 'Ultimate driving machines & M performance', ARRAY['mercedes','porsche'], ARRAY['M4 Competition','M340i','X7 M60i','i7 Electric']),
+('adidas', 'Adidas', '///', 'lifestyle', true, false, '#EAEFFF', 8960, 93, 'Originals heritage & global sport style', ARRAY['nike','puma'], ARRAY['Samba OG','Ultraboost 5','Gazelle','Predator']),
+('rolex', 'Rolex', '♛', 'lifestyle', true, false, '#FFD166', 8890, 98, 'Timeless Swiss luxury horology crown', ARRAY['porsche','apple'], ARRAY['Submariner','Daytona','Datejust 41','GMT-Master II']),
+('sony', 'Sony', 'PS5', 'tech', true, false, '#38B6FF', 8780, 92, 'PlayStation gaming & flagship audio king', ARRAY['apple','samsung'], ARRAY['PS5 Pro','WH-1000XM6','Alpha A7 IV','Bravia OLED']),
+('google', 'Google', 'G✦', 'tech', true, false, '#00D4AA', 8710, 94, 'Gemini AI, Pixel hardware & Android', ARRAY['apple','samsung'], ARRAY['Pixel 10 Pro','Gemini AI','YouTube Premium','Pixel Watch 4']),
+('tata', 'Tata Motors', 'TATA', 'auto', false, false, '#2DD4BF', 8640, 95, '5-star safety & India EV revolution', ARRAY['thar','creta'], ARRAY['Curvv EV','Harrier EV','Safari Dark','Nexon.ev','Punch']),
+('mercedes', 'Mercedes', '★', 'auto', false, false, '#CBD5E1', 8590, 96, 'G-Wagon prestige & AMG luxury icons', ARRAY['bmw','porsche'], ARRAY['G-Wagon G63','AMG GT','Maybach S680','E-Class']),
+('ferrari', 'Ferrari', '🐎', 'auto', false, false, '#EF4444', 8540, 99, 'Italian supercar racing legend', ARRAY['porsche','mercedes'], ARRAY['SF90 Stradale','296 GTB','Purosangue','Roma Spider']),
+('creta', 'Hyundai', 'H⚡', 'auto', false, false, '#34D399', 8480, 90, 'Tech-loaded urban SUV & EV leader', ARRAY['thar','tata'], ARRAY['Creta N-Line','Ioniq 5','Verna Turbo','Creta EV']),
+('swiggy', 'Swiggy', 'SWG', 'lifestyle', false, false, '#FB923C', 8420, 93, 'Food delivery, Instamart & Dineout giant', ARRAY['zomato','zepto'], ARRAY['Swiggy Food','Instamart 10-Min','Dineout','Swiggy One']),
+('zepto', 'Zepto', '⚡Z', 'lifestyle', false, false, '#B042FF', 8360, 93, '10-minute hyper-speed quick commerce', ARRAY['zomato','swiggy'], ARRAY['Zepto 10-Min','Zepto Cafe','Zepto Pass','SuperSaver']),
+('oneplus', 'OnePlus', '1+', 'tech', false, false, '#F87171', 8290, 91, 'Never Settle flagship speed & OxygenOS', ARRAY['samsung','apple'], ARRAY['OnePlus 14 Pro','OnePlus Open 2','Pad Pro','Buds Pro 3']),
+('puma', 'Puma', '🐆', 'lifestyle', false, false, '#FACC15', 8210, 90, 'Motorsport drip & speedcat sneakers', ARRAY['nike','adidas'], ARRAY['Palermo','Speedcat OG','Nitro Velocity','Suede XL']),
+('starbucks', 'Starbucks', '☕', 'lifestyle', false, false, '#22C55E', 8140, 92, 'Global coffee culture & Reserve cafes', ARRAY['zomato','swiggy'], ARRAY['Java Chip Frappe','Iced Matcha','Cold Brew','Reserve Roastery']),
+('netflix', 'Netflix', 'N', 'tech', false, false, '#DC2626', 8090, 94, 'Global streaming originals & cinema', ARRAY['google','sony'], ARRAY['Originals 4K','Stranger Things','Squid Game','Live Sports'])
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.rivalries (id, left_id, right_id, question, slug, left_votes, right_votes) VALUES
 ('apple-vs-samsung', 'apple', 'samsung', '"Which 2026 Flagship Ecosystem Truly Wins?"', 'apple-iphone-17-pro-vs-samsung-s26-ultra', 18420, 15690),
-('zomato-vs-zepto', 'zomato', 'zepto', '"India’s Ultimate Instant Craving App?"', 'zomato-blinkit-vs-zepto-10-min-battle', 24190, 22850),
-('thar-vs-creta', 'thar', 'creta', '"₹20 Lakh SUV Crown: Mahindra Presence vs Hyundai Tech?"', 'mahindra-thar-roxx-vs-hyundai-creta-n-line', 19840, 16410),
-('nike-vs-nb', 'nike', 'newbalance', '"2026 Sneaker Rotation King?"', 'nike-vs-new-balance-sneaker-hype-index', 14920, 14380),
-('mokobara-vs-nasher', 'mokobara', 'nashermiles', '"India’s Airport Travel Flex Winner?"', 'mokobara-vs-nasher-miles-cabin-luggage-review', 9420, 6180)
+('nike-vs-adidas', 'nike', 'adidas', '"2026 Global Sneaker & Streetwear King?"', 'nike-vs-adidas-sneaker-hype-index', 16920, 15380),
+('thar-vs-tata', 'thar', 'tata', '"India’s Ultimate SUV King: Mahindra vs Tata?"', 'mahindra-thar-roxx-vs-tata-harrier-ev', 19840, 18410),
+('bmw-vs-mercedes', 'bmw', 'mercedes', '"Dream German Luxury Garage: BMW M4 or G-Wagon?"', 'bmw-m4-vs-mercedes-g-wagon-2026', 14920, 14380),
+('zomato-vs-swiggy', 'zomato', 'swiggy', '"India’s #1 Food & 10-Min Delivery App?"', 'zomato-blinkit-vs-swiggy-instamart-battle', 24190, 22850)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.supernova_campaigns (brand_name, sub_label, color, vault_title, vault_offer, vault_code, unlock_count, is_active)
-SELECT 'NOTHING × CRED', '14,820 Unlocked • ₹1,000 Drop', '#FF5E3A', 'NOTHING PHONE (3a) PRO × CRED', 'Priority Pass + Flat ₹2,500 Instant Drop Credit', 'AURAGRAVITY-26', 14820, true
+SELECT 'APPLE × NIKE', '18,420 Unlocked • Exclusive VIP Drop', '#00F0FF', 'APPLE × NIKE • 2026 VIP DROP', 'Priority Pass + Exclusive Member Drop Access', 'AURAGRAVITY-26', 18420, true
 WHERE NOT EXISTS (SELECT 1 FROM public.supernova_campaigns WHERE is_active = true);

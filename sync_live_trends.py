@@ -21,7 +21,7 @@ GOOGLE_TRENDS_INDIA_RSS = "https://trends.google.com/trending/rss?geo=IN"
 GOOGLE_NEWS_BRAND_RSS = (
     "https://news.google.com/rss/search?q="
     + urllib.parse.quote(
-        "Apple OR Samsung OR Mahindra OR Tata Motors OR Maruti OR Zomato OR Zepto OR Nike OR Nykaa OR Nothing Phone"
+        "Apple OR Samsung OR Nike OR Adidas OR Tesla OR BMW OR Mercedes OR Porsche OR Ferrari OR Mahindra OR Tata Motors OR Zomato OR Swiggy OR Rolex OR Sony OR Google"
     )
     + "&hl=en-IN&gl=IN&ceid=IN:en"
 )

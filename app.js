@@ -124,138 +124,138 @@
 
   const sfx = new TactileAudio();
 
-  // --- MULTI-TIER BRAND CATALOG (TOP 12 VIP ORBIT + CHALLENGER STARS + PRODUCT MOONS) ---
+  // --- MULTI-TIER BRAND CATALOG (TOP 12 VIP ORBIT + FAMOUS CHALLENGER STARS + PRODUCT MOONS) ---
   const ALL_BRANDS = [
     // TOP 12 VIP MAIN STAGE BRANDS (vip: true)
     {
-      id: 'apple', name: 'Apple', sym: '', cat: 'tech', vip: true, color: '#00F0FF', score: 9840, hype: 94,
-      tagline: 'Spatial ecosystem & flagship silicon', rivals: ['samsung', 'nothing'],
+      id: 'apple', name: 'Apple', sym: '', cat: 'tech', vip: true, color: '#00F0FF', score: 9840, hype: 98,
+      tagline: 'Spatial ecosystem & flagship silicon', rivals: ['samsung', 'google'],
       moons: ['iPhone 17 Pro', 'MacBook Pro M4', 'AirPods Pro 3', 'Watch Ultra 3', 'Vision Air']
     },
     {
+      id: 'samsung', name: 'Samsung', sym: 'S✦', cat: 'tech', vip: true, color: '#5B8CFF', score: 9690, hype: 95,
+      tagline: 'Galaxy AI Ultra & foldable pioneer', rivals: ['apple', 'oneplus'],
+      moons: ['Galaxy S26 Ultra', 'Galaxy Z Fold 8', 'Galaxy Ring', 'Buds 3 Pro']
+    },
+    {
       id: 'porsche', name: 'Porsche', sym: '911', cat: 'auto', vip: true, color: '#FF2E93', score: 9560, hype: 98,
-      tagline: 'Precision engineering dream machine', rivals: ['thar', 'tata'],
+      tagline: 'Precision engineering dream machine', rivals: ['ferrari', 'bmw'],
       moons: ['911 GT3 RS', 'Taycan Turbo GT', 'Cayenne Coupe', 'Macan Electric']
     },
     {
+      id: 'nike', name: 'Nike', sym: '✓', cat: 'lifestyle', vip: true, color: '#B8FF01', score: 9480, hype: 96,
+      tagline: 'Air culture & global streetwear icon', rivals: ['adidas', 'puma'],
+      moons: ['Air Jordan 1 High', 'Dunk Low Panda', 'Air Force 1', 'Air Max Dn']
+    },
+    {
       id: 'zomato', name: 'Zomato', sym: 'Z!', cat: 'lifestyle', vip: true, color: '#FF3355', score: 9420, hype: 95,
-      tagline: 'Food culture, Blinkit & District live events', rivals: ['zepto', 'nykaa'],
-      moons: ['Zomato Food', 'Blinkit 10-Min', 'District Events', 'Zomato Gold', 'Hyperpure']
+      tagline: 'Food culture, Blinkit & District live events', rivals: ['swiggy', 'zepto'],
+      moons: ['Zomato Food', 'Blinkit 10-Min', 'District Events', 'Zomato Gold']
     },
     {
       id: 'thar', name: 'Mahindra', sym: '4×4', cat: 'auto', vip: true, color: '#FF7A00', score: 9290, hype: 96,
-      tagline: 'Iconic Indian SUV & EV powerhouse', rivals: ['creta', 'tata'],
+      tagline: 'Iconic Indian SUV & EV powerhouse', rivals: ['tata', 'creta'],
       moons: ['Thar Roxx', 'Scorpio-N', 'XUV700', 'BE 6e Electric', 'XUV 9e']
     },
     {
-      id: 'zepto', name: 'Zepto', sym: '⚡Z', cat: 'lifestyle', vip: true, color: '#B042FF', score: 9180, hype: 93,
-      tagline: '10-minute hyper-speed quick commerce', rivals: ['zomato', 'nykaa'],
-      moons: ['Zepto 10-Min', 'Zepto Cafe', 'Zepto Pass', 'SuperSaver']
+      id: 'tesla', name: 'Tesla', sym: 'T⚡', cat: 'auto', vip: true, color: '#E11D48', score: 9180, hype: 97,
+      tagline: 'Autonomous EVs & futuristic mobility', rivals: ['bmw', 'porsche'],
+      moons: ['Model 3 Highland', 'Model Y', 'Cybertruck', 'Roadster']
     },
     {
-      id: 'nike', name: 'Nike', sym: '✓', cat: 'lifestyle', vip: true, color: '#B8FF01', score: 9100, hype: 92,
-      tagline: 'Air culture & street performance icon', rivals: ['newbalance', 'comet'],
-      moons: ['Air Jordan 1 High', 'Dunk Low Panda', 'Alphafly 3', 'Air Max Dn']
+      id: 'bmw', name: 'BMW', sym: 'BMW', cat: 'auto', vip: true, color: '#38BDF8', score: 9090, hype: 95,
+      tagline: 'Ultimate driving machines & M performance', rivals: ['mercedes', 'porsche'],
+      moons: ['M4 Competition', 'M340i', 'X7 M60i', 'i7 Electric']
     },
     {
-      id: 'samsung', name: 'Samsung', sym: 'S✦', cat: 'tech', vip: true, color: '#5B8CFF', score: 8910, hype: 91,
-      tagline: 'Galaxy AI Ultra & foldable pioneer', rivals: ['apple', 'nothing'],
-      moons: ['Galaxy S26 Ultra', 'Z Fold 7', 'Galaxy Ring', 'Buds 3 Pro']
+      id: 'adidas', name: 'Adidas', sym: '///', cat: 'lifestyle', vip: true, color: '#EAEFFF', score: 8960, hype: 93,
+      tagline: 'Originals heritage & global sport style', rivals: ['nike', 'puma'],
+      moons: ['Samba OG', 'Ultraboost 5', 'Gazelle', 'Predator']
     },
     {
-      id: 'newbalance', name: 'New Balance', sym: 'NB', cat: 'lifestyle', vip: true, color: '#FFD166', score: 8790, hype: 94,
-      tagline: 'Cult dad-shoe luxury & street collabs', rivals: ['nike', 'comet'],
-      moons: ['NB 9060', 'NB 550', 'NB 1906R', 'NB 2002R']
+      id: 'rolex', name: 'Rolex', sym: '♛', cat: 'lifestyle', vip: true, color: '#FFD166', score: 8890, hype: 98,
+      tagline: 'Timeless Swiss luxury horology crown', rivals: ['porsche', 'apple'],
+      moons: ['Submariner', 'Daytona', 'Datejust 41', 'GMT-Master II']
     },
     {
-      id: 'nothing', name: 'Nothing', sym: '◌', cat: 'tech', vip: true, color: '#FF5E3A', score: 8740, hype: 95,
-      tagline: 'Glyph interface & transparent industrial tech', rivals: ['apple', 'cred'],
-      moons: ['Phone (3a) Pro', 'Ear (open)', 'CMF Phone 2', 'Nothing OS 3.5']
+      id: 'sony', name: 'Sony', sym: 'PS5', cat: 'tech', vip: true, color: '#38B6FF', score: 8780, hype: 92,
+      tagline: 'PlayStation gaming & flagship audio king', rivals: ['apple', 'samsung'],
+      moons: ['PS5 Pro', 'WH-1000XM6', 'Alpha A7 IV', 'Bravia OLED']
     },
     {
-      id: 'creta', name: 'Hyundai', sym: 'H⚡', cat: 'auto', vip: true, color: '#00D4AA', score: 8640, hype: 89,
-      tagline: 'Tech-loaded urban SUV & EV leader', rivals: ['thar', 'maruti'],
-      moons: ['Creta N-Line', 'Ioniq 5', 'Verna Turbo', 'Creta EV']
-    },
-    {
-      id: 'cred', name: 'CRED', sym: '◈', cat: 'tech', vip: true, color: '#EAEFFF', score: 8520, hype: 90,
-      tagline: 'Design-obsessed fintech & Garage club', rivals: ['zerodha', 'nothing'],
-      moons: ['CRED Garage', 'CRED Mint', 'CRED Pay', 'CRED Escapes']
-    },
-    {
-      id: 'sony', name: 'Sony', sym: 'PS5', cat: 'tech', vip: true, color: '#38B6FF', score: 8480, hype: 91,
-      tagline: 'PlayStation gaming & studio audio king', rivals: ['boat', 'apple'],
-      moons: ['PS5 Pro', 'WH-1000XM6', 'Alpha A7 IV', 'Pulse Explore']
+      id: 'google', name: 'Google', sym: 'G✦', cat: 'tech', vip: true, color: '#00D4AA', score: 8710, hype: 94,
+      tagline: 'Gemini AI, Pixel hardware & Android', rivals: ['apple', 'samsung'],
+      moons: ['Pixel 10 Pro', 'Gemini AI', 'YouTube Premium', 'Pixel Watch 4']
     },
 
-    // CHALLENGER / BACKGROUND STAR BRANDS (Rank #13+ — Discoverable via Category Zoom, Warp Search, or Fast Swipe!)
+    // FAMOUS CHALLENGER STARS (Rank #13+ — Discoverable via Category Zoom, Warp Search, or Fast Swipe!)
     {
-      id: 'maruti', name: 'Maruti Suzuki', sym: 'MS', cat: 'auto', vip: false, color: '#38BDF8', score: 8410, hype: 92,
-      tagline: 'India’s #1 volume & hybrid SUV maker', rivals: ['creta', 'tata'],
-      moons: ['Grand Vitara', 'Fronx Turbo', 'Brezza', 'Swift ZXi+', 'Jimny 4×4']
-    },
-    {
-      id: 'tata', name: 'Tata Motors', sym: 'TATA', cat: 'auto', vip: false, color: '#2DD4BF', score: 8390, hype: 94,
-      tagline: '5-star safety & India EV revolution', rivals: ['thar', 'maruti'],
+      id: 'tata', name: 'Tata Motors', sym: 'TATA', cat: 'auto', vip: false, color: '#2DD4BF', score: 8640, hype: 95,
+      tagline: '5-star safety & India EV revolution', rivals: ['thar', 'creta'],
       moons: ['Curvv EV', 'Harrier EV', 'Safari Dark', 'Nexon.ev', 'Punch']
     },
     {
-      id: 'zerodha', name: 'Zerodha', sym: 'Z◢', cat: 'tech', vip: false, color: '#60A5FA', score: 8320, hype: 96,
-      tagline: 'Bootstrapped fintech & investing giant', rivals: ['cred', 'apple'],
-      moons: ['Kite Trading', 'Coin Mutual Funds', 'Varsity', 'Sensibull']
+      id: 'mercedes', name: 'Mercedes', sym: '★', cat: 'auto', vip: false, color: '#CBD5E1', score: 8590, hype: 96,
+      tagline: 'G-Wagon prestige & AMG luxury icons', rivals: ['bmw', 'porsche'],
+      moons: ['G-Wagon G63', 'AMG GT', 'Maybach S680', 'E-Class']
     },
     {
-      id: 'nykaa', name: 'Nykaa', sym: 'NYK', cat: 'lifestyle', vip: false, color: '#FB7185', score: 8190, hype: 88,
-      tagline: 'Beauty, luxury cosmetics & D2C house', rivals: ['minimalist', 'zomato'],
-      moons: ['Nykaa Luxe', 'Kay Beauty', 'Nykaa Cosmetics', 'Nykaa Man']
+      id: 'ferrari', name: 'Ferrari', sym: '🐎', cat: 'auto', vip: false, color: '#EF4444', score: 8540, hype: 99,
+      tagline: 'Italian supercar racing legend', rivals: ['porsche', 'mercedes'],
+      moons: ['SF90 Stradale', '296 GTB', 'Purosangue', 'Roma Spider']
     },
     {
-      id: 'boat', name: 'boAt', sym: '🎧', cat: 'tech', vip: false, color: '#F87171', score: 8050, hype: 86,
-      tagline: 'Mass audio, wearables & Indian youth drip', rivals: ['sony', 'nothing'],
-      moons: ['Nirvana Ion ANC', 'Lunar Smart Ring', 'Aavante Soundbar', 'Immortal Gaming']
+      id: 'creta', name: 'Hyundai', sym: 'H⚡', cat: 'auto', vip: false, color: '#34D399', score: 8480, hype: 90,
+      tagline: 'Tech-loaded urban SUV & EV leader', rivals: ['thar', 'tata'],
+      moons: ['Creta N-Line', 'Ioniq 5', 'Verna Turbo', 'Creta EV']
     },
     {
-      id: 'mokobara', name: 'Mokobara', sym: '🧳', cat: 'lifestyle', vip: false, color: '#FACC15', score: 7920, hype: 95,
-      tagline: 'Airport flex & design-first travel luggage', rivals: ['nashermiles', 'nike'],
-      moons: ['The Cabin Pro', 'Transit Backpack', 'The Check-In Lug', 'Work Tote']
+      id: 'swiggy', name: 'Swiggy', sym: 'SWG', cat: 'lifestyle', vip: false, color: '#FB923C', score: 8420, hype: 93,
+      tagline: 'Food delivery, Instamart & Dineout giant', rivals: ['zomato', 'zepto'],
+      moons: ['Swiggy Food', 'Instamart 10-Min', 'Dineout', 'Swiggy One']
     },
     {
-      id: 'minimalist', name: 'Minimalist', sym: '🧪', cat: 'lifestyle', vip: false, color: '#A3E635', score: 7860, hype: 96,
-      tagline: 'Clinical ingredient-transparent skincare', rivals: ['nykaa', 'mokobara'],
-      moons: ['10% Niacinamide', 'SPF 50 Sunscreen', '2% Salicylic Wash', 'Glycolic Toner']
+      id: 'zepto', name: 'Zepto', sym: '⚡Z', cat: 'lifestyle', vip: false, color: '#B042FF', score: 8360, hype: 93,
+      tagline: '10-minute hyper-speed quick commerce', rivals: ['zomato', 'swiggy'],
+      moons: ['Zepto 10-Min', 'Zepto Cafe', 'Zepto Pass', 'SuperSaver']
     },
     {
-      id: 'atomberg', name: 'Atomberg', sym: '🌀', cat: 'tech', vip: false, color: '#FBBF24', score: 7690, hype: 94,
-      tagline: 'BLDC smart appliances disrupting homes', rivals: ['sony', 'nothing'],
-      moons: ['Renesa Smart Fan', 'Aris Starlight', 'Zenova Mixer', 'Intellon RO']
+      id: 'oneplus', name: 'OnePlus', sym: '1+', cat: 'tech', vip: false, color: '#F87171', score: 8290, hype: 91,
+      tagline: 'Never Settle flagship speed & OxygenOS', rivals: ['samsung', 'apple'],
+      moons: ['OnePlus 14 Pro', 'OnePlus Open 2', 'Pad Pro', 'Buds Pro 3']
     },
     {
-      id: 'comet', name: 'Comet', sym: '☄️', cat: 'lifestyle', vip: false, color: '#FB923C', score: 7540, hype: 95,
-      tagline: 'Homegrown sneaker drops that sell out fast', rivals: ['nike', 'newbalance'],
-      moons: ['X Lows Madagascar', 'Aeon V2', 'Crater Limited', 'Alter Ego']
+      id: 'puma', name: 'Puma', sym: '🐆', cat: 'lifestyle', vip: false, color: '#FACC15', score: 8210, hype: 90,
+      tagline: 'Motorsport drip & speedcat sneakers', rivals: ['nike', 'adidas'],
+      moons: ['Palermo', 'Speedcat OG', 'Nitro Velocity', 'Suede XL']
     },
     {
-      id: 'nashermiles', name: 'Nasher Miles', sym: '✈️', cat: 'lifestyle', vip: false, color: '#C084FC', score: 6840, hype: 85,
-      tagline: 'Colorful hardside travel bags & Shark Tank hit', rivals: ['mokobara', 'comet'],
-      moons: ['Silicon Valley Pro', 'Paris Hardside', ' Kingston Backpack', 'Trooper Set']
+      id: 'starbucks', name: 'Starbucks', sym: '☕', cat: 'lifestyle', vip: false, color: '#22C55E', score: 8140, hype: 92,
+      tagline: 'Global coffee culture & Reserve cafes', rivals: ['zomato', 'swiggy'],
+      moons: ['Java Chip Frappe', 'Iced Matcha', 'Cold Brew', 'Reserve Roastery']
+    },
+    {
+      id: 'netflix', name: 'Netflix', sym: 'N', cat: 'tech', vip: false, color: '#DC2626', score: 8090, hype: 94,
+      tagline: 'Global streaming originals & cinema', rivals: ['google', 'sony'],
+      moons: ['Originals 4K', 'Stranger Things', 'Squid Game', 'Live Sports']
     }
   ];
 
   const RIVALRIES = [
     { id: 'apple-vs-samsung', leftId: 'apple', rightId: 'samsung', question: '"Which 2026 Flagship Ecosystem Truly Wins?"', slug: 'apple-iphone-17-pro-vs-samsung-s26-ultra', leftVotes: 18420, rightVotes: 15690 },
-    { id: 'zomato-vs-zepto', leftId: 'zomato', rightId: 'zepto', question: '"India’s Ultimate Instant Craving App?"', slug: 'zomato-blinkit-vs-zepto-10-min-battle', leftVotes: 24190, rightVotes: 22850 },
-    { id: 'thar-vs-creta', leftId: 'thar', rightId: 'creta', question: '"₹20 Lakh SUV Crown: Mahindra Road Presence vs Hyundai Tech?"', slug: 'mahindra-thar-roxx-vs-hyundai-creta-n-line', leftVotes: 19840, rightVotes: 16410 },
-    { id: 'nike-vs-nb', leftId: 'nike', rightId: 'newbalance', question: '"2026 Sneaker Rotation King?"', slug: 'nike-vs-new-balance-sneaker-hype-index', leftVotes: 14920, rightVotes: 14380 },
-    { id: 'mokobara-vs-nasher', leftId: 'mokobara', rightId: 'nashermiles', question: '"India’s Airport Travel Flex Winner?"', slug: 'mokobara-vs-nasher-miles-cabin-luggage-review', leftVotes: 9420, rightVotes: 6180 }
+    { id: 'nike-vs-adidas', leftId: 'nike', rightId: 'adidas', question: '"2026 Global Sneaker & Streetwear King?"', slug: 'nike-vs-adidas-sneaker-hype-index', leftVotes: 16920, rightVotes: 15380 },
+    { id: 'thar-vs-tata', leftId: 'thar', rightId: 'tata', question: '"India’s Ultimate SUV King: Mahindra vs Tata?"', slug: 'mahindra-thar-roxx-vs-tata-harrier-ev', leftVotes: 19840, rightVotes: 18410 },
+    { id: 'bmw-vs-mercedes', leftId: 'bmw', rightId: 'mercedes', question: '"Dream German Luxury Garage: BMW M4 or G-Wagon?"', slug: 'bmw-m4-vs-mercedes-g-wagon-2026', leftVotes: 14920, rightVotes: 14380 },
+    { id: 'zomato-vs-swiggy', leftId: 'zomato', rightId: 'swiggy', question: '"India’s #1 Food & 10-Min Delivery App?"', slug: 'zomato-blinkit-vs-swiggy-instamart-battle', leftVotes: 24190, rightVotes: 22850 }
   ];
 
   const SWIPE_DECK = [
-    { cat: 'D2C LUGGAGE CLASH', prompt: '"Which airport cabin bag has higher 2026 street flex?"', leftId: 'mokobara', rightId: 'nashermiles' },
-    { cat: 'HOMEGROWN SNEAKER WAR', prompt: '"Can India’s Comet challenge Nike in everyday drip?"', leftId: 'comet', rightId: 'nike' },
-    { cat: 'INDIAN SUV TITANS', prompt: '"Tata EV Tech vs Maruti Hybrid Efficiency — Who wins?"', leftId: 'tata', rightId: 'maruti' },
-    { cat: 'CLEAN SKINCARE vs BEAUTY GIANT', prompt: '"Clinical Minimalist serums or Nykaa Luxe?"', leftId: 'minimalist', rightId: 'nykaa' },
-    { cat: 'AUDIO CHALLENGER BATTLE', prompt: '"boAt value king vs Sony flagship ANC?"', leftId: 'boat', rightId: 'sony' },
-    { cat: 'BOOTSTRAPPED FINTECH CLASH', prompt: '"Zerodha simplicity vs CRED luxury rewards?"', leftId: 'zerodha', rightId: 'cred' }
+    { cat: 'SUPERCAR DREAM GARAGE', prompt: '"Porsche 911 GT3 RS or Ferrari SF90 — Which key are you taking?"', leftId: 'porsche', rightId: 'ferrari' },
+    { cat: 'GLOBAL SNEAKER WAR', prompt: '"Air Jordan hype or Adidas Samba OG streetwear?"', leftId: 'nike', rightId: 'adidas' },
+    { cat: 'INDIAN SUV TITANS', prompt: '"Mahindra Thar Roxx road presence or Tata 5-star EV tech?"', leftId: 'thar', rightId: 'tata' },
+    { cat: '10-MIN DELIVERY CLASH', prompt: '"Zomato + Blinkit or Swiggy + Instamart?"', leftId: 'zomato', rightId: 'swiggy' },
+    { cat: 'GERMAN LUXURY SHOWDOWN', prompt: '"Driver’s machine BMW M4 or boss-level Mercedes G-Wagon?"', leftId: 'bmw', rightId: 'mercedes' },
+    { cat: 'FLAGSHIP TECH BATTLE', prompt: '"Apple iPhone ecosystem or Samsung Galaxy AI Ultra?"', leftId: 'apple', rightId: 'samsung' }
   ];
 
   // --- CANVAS & MULTI-ZOOM STATE ---
@@ -281,11 +281,11 @@
 
   // Supernova State (preserved when zooming in/out)
   const sponsorState = {
-    brand: 'NOTHING × CRED',
-    sub: '14,820 Unlocked • ₹1,000 Drop',
-    color: '#FF5E3A',
-    vaultTitle: 'NOTHING PHONE (3a) PRO × CRED',
-    vaultOffer: 'Priority Pass + Flat ₹2,500 Instant Drop Credit',
+    brand: 'APPLE × NIKE',
+    sub: '18,420 Unlocked • Exclusive VIP Drop',
+    color: '#00F0FF',
+    vaultTitle: 'APPLE × NIKE • 2026 VIP DROP',
+    vaultOffer: 'Priority Pass + Exclusive Member Drop Access',
     vaultCode: 'GRAVITY-VIP-2026'
   };
 
@@ -300,7 +300,7 @@
   const userVotedBrands = [];
   let activeRivalryIdx = 0;
   let swipeIdx = 0;
-  let lastSwipeWinnerId = 'mokobara';
+  let lastSwipeWinnerId = 'porsche';
 
   // Background Starfield (#13 to #10,000 Challenger Stars!)
   const stars = Array.from({ length: 120 }, (_, idx) => ({
@@ -932,6 +932,11 @@
     });
   }
 
+  const APPLE_VECTOR_PATH = typeof Path2D !== 'undefined'
+    ? new Path2D('M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z')
+    : null;
+  const APPLE_INLINE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF" style="display:block;margin:auto"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>';
+
   function drawNodes() {
     activeNodes.forEach((o) => {
       const isSelected = selectedOrb && selectedOrb.id === o.id;
@@ -978,7 +983,16 @@
       ctx.font = `800 ${Math.round(o.r * 0.4)}px "Syne", "Space Grotesk", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(o.sym, o.x, o.y - (o.r < 28 ? 4 : 3));
+      if (o.sym === '' && APPLE_VECTOR_PATH) {
+        const iconS = (o.r * 0.62) / 24;
+        ctx.save();
+        ctx.translate(o.x - 12 * iconS, o.y - (o.r < 28 ? 4 : 3) - 12 * iconS);
+        ctx.scale(iconS, iconS);
+        ctx.fill(APPLE_VECTOR_PATH);
+        ctx.restore();
+      } else {
+        ctx.fillText(o.sym, o.x, o.y - (o.r < 28 ? 4 : 3));
+      }
 
       ctx.font = o.r < 28 ? '600 10px "Space Grotesk", sans-serif' : '600 11px "Space Grotesk", sans-serif';
       ctx.fillStyle = '#f2f5ff';
@@ -1498,7 +1512,8 @@
     const rPct = 100 - lPct;
 
     const lb = document.getElementById('leftBadge');
-    lb.textContent = left.sym;
+    if (left.sym === '') lb.innerHTML = APPLE_INLINE_SVG;
+    else lb.textContent = left.sym;
     lb.style.background = left.color + '28';
     lb.style.border = `1.5px solid ${left.color}`;
     document.getElementById('leftName').textContent = left.name;
@@ -1615,7 +1630,7 @@
     }
     sctx.fillText(arch.title, 270, 510);
 
-    const pickedIds = userVotedBrands.length > 0 ? userVotedBrands.slice(-3) : ['apple', 'mokobara', 'thar'];
+    const pickedIds = userVotedBrands.length > 0 ? userVotedBrands.slice(-3) : ['apple', 'porsche', 'nike'];
     const pickedBrands = pickedIds.map((id) => ALL_BRANDS.find((o) => o.id === id)).filter(Boolean);
 
     sctx.font = '600 14px "JetBrains Mono", monospace';
@@ -1786,6 +1801,12 @@
     }
   });
 
+  // Filter out retired niche D2C brands if still present in remote DB
+  const RETIRED_BRAND_IDS = new Set([
+    'mokobara', 'nashermiles', 'comet', 'minimalist', 'atomberg',
+    'nykaa', 'boat', 'zerodha', 'cred', 'nothing', 'newbalance', 'maruti'
+  ]);
+
   // --- LIVE DATABASE HYDRATION & MULTI-DEVICE SYNC ---
   async function syncFromDatabase(isInitial = false) {
     if (!window.AuraDB) return;
@@ -1794,10 +1815,10 @@
 
     if (Array.isArray(data.brands) && data.brands.length > 0) {
       data.brands.forEach((dbBrand) => {
+        if (RETIRED_BRAND_IDS.has(dbBrand.id)) return;
         const local = ALL_BRANDS.find((b) => b.id === dbBrand.id);
         if (local) {
           local.score = Math.max(local.score, Number(dbBrand.score) || local.score);
-          local.vip = Boolean(dbBrand.vip);
           local.sponsored = Boolean(dbBrand.sponsored);
           local.color = dbBrand.color || local.color;
           if (Array.isArray(dbBrand.moons) && dbBrand.moons.length > 0) local.moons = dbBrand.moons;
@@ -1838,7 +1859,7 @@
       });
     }
 
-    if (data.supernova && data.supernova.brand) {
+    if (data.supernova && data.supernova.brand && !/NOTHING|CRED/i.test(data.supernova.brand)) {
       const changed = sponsorState.brand !== data.supernova.brand || sponsorState.color !== data.supernova.color;
       Object.assign(sponsorState, data.supernova);
       if (changed && viewMode === 'cosmos') rebuildActiveNodes();
