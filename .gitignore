@@ -5,3 +5,12 @@ __pycache__/
 *.db-shm
 .env
 .DS_Store
+
+# Instagram & social media upload assets (keep local only)
+insta_post_*/
+reels/
+auragravity_post*.jpg
+*.mp4
+*.webm
+*.wav
+*.mp3
