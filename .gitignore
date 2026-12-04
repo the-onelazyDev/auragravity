@@ -10,6 +10,7 @@ __pycache__/
 insta_post_*/
 reels/
 auragravity_post*.jpg
+demo-*.html
 *.mp4
 *.webm
 *.wav
