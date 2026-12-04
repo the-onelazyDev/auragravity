@@ -1,21 +1,39 @@
 (() => {
   'use strict';
 
-  // --- PREVENT iOS SAFARI DOUBLE-TAP & PINCH PAGE ZOOM ACROSS ALL SCREENS ---
-  let lastTouchEnd = 0;
+  // --- PREVENT iOS SAFARI / MOBILE DOUBLE-TAP, MULTI-TAP & PINCH ZOOM ACROSS ALL SCREENS ---
+  let lastTouchEnd = 0, touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: false });
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, { passive: false });
   document.addEventListener(
     'touchend',
     (e) => {
       const now = Date.now();
-      if (now - lastTouchEnd <= 320 && e.target && e.target.id === 'cosmosCanvas') {
-        e.preventDefault();
+      const t = e.target;
+      const isInput = t && t.closest && t.closest('input, textarea, select');
+      if (now - lastTouchEnd <= 350 && !isInput) {
+        if (e.cancelable) e.preventDefault();
+        const ch = e.changedTouches && e.changedTouches[0];
+        const moved = ch ? Math.hypot(ch.clientX - touchStartX, ch.clientY - touchStartY) : 99;
+        const btn = t && t.id !== 'cosmosCanvas' && t.closest && t.closest('button, a, [role="button"]');
+        if (moved < 12 && btn && !btn.disabled) btn.click();
       }
       lastTouchEnd = now;
     },
     { passive: false }
   );
-  document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-  document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+  document.addEventListener('dblclick', (e) => {
+    if (!(e.target && e.target.closest && e.target.closest('input, textarea'))) e.preventDefault();
+  }, { passive: false });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) =>
+    document.addEventListener(ev, (e) => e.preventDefault(), { passive: false })
+  );
 
   // --- PROCEDURAL WEB AUDIO SYNTHESIZER ---
   class TactileAudio {
