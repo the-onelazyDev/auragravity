@@ -7,6 +7,7 @@ permanently in `auragravity.db` while mirroring the exact Supabase schema.
 
 import json
 import os
+import re
 import sqlite3
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -99,6 +100,19 @@ def init_db() -> None:
             vault_code TEXT NOT NULL,
             unlock_count INTEGER NOT NULL DEFAULT 14820,
             is_active INTEGER NOT NULL DEFAULT 1
+        );
+
+        CREATE TABLE IF NOT EXISTS secret_letters (
+            id TEXT PRIMARY KEY,
+            to_name TEXT NOT NULL,
+            from_name TEXT NOT NULL,
+            msg TEXT NOT NULL,
+            theme TEXT NOT NULL DEFAULT 'crimson',
+            stamp TEXT NOT NULL DEFAULT '❤️',
+            lock_mode TEXT NOT NULL DEFAULT 'instant',
+            pass_word TEXT NOT NULL DEFAULT '',
+            pass_clue TEXT NOT NULL DEFAULT '',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         );
         """
     )
@@ -230,11 +244,74 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/state":
             self._send_json(read_full_state())
             return
+        if parsed.path.startswith("/api/letters/"):
+            letter_id = parsed.path[len("/api/letters/"):].strip("/")
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{5,16}", letter_id):
+                self._send_json({"error": "Invalid letter id"}, 400)
+                return
+            conn = get_conn()
+            row = conn.execute(
+                "SELECT id, to_name, from_name, msg, theme, stamp, lock_mode, pass_word, pass_clue FROM secret_letters WHERE id = ?",
+                (letter_id,),
+            ).fetchone()
+            conn.close()
+            if not row:
+                self._send_json({"error": "Letter not found"}, 404)
+                return
+            self._send_json(
+                {
+                    "id": row["id"],
+                    "to": row["to_name"],
+                    "from": row["from_name"],
+                    "msg": row["msg"],
+                    "theme": row["theme"],
+                    "stamp": row["stamp"],
+                    "lock": row["lock_mode"],
+                    "pass": row["pass_word"],
+                    "clue": row["pass_clue"],
+                }
+            )
+            return
+        if parsed.path.startswith("/l/") and len(parsed.path) > 3:
+            self.path = "/letter.html"
         super().do_GET()
 
     def do_POST(self):
         parsed = urlparse(self.path)
         body = self._read_body()
+
+        if parsed.path == "/api/letters":
+            letter_id = str(body.get("id", "")).strip()
+            msg = str(body.get("msg", "")).strip()
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{5,16}", letter_id):
+                self._send_json({"error": "Invalid letter id"}, 400)
+                return
+            if not msg or len(msg) > 1000:
+                self._send_json({"error": "Message must be 1 to 1000 characters"}, 400)
+                return
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute(
+                """
+                INSERT INTO secret_letters (id, to_name, from_name, msg, theme, stamp, lock_mode, pass_word, pass_clue)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    letter_id,
+                    str(body.get("to_name", "You"))[:40],
+                    str(body.get("from_name", "Someone Special"))[:40],
+                    msg,
+                    str(body.get("theme", "crimson"))[:20],
+                    str(body.get("stamp", "❤️"))[:16],
+                    str(body.get("lock_mode", "instant"))[:16],
+                    str(body.get("pass_word", ""))[:60],
+                    str(body.get("pass_clue", ""))[:120],
+                ),
+            )
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True, "id": letter_id})
+            return
 
         if parsed.path == "/api/pulse":
             pulses = body.get("pulses")

@@ -143,3 +143,33 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.supernova_campaigns (brand_name, sub_label, color, vault_title, vault_offer, vault_code, unlock_count, is_active)
 SELECT 'APPLE × NIKE', '18,420 Unlocked • Exclusive VIP Drop', '#00F0FF', 'APPLE × NIKE • 2026 VIP DROP', 'Priority Pass + Exclusive Member Drop Access', 'AURAGRAVITY-26', 18420, true
 WHERE NOT EXISTS (SELECT 1 FROM public.supernova_campaigns WHERE is_active = true);
+
+-- 7. SECRET LETTERS TABLE (Ultra-Short /l/<id> Links for AuraLetter)
+CREATE TABLE IF NOT EXISTS public.secret_letters (
+    id TEXT PRIMARY KEY,
+    to_name VARCHAR(40) NOT NULL,
+    from_name VARCHAR(40) NOT NULL,
+    msg TEXT NOT NULL,
+    theme VARCHAR(20) NOT NULL DEFAULT 'crimson',
+    stamp VARCHAR(16) NOT NULL DEFAULT '❤️',
+    lock_mode VARCHAR(16) NOT NULL DEFAULT 'instant',
+    pass_word VARCHAR(60) NOT NULL DEFAULT '',
+    pass_clue VARCHAR(120) NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.secret_letters ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public insert secret letters" ON public.secret_letters;
+CREATE POLICY "Public insert secret letters" ON public.secret_letters
+    FOR INSERT WITH CHECK (char_length(id) BETWEEN 5 AND 16 AND char_length(msg) <= 1000);
+
+CREATE OR REPLACE FUNCTION public.get_secret_letter(letter_id TEXT)
+RETURNS SETOF public.secret_letters
+LANGUAGE sql
+SECURITY DEFINER
+AS $$
+    SELECT * FROM public.secret_letters WHERE id = letter_id LIMIT 1;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_secret_letter(TEXT) TO anon, authenticated;

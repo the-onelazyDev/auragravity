@@ -492,6 +492,7 @@
   <canvas id="storyExport" width="1080" height="1920" class="hidden"></canvas>
   <div class="toast" id="toast">Sealed!</div>
 
+  <script src="/config.js"></script>
   <script>
     const THEMES = {
       crimson:  { bg: '#08050a', accent: '#ff4d6d', envBody: '#241019', envFlap: '#381625' },
@@ -596,13 +597,188 @@
       } catch (_) {}
     }
 
-    // --- URL HASH ENCODING (REAL SHAREABLE LINK WITH ₹0 DB!) ---
-    function encodeState(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    // --- ULTRA-SHORT /l/<id> LINKS + COMPACT #z= COMPRESSED FALLBACK ---
+    const THEME_KEYS = ['crimson', 'midnight', 'rose', 'emerald'];
+    const LOCK_KEYS = ['instant', 'pass', 'ny2027'];
+
+    function generateShortId(len = 7) {
+      const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => alphabet[b % alphabet.length]).join('');
+    }
+
+    function getSbConfig() {
+      const cfg = window.AURAGRAVITY_CONFIG || {};
+      const sbBase = (cfg.SUPABASE_URL || '').replace(/\/+$/, '');
+      const key = cfg.SUPABASE_ANON_KEY || '';
+      if (!sbBase || !key) return null;
+      const headers = { 'Content-Type': 'application/json', apikey: key };
+      if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
+      return { sbBase, headers };
+    }
+
+    function isLocalHost() {
+      const h = window.location.hostname;
+      return h === '127.0.0.1' || h === 'localhost' || h.startsWith('192.168.');
+    }
+
+    async function fetchWithTimeout(url, opts = {}, ms = 3500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    async function saveShortLetter(payload) {
+      const id = generateShortId(7);
+      const row = {
+        id,
+        to_name: payload.to,
+        from_name: payload.from,
+        msg: payload.msg,
+        theme: payload.theme,
+        stamp: payload.stamp,
+        lock_mode: payload.lock,
+        pass_word: payload.lock === 'pass' ? payload.pass : '',
+        pass_clue: payload.lock === 'pass' ? payload.clue : ''
+      };
+
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/secret_letters`, {
+            method: 'POST',
+            headers: { ...sb.headers, Prefer: 'return=minimal' },
+            body: JSON.stringify(row)
+          });
+          if (res.ok) return id;
+        } catch (_) {}
+      }
+
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout('/api/letters', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(row)
+          });
+          if (res.ok) return id;
+        } catch (_) {}
+      }
+
+      return null;
+    }
+
+    function normalizeLetterRow(row) {
+      if (!row || !row.msg) return null;
+      return {
+        to: row.to_name || row.to || 'You',
+        from: row.from_name || row.from || 'Someone Special',
+        msg: row.msg,
+        theme: THEMES[row.theme] ? row.theme : 'crimson',
+        stamp: row.stamp || '❤️',
+        lock: LOCK_KEYS.includes(row.lock_mode || row.lock) ? (row.lock_mode || row.lock) : 'instant',
+        pass: row.pass_word || row.pass || 'chai',
+        clue: row.pass_clue || row.clue || 'Our fav 2 AM drink?'
+      };
+    }
+
+    async function loadShortLetter(id) {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/rpc/get_secret_letter`, {
+            method: 'POST',
+            headers: sb.headers,
+            body: JSON.stringify({ letter_id: id })
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows[0]) return normalizeLetterRow(rows[0]);
+          }
+        } catch (_) {}
+      }
+
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout(`/api/letters/${encodeURIComponent(id)}`, { cache: 'no-store' });
+          if (res.ok) return normalizeLetterRow(await res.json());
+        } catch (_) {}
+      }
+
+      return null;
+    }
+
+    function bytesToB64Url(bytes) {
       let bin = '';
       bytes.forEach((b) => { bin += String.fromCharCode(b); });
-      return btoa(bin);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
+
+    function b64UrlToBytes(str) {
+      const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+      const bin = atob(b64);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    }
+
+    async function encodeCompactState(obj) {
+      const packed = [
+        obj.to,
+        obj.from,
+        obj.msg,
+        Math.max(0, THEME_KEYS.indexOf(obj.theme)),
+        obj.stamp,
+        Math.max(0, LOCK_KEYS.indexOf(obj.lock))
+      ];
+      if (obj.lock === 'pass') packed.push(obj.pass, obj.clue);
+      const rawBytes = new TextEncoder().encode(JSON.stringify(packed));
+      if (typeof CompressionStream !== 'undefined') {
+        try {
+          const cs = new CompressionStream('deflate-raw');
+          const writer = cs.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const comp = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+          return 'd.' + bytesToB64Url(comp);
+        } catch (_) {}
+      }
+      return 'r.' + bytesToB64Url(rawBytes);
+    }
+
+    async function decodeCompactState(str) {
+      try {
+        let jsonStr = '';
+        if (str.startsWith('d.') && typeof DecompressionStream !== 'undefined') {
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(b64UrlToBytes(str.slice(2)));
+          writer.close();
+          const buf = await new Response(ds.readable).arrayBuffer();
+          jsonStr = new TextDecoder().decode(buf);
+        } else if (str.startsWith('r.')) {
+          jsonStr = new TextDecoder().decode(b64UrlToBytes(str.slice(2)));
+        } else {
+          return null;
+        }
+        const a = JSON.parse(jsonStr);
+        if (!Array.isArray(a) || !a[2]) return null;
+        return {
+          to: a[0] || 'You',
+          from: a[1] || 'Someone Special',
+          msg: a[2],
+          theme: THEME_KEYS[a[3]] || 'crimson',
+          stamp: a[4] || '❤️',
+          lock: LOCK_KEYS[a[5]] || 'instant',
+          pass: a[6] || 'chai',
+          clue: a[7] || 'Our fav 2 AM drink?'
+        };
+      } catch (_) { return null; }
+    }
+
     function decodeState(str) {
       try {
         const bin = atob(str);
@@ -691,23 +867,40 @@
       state.clue = document.getElementById('passClueInput').value.trim() || 'Our fav 2 AM drink?';
     }
 
-    document.getElementById('sealNowBtn').onclick = () => {
-      syncStateFromInputs();
-      openedViaSharedLink = false;
-      const encoded = encodeState(state);
-      const isProd = window.location.hostname.includes('auragravity.in');
-      const fullUrl = isProd
-        ? `https://auragravity.in/letter#s=${encoded}`
-        : `${window.location.origin}${window.location.pathname}#s=${encoded}`;
+    document.getElementById('sealNowBtn').onclick = async () => {
+      const btn = document.getElementById('sealNowBtn');
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Sealing Wax...';
+      try {
+        syncStateFromInputs();
+        openedViaSharedLink = false;
+        const isProd = window.location.hostname.includes('auragravity.in');
+        const shortId = await saveShortLetter(state);
+        let fullUrl = '';
+        if (shortId) {
+          fullUrl = isProd
+            ? `https://auragravity.in/l/${shortId}`
+            : `${window.location.origin}/l/${shortId}`;
+        } else {
+          const compact = await encodeCompactState(state);
+          fullUrl = isProd
+            ? `https://auragravity.in/letter#z=${compact}`
+            : `${window.location.origin}/letter.html#z=${compact}`;
+        }
 
-      document.getElementById('shareUrlText').textContent = fullUrl;
-      const waMsg = `💌 I sealed a secret 2027 letter for you${state.to !== 'You' ? `, ${state.to}` : ''}! Tap the wax seal to open it:\n${fullUrl}`;
-      document.getElementById('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById('shareReadyBox').classList.remove('hidden');
+        document.getElementById('shareUrlText').textContent = fullUrl;
+        const waMsg = `💌 I sealed a secret 2027 letter for you${state.to !== 'You' ? `, ${state.to}` : ''}! Tap the wax seal to open it:\n${fullUrl}`;
+        document.getElementById('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('shareReadyBox').classList.remove('hidden');
 
-      playWarmChord([261.63, 329.63, 392.0, 523.25]);
-      spawnGoldBurst(window.innerWidth / 2, window.innerHeight * 0.65, 28);
-      toast('🕯️ Wax Sealed! Share Link Ready');
+        playWarmChord([261.63, 329.63, 392.0, 523.25]);
+        spawnGoldBurst(window.innerWidth / 2, window.innerHeight * 0.65, 28);
+        toast(shortId ? '🕯️ Wax Sealed! Short Link Ready' : '🕯️ Wax Sealed! Share Link Ready');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
     };
 
     document.getElementById('copySecretBtn').onclick = () => {
@@ -1264,15 +1457,41 @@
       }
     };
 
-    // Auto-open receiver view if loaded via shared `#s=...` hash link!
-    if (window.location.hash.startsWith('#s=')) {
-      const parsed = decodeState(window.location.hash.slice(3));
-      if (parsed && parsed.msg) {
-        openedViaSharedLink = true;
-        state = { ...state, ...parsed };
-        showMode('receive');
+    // Auto-open receiver view from short `/l/<id>`, compressed `#z=...`, or legacy `#s=...` links!
+    (async () => {
+      const shortMatch = window.location.pathname.match(/^\/l\/([a-zA-Z0-9_-]{4,20})\/?$/);
+      if (shortMatch) {
+        toast('🕯️ Unsealing your secret letter...');
+        const loaded = await loadShortLetter(shortMatch[1]);
+        if (loaded && loaded.msg) {
+          openedViaSharedLink = true;
+          state = { ...state, ...loaded };
+          showMode('receive');
+        } else {
+          toast('Letter not found — write a new one 💌');
+        }
+        return;
       }
-    }
+
+      if (window.location.hash.startsWith('#z=')) {
+        const parsed = await decodeCompactState(window.location.hash.slice(3));
+        if (parsed && parsed.msg) {
+          openedViaSharedLink = true;
+          state = { ...state, ...parsed };
+          showMode('receive');
+        }
+        return;
+      }
+
+      if (window.location.hash.startsWith('#s=')) {
+        const parsed = decodeState(window.location.hash.slice(3));
+        if (parsed && parsed.msg) {
+          openedViaSharedLink = true;
+          state = { ...state, ...parsed };
+          showMode('receive');
+        }
+      }
+    })();
   </script>
 </body>
 </html>

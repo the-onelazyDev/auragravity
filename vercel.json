@@ -4,7 +4,8 @@
   "rewrites": [
     { "source": "/vs/(.*)", "destination": "/index.html" },
     { "source": "/galaxy/(.*)", "destination": "/index.html" },
-    { "source": "/brand/(.*)", "destination": "/index.html" }
+    { "source": "/brand/(.*)", "destination": "/index.html" },
+    { "source": "/l/(.*)", "destination": "/letter.html" }
   ],
   "headers": [
     {
@@ -21,3 +22,4 @@
     }
   ]
 }
+
