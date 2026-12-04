@@ -813,10 +813,23 @@
       document.getElementById('navOpen').classList.toggle('active', m === 'receive');
       if (m === 'receive') prepareReceiverView();
     }
-    document.getElementById('navWrite').onclick = () => {
+    function invalidateShareBox() {
+      document.getElementById('shareReadyBox').classList.add('hidden');
+    }
+
+    function enterWriteMode() {
       openedViaSharedLink = false;
+      invalidateShareBox();
+      syncStateFromInputs();
+      applyTheme(state.theme);
+      if (window.location.pathname.startsWith('/l/') || window.location.hash) {
+        const cleanPath = window.location.hostname.includes('auragravity.in') ? '/letter' : '/letter.html';
+        history.replaceState(null, '', cleanPath);
+      }
       showMode('write');
-    };
+    }
+
+    document.getElementById('navWrite').onclick = enterWriteMode;
     document.getElementById('navOpen').onclick = () => {
       openedViaSharedLink = false;
       syncStateFromInputs();
@@ -826,6 +839,7 @@
     document.querySelectorAll('#starterChips .chip').forEach((ch, idx) => {
       ch.onclick = () => {
         document.getElementById('msgInput').value = STARTERS[idx];
+        invalidateShareBox();
         playWarmChord([392.0, 523.25]);
       };
     });
@@ -836,6 +850,7 @@
         btn.classList.add('active');
         state.theme = btn.dataset.theme;
         applyTheme(state.theme);
+        invalidateShareBox();
         playWarmChord([440, 554.37]);
       };
     });
@@ -845,6 +860,7 @@
         document.querySelectorAll('#stampPicker .stamp-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.stamp = btn.dataset.stamp || btn.textContent;
+        invalidateShareBox();
         playWarmChord([523.25]);
       };
     });
@@ -855,8 +871,13 @@
         btn.classList.add('active');
         state.lock = btn.dataset.lock;
         document.getElementById('passFields').classList.toggle('hidden', state.lock !== 'pass');
+        invalidateShareBox();
         playWarmChord([493.88]);
       };
+    });
+
+    ['toInput', 'fromInput', 'msgInput', 'passWordInput', 'passClueInput'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', invalidateShareBox);
     });
 
     function syncStateFromInputs() {
@@ -865,6 +886,12 @@
       state.msg = document.getElementById('msgInput').value.trim() || STARTERS[0];
       state.pass = document.getElementById('passWordInput').value.trim().toLowerCase() || 'chai';
       state.clue = document.getElementById('passClueInput').value.trim() || 'Our fav 2 AM drink?';
+      const activeTheme = document.querySelector('#themePicker .swatch.active')?.dataset.theme;
+      const activeStamp = document.querySelector('#stampPicker .stamp-btn.active')?.dataset.stamp;
+      const activeLock = document.querySelector('#lockPicker .lock-opt.active')?.dataset.lock;
+      if (activeTheme) state.theme = activeTheme;
+      if (activeStamp) state.stamp = activeStamp;
+      if (activeLock) state.lock = activeLock;
     }
 
     document.getElementById('sealNowBtn').onclick = async () => {
@@ -920,6 +947,7 @@
     const NY_UNLOCK_TIME = new Date('2027-01-01T00:00:00').getTime();
 
     function prepareReceiverView() {
+      if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
       applyTheme(state.theme);
       document.getElementById('recToName').textContent = state.to;
       document.getElementById('sealIcon').textContent = state.stamp;
@@ -1004,10 +1032,7 @@
     };
 
     document.getElementById('demoEarlyOpenBtn').onclick = () => breakSealAndOpen();
-    document.getElementById('sendOneBackBtn').onclick = () => {
-      openedViaSharedLink = false;
-      showMode('write');
-    };
+    document.getElementById('sendOneBackBtn').onclick = enterWriteMode;
 
     // --- PRIVATE 9:16 LUXURY EDITORIAL "SECRET LETTER" STORY CARD ---
     function cardRoundRect(ctx, x, y, w, h, r) {
