@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AuraAsk — Anonymous 2026 Confession Link | AuraGravity</title>
+  <meta name="description" content="Drop an anonymous 2026 Year-End Confession Link on your Instagram Story or WhatsApp. Receive honest confessions, crushes &amp; roasts and share 9:16 luxury reply cards on auragravity.in." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://auragravity.in/ask" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/auragravity_insta_dp.jpg" />
+
+  <!-- Open Graph & Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuraGravity" />
+  <meta property="og:url" content="https://auragravity.in/ask" />
+  <meta property="og:title" content="👀 Drop me an Anonymous 2026 Confession before Dec 31" />
+  <meta property="og:description" content="Tell me one honest thing before 2026 ends — 100% anonymous on auragravity.in ✨" />
+  <meta property="og:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="👀 Drop me an Anonymous 2026 Confession before Dec 31" />
+  <meta name="twitter:description" content="Tell me one honest thing before 2026 ends — 100% anonymous on auragravity.in ✨" />
+  <meta name="twitter:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050712;
+      --accent: #00f0ff;
+      --accent2: #ff2e93;
+      --gold: #ffd166;
+      --glass: rgba(11, 15, 30, 0.86);
+      --border: rgba(0, 240, 255, 0.24);
+      --text: #f7f9ff;
+      --muted: #a9b4d4;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+    * {
+      box-sizing: border-box; margin: 0; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+    }
+    html, body {
+      width: 100%; min-height: 100dvh; background: var(--bg); color: var(--text);
+      font-family: var(--sans); overflow-x: hidden;
+      touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none;
+    }
+    input, textarea, select {
+      user-select: text; -webkit-user-select: text; touch-action: manipulation;
+    }
+    #fxCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+    }
+    .shell {
+      position: relative; z-index: 2;
+      max-width: 440px; min-height: 100dvh; margin: 0 auto;
+      padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--glass); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 10px 7px 14px; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; }
+    .ask-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    .brand-t { font-weight: 800; font-size: 13px; letter-spacing: 0.04em; }
+    .brand-t span { color: var(--accent); }
+    .mode-switch {
+      display: flex; background: rgba(255,255,255,0.06); border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .ms-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      font-family: var(--sans); font-size: 10.5px; font-weight: 700;
+      padding: 5px 9px; border-radius: 999px; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ms-btn.active {
+      background: linear-gradient(95deg, var(--accent), var(--accent2));
+      color: #070912;
+    }
+    .badge-cnt {
+      background: #080b16; color: #ffd166; border: 1px solid rgba(255, 209, 102, 0.5);
+      border-radius: 999px; padding: 1px 5px; font-size: 9px; font-family: var(--mono);
+    }
+
+    .card {
+      background: var(--glass); backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 24px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .live-counter-pill {
+      display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.28);
+      font-family: var(--mono); font-size: 9.8px; font-weight: 700; color: #d8f8ff;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #25d366;
+      box-shadow: 0 0 8px #25d366; animation: pulseLive 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseLive {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+    .h1 {
+      font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.15; color: #fff;
+    }
+    .sub { font-size: 12.2px; color: var(--muted); line-height: 1.42; }
+
+    .field-lbl {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+      color: var(--gold); margin-bottom: 4px; letter-spacing: 0.06em;
+    }
+    .inp, .txtarea {
+      width: 100%; border-radius: 13px; padding: 11px 13px;
+      background: rgba(5, 8, 18, 0.9); border: 1.3px solid rgba(255, 255, 255, 0.16);
+      color: #f9fbff; font-family: var(--sans); font-size: 16px; font-weight: 500;
+      outline: none; transition: border-color 0.2s;
+    }
+    .inp:focus, .txtarea:focus { border-color: var(--accent); }
+    .txtarea { min-height: 92px; resize: vertical; line-height: 1.48; font-size: 16px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 10.8px; font-weight: 600; color: #ebf2ff;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px; padding: 6px 10px; cursor: pointer;
+    }
+    .chip.active, .chip:active {
+      border-color: var(--accent); background: rgba(0, 240, 255, 0.16); color: #fff;
+    }
+
+    .picker-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .swatch {
+      height: 34px; border-radius: 10px; border: 2px solid transparent; cursor: pointer;
+      font-family: var(--mono); font-size: 9px; font-weight: 700; color: #fff;
+    }
+    .swatch.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 209, 102, 0.45); }
+
+    .cta-btn {
+      width: 100%; border: none; border-radius: 16px; padding: 14px 16px;
+      font-family: var(--sans); font-size: 14.5px; font-weight: 800; cursor: pointer;
+      color: #060912; background: linear-gradient(95deg, var(--accent) 0%, var(--gold) 52%, var(--accent2) 100%);
+      box-shadow: 0 10px 28px rgba(0, 240, 255, 0.26); transition: transform 0.14s;
+      text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .cta-btn:active { transform: scale(0.97); }
+    .wa-btn {
+      width: 100%; border: 1.2px solid rgba(37, 211, 102, 0.6); border-radius: 14px;
+      padding: 12px 14px; background: linear-gradient(95deg, #1ea952, #25d366); color: #05160c;
+      font-family: var(--sans); font-size: 13px; font-weight: 800; cursor: pointer;
+      text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .ghost-btn {
+      width: 100%; border: 1.2px solid rgba(255, 255, 255, 0.22); border-radius: 14px;
+      padding: 11px 13px; background: rgba(255, 255, 255, 0.05); color: #f6f8ff;
+      font-family: var(--sans); font-size: 12.2px; font-weight: 700; cursor: pointer;
+      text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .span2 { grid-column: 1 / -1; }
+
+    .share-box {
+      background: rgba(6, 10, 22, 0.92); border: 1.4px dashed var(--accent);
+      border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .url-line {
+      font-family: var(--mono); font-size: 11px; color: #e8f8ff; word-break: break-all;
+      background: rgba(255,255,255,0.05); padding: 9px 10px; border-radius: 10px;
+    }
+
+    /* Send Anonymous Prompt Banner */
+    .prompt-hero {
+      border-radius: 20px; padding: 18px 16px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--accent2) 22%, #0d1328), color-mix(in srgb, var(--accent) 16%, #070a16));
+      border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      display: flex; flex-direction: column; gap: 8px; text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .prompt-owner {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold);
+    }
+    .prompt-q {
+      font-family: var(--serif); font-style: italic; font-size: 21px; font-weight: 700; line-height: 1.24; color: #fff;
+    }
+    .anon-lock-row {
+      font-family: var(--mono); font-size: 9.5px; color: #c7d5f4; opacity: 0.9;
+    }
+
+    /* Inbox List */
+    .inbox-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .inbox-list { display: flex; flex-direction: column; gap: 11px; }
+    .conf-card {
+      background: rgba(7, 10, 22, 0.92); border: 1.3px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .conf-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 9.5px; color: var(--gold);
+    }
+    .conf-msg {
+      font-size: 15px; line-height: 1.48; color: #fff; font-weight: 600; white-space: pre-wrap;
+    }
+    .conf-reply-row { display: flex; gap: 7px; }
+
+    .cross-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 4px 8px;
+    }
+    .cosmos-pill-link {
+      font-family: var(--mono); font-size: 10.5px; color: #b7c2df;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .cosmos-pill-link strong { color: #00f0ff; }
+    .cosmos-pill-link .gold-l { color: #ffd166; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0d1326; border: 1.4px solid var(--accent); color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72); z-index: 99;
+      opacity: 0; pointer-events: none; transition: opacity 0.24s;
+      white-space: nowrap; max-width: 92vw; text-align: center; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="shell">
+    <header class="top-bar">
+      <a href="/" class="brand" title="Back to AuraGravity">
+        <div class="ask-dot">👀</div>
+        <div>
+          <div class="brand-t">AURA<span>ASK</span></div>
+          <div style="font-family:var(--mono);font-size:8.5px;color:var(--muted)">AURAGRAVITY.IN • ← COSMOS</div>
+        </div>
+      </a>
+      <div class="mode-switch">
+        <button class="ms-btn active" id="navCreate">Create</button>
+        <button class="ms-btn" id="navSend">Send</button>
+        <button class="ms-btn" id="navInbox">Inbox <span class="badge-cnt hidden" id="inboxBadge">0</span></button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CREATE MY 2026 CONFESSION LINK -->
+    <section id="viewCreate" class="card">
+      <div class="eyebrow">👀 ANONYMOUS 2026 YEAR-END CONFESSIONS</div>
+      <div class="live-counter-pill" id="liveAskCounterPill">
+        <span class="live-dot"></span>
+        <span id="liveAskCountText">Live • Anonymous 2026 Confessions</span>
+      </div>
+      <div class="h1">Let Friends Confess Before 2026 Ends 🔥</div>
+      <div class="sub">Get your personal anonymous link for IG Story or WhatsApp. Reply with crisp 9:16 cards — zero sign-up needed.</div>
+
+      <div>
+        <div class="field-lbl">YOUR NAME / IG HANDLE</div>
+        <input class="inp" id="ownerNameInput" value="" maxlength="24" placeholder="e.g. Vaishnavi" />
+      </div>
+
+      <div>
+        <div class="field-lbl">PICK OR EDIT YOUR 2026 QUESTION</div>
+        <div class="chips" id="promptPresets" style="margin-bottom:8px">
+          <button class="chip active">Tell me one honest thing before 2026 ends 👀</button>
+          <button class="chip">Did you ever have a crush on me in 2026? 💘</button>
+          <button class="chip">Roast me anonymously before Dec 31 💀</button>
+          <button class="chip">Our best 2026 memory together? ✨</button>
+        </div>
+        <textarea class="txtarea" id="promptInput" maxlength="160">Tell me one honest thing before 2026 ends 👀</textarea>
+      </div>
+
+      <div>
+        <div class="field-lbl">CARD VIBE</div>
+        <div class="picker-row" id="themePicker">
+          <button class="swatch active" data-theme="neon" style="background:linear-gradient(135deg,#091433,#ff2e93)">NEON</button>
+          <button class="swatch" data-theme="crimson" style="background:linear-gradient(135deg,#2c0a1a,#c9184a)">VELVET</button>
+          <button class="swatch" data-theme="lime" style="background:linear-gradient(135deg,#071b16,#22c55e)">CYBER</button>
+          <button class="swatch" data-theme="rosegold" style="background:linear-gradient(135deg,#2a0d24,#f472b6)">ROSE</button>
+        </div>
+      </div>
+
+      <button class="cta-btn" id="createInboxBtn">⚡ Create My 2026 Confession Link</button>
+
+      <div id="askShareBox" class="share-box hidden">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);font-weight:700">✨ YOUR ANONYMOUS LINK IS LIVE:</div>
+        <div class="url-line" id="askShareUrlText"></div>
+        <div class="row2">
+          <button class="cta-btn" style="padding:11px;font-size:12.5px" id="copyAskUrlBtn">📋 Copy Link</button>
+          <a class="wa-btn" id="shareAskWaBtn" target="_blank" rel="noopener">💚 WhatsApp</a>
+          <button class="ghost-btn span2" id="downloadPromptCardBtn">📸 Download 9:16 IG Story Prompt Card</button>
+          <button class="ghost-btn" id="openMyInboxBtn">📥 Open My Inbox</button>
+          <button class="ghost-btn" id="copyBackupKeyBtn">🔑 Copy Backup Key</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANONYMOUS SEND SCREEN (/a/<slug>) -->
+    <section id="viewSend" class="card hidden">
+      <div class="prompt-hero">
+        <div class="prompt-owner" id="sendOwnerHeader">💌 ANONYMOUS CONFESSION FOR YOUR FRIEND</div>
+        <div class="prompt-q" id="sendPromptText">"Tell me one honest thing before 2026 ends 👀"</div>
+        <div class="anon-lock-row">🔒 100% Anonymous • No Login • Zero Identity Saved</div>
+      </div>
+
+      <div id="sendFormWrap" style="display:flex;flex-direction:column;gap:11px">
+        <div>
+          <div class="field-lbl">VIBE TAG</div>
+          <div class="chips" id="moodPicker">
+            <button class="chip active" data-mood="👀 Honest">👀 Honest</button>
+            <button class="chip" data-mood="💘 Crush">💘 Crush</button>
+            <button class="chip" data-mood="💀 Roast">💀 Roast</button>
+            <button class="chip" data-mood="🤍 Grateful">🤍 Grateful</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span class="field-lbl" style="margin:0">YOUR ANONYMOUS MESSAGE</span>
+            <button class="chip" id="diceMsgBtn" style="font-size:9.5px;padding:3px 9px">🎲 Spicy Idea</button>
+          </div>
+          <textarea class="txtarea" id="anonMsgInput" maxlength="400" placeholder="Type what you never said out loud in 2026..."></textarea>
+        </div>
+
+        <button class="cta-btn" id="sendAnonBtn">🔥 Send Anonymously</button>
+      </div>
+
+      <div id="sentSuccessBox" class="share-box hidden" style="text-align:center">
+        <div style="font-size:28px">🤫💌</div>
+        <div style="font-size:17px;font-weight:800;color:#fff">Confession Dropped Anonymously!</div>
+        <div class="sub">They'll never know it was you — only your vibe tag shows up.</div>
+        <button class="cta-btn" id="getOwnAskBtn">⚡ Get Your Own 2026 Confession Link →</button>
+        <button class="ghost-btn" id="sendAnotherAnonBtn">✍️ Send Another Anonymous Note</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PRIVATE OWNER INBOX -->
+    <section id="viewInbox" class="card hidden">
+      <div class="inbox-head">
+        <div>
+          <div class="eyebrow" id="inboxOwnerLabel">📥 YOUR PRIVATE INBOX</div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px" id="inboxSlugLabel">No inbox linked on this browser yet</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="chip" id="refreshInboxBtn">🔄 Refresh</button>
+          <button class="chip" id="toggleRestoreBtn">🔑 Restore</button>
+        </div>
+      </div>
+
+      <div id="restoreBox" class="share-box hidden">
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--gold);font-weight:700">🔑 RESTORE INBOX FROM ANOTHER DEVICE</div>
+        <input class="inp" id="restoreSlugInput" placeholder="Inbox ID (e.g. vaishnavi-4k9p)" />
+        <input class="inp" id="restoreTokenInput" placeholder="Secret Backup Key" />
+        <button class="cta-btn" style="padding:11px;font-size:12.5px" id="doRestoreBtn">🔓 Unlock Inbox</button>
+      </div>
+
+      <div id="inboxEmptyState" class="share-box" style="text-align:center;border-color:rgba(255,255,255,0.2)">
+        <div style="font-size:26px">📭</div>
+        <div style="font-size:14px;font-weight:700">Waiting for your first confession!</div>
+        <div class="sub" id="inboxEmptyHint">Share your link on Instagram Story or WhatsApp so friends can confess before 2026 ends.</div>
+        <button class="cta-btn" style="padding:11px;font-size:12.5px" id="emptyCreateBtn">⚡ Create / Copy My Link</button>
+      </div>
+
+      <div id="inboxList" class="inbox-list"></div>
+    </section>
+
+    <div class="cross-links">
+      <a href="/letter" class="cosmos-pill-link">💌 Send a <span class="gold-l">2027 Wax Letter</span></a>
+      <a href="/" class="cosmos-pill-link">🪐 Live <strong>Brand Cosmos</strong></a>
+    </div>
+  </div>
+
+  <canvas id="askExportCanvas" width="1080" height="1920" class="hidden"></canvas>
+  <div class="toast" id="toast">Ready!</div>
+
+  <script src="/config.js"></script>
+  <script>
+    // --- PREVENT iOS SAFARI / MOBILE DOUBLE-TAP, MULTI-TAP & PINCH ZOOM ---
+    (() => {
+      let lastTouchEnd = 0, sx = 0, sy = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: false });
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        const t = e.target;
+        const isInput = t && t.closest && t.closest('input, textarea, select');
+        if (now - lastTouchEnd <= 350 && !isInput) {
+          if (e.cancelable) e.preventDefault();
+          const ch = e.changedTouches && e.changedTouches[0];
+          const moved = ch ? Math.hypot(ch.clientX - sx, ch.clientY - sy) : 99;
+          const btn = t && t.closest && t.closest('button, a, [role="button"]');
+          if (moved < 12 && btn && !btn.disabled) btn.click();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener('dblclick', (e) => {
+        if (!(e.target && e.target.closest && e.target.closest('input, textarea'))) e.preventDefault();
+      }, { passive: false });
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) =>
+        document.addEventListener(ev, (e) => e.preventDefault(), { passive: false })
+      );
+    })();
+
+    const THEMES = {
+      neon:     { bg: '#050712', accent: '#00f0ff', accent2: '#ff2e93', border: 'rgba(0, 240, 255, 0.24)', card1: '#091433', card2: '#230b24' },
+      crimson:  { bg: '#09040a', accent: '#ffd166', accent2: '#ff4d6d', border: 'rgba(255, 209, 102, 0.26)', card1: '#2b0918', card2: '#13050d' },
+      lime:     { bg: '#040c09', accent: '#b8ff01', accent2: '#00f0ff', border: 'rgba(184, 255, 1, 0.24)', card1: '#071f17', card2: '#041219' },
+      rosegold: { bg: '#0d050c', accent: '#ff9ebb', accent2: '#ffd166', border: 'rgba(255, 158, 187, 0.26)', card1: '#2e0c26', card2: '#160714' }
+    };
+
+    const DICE_IDEAS = [
+      "Okay honest confession: talking to you was genuinely my favorite part of 2026 😭✨",
+      "Wait do you realize half the room secretly had a crush on you this year? 👀",
+      "You owe me a late-night coffee date before Dec 31 ends, no excuses ☕🔥",
+      "Lowkey proud of how much you grew in 2026. Never change in 2027 🤍"
+    ];
+
+    const OWNER_KEY = 'auragravity_ask_owner';
+    let selectedTheme = 'neon';
+    let selectedMood = '👀 Honest';
+    let liveAskCount = null;
+    let activeTargetInbox = {
+      slug: '',
+      owner_name: 'Your Friend',
+      prompt: 'Tell me one honest thing before 2026 ends 👀',
+      theme: 'neon'
+    };
+
+    function toast(txt) {
+      const t = document.getElementById('toast');
+      t.textContent = txt; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function applyTheme(key) {
+      const th = THEMES[key] || THEMES.neon;
+      const r = document.documentElement.style;
+      r.setProperty('--bg', th.bg);
+      r.setProperty('--accent', th.accent);
+      r.setProperty('--accent2', th.accent2);
+      r.setProperty('--border', th.border);
+    }
+
+    // --- AMBIENT STAR / SPARK CANVAS ---
+    const fxC = document.getElementById('fxCanvas'), fxCtx = fxC.getContext('2d');
+    let FW = 0, FH = 0;
+    const sparks = Array.from({ length: 28 }, () => ({
+      x: Math.random(), y: Math.random(),
+      vy: -0.00022 - Math.random() * 0.00045, vx: (Math.random() - 0.5) * 0.00025,
+      r: 1.4 + Math.random() * 2.2, a: 0.25 + Math.random() * 0.5
+    }));
+    const bursts = [];
+    function spawnBurst(cx, cy, count = 36) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 2.2 + Math.random() * 6.0;
+        bursts.push({
+          x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.0,
+          r: 2 + Math.random() * 3.2, life: 1,
+          c: i % 2 === 0 ? '#00f0ff' : '#ff2e93'
+        });
+      }
+    }
+    function resizeFx() { FW = fxC.width = window.innerWidth; FH = fxC.height = window.innerHeight; }
+    resizeFx(); window.addEventListener('resize', resizeFx);
+    (function loopFx() {
+      fxCtx.clearRect(0, 0, FW, FH);
+      sparks.forEach((s) => {
+        s.x += s.vx; s.y += s.vy;
+        if (s.y < -0.02) { s.y = 1.03; s.x = Math.random(); }
+        fxCtx.fillStyle = `rgba(0, 240, 255, ${s.a})`;
+        fxCtx.beginPath(); fxCtx.arc(s.x * FW, s.y * FH, s.r, 0, Math.PI * 2); fxCtx.fill();
+      });
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx; b.y += b.vy; b.vy += 0.08; b.life -= 0.022;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        fxCtx.globalAlpha = b.life; fxCtx.fillStyle = b.c;
+        fxCtx.beginPath(); fxCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); fxCtx.fill();
+        fxCtx.globalAlpha = 1;
+      }
+      requestAnimationFrame(loopFx);
+    })();
+
+    let actx = null;
+    function playChime(notes = [392.0, 523.25, 659.25]) {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        const now = actx.currentTime;
+        notes.forEach((freq, idx) => {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(freq, now + idx * 0.07);
+          g.gain.setValueAtTime(0.001, now + idx * 0.07);
+          g.gain.linearRampToValueAtTime(0.08, now + idx * 0.07 + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.07 + 0.9);
+          o.connect(g).connect(actx.destination);
+          o.start(now + idx * 0.07); o.stop(now + idx * 0.07 + 0.95);
+        });
+      } catch (_) {}
+    }
+
+    // --- BACKEND HELPERS (SUPABASE + LOCAL SERVER FALLBACK) ---
+    function getSbConfig() {
+      const cfg = window.AURAGRAVITY_CONFIG || {};
+      const sbBase = (cfg.SUPABASE_URL || '').replace(/\/+$/, '');
+      const key = cfg.SUPABASE_ANON_KEY || '';
+      if (!sbBase || !key) return null;
+      const headers = { 'Content-Type': 'application/json', apikey: key };
+      if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
+      return { sbBase, headers };
+    }
+
+    function isLocalHost() {
+      const h = window.location.hostname;
+      return h === '127.0.0.1' || h === 'localhost' || h.startsWith('192.168.');
+    }
+
+    async function fetchWithTimeout(url, opts = {}, ms = 3500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    function randChars(len = 4) {
+      const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => alphabet[b % alphabet.length]).join('');
+    }
+
+    function buildSlug(name) {
+      const clean = (name || 'you')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 14) || 'friend';
+      return `${clean}-${randChars(4)}`;
+    }
+
+    function getOwnerData() {
+      try {
+        const raw = localStorage.getItem(OWNER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+
+    function saveOwnerData(obj) {
+      try { localStorage.setItem(OWNER_KEY, JSON.stringify(obj)); } catch (_) {}
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      legacyCopy(text);
+    }
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderAskCount(n) {
+      if (typeof n === 'number' && Number.isFinite(n) && n > 0) {
+        liveAskCount = n;
+        const el = document.getElementById('liveAskCountText');
+        if (el) el.textContent = `🔥 ${n.toLocaleString()} anonymous confessions dropped`;
+      }
+    }
+
+    async function loadAskCount() {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/rpc/count_ask_messages`, {
+            method: 'POST', headers: sb.headers, body: '{}'
+          });
+          if (res.ok) {
+            const count = await res.json();
+            if (typeof count === 'number' && count > 0) { renderAskCount(count); return; }
+          }
+        } catch (_) {}
+      }
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout('/api/ask/count', { cache: 'no-store' });
+          if (res.ok) {
+            const d = await res.json();
+            if (d && typeof d.count === 'number') renderAskCount(d.count);
+          }
+        } catch (_) {}
+      }
+    }
+    loadAskCount();
+
+    async function createRemoteInbox(row) {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/ask_inboxes`, {
+            method: 'POST',
+            headers: { ...sb.headers, Prefer: 'return=minimal' },
+            body: JSON.stringify(row)
+          });
+          if (res.ok) return true;
+        } catch (_) {}
+      }
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout('/api/ask/inbox', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(row)
+          });
+          if (res.ok) return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    async function fetchPublicInbox(slug) {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/rpc/get_ask_inbox`, {
+            method: 'POST', headers: sb.headers, body: JSON.stringify({ target_slug: slug })
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows[0]) return rows[0];
+          }
+        } catch (_) {}
+      }
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout(`/api/ask/inbox/${encodeURIComponent(slug)}`, { cache: 'no-store' });
+          if (res.ok) return await res.json();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function postAnonConfession(payload) {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/ask_messages`, {
+            method: 'POST',
+            headers: { ...sb.headers, Prefer: 'return=minimal' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) return true;
+        } catch (_) {}
+      }
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout('/api/ask/message', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    async function fetchOwnerMessages(slug, token) {
+      const sb = getSbConfig();
+      if (sb) {
+        try {
+          const res = await fetchWithTimeout(`${sb.sbBase}/rest/v1/rpc/get_ask_messages`, {
+            method: 'POST',
+            headers: sb.headers,
+            body: JSON.stringify({ target_slug: slug, secret_token: token })
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows)) return rows;
+          }
+        } catch (_) {}
+      }
+      if (isLocalHost()) {
+        try {
+          const res = await fetchWithTimeout('/api/ask/messages', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slug, token })
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows)) return rows;
+          }
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    // --- NAVIGATION ---
+    function showMode(m) {
+      document.getElementById('viewCreate').classList.toggle('hidden', m !== 'create');
+      document.getElementById('viewSend').classList.toggle('hidden', m !== 'send');
+      document.getElementById('viewInbox').classList.toggle('hidden', m !== 'inbox');
+      document.getElementById('navCreate').classList.toggle('active', m === 'create');
+      document.getElementById('navSend').classList.toggle('active', m === 'send');
+      document.getElementById('navInbox').classList.toggle('active', m === 'inbox');
+      if (m === 'inbox') refreshInbox();
+    }
+
+    document.getElementById('navCreate').onclick = () => showMode('create');
+    document.getElementById('navSend').onclick = () => {
+      if (!activeTargetInbox.slug) {
+        const own = getOwnerData();
+        if (own && own.slug) {
+          activeTargetInbox = own;
+        } else {
+          toast('Create your link first or open a friend’s link 👀');
+          showMode('create');
+          return;
+        }
+      }
+      populateSendView();
+      showMode('send');
+    };
+    document.getElementById('navInbox').onclick = () => showMode('inbox');
+
+    document.querySelectorAll('#promptPresets .chip').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#promptPresets .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('promptInput').value = btn.textContent;
+        playChime([440, 554.37]);
+      };
+    });
+
+    document.querySelectorAll('#themePicker .swatch').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#themePicker .swatch').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTheme = btn.dataset.theme;
+        applyTheme(selectedTheme);
+        playChime([523.25]);
+      };
+    });
+
+    document.querySelectorAll('#moodPicker .chip').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#moodPicker .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMood = btn.dataset.mood;
+      };
+    });
+
+    document.getElementById('diceMsgBtn').onclick = () => {
+      const next = DICE_IDEAS[Math.floor(Math.random() * DICE_IDEAS.length)];
+      document.getElementById('anonMsgInput').value = next;
+      playChime([587.33]);
+    };
+
+    function buildShareUrl(slug) {
+      const isProd = window.location.hostname.includes('auragravity.in');
+      return isProd ? `https://auragravity.in/a/${slug}` : `${window.location.origin}/a/${slug}`;
+    }
+
+    function showShareBox(ownerObj) {
+      const url = buildShareUrl(ownerObj.slug);
+      document.getElementById('askShareUrlText').textContent = url;
+      const wa = `👀 ${ownerObj.prompt}\nDrop me an anonymous confession before 2026 ends (100% private):\n${url}`;
+      document.getElementById('shareAskWaBtn').href = `https://wa.me/?text=${encodeURIComponent(wa)}`;
+      document.getElementById('askShareBox').classList.remove('hidden');
+    }
+
+    document.getElementById('createInboxBtn').onclick = async () => {
+      const btn = document.getElementById('createInboxBtn');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Creating Link...';
+      try {
+        const ownerName = document.getElementById('ownerNameInput').value.trim() || 'Anonymous';
+        const prompt = document.getElementById('promptInput').value.trim() || 'Tell me one honest thing before 2026 ends 👀';
+        const slug = buildSlug(ownerName);
+        const token = randChars(12);
+        const row = { slug, owner_name: ownerName, prompt, theme: selectedTheme, owner_token: token };
+        const ok = await createRemoteInbox(row);
+        if (!ok) {
+          toast('⚠️ Could not reach server — try again!');
+          return;
+        }
+        const saved = { slug, owner_name: ownerName, prompt, theme: selectedTheme, token };
+        saveOwnerData(saved);
+        activeTargetInbox = saved;
+        showShareBox(saved);
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.55, 36);
+        playChime([392.0, 523.25, 659.25, 783.99]);
+        toast('🔥 Your 2026 Confession Link is Live!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    };
+
+    document.getElementById('copyAskUrlBtn').onclick = () => {
+      const u = document.getElementById('askShareUrlText').textContent;
+      copyTextFallback(u);
+      toast('Copied! Paste it on your IG Story Link Sticker 📸');
+    };
+    document.getElementById('openMyInboxBtn').onclick = () => showMode('inbox');
+    document.getElementById('copyBackupKeyBtn').onclick = () => {
+      const own = getOwnerData();
+      if (!own) return;
+      copyTextFallback(`ID: ${own.slug}\nBackup Key: ${own.token}`);
+      toast('🔑 Backup Key copied! Keep it safe to restore Inbox.');
+    };
+
+    function populateSendView() {
+      applyTheme(activeTargetInbox.theme || 'neon');
+      const o = activeTargetInbox.owner_name || 'Your Friend';
+      document.getElementById('sendOwnerHeader').textContent = `👀 ANONYMOUS CONFESSION FOR ${o.toUpperCase()}`;
+      document.getElementById('sendPromptText').textContent = `"${activeTargetInbox.prompt}"`;
+      document.getElementById('sentSuccessBox').classList.add('hidden');
+      document.getElementById('sendFormWrap').classList.remove('hidden');
+    }
+
+    document.getElementById('sendAnonBtn').onclick = async () => {
+      const msg = document.getElementById('anonMsgInput').value.trim();
+      if (!msg) {
+        toast('✍️ Write a quick confession first!');
+        document.getElementById('anonMsgInput').focus();
+        return;
+      }
+      if (!activeTargetInbox.slug) {
+        toast('No inbox selected!');
+        return;
+      }
+      const btn = document.getElementById('sendAnonBtn');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '🚀 Dropping Anonymously...';
+      try {
+        const ok = await postAnonConfession({
+          inbox_slug: activeTargetInbox.slug,
+          mood: selectedMood,
+          message: msg
+        });
+        if (!ok) {
+          toast('⚠️ Could not deliver message — try again!');
+          return;
+        }
+        if (typeof liveAskCount === 'number') renderAskCount(liveAskCount + 1);
+        document.getElementById('anonMsgInput').value = '';
+        document.getElementById('sendFormWrap').classList.add('hidden');
+        document.getElementById('sentSuccessBox').classList.remove('hidden');
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.5, 42);
+        playChime([392.0, 493.88, 587.33, 783.99]);
+        toast('🤫 Dropped anonymously!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    };
+
+    document.getElementById('sendAnotherAnonBtn').onclick = () => populateSendView();
+    document.getElementById('getOwnAskBtn').onclick = () => {
+      if (window.location.pathname.startsWith('/a/')) {
+        const cleanPath = window.location.hostname.includes('auragravity.in') ? '/ask' : '/ask.html';
+        history.replaceState(null, '', cleanPath);
+      }
+      showMode('create');
+    };
+
+    // --- OWNER INBOX RENDERING ---
+    function formatTimeAgo(ts) {
+      if (!ts) return 'Just now';
+      const normalized = ts.includes('T') ? ts : ts.replace(' ', 'T') + 'Z';
+      const diff = Math.max(0, Math.floor((Date.now() - new Date(normalized).getTime()) / 1000));
+      if (!Number.isFinite(diff) || diff < 60) return 'Just now';
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return `${Math.floor(diff / 86400)}d ago`;
+    }
+
+    async function refreshInbox() {
+      const own = getOwnerData();
+      const listEl = document.getElementById('inboxList');
+      const emptyEl = document.getElementById('inboxEmptyState');
+      const badgeEl = document.getElementById('inboxBadge');
+
+      if (!own || !own.slug || !own.token) {
+        document.getElementById('inboxOwnerLabel').textContent = '📥 YOUR PRIVATE INBOX';
+        document.getElementById('inboxSlugLabel').textContent = 'No inbox linked on this browser yet';
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        badgeEl.classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('inboxOwnerLabel').textContent = `📥 ${(own.owner_name || 'YOUR').toUpperCase()}'S INBOX`;
+      document.getElementById('inboxSlugLabel').textContent = `Link ID: /a/${own.slug}`;
+
+      const rows = await fetchOwnerMessages(own.slug, own.token);
+      if (!rows.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        badgeEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      badgeEl.textContent = String(rows.length);
+      badgeEl.classList.remove('hidden');
+
+      listEl.innerHTML = '';
+      rows.forEach((row) => {
+        const card = document.createElement('div');
+        card.className = 'conf-card';
+
+        const top = document.createElement('div');
+        top.className = 'conf-top';
+        const mSpan = document.createElement('span');
+        mSpan.textContent = row.mood || '👀 Honest';
+        const tSpan = document.createElement('span');
+        tSpan.style.color = '#9fb0d6';
+        tSpan.textContent = formatTimeAgo(row.created_at);
+        top.append(mSpan, tSpan);
+
+        const body = document.createElement('div');
+        body.className = 'conf-msg';
+        body.textContent = row.message;
+
+        const rRow = document.createElement('div');
+        rRow.className = 'conf-reply-row';
+        const inp = document.createElement('input');
+        inp.className = 'inp';
+        inp.style.padding = '9px 11px';
+        inp.placeholder = 'Optional IG Story reply...';
+
+        const btn = document.createElement('button');
+        btn.className = 'cta-btn';
+        btn.style.width = 'auto';
+        btn.style.padding = '9px 13px';
+        btn.style.fontSize = '12px';
+        btn.style.whiteSpace = 'nowrap';
+        btn.textContent = '📸 IG Story Reply';
+        btn.onclick = () => exportAskStory('reply', {
+          owner: own.owner_name || 'Me',
+          prompt: own.prompt || 'Tell me one honest thing before 2026 ends',
+          theme: own.theme || selectedTheme,
+          mood: row.mood || '👀 Honest',
+          message: row.message,
+          reply: inp.value.trim(),
+          slug: own.slug
+        });
+
+        rRow.append(inp, btn);
+        card.append(top, body, rRow);
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('refreshInboxBtn').onclick = () => {
+      refreshInbox();
+      toast('Inbox refreshed 🔄');
+    };
+    document.getElementById('toggleRestoreBtn').onclick = () => {
+      document.getElementById('restoreBox').classList.toggle('hidden');
+    };
+    document.getElementById('emptyCreateBtn').onclick = () => {
+      const own = getOwnerData();
+      if (own && own.slug) showShareBox(own);
+      showMode('create');
+    };
+    document.getElementById('doRestoreBtn').onclick = async () => {
+      const slug = document.getElementById('restoreSlugInput').value.trim();
+      const token = document.getElementById('restoreTokenInput').value.trim();
+      if (!slug || !token) { toast('Enter both Inbox ID and Backup Key!'); return; }
+      const pub = await fetchPublicInbox(slug);
+      if (!pub) { toast('❌ Inbox ID not found!'); return; }
+      const restored = {
+        slug,
+        owner_name: pub.owner_name,
+        prompt: pub.prompt,
+        theme: pub.theme || 'neon',
+        token
+      };
+      saveOwnerData(restored);
+      activeTargetInbox = restored;
+      document.getElementById('restoreBox').classList.add('hidden');
+      await refreshInbox();
+      toast('🔓 Inbox restored!');
+    };
+
+    // --- 9:16 LUXURY IG STORY PROMPT & REPLY CARD EXPORTERS ---
+    function cardRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxW, maxLines = 7) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      return lines;
+    }
+
+    function drawStoryBackdrop(c, ctx, themeKey) {
+      const W = 1080, H = 1920;
+      const th = THEMES[themeKey] || THEMES.neon;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, th.card1);
+      g.addColorStop(0.5, th.bg);
+      g.addColorStop(1, th.card2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      const s1 = ctx.createRadialGradient(540, 620, 40, 540, 620, 580);
+      s1.addColorStop(0, th.accent + '36'); s1.addColorStop(1, 'transparent');
+      ctx.fillStyle = s1; ctx.fillRect(0, 0, W, H);
+
+      const s2 = ctx.createRadialGradient(540, 1280, 30, 540, 1280, 520);
+      s2.addColorStop(0, th.accent2 + '30'); s2.addColorStop(1, 'transparent');
+      ctx.fillStyle = s2; ctx.fillRect(0, 0, W, H);
+
+      cardRoundRect(ctx, 42, 42, W - 84, H - 84, 34);
+      ctx.strokeStyle = 'rgba(255, 214, 120, 0.34)'; ctx.lineWidth = 2.5; ctx.stroke();
+      return th;
+    }
+
+    function renderAskPromptStoryCard(c, ctx, data) {
+      const th = drawStoryBackdrop(c, ctx, data.theme);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+      ctx.fillStyle = th.accent;
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText('✦ 2026 ANONYMOUS CONFESSIONS ✦', 540, 210);
+
+      // Center Floating Prompt Card
+      cardRoundRect(ctx, 110, 420, 860, 580, 44);
+      ctx.fillStyle = 'rgba(10, 13, 28, 0.92)'; ctx.fill();
+      ctx.strokeStyle = th.accent; ctx.lineWidth = 3; ctx.stroke();
+
+      // Gradient Top Header Banner inside Card
+      ctx.save();
+      cardRoundRect(ctx, 110, 420, 860, 150, 44); ctx.clip();
+      const hg = ctx.createLinearGradient(110, 420, 970, 570);
+      hg.addColorStop(0, th.accent); hg.addColorStop(1, th.accent2);
+      ctx.fillStyle = hg; ctx.fillRect(110, 420, 860, 150);
+      ctx.restore();
+
+      ctx.fillStyle = '#070912';
+      ctx.font = '700 28px "Space Grotesk", sans-serif';
+      ctx.fillText(`TELL ${(data.owner || 'ME').toUpperCase().slice(0, 14)} ANONYMOUSLY`, 540, 496);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 700 50px "Playfair Display", Georgia, serif';
+      const qLines = wrapCanvasLines(ctx, `"${data.prompt}"`, 740, 4);
+      const qStart = 765 - ((qLines.length - 1) * 66) / 2;
+      qLines.forEach((ln, i) => ctx.fillText(ln, 540, qStart + i * 66));
+
+      // IG Link Sticker Drop Zone
+      cardRoundRect(ctx, 180, 1130, 720, 190, 32);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)'; ctx.fill();
+      ctx.setLineDash([12, 10]);
+      ctx.strokeStyle = 'rgba(255, 214, 120, 0.72)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#FFD166';
+      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillText('PASTE YOUR IG LINK STICKER HERE 👇', 540, 1205);
+      ctx.fillStyle = '#DCE6FF';
+      ctx.font = '600 24px "Space Grotesk", sans-serif';
+      ctx.fillText(`auragravity.in/a/${data.slug || 'you'}`, 540, 1265);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText('@AURAGRAVITY  •  100% ANONYMOUS • ZERO APP', 540, 1740);
+    }
+
+    function renderAskReplyStoryCard(c, ctx, data) {
+      const th = drawStoryBackdrop(c, ctx, data.theme);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+      ctx.fillStyle = th.accent;
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText(`✦ ${data.mood || '👀 HONEST'} • 2026 CONFESSION ✦`, 540, 210);
+
+      // Question + Anonymous Confession Card
+      cardRoundRect(ctx, 105, 360, 870, 620, 44);
+      ctx.fillStyle = 'rgba(10, 13, 28, 0.94)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 214, 120, 0.55)'; ctx.lineWidth = 2.8; ctx.stroke();
+
+      ctx.save();
+      cardRoundRect(ctx, 105, 360, 870, 136, 44); ctx.clip();
+      const hg = ctx.createLinearGradient(105, 360, 975, 496);
+      hg.addColorStop(0, th.accent2); hg.addColorStop(1, th.accent);
+      ctx.fillStyle = hg; ctx.fillRect(105, 360, 870, 136);
+      ctx.restore();
+
+      ctx.fillStyle = '#070912';
+      ctx.font = '700 25px "Space Grotesk", sans-serif';
+      ctx.fillText(String(data.prompt || '').slice(0, 44), 540, 428);
+
+      ctx.fillStyle = '#FFF9F0';
+      ctx.font = '600 40px "Space Grotesk", sans-serif';
+      const mLines = wrapCanvasLines(ctx, data.message, 750, 6);
+      const mStart = 735 - ((mLines.length - 1) * 56) / 2;
+      mLines.forEach((ln, i) => ctx.fillText(ln, 540, mStart + i * 56));
+
+      // Owner Reply Bubble
+      if (data.reply) {
+        ctx.fillStyle = '#FFD166';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText(`${(data.owner || 'ME').toUpperCase()} REPLIED:`, 540, 1085);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'italic 700 44px "Playfair Display", Georgia, serif';
+        const rLines = wrapCanvasLines(ctx, `"${data.reply}"`, 820, 3);
+        rLines.forEach((ln, i) => ctx.fillText(ln, 540, 1170 + i * 58));
+      }
+
+      // Gold CTA Pill
+      cardRoundRect(ctx, 140, 1550, 800, 112, 56);
+      const pg = ctx.createLinearGradient(140, 1550, 940, 1662);
+      pg.addColorStop(0, '#FFF1B8'); pg.addColorStop(0.5, '#FFD166'); pg.addColorStop(1, th.accent);
+      ctx.fillStyle = pg; ctx.fill();
+
+      ctx.fillStyle = '#070912';
+      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillText('GET YOUR OWN  →  AURAGRAVITY.IN/ASK', 540, 1607);
+    }
+
+    window.renderAskPromptStoryCard = renderAskPromptStoryCard;
+    window.renderAskReplyStoryCard = renderAskReplyStoryCard;
+
+    function exportAskStory(kind, data) {
+      const c = document.getElementById('askExportCanvas'), ctx = c.getContext('2d');
+      if (kind === 'prompt') renderAskPromptStoryCard(c, ctx, data);
+      else renderAskReplyStoryCard(c, ctx, data);
+      const filename = `auragravity-ask-${kind}.png`;
+
+      const fallback = () => {
+        const a = document.createElement('a');
+        a.download = filename; a.href = c.toDataURL('image/png'); a.click();
+        toast('9:16 IG Story Card Saved! 📸');
+      };
+      playChime([440, 554.37, 659.25]);
+
+      if (navigator.share && navigator.canShare && typeof File !== 'undefined') {
+        c.toBlob(async (blob) => {
+          if (!blob) { fallback(); return; }
+          try {
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'AuraAsk 2026 • AuraGravity' });
+              toast('9:16 IG Story Card Ready! 📸');
+              return;
+            }
+          } catch (_) {}
+          fallback();
+        }, 'image/png');
+      } else {
+        fallback();
+      }
+    }
+
+    document.getElementById('downloadPromptCardBtn').onclick = () => {
+      const own = getOwnerData();
+      if (!own) return;
+      exportAskStory('prompt', {
+        owner: own.owner_name,
+        prompt: own.prompt,
+        theme: own.theme || selectedTheme,
+        slug: own.slug
+      });
+    };
+
+    // --- INIT ROUTE (/a/<slug> vs existing owner on /ask) ---
+    (async () => {
+      const m = window.location.pathname.match(/^\/a\/([a-zA-Z0-9_-]{3,36})\/?$/);
+      if (m) {
+        const loaded = await fetchPublicInbox(m[1]);
+        if (loaded && loaded.slug) {
+          activeTargetInbox = loaded;
+          populateSendView();
+          showMode('send');
+          return;
+        }
+        toast('Link expired or not found — create yours below 👀');
+      }
+      const own = getOwnerData();
+      if (own && own.slug) {
+        activeTargetInbox = own;
+        applyTheme(own.theme || 'neon');
+        document.getElementById('ownerNameInput').value = own.owner_name || '';
+        document.getElementById('promptInput').value = own.prompt || '';
+        showShareBox(own);
+        refreshInbox();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -183,3 +183,70 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION public.count_secret_letters() TO anon, authenticated;
+
+-- 8. ANONYMOUS 2026 CONFESSION INBOXES & MESSAGES (AuraAsk: /ask & /a/<slug>)
+CREATE TABLE IF NOT EXISTS public.ask_inboxes (
+    slug TEXT PRIMARY KEY,
+    owner_name VARCHAR(40) NOT NULL,
+    prompt TEXT NOT NULL,
+    theme VARCHAR(20) NOT NULL DEFAULT 'neon',
+    owner_token TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS public.ask_messages (
+    id BIGSERIAL PRIMARY KEY,
+    inbox_slug TEXT NOT NULL REFERENCES public.ask_inboxes(slug) ON DELETE CASCADE,
+    mood VARCHAR(24) NOT NULL DEFAULT '👀 Honest',
+    message TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ask_messages_slug ON public.ask_messages (inbox_slug, created_at DESC);
+
+ALTER TABLE public.ask_inboxes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ask_messages ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public insert ask inboxes" ON public.ask_inboxes;
+CREATE POLICY "Public insert ask inboxes" ON public.ask_inboxes
+    FOR INSERT WITH CHECK (char_length(slug) BETWEEN 3 AND 36 AND char_length(owner_token) >= 8);
+
+DROP POLICY IF EXISTS "Public insert ask messages" ON public.ask_messages;
+CREATE POLICY "Public insert ask messages" ON public.ask_messages
+    FOR INSERT WITH CHECK (char_length(message) BETWEEN 1 AND 500);
+
+CREATE OR REPLACE FUNCTION public.get_ask_inbox(target_slug TEXT)
+RETURNS TABLE (slug TEXT, owner_name VARCHAR, prompt TEXT, theme VARCHAR, created_at TIMESTAMPTZ)
+LANGUAGE sql
+SECURITY DEFINER
+AS $$
+    SELECT slug, owner_name, prompt, theme, created_at
+    FROM public.ask_inboxes
+    WHERE slug = target_slug
+    LIMIT 1;
+$$;
+
+CREATE OR REPLACE FUNCTION public.get_ask_messages(target_slug TEXT, secret_token TEXT)
+RETURNS SETOF public.ask_messages
+LANGUAGE sql
+SECURITY DEFINER
+AS $$
+    SELECT m.*
+    FROM public.ask_messages m
+    INNER JOIN public.ask_inboxes i ON i.slug = m.inbox_slug
+    WHERE m.inbox_slug = target_slug AND i.owner_token = secret_token
+    ORDER BY m.created_at DESC
+    LIMIT 100;
+$$;
+
+CREATE OR REPLACE FUNCTION public.count_ask_messages()
+RETURNS BIGINT
+LANGUAGE sql
+SECURITY DEFINER
+AS $$
+    SELECT COUNT(*)::BIGINT FROM public.ask_messages;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_ask_inbox(TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_ask_messages(TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.count_ask_messages() TO anon, authenticated;

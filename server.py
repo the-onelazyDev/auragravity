@@ -116,6 +116,23 @@ def init_db() -> None:
             pass_clue TEXT NOT NULL DEFAULT '',
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         );
+
+        CREATE TABLE IF NOT EXISTS ask_inboxes (
+            slug TEXT PRIMARY KEY,
+            owner_name TEXT NOT NULL,
+            prompt TEXT NOT NULL,
+            theme TEXT NOT NULL DEFAULT 'neon',
+            owner_token TEXT NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS ask_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            inbox_slug TEXT NOT NULL,
+            mood TEXT NOT NULL DEFAULT '👀 Honest',
+            message TEXT NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
         """
     )
 
@@ -339,11 +356,154 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
             return
+        if parsed.path == "/api/ask/count":
+            conn = get_conn()
+            cnt = conn.execute("SELECT COUNT(*) FROM ask_messages").fetchone()[0]
+            conn.close()
+            self._send_json({"count": int(cnt)})
+            return
+        if parsed.path.startswith("/api/ask/inbox/"):
+            slug = parsed.path[len("/api/ask/inbox/"):].strip("/")
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{3,36}", slug):
+                self._send_json({"error": "Invalid inbox slug"}, 400)
+                return
+            conn = get_conn()
+            row = conn.execute(
+                "SELECT slug, owner_name, prompt, theme, created_at FROM ask_inboxes WHERE slug = ?",
+                (slug,),
+            ).fetchone()
+            conn.close()
+            if not row:
+                self._send_json({"error": "Inbox not found"}, 404)
+                return
+            self._send_json(
+                {
+                    "slug": row["slug"],
+                    "owner_name": row["owner_name"],
+                    "prompt": row["prompt"],
+                    "theme": row["theme"],
+                    "created_at": row["created_at"],
+                }
+            )
+            return
+        if parsed.path.startswith("/a/") and len(parsed.path) > 3:
+            slug = parsed.path[len("/a/"):].strip("/")
+            page_html = (BASE_DIR / "ask.html").read_text(encoding="utf-8")
+            row = None
+            if re.fullmatch(r"[a-zA-Z0-9_-]{3,36}", slug):
+                conn = get_conn()
+                r = conn.execute(
+                    "SELECT owner_name, prompt FROM ask_inboxes WHERE slug = ?",
+                    (slug,),
+                ).fetchone()
+                conn.close()
+                if r:
+                    row = {"owner_name": r["owner_name"], "prompt": r["prompt"]}
+                else:
+                    try:
+                        req = urllib.request.Request(
+                            "https://kqgxpxwvmybpahbajcpq.supabase.co/rest/v1/rpc/get_ask_inbox",
+                            data=json.dumps({"target_slug": slug}).encode("utf-8"),
+                            headers={
+                                "Content-Type": "application/json",
+                                "apikey": "sb_publishable_mf9zS1f9g8-9NuYHYhhWnw_pWFCBkXG",
+                            },
+                        )
+                        with urllib.request.urlopen(req, timeout=2.0) as resp:
+                            rows = json.loads(resp.read().decode("utf-8"))
+                            if isinstance(rows, list) and rows:
+                                row = rows[0]
+                    except Exception:
+                        pass
+            if row:
+                safe_owner = html.escape(str(row.get("owner_name") or "Your Friend").strip(), quote=True)
+                safe_prompt = html.escape(str(row.get("prompt") or "Tell me one honest thing before 2026 ends 👀").strip(), quote=True)
+                og_title = f"👀 Tell {safe_owner} one honest thing before 2026 ends"
+                og_desc = f'"{safe_prompt}" — 100% anonymous on auragravity.in ✨'
+                page_url = f"https://auragravity.in/a/{slug}"
+                page_html = re.sub(r"<title>[^<]*</title>", f"<title>{og_title} | AuraGravity</title>", page_html, count=1)
+                page_html = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{page_url}" />', page_html, count=1)
+                page_html = re.sub(r'<meta property="og:title" content="[^"]*" />', f'<meta property="og:title" content="{og_title}" />', page_html, count=1)
+                page_html = re.sub(r'<meta property="og:description" content="[^"]*" />', f'<meta property="og:description" content="{og_desc}" />', page_html, count=1)
+                page_html = re.sub(r'<meta name="twitter:title" content="[^"]*" />', f'<meta name="twitter:title" content="{og_title}" />', page_html, count=1)
+                page_html = re.sub(r'<meta name="twitter:description" content="[^"]*" />', f'<meta name="twitter:description" content="{og_desc}" />', page_html, count=1)
+            raw = page_html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         super().do_GET()
 
     def do_POST(self):
         parsed = urlparse(self.path)
         body = self._read_body()
+
+        if parsed.path == "/api/ask/inbox":
+            slug = str(body.get("slug", "")).strip()
+            owner_token = str(body.get("owner_token", "")).strip()
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{3,36}", slug) or len(owner_token) < 8:
+                self._send_json({"error": "Invalid slug or token"}, 400)
+                return
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute(
+                "INSERT INTO ask_inboxes (slug, owner_name, prompt, theme, owner_token) VALUES (?, ?, ?, ?, ?)",
+                (
+                    slug,
+                    str(body.get("owner_name", "Anonymous"))[:40],
+                    str(body.get("prompt", "Tell me one honest thing before 2026 ends 👀"))[:220],
+                    str(body.get("theme", "neon"))[:20],
+                    owner_token,
+                ),
+            )
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True, "slug": slug})
+            return
+
+        if parsed.path == "/api/ask/message":
+            inbox_slug = str(body.get("inbox_slug", "")).strip()
+            msg = str(body.get("message", "")).strip()
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{3,36}", inbox_slug) or not msg or len(msg) > 500:
+                self._send_json({"error": "Invalid confession payload"}, 400)
+                return
+            conn = get_conn()
+            cur = conn.cursor()
+            exists = cur.execute("SELECT 1 FROM ask_inboxes WHERE slug = ?", (inbox_slug,)).fetchone()
+            if not exists:
+                conn.close()
+                self._send_json({"error": "Inbox not found"}, 404)
+                return
+            cur.execute(
+                "INSERT INTO ask_messages (inbox_slug, mood, message) VALUES (?, ?, ?)",
+                (inbox_slug, str(body.get("mood", "👀 Honest"))[:24], msg),
+            )
+            conn.commit()
+            conn.close()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/ask/messages":
+            slug = str(body.get("slug", "")).strip()
+            token = str(body.get("token", "")).strip()
+            conn = get_conn()
+            rows = conn.execute(
+                """
+                SELECT m.id, m.inbox_slug, m.mood, m.message, m.created_at
+                FROM ask_messages m
+                INNER JOIN ask_inboxes i ON i.slug = m.inbox_slug
+                WHERE m.inbox_slug = ? AND i.owner_token = ?
+                ORDER BY m.created_at DESC
+                LIMIT 100
+                """,
+                (slug, token),
+            ).fetchall()
+            conn.close()
+            self._send_json([dict(r) for r in rows])
+            return
 
         if parsed.path == "/api/letters":
             letter_id = str(body.get("id", "")).strip()

@@ -4,13 +4,17 @@
   "functions": {
     "api/l.js": {
       "includeFiles": "letter.html"
+    },
+    "api/a.js": {
+      "includeFiles": "ask.html"
     }
   },
   "rewrites": [
     { "source": "/vs/(.*)", "destination": "/" },
     { "source": "/galaxy/(.*)", "destination": "/" },
     { "source": "/brand/(.*)", "destination": "/" },
-    { "source": "/l/:id", "destination": "/api/l?id=:id" }
+    { "source": "/l/:id", "destination": "/api/l?id=:id" },
+    { "source": "/a/:slug", "destination": "/api/a?slug=:slug" }
   ],
   "headers": [
     {

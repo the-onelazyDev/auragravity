@@ -1368,7 +1368,8 @@ button, a, input, select, textarea, canvas {
   flex-shrink: 0;
 }
 
-.letter-launch-btn {
+.letter-launch-btn,
+.ask-launch-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1386,7 +1387,14 @@ button, a, input, select, textarea, canvas {
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.letter-launch-btn:hover {
+.ask-launch-btn {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 46, 147, 0.18));
+  border-color: rgba(0, 240, 255, 0.48);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+}
+
+.letter-launch-btn:hover,
+.ask-launch-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 0 24px rgba(255, 209, 102, 0.42);
 }
@@ -1420,11 +1428,12 @@ button, a, input, select, textarea, canvas {
   .top-hud-actions {
     gap: 5px;
   }
-  .letter-launch-btn {
-    padding: 6px 8px;
-    font-size: 0.68rem;
+  .letter-launch-btn,
+  .ask-launch-btn {
+    padding: 6px 7px;
+    font-size: 0.64rem;
     border-radius: 11px;
-    gap: 4px;
+    gap: 3px;
   }
   .mobile-sfx-btn {
     padding: 6px 8px;
