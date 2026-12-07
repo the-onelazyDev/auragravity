@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AuraAsk — Anonymous 2026 Confession Link | AuraGravity</title>
-  <meta name="description" content="Drop an anonymous 2026 Year-End Confession Link on your Instagram Story or WhatsApp. Receive honest confessions, crushes &amp; roasts and share 9:16 luxury reply cards on auragravity.in." />
+  <meta name="description" content="Drop an anonymous 2026 Year-End Confession Link on your Instagram Story or WhatsApp. Receive honest confessions, crushes &amp; roasts and share 9:16 cards on auragravity.in." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://auragravity.in/ask" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,20 +24,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050712;
-      --accent: #00f0ff;
-      --accent2: #ff2e93;
-      --gold: #ffd166;
-      --glass: rgba(11, 15, 30, 0.86);
-      --border: rgba(0, 240, 255, 0.24);
-      --text: #f7f9ff;
-      --muted: #a9b4d4;
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Space Grotesk', system-ui, sans-serif;
-      --serif: 'Playfair Display', Georgia, serif;
+      --aura-bg: linear-gradient(145deg, #FF5858 0%, #FF2E93 48%, #7F2BFF 100%);
+      --blob-1: rgba(255, 214, 102, 0.52);
+      --blob-2: rgba(142, 45, 226, 0.62);
+      --header-grad: linear-gradient(135deg, #FF5858 0%, #FF2E93 100%);
+      --glass: rgba(16, 12, 26, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --ink: #12131C;
+      --ink-muted: #5C627A;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
     }
     * {
       box-sizing: border-box; margin: 0; padding: 0;
@@ -46,130 +45,180 @@
       user-select: none; -webkit-user-select: none;
     }
     html, body {
-      width: 100%; min-height: 100dvh; background: var(--bg); color: var(--text);
+      width: 100%; min-height: 100dvh; background: #18081e; color: #FFFFFF;
       font-family: var(--sans); overflow-x: hidden;
       touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none;
     }
     input, textarea, select {
       user-select: text; -webkit-user-select: text; touch-action: manipulation;
     }
-    #fxCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+
+    /* Animated Gen-Z Liquid Aura Backdrop */
+    .aura-backdrop {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+      background: var(--aura-bg);
+      transition: background 0.45s ease;
     }
+    .aura-blob {
+      position: absolute; border-radius: 50%; filter: blur(65px); pointer-events: none;
+      animation: auraDrift 11s ease-in-out infinite alternate;
+    }
+    .aura-blob.b1 { width: 340px; height: 340px; top: -80px; left: -70px; background: var(--blob-1); }
+    .aura-blob.b2 { width: 380px; height: 380px; bottom: -110px; right: -80px; background: var(--blob-2); animation-delay: -5s; }
+    @keyframes auraDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(28px, 34px) scale(1.12); }
+    }
+    #fxCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+    }
+
     .shell {
       position: relative; z-index: 2;
       max-width: 440px; min-height: 100dvh; margin: 0 auto;
       padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 12px;
     }
+
+    /* Frosted Tactile Top Pill */
     .top-bar {
       display: flex; align-items: center; justify-content: space-between;
-      background: var(--glass); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 7px 10px 7px 14px; gap: 8px;
+      background: rgba(17, 15, 28, 0.46); backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.3px solid var(--glass-border); border-radius: 999px;
+      padding: 7px 9px 7px 13px; gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     }
     .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; }
     .ask-dot {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent2));
-      display: flex; align-items: center; justify-content: center; font-size: 14px;
-      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #FFFFFF; color: #12131C;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
-    .brand-t { font-weight: 800; font-size: 13px; letter-spacing: 0.04em; }
-    .brand-t span { color: var(--accent); }
+    .brand-t { font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: -0.01em; color: #fff; }
+    .brand-t span { color: #FFE169; }
     .mode-switch {
-      display: flex; background: rgba(255,255,255,0.06); border-radius: 999px; padding: 3px; gap: 2px;
+      display: flex; background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; gap: 2px;
     }
     .ms-btn {
-      border: none; background: transparent; color: var(--muted); cursor: pointer;
-      font-family: var(--sans); font-size: 10.5px; font-weight: 700;
-      padding: 5px 9px; border-radius: 999px; transition: 0.2s;
+      border: none; background: transparent; color: rgba(255,255,255,0.86); cursor: pointer;
+      font-family: var(--sans); font-size: 11px; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; transition: 0.2s;
       display: inline-flex; align-items: center; gap: 4px;
     }
     .ms-btn.active {
-      background: linear-gradient(95deg, var(--accent), var(--accent2));
-      color: #070912;
+      background: #FFFFFF; color: #12131C;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .badge-cnt {
-      background: #080b16; color: #ffd166; border: 1px solid rgba(255, 209, 102, 0.5);
-      border-radius: 999px; padding: 1px 5px; font-size: 9px; font-family: var(--mono);
+      background: #FF2E93; color: #FFFFFF;
+      border-radius: 999px; padding: 1px 6px; font-size: 9.5px; font-weight: 800;
     }
 
+    /* Main Milky Glass Shell Card */
     .card {
-      background: var(--glass); backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-radius: 24px; padding: 16px;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      background: var(--glass); backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.4px solid var(--glass-border); border-radius: 28px; padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 26px 56px rgba(10, 4, 20, 0.34), inset 0 1px 0 rgba(255,255,255,0.34);
     }
-    .eyebrow {
-      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--accent); text-transform: uppercase;
+
+    /* Pure White Tactile Surface (NGL x Apple Card Aesthetic) */
+    .white-surface {
+      background: #FFFFFF; color: var(--ink);
+      border-radius: 22px; padding: 15px 14px;
+      box-shadow: 0 16px 36px rgba(10, 4, 24, 0.24);
+      display: flex; flex-direction: column; gap: 10px;
     }
+
     .live-counter-pill {
       display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
-      padding: 5px 11px; border-radius: 999px;
-      background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.28);
-      font-family: var(--mono); font-size: 9.8px; font-weight: 700; color: #d8f8ff;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 11px; font-weight: 700; color: #FFFFFF;
     }
     .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #25d366;
-      box-shadow: 0 0 8px #25d366; animation: pulseLive 1.8s ease-in-out infinite;
+      width: 7px; height: 7px; border-radius: 50%; background: #4ADE80;
+      box-shadow: 0 0 10px #4ADE80; animation: pulseLive 1.8s ease-in-out infinite;
     }
     @keyframes pulseLive {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.3); opacity: 0.65; }
     }
+
     .h1 {
-      font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.15; color: #fff;
+      font-family: var(--display); font-size: 25px; font-weight: 800; line-height: 1.12;
+      color: #FFFFFF; letter-spacing: -0.02em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
     }
-    .sub { font-size: 12.2px; color: var(--muted); line-height: 1.42; }
+    .sub { font-size: 12.8px; color: rgba(255, 255, 255, 0.88); line-height: 1.42; font-weight: 500; }
 
     .field-lbl {
-      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
-      color: var(--gold); margin-bottom: 4px; letter-spacing: 0.06em;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      color: var(--ink-muted); margin-bottom: 5px; text-transform: uppercase;
     }
+    .field-lbl-light {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.92); margin-bottom: 6px; text-transform: uppercase;
+    }
+
     .inp, .txtarea {
-      width: 100%; border-radius: 13px; padding: 11px 13px;
-      background: rgba(5, 8, 18, 0.9); border: 1.3px solid rgba(255, 255, 255, 0.16);
-      color: #f9fbff; font-family: var(--sans); font-size: 16px; font-weight: 500;
-      outline: none; transition: border-color 0.2s;
+      width: 100%; border-radius: 15px; padding: 12px 14px;
+      background: #F4F5FA; border: 1.5px solid #E2E5F0;
+      color: var(--ink); font-family: var(--sans); font-size: 16px; font-weight: 600;
+      outline: none; transition: border-color 0.2s, background 0.2s;
     }
-    .inp:focus, .txtarea:focus { border-color: var(--accent); }
-    .txtarea { min-height: 92px; resize: vertical; line-height: 1.48; font-size: 16px; }
+    .inp::placeholder, .txtarea::placeholder { color: #8A91AB; font-weight: 500; }
+    .inp:focus, .txtarea:focus { border-color: #FF2E93; background: #FFFFFF; }
+    .txtarea { min-height: 88px; resize: vertical; line-height: 1.45; font-size: 16px; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      font-size: 10.8px; font-weight: 600; color: #ebf2ff;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px; padding: 6px 10px; cursor: pointer;
+      font-family: var(--sans); font-size: 11.2px; font-weight: 700; color: var(--ink);
+      background: #F1F2F8; border: 1.3px solid #E2E5F0;
+      border-radius: 999px; padding: 6px 11px; cursor: pointer; transition: 0.15s;
     }
     .chip.active, .chip:active {
-      border-color: var(--accent); background: rgba(0, 240, 255, 0.16); color: #fff;
+      background: #12131C; border-color: #12131C; color: #FFFFFF;
+    }
+    .chip-glass {
+      font-family: var(--sans); font-size: 11px; font-weight: 700; color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px; padding: 6px 11px; cursor: pointer;
     }
 
     .picker-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .swatch {
-      height: 34px; border-radius: 10px; border: 2px solid transparent; cursor: pointer;
-      font-family: var(--mono); font-size: 9px; font-weight: 700; color: #fff;
+      height: 36px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.4); cursor: pointer;
+      font-family: var(--sans); font-size: 10.5px; font-weight: 800; color: #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
     }
-    .swatch.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 209, 102, 0.45); }
+    .swatch.active {
+      border: 2.5px solid #FFFFFF; transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 0 2.5px #12131C, 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
 
+    /* Signature High-Contrast Black Pill CTA */
     .cta-btn {
-      width: 100%; border: none; border-radius: 16px; padding: 14px 16px;
-      font-family: var(--sans); font-size: 14.5px; font-weight: 800; cursor: pointer;
-      color: #060912; background: linear-gradient(95deg, var(--accent) 0%, var(--gold) 52%, var(--accent2) 100%);
-      box-shadow: 0 10px 28px rgba(0, 240, 255, 0.26); transition: transform 0.14s;
+      width: 100%; border: none; border-radius: 999px; padding: 15px 18px;
+      font-family: var(--sans); font-size: 14.8px; font-weight: 800; cursor: pointer;
+      color: #FFFFFF; background: #11131C;
+      box-shadow: 0 12px 26px rgba(10, 8, 22, 0.34); transition: transform 0.14s;
       text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .cta-btn:active { transform: scale(0.97); }
     .wa-btn {
-      width: 100%; border: 1.2px solid rgba(37, 211, 102, 0.6); border-radius: 14px;
-      padding: 12px 14px; background: linear-gradient(95deg, #1ea952, #25d366); color: #05160c;
+      width: 100%; border: none; border-radius: 999px;
+      padding: 12px 14px; background: #22C55E; color: #FFFFFF;
       font-family: var(--sans); font-size: 13px; font-weight: 800; cursor: pointer;
       text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 8px 18px rgba(34, 197, 94, 0.32);
     }
     .ghost-btn {
-      width: 100%; border: 1.2px solid rgba(255, 255, 255, 0.22); border-radius: 14px;
-      padding: 11px 13px; background: rgba(255, 255, 255, 0.05); color: #f6f8ff;
+      width: 100%; border: 1.3px solid rgba(255, 255, 255, 0.34); border-radius: 999px;
+      padding: 11px 14px; background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
       font-family: var(--sans); font-size: 12.2px; font-weight: 700; cursor: pointer;
       text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -177,66 +226,77 @@
     .span2 { grid-column: 1 / -1; }
 
     .share-box {
-      background: rgba(6, 10, 22, 0.92); border: 1.4px dashed var(--accent);
-      border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px;
+      background: #FFFFFF; color: var(--ink);
+      border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 18px 38px rgba(12, 6, 26, 0.25);
+    }
+    .share-box .ghost-btn {
+      background: #F1F2F8; color: var(--ink); border-color: #E2E5F0;
     }
     .url-line {
-      font-family: var(--mono); font-size: 11px; color: #e8f8ff; word-break: break-all;
-      background: rgba(255,255,255,0.05); padding: 9px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; color: #FF2E93; word-break: break-all;
+      background: #FFF0F6; border: 1px dashed rgba(255, 46, 147, 0.45);
+      padding: 9px 11px; border-radius: 12px; text-align: center;
     }
 
-    /* Send Anonymous Prompt Banner */
-    .prompt-hero {
-      border-radius: 20px; padding: 18px 16px;
-      background: linear-gradient(155deg, color-mix(in srgb, var(--accent2) 22%, #0d1328), color-mix(in srgb, var(--accent) 16%, #070a16));
-      border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
-      display: flex; flex-direction: column; gap: 8px; text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    /* Iconic 2-Tone NGL Card on Send Screen */
+    .ngl-card {
+      background: #FFFFFF; color: var(--ink);
+      border-radius: 26px; overflow: hidden;
+      box-shadow: 0 22px 46px rgba(10, 4, 24, 0.32);
+    }
+    .ngl-card-top {
+      background: var(--header-grad); padding: 15px 16px 14px; color: #FFFFFF; text-align: center;
     }
     .prompt-owner {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold);
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.92;
     }
     .prompt-q {
-      font-family: var(--serif); font-style: italic; font-size: 21px; font-weight: 700; line-height: 1.24; color: #fff;
+      font-family: var(--display); font-size: 20px; font-weight: 800; line-height: 1.22;
+      color: #FFFFFF; margin-top: 5px;
+    }
+    .ngl-card-body {
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
     .anon-lock-row {
-      font-family: var(--mono); font-size: 9.5px; color: #c7d5f4; opacity: 0.9;
+      font-size: 10.8px; font-weight: 700; color: #707692; text-align: center;
     }
 
-    /* Inbox List */
+    /* Inbox Cards */
     .inbox-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .inbox-list { display: flex; flex-direction: column; gap: 11px; }
     .conf-card {
-      background: rgba(7, 10, 22, 0.92); border: 1.3px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: #FFFFFF; color: var(--ink);
+      border-radius: 22px; padding: 15px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 14px 32px rgba(10, 4, 24, 0.24);
     }
     .conf-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 9.5px; color: var(--gold);
+      font-size: 11px; font-weight: 800; color: #FF2E93;
     }
     .conf-msg {
-      font-size: 15px; line-height: 1.48; color: #fff; font-weight: 600; white-space: pre-wrap;
+      font-family: var(--display); font-size: 16.5px; line-height: 1.42; color: #12131C; font-weight: 700; white-space: pre-wrap;
     }
     .conf-reply-row { display: flex; gap: 7px; }
 
     .cross-links {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 4px 8px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 4px 8px;
     }
     .cosmos-pill-link {
-      font-family: var(--mono); font-size: 10.5px; color: #b7c2df;
+      font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,0.92);
       text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(17, 15, 28, 0.36); border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 12px; border-radius: 999px;
     }
-    .cosmos-pill-link strong { color: #00f0ff; }
-    .cosmos-pill-link .gold-l { color: #ffd166; }
 
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0d1326; border: 1.4px solid var(--accent); color: #fff;
-      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72); z-index: 99;
+      background: #11131C; color: #FFFFFF;
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); z-index: 99;
       opacity: 0; pointer-events: none; transition: opacity 0.24s;
       white-space: nowrap; max-width: 92vw; text-align: center; overflow: hidden; text-overflow: ellipsis;
     }
@@ -244,6 +304,10 @@
   </style>
 </head>
 <body>
+  <div class="aura-backdrop" id="auraBackdrop">
+    <div class="aura-blob b1"></div>
+    <div class="aura-blob b2"></div>
+  </div>
   <canvas id="fxCanvas"></canvas>
 
   <div class="shell">
@@ -252,7 +316,7 @@
         <div class="ask-dot">👀</div>
         <div>
           <div class="brand-t">AURA<span>ASK</span></div>
-          <div style="font-family:var(--mono);font-size:8.5px;color:var(--muted)">AURAGRAVITY.IN • ← COSMOS</div>
+          <div style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.75)">auragravity.in</div>
         </div>
       </a>
       <div class="mode-switch">
@@ -264,91 +328,94 @@
 
     <!-- VIEW 1: CREATE MY 2026 CONFESSION LINK -->
     <section id="viewCreate" class="card">
-      <div class="eyebrow">👀 ANONYMOUS 2026 YEAR-END CONFESSIONS</div>
       <div class="live-counter-pill" id="liveAskCounterPill">
         <span class="live-dot"></span>
         <span id="liveAskCountText">Live • Anonymous 2026 Confessions</span>
       </div>
       <div class="h1">Let Friends Confess Before 2026 Ends 🔥</div>
-      <div class="sub">Get your personal anonymous link for IG Story or WhatsApp. Reply with crisp 9:16 cards — zero sign-up needed.</div>
+      <div class="sub">Drop your custom link on IG Story or WhatsApp. Zero login — reply with 9:16 cards.</div>
 
-      <div>
-        <div class="field-lbl">YOUR NAME / IG HANDLE</div>
-        <input class="inp" id="ownerNameInput" value="" maxlength="24" placeholder="e.g. Vaishnavi" />
-      </div>
-
-      <div>
-        <div class="field-lbl">PICK OR EDIT YOUR 2026 QUESTION</div>
-        <div class="chips" id="promptPresets" style="margin-bottom:8px">
-          <button class="chip active">Tell me one honest thing before 2026 ends 👀</button>
-          <button class="chip">Did you ever have a crush on me in 2026? 💘</button>
-          <button class="chip">Roast me anonymously before Dec 31 💀</button>
-          <button class="chip">Our best 2026 memory together? ✨</button>
+      <div class="white-surface">
+        <div>
+          <div class="field-lbl">Your Name / IG Handle</div>
+          <input class="inp" id="ownerNameInput" value="" maxlength="24" placeholder="e.g. Vaishnavi" />
         </div>
-        <textarea class="txtarea" id="promptInput" maxlength="160">Tell me one honest thing before 2026 ends 👀</textarea>
+
+        <div>
+          <div class="field-lbl">Pick or Edit Your 2026 Question</div>
+          <div class="chips" id="promptPresets" style="margin-bottom:8px">
+            <button class="chip active">Tell me one honest thing before 2026 ends 👀</button>
+            <button class="chip">Did you ever have a crush on me in 2026? 💘</button>
+            <button class="chip">Roast me anonymously before Dec 31 💀</button>
+            <button class="chip">Our best 2026 memory together? ✨</button>
+          </div>
+          <textarea class="txtarea" id="promptInput" maxlength="160">Tell me one honest thing before 2026 ends 👀</textarea>
+        </div>
       </div>
 
       <div>
-        <div class="field-lbl">CARD VIBE</div>
+        <div class="field-lbl-light">Pick Your Aura Vibe</div>
         <div class="picker-row" id="themePicker">
-          <button class="swatch active" data-theme="neon" style="background:linear-gradient(135deg,#091433,#ff2e93)">NEON</button>
-          <button class="swatch" data-theme="crimson" style="background:linear-gradient(135deg,#2c0a1a,#c9184a)">VELVET</button>
-          <button class="swatch" data-theme="lime" style="background:linear-gradient(135deg,#071b16,#22c55e)">CYBER</button>
-          <button class="swatch" data-theme="rosegold" style="background:linear-gradient(135deg,#2a0d24,#f472b6)">ROSE</button>
+          <button class="swatch active" data-theme="sunset" style="background:linear-gradient(135deg,#FF5858,#FF2E93,#7F2BFF)">SUNSET</button>
+          <button class="swatch" data-theme="aura" style="background:linear-gradient(135deg,#FF75C3,#FFA647,#8A5CFF)">AURA</button>
+          <button class="swatch" data-theme="crush" style="background:linear-gradient(135deg,#2B0B3F,#9D174D,#FF5D8F)">CRUSH</button>
+          <button class="swatch" data-theme="brat" style="background:linear-gradient(135deg,#84CC16,#10B981,#0F172A)">ACID</button>
         </div>
       </div>
 
       <button class="cta-btn" id="createInboxBtn">⚡ Create My 2026 Confession Link</button>
 
       <div id="askShareBox" class="share-box hidden">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);font-weight:700">✨ YOUR ANONYMOUS LINK IS LIVE:</div>
+        <div style="font-size:11.5px;font-weight:800;color:#12131C;text-align:center">✨ Your Anonymous 2026 Link is Live!</div>
         <div class="url-line" id="askShareUrlText"></div>
         <div class="row2">
-          <button class="cta-btn" style="padding:11px;font-size:12.5px" id="copyAskUrlBtn">📋 Copy Link</button>
+          <button class="cta-btn" style="padding:12px;font-size:13px" id="copyAskUrlBtn">📋 Copy Link</button>
           <a class="wa-btn" id="shareAskWaBtn" target="_blank" rel="noopener">💚 WhatsApp</a>
           <button class="ghost-btn span2" id="downloadPromptCardBtn">📸 Download 9:16 IG Story Prompt Card</button>
-          <button class="ghost-btn" id="openMyInboxBtn">📥 Open My Inbox</button>
-          <button class="ghost-btn" id="copyBackupKeyBtn">🔑 Copy Backup Key</button>
+          <button class="ghost-btn" id="openMyInboxBtn">📥 Open Inbox</button>
+          <button class="ghost-btn" id="copyBackupKeyBtn">🔑 Backup Key</button>
         </div>
       </div>
     </section>
 
     <!-- VIEW 2: ANONYMOUS SEND SCREEN (/a/<slug>) -->
     <section id="viewSend" class="card hidden">
-      <div class="prompt-hero">
-        <div class="prompt-owner" id="sendOwnerHeader">💌 ANONYMOUS CONFESSION FOR YOUR FRIEND</div>
-        <div class="prompt-q" id="sendPromptText">"Tell me one honest thing before 2026 ends 👀"</div>
-        <div class="anon-lock-row">🔒 100% Anonymous • No Login • Zero Identity Saved</div>
-      </div>
-
-      <div id="sendFormWrap" style="display:flex;flex-direction:column;gap:11px">
-        <div>
-          <div class="field-lbl">VIBE TAG</div>
-          <div class="chips" id="moodPicker">
-            <button class="chip active" data-mood="👀 Honest">👀 Honest</button>
-            <button class="chip" data-mood="💘 Crush">💘 Crush</button>
-            <button class="chip" data-mood="💀 Roast">💀 Roast</button>
-            <button class="chip" data-mood="🤍 Grateful">🤍 Grateful</button>
-          </div>
+      <div class="ngl-card">
+        <div class="ngl-card-top">
+          <div class="prompt-owner" id="sendOwnerHeader">👀 ANONYMOUS CONFESSION FOR YOUR FRIEND</div>
+          <div class="prompt-q" id="sendPromptText">"Tell me one honest thing before 2026 ends 👀"</div>
         </div>
 
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-            <span class="field-lbl" style="margin:0">YOUR ANONYMOUS MESSAGE</span>
-            <button class="chip" id="diceMsgBtn" style="font-size:9.5px;padding:3px 9px">🎲 Spicy Idea</button>
+        <div id="sendFormWrap" class="ngl-card-body">
+          <div>
+            <div class="field-lbl">Pick Mood</div>
+            <div class="chips" id="moodPicker">
+              <button class="chip active" data-mood="👀 Honest">👀 Honest</button>
+              <button class="chip" data-mood="💘 Crush">💘 Crush</button>
+              <button class="chip" data-mood="💀 Roast">💀 Roast</button>
+              <button class="chip" data-mood="🤍 Grateful">🤍 Grateful</button>
+            </div>
           </div>
-          <textarea class="txtarea" id="anonMsgInput" maxlength="400" placeholder="Type what you never said out loud in 2026..."></textarea>
-        </div>
 
-        <button class="cta-btn" id="sendAnonBtn">🔥 Send Anonymously</button>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+              <span class="field-lbl" style="margin:0">Your Anonymous Note</span>
+              <button class="chip" id="diceMsgBtn" style="font-size:10px;padding:4px 10px">🎲 Spicy Idea</button>
+            </div>
+            <textarea class="txtarea" id="anonMsgInput" maxlength="400" placeholder="Say what you never said out loud in 2026..."></textarea>
+          </div>
+
+          <button class="cta-btn" id="sendAnonBtn">🔥 Send Anonymously</button>
+          <div class="anon-lock-row">🔒 100% Anonymous • Zero Sign-Up • Safe</div>
+        </div>
       </div>
 
       <div id="sentSuccessBox" class="share-box hidden" style="text-align:center">
-        <div style="font-size:28px">🤫💌</div>
-        <div style="font-size:17px;font-weight:800;color:#fff">Confession Dropped Anonymously!</div>
-        <div class="sub">They'll never know it was you — only your vibe tag shows up.</div>
-        <button class="cta-btn" id="getOwnAskBtn">⚡ Get Your Own 2026 Confession Link →</button>
-        <button class="ghost-btn" id="sendAnotherAnonBtn">✍️ Send Another Anonymous Note</button>
+        <div style="font-size:32px">🤫💌</div>
+        <div style="font-family:var(--display);font-size:20px;font-weight:800;color:#12131C">Sent Anonymously!</div>
+        <div style="font-size:12.5px;color:#5C627A;font-weight:500">They'll never know it was you — only your mood tag shows up.</div>
+        <button class="cta-btn" id="getOwnAskBtn">⚡ Get Your Own 2026 Link →</button>
+        <button class="ghost-btn" id="sendAnotherAnonBtn">✍️ Drop Another Note</button>
       </div>
     </section>
 
@@ -356,35 +423,35 @@
     <section id="viewInbox" class="card hidden">
       <div class="inbox-head">
         <div>
-          <div class="eyebrow" id="inboxOwnerLabel">📥 YOUR PRIVATE INBOX</div>
-          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px" id="inboxSlugLabel">No inbox linked on this browser yet</div>
+          <div style="font-family:var(--display);font-size:17px;font-weight:800;color:#fff" id="inboxOwnerLabel">📥 Your Private Inbox</div>
+          <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.82);margin-top:2px" id="inboxSlugLabel">No inbox linked on this browser yet</div>
         </div>
         <div style="display:flex;gap:6px">
-          <button class="chip" id="refreshInboxBtn">🔄 Refresh</button>
-          <button class="chip" id="toggleRestoreBtn">🔑 Restore</button>
+          <button class="chip-glass" id="refreshInboxBtn">🔄 Refresh</button>
+          <button class="chip-glass" id="toggleRestoreBtn">🔑 Restore</button>
         </div>
       </div>
 
       <div id="restoreBox" class="share-box hidden">
-        <div style="font-family:var(--mono);font-size:9.5px;color:var(--gold);font-weight:700">🔑 RESTORE INBOX FROM ANOTHER DEVICE</div>
+        <div class="field-lbl">Restore Inbox From Another Device</div>
         <input class="inp" id="restoreSlugInput" placeholder="Inbox ID (e.g. vaishnavi-4k9p)" />
         <input class="inp" id="restoreTokenInput" placeholder="Secret Backup Key" />
-        <button class="cta-btn" style="padding:11px;font-size:12.5px" id="doRestoreBtn">🔓 Unlock Inbox</button>
+        <button class="cta-btn" style="padding:12px;font-size:13px" id="doRestoreBtn">🔓 Unlock Inbox</button>
       </div>
 
-      <div id="inboxEmptyState" class="share-box" style="text-align:center;border-color:rgba(255,255,255,0.2)">
-        <div style="font-size:26px">📭</div>
-        <div style="font-size:14px;font-weight:700">Waiting for your first confession!</div>
-        <div class="sub" id="inboxEmptyHint">Share your link on Instagram Story or WhatsApp so friends can confess before 2026 ends.</div>
-        <button class="cta-btn" style="padding:11px;font-size:12.5px" id="emptyCreateBtn">⚡ Create / Copy My Link</button>
+      <div id="inboxEmptyState" class="share-box" style="text-align:center">
+        <div style="font-size:28px">📭</div>
+        <div style="font-family:var(--display);font-size:17px;font-weight:800">Waiting for your first confession!</div>
+        <div style="font-size:12.5px;color:#5C627A" id="inboxEmptyHint">Drop your link on IG Story or WhatsApp so friends can confess before 2026 ends.</div>
+        <button class="cta-btn" style="padding:12px;font-size:13px" id="emptyCreateBtn">⚡ Create / Copy My Link</button>
       </div>
 
       <div id="inboxList" class="inbox-list"></div>
     </section>
 
     <div class="cross-links">
-      <a href="/letter" class="cosmos-pill-link">💌 Send a <span class="gold-l">2027 Wax Letter</span></a>
-      <a href="/" class="cosmos-pill-link">🪐 Live <strong>Brand Cosmos</strong></a>
+      <a href="/letter" class="cosmos-pill-link">💌 2027 Wax Letter</a>
+      <a href="/" class="cosmos-pill-link">🪐 Live Brand Cosmos</a>
     </div>
   </div>
 
@@ -425,11 +492,36 @@
     })();
 
     const THEMES = {
-      neon:     { bg: '#050712', accent: '#00f0ff', accent2: '#ff2e93', border: 'rgba(0, 240, 255, 0.24)', card1: '#091433', card2: '#230b24' },
-      crimson:  { bg: '#09040a', accent: '#ffd166', accent2: '#ff4d6d', border: 'rgba(255, 209, 102, 0.26)', card1: '#2b0918', card2: '#13050d' },
-      lime:     { bg: '#040c09', accent: '#b8ff01', accent2: '#00f0ff', border: 'rgba(184, 255, 1, 0.24)', card1: '#071f17', card2: '#041219' },
-      rosegold: { bg: '#0d050c', accent: '#ff9ebb', accent2: '#ffd166', border: 'rgba(255, 158, 187, 0.26)', card1: '#2e0c26', card2: '#160714' }
+      sunset: {
+        bgGrad: 'linear-gradient(145deg, #FF5858 0%, #FF2E93 48%, #7F2BFF 100%)',
+        headGrad: 'linear-gradient(135deg, #FF5858 0%, #FF2E93 100%)',
+        b1: 'rgba(255, 214, 102, 0.52)', b2: 'rgba(142, 45, 226, 0.62)',
+        c1: '#FF5858', c2: '#FF2E93', c3: '#7F2BFF'
+      },
+      aura: {
+        bgGrad: 'linear-gradient(145deg, #FF75C3 0%, #FFA647 48%, #8A5CFF 100%)',
+        headGrad: 'linear-gradient(135deg, #FF75C3 0%, #8A5CFF 100%)',
+        b1: 'rgba(255, 232, 160, 0.56)', b2: 'rgba(138, 92, 255, 0.56)',
+        c1: '#FF75C3', c2: '#FFA647', c3: '#8A5CFF'
+      },
+      crush: {
+        bgGrad: 'linear-gradient(145deg, #2B0B3F 0%, #9D174D 52%, #FF5D8F 100%)',
+        headGrad: 'linear-gradient(135deg, #9D174D 0%, #FF5D8F 100%)',
+        b1: 'rgba(255, 93, 143, 0.48)', b2: 'rgba(43, 11, 63, 0.72)',
+        c1: '#3C0E59', c2: '#B5175B', c3: '#FF5D8F'
+      },
+      brat: {
+        bgGrad: 'linear-gradient(145deg, #65A30D 0%, #10B981 52%, #0F172A 100%)',
+        headGrad: 'linear-gradient(135deg, #10B981 0%, #65A30D 100%)',
+        b1: 'rgba(190, 242, 100, 0.45)', b2: 'rgba(6, 78, 59, 0.72)',
+        c1: '#65A30D', c2: '#10B981', c3: '#0F172A'
+      }
     };
+    const THEME_ALIASES = { neon: 'sunset', rosegold: 'aura', crimson: 'crush', lime: 'brat' };
+    function resolveThemeKey(key) {
+      const k = THEME_ALIASES[key] || key;
+      return THEMES[k] ? k : 'sunset';
+    }
 
     const DICE_IDEAS = [
       "Okay honest confession: talking to you was genuinely my favorite part of 2026 😭✨",
@@ -439,14 +531,14 @@
     ];
 
     const OWNER_KEY = 'auragravity_ask_owner';
-    let selectedTheme = 'neon';
+    let selectedTheme = 'sunset';
     let selectedMood = '👀 Honest';
     let liveAskCount = null;
     let activeTargetInbox = {
       slug: '',
       owner_name: 'Your Friend',
       prompt: 'Tell me one honest thing before 2026 ends 👀',
-      theme: 'neon'
+      theme: 'sunset'
     };
 
     function toast(txt) {
@@ -456,21 +548,22 @@
     }
 
     function applyTheme(key) {
-      const th = THEMES[key] || THEMES.neon;
+      const tk = resolveThemeKey(key);
+      const th = THEMES[tk];
       const r = document.documentElement.style;
-      r.setProperty('--bg', th.bg);
-      r.setProperty('--accent', th.accent);
-      r.setProperty('--accent2', th.accent2);
-      r.setProperty('--border', th.border);
+      r.setProperty('--aura-bg', th.bgGrad);
+      r.setProperty('--header-grad', th.headGrad);
+      r.setProperty('--blob-1', th.b1);
+      r.setProperty('--blob-2', th.b2);
     }
 
-    // --- AMBIENT STAR / SPARK CANVAS ---
+    // --- SOFT BOKEH SPARKLES OVER AURA ---
     const fxC = document.getElementById('fxCanvas'), fxCtx = fxC.getContext('2d');
     let FW = 0, FH = 0;
-    const sparks = Array.from({ length: 28 }, () => ({
+    const sparks = Array.from({ length: 24 }, () => ({
       x: Math.random(), y: Math.random(),
-      vy: -0.00022 - Math.random() * 0.00045, vx: (Math.random() - 0.5) * 0.00025,
-      r: 1.4 + Math.random() * 2.2, a: 0.25 + Math.random() * 0.5
+      vy: -0.00022 - Math.random() * 0.0004, vx: (Math.random() - 0.5) * 0.0002,
+      r: 1.5 + Math.random() * 2.5, a: 0.22 + Math.random() * 0.45
     }));
     const bursts = [];
     function spawnBurst(cx, cy, count = 36) {
@@ -479,8 +572,8 @@
         const spd = 2.2 + Math.random() * 6.0;
         bursts.push({
           x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.0,
-          r: 2 + Math.random() * 3.2, life: 1,
-          c: i % 2 === 0 ? '#00f0ff' : '#ff2e93'
+          r: 2.2 + Math.random() * 3.4, life: 1,
+          c: i % 2 === 0 ? '#FFFFFF' : '#FFE169'
         });
       }
     }
@@ -491,7 +584,7 @@
       sparks.forEach((s) => {
         s.x += s.vx; s.y += s.vy;
         if (s.y < -0.02) { s.y = 1.03; s.x = Math.random(); }
-        fxCtx.fillStyle = `rgba(0, 240, 255, ${s.a})`;
+        fxCtx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
         fxCtx.beginPath(); fxCtx.arc(s.x * FW, s.y * FH, s.r, 0, Math.PI * 2); fxCtx.fill();
       });
       for (let i = bursts.length - 1; i >= 0; i--) {
@@ -768,7 +861,7 @@
       btn.onclick = () => {
         document.querySelectorAll('#themePicker .swatch').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        selectedTheme = btn.dataset.theme;
+        selectedTheme = resolveThemeKey(btn.dataset.theme);
         applyTheme(selectedTheme);
         playChime([523.25]);
       };
@@ -844,7 +937,7 @@
     };
 
     function populateSendView() {
-      applyTheme(activeTargetInbox.theme || 'neon');
+      applyTheme(activeTargetInbox.theme || 'sunset');
       const o = activeTargetInbox.owner_name || 'Your Friend';
       document.getElementById('sendOwnerHeader').textContent = `👀 ANONYMOUS CONFESSION FOR ${o.toUpperCase()}`;
       document.getElementById('sendPromptText').textContent = `"${activeTargetInbox.prompt}"`;
@@ -917,7 +1010,7 @@
       const badgeEl = document.getElementById('inboxBadge');
 
       if (!own || !own.slug || !own.token) {
-        document.getElementById('inboxOwnerLabel').textContent = '📥 YOUR PRIVATE INBOX';
+        document.getElementById('inboxOwnerLabel').textContent = '📥 Your Private Inbox';
         document.getElementById('inboxSlugLabel').textContent = 'No inbox linked on this browser yet';
         listEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
@@ -925,8 +1018,8 @@
         return;
       }
 
-      document.getElementById('inboxOwnerLabel').textContent = `📥 ${(own.owner_name || 'YOUR').toUpperCase()}'S INBOX`;
-      document.getElementById('inboxSlugLabel').textContent = `Link ID: /a/${own.slug}`;
+      document.getElementById('inboxOwnerLabel').textContent = `📥 ${(own.owner_name || 'Your')}'s Inbox`;
+      document.getElementById('inboxSlugLabel').textContent = `Link: /a/${own.slug}`;
 
       const rows = await fetchOwnerMessages(own.slug, own.token);
       if (!rows.length) {
@@ -950,7 +1043,7 @@
         const mSpan = document.createElement('span');
         mSpan.textContent = row.mood || '👀 Honest';
         const tSpan = document.createElement('span');
-        tSpan.style.color = '#9fb0d6';
+        tSpan.style.color = '#7C829E';
         tSpan.textContent = formatTimeAgo(row.created_at);
         top.append(mSpan, tSpan);
 
@@ -962,16 +1055,16 @@
         rRow.className = 'conf-reply-row';
         const inp = document.createElement('input');
         inp.className = 'inp';
-        inp.style.padding = '9px 11px';
+        inp.style.padding = '10px 12px';
         inp.placeholder = 'Optional IG Story reply...';
 
         const btn = document.createElement('button');
         btn.className = 'cta-btn';
         btn.style.width = 'auto';
-        btn.style.padding = '9px 13px';
+        btn.style.padding = '10px 15px';
         btn.style.fontSize = '12px';
         btn.style.whiteSpace = 'nowrap';
-        btn.textContent = '📸 IG Story Reply';
+        btn.textContent = '📸 IG Reply Card';
         btn.onclick = () => exportAskStory('reply', {
           owner: own.owner_name || 'Me',
           prompt: own.prompt || 'Tell me one honest thing before 2026 ends',
@@ -1010,7 +1103,7 @@
         slug,
         owner_name: pub.owner_name,
         prompt: pub.prompt,
-        theme: pub.theme || 'neon',
+        theme: pub.theme || 'sunset',
         token
       };
       saveOwnerData(restored);
@@ -1020,7 +1113,7 @@
       toast('🔓 Inbox restored!');
     };
 
-    // --- 9:16 LUXURY IG STORY PROMPT & REPLY CARD EXPORTERS ---
+    // --- GEN-Z LIQUID AURA 9:16 IG STORY CARD EXPORTERS ---
     function cardRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
@@ -1050,23 +1143,24 @@
 
     function drawStoryBackdrop(c, ctx, themeKey) {
       const W = 1080, H = 1920;
-      const th = THEMES[themeKey] || THEMES.neon;
+      const th = THEMES[resolveThemeKey(themeKey)];
       const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, th.card1);
-      g.addColorStop(0.5, th.bg);
-      g.addColorStop(1, th.card2);
+      g.addColorStop(0, th.c1);
+      g.addColorStop(0.5, th.c2);
+      g.addColorStop(1, th.c3);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      const s1 = ctx.createRadialGradient(540, 620, 40, 540, 620, 580);
-      s1.addColorStop(0, th.accent + '36'); s1.addColorStop(1, 'transparent');
-      ctx.fillStyle = s1; ctx.fillRect(0, 0, W, H);
+      const b1 = ctx.createRadialGradient(180, 320, 40, 180, 320, 560);
+      b1.addColorStop(0, 'rgba(255, 232, 160, 0.36)'); b1.addColorStop(1, 'transparent');
+      ctx.fillStyle = b1; ctx.fillRect(0, 0, W, H);
 
-      const s2 = ctx.createRadialGradient(540, 1280, 30, 540, 1280, 520);
-      s2.addColorStop(0, th.accent2 + '30'); s2.addColorStop(1, 'transparent');
-      ctx.fillStyle = s2; ctx.fillRect(0, 0, W, H);
+      const b2 = ctx.createRadialGradient(880, 1480, 40, 880, 1480, 620);
+      b2.addColorStop(0, 'rgba(20, 8, 42, 0.42)'); b2.addColorStop(1, 'transparent');
+      ctx.fillStyle = b2; ctx.fillRect(0, 0, W, H);
 
-      cardRoundRect(ctx, 42, 42, W - 84, H - 84, 34);
-      ctx.strokeStyle = 'rgba(255, 214, 120, 0.34)'; ctx.lineWidth = 2.5; ctx.stroke();
+      // Subtle glossy corner frame
+      cardRoundRect(ctx, 42, 42, W - 84, H - 84, 38);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)'; ctx.lineWidth = 2.5; ctx.stroke();
       return th;
     }
 
@@ -1074,103 +1168,114 @@
       const th = drawStoryBackdrop(c, ctx, data.theme);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-      ctx.fillStyle = th.accent;
-      ctx.font = '700 24px "JetBrains Mono", monospace';
-      ctx.fillText('✦ 2026 ANONYMOUS CONFESSIONS ✦', 540, 210);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('✦ 2026 ANONYMOUS CONFESSIONS ✦', 540, 220);
 
-      // Center Floating Prompt Card
-      cardRoundRect(ctx, 110, 420, 860, 580, 44);
-      ctx.fillStyle = 'rgba(10, 13, 28, 0.92)'; ctx.fill();
-      ctx.strokeStyle = th.accent; ctx.lineWidth = 3; ctx.stroke();
-
-      // Gradient Top Header Banner inside Card
+      // Floating Pure White Tactile Card with Soft Shadow
       ctx.save();
-      cardRoundRect(ctx, 110, 420, 860, 150, 44); ctx.clip();
-      const hg = ctx.createLinearGradient(110, 420, 970, 570);
-      hg.addColorStop(0, th.accent); hg.addColorStop(1, th.accent2);
-      ctx.fillStyle = hg; ctx.fillRect(110, 420, 860, 150);
+      ctx.shadowColor = 'rgba(12, 4, 24, 0.36)';
+      ctx.shadowBlur = 64;
+      ctx.shadowOffsetY = 28;
+      cardRoundRect(ctx, 105, 400, 870, 590, 48);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
       ctx.restore();
 
-      ctx.fillStyle = '#070912';
-      ctx.font = '700 28px "Space Grotesk", sans-serif';
-      ctx.fillText(`TELL ${(data.owner || 'ME').toUpperCase().slice(0, 14)} ANONYMOUSLY`, 540, 496);
+      // Vibrant Gradient Top Header inside White Card
+      ctx.save();
+      cardRoundRect(ctx, 105, 400, 870, 154, 48); ctx.clip();
+      const hg = ctx.createLinearGradient(105, 400, 975, 554);
+      hg.addColorStop(0, th.c1); hg.addColorStop(1, th.c2);
+      ctx.fillStyle = hg; ctx.fillRect(105, 400, 870, 154);
+      ctx.restore();
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'italic 700 50px "Playfair Display", Georgia, serif';
+      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`TELL ${(data.owner || 'ME').toUpperCase().slice(0, 14)} ANONYMOUSLY`, 540, 478);
+
+      ctx.fillStyle = '#12131C';
+      ctx.font = '800 50px "Bricolage Grotesque", sans-serif';
       const qLines = wrapCanvasLines(ctx, `"${data.prompt}"`, 740, 4);
-      const qStart = 765 - ((qLines.length - 1) * 66) / 2;
+      const qStart = 768 - ((qLines.length - 1) * 66) / 2;
       qLines.forEach((ln, i) => ctx.fillText(ln, 540, qStart + i * 66));
 
-      // IG Link Sticker Drop Zone
-      cardRoundRect(ctx, 180, 1130, 720, 190, 32);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)'; ctx.fill();
+      // Frosted IG Link Sticker Drop Zone
+      cardRoundRect(ctx, 180, 1130, 720, 195, 34);
+      ctx.fillStyle = 'rgba(17, 15, 28, 0.34)'; ctx.fill();
       ctx.setLineDash([12, 10]);
-      ctx.strokeStyle = 'rgba(255, 214, 120, 0.72)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)'; ctx.lineWidth = 3; ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = '#FFD166';
-      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('PASTE YOUR IG LINK STICKER HERE 👇', 540, 1205);
-      ctx.fillStyle = '#DCE6FF';
-      ctx.font = '600 24px "Space Grotesk", sans-serif';
-      ctx.fillText(`auragravity.in/a/${data.slug || 'you'}`, 540, 1265);
+      ctx.fillStyle = '#FFE169';
+      ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`auragravity.in/a/${data.slug || 'you'}`, 540, 1268);
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText('@AURAGRAVITY  •  100% ANONYMOUS • ZERO APP', 540, 1740);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('@AURAGRAVITY  •  100% ANONYMOUS', 540, 1740);
     }
 
     function renderAskReplyStoryCard(c, ctx, data) {
       const th = drawStoryBackdrop(c, ctx, data.theme);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-      ctx.fillStyle = th.accent;
-      ctx.font = '700 24px "JetBrains Mono", monospace';
-      ctx.fillText(`✦ ${data.mood || '👀 HONEST'} • 2026 CONFESSION ✦`, 540, 210);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${data.mood || '👀 HONEST'}  •  2026 CONFESSION`, 540, 210);
 
-      // Question + Anonymous Confession Card
-      cardRoundRect(ctx, 105, 360, 870, 620, 44);
-      ctx.fillStyle = 'rgba(10, 13, 28, 0.94)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 214, 120, 0.55)'; ctx.lineWidth = 2.8; ctx.stroke();
-
+      // Floating Pure White 2-Tone Confession Card
       ctx.save();
-      cardRoundRect(ctx, 105, 360, 870, 136, 44); ctx.clip();
-      const hg = ctx.createLinearGradient(105, 360, 975, 496);
-      hg.addColorStop(0, th.accent2); hg.addColorStop(1, th.accent);
-      ctx.fillStyle = hg; ctx.fillRect(105, 360, 870, 136);
+      ctx.shadowColor = 'rgba(12, 4, 24, 0.38)';
+      ctx.shadowBlur = 64;
+      ctx.shadowOffsetY = 28;
+      cardRoundRect(ctx, 100, 350, 880, 610, 48);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
       ctx.restore();
 
-      ctx.fillStyle = '#070912';
-      ctx.font = '700 25px "Space Grotesk", sans-serif';
-      ctx.fillText(String(data.prompt || '').slice(0, 44), 540, 428);
+      ctx.save();
+      cardRoundRect(ctx, 100, 350, 880, 138, 48); ctx.clip();
+      const hg = ctx.createLinearGradient(100, 350, 980, 488);
+      hg.addColorStop(0, th.c1); hg.addColorStop(1, th.c2);
+      ctx.fillStyle = hg; ctx.fillRect(100, 350, 880, 138);
+      ctx.restore();
 
-      ctx.fillStyle = '#FFF9F0';
-      ctx.font = '600 40px "Space Grotesk", sans-serif';
-      const mLines = wrapCanvasLines(ctx, data.message, 750, 6);
-      const mStart = 735 - ((mLines.length - 1) * 56) / 2;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(String(data.prompt || '').slice(0, 44), 540, 420);
+
+      ctx.fillStyle = '#12131C';
+      ctx.font = '700 41px "Bricolage Grotesque", sans-serif';
+      const mLines = wrapCanvasLines(ctx, data.message, 760, 6);
+      const mStart = 720 - ((mLines.length - 1) * 56) / 2;
       mLines.forEach((ln, i) => ctx.fillText(ln, 540, mStart + i * 56));
 
       // Owner Reply Bubble
       if (data.reply) {
-        ctx.fillStyle = '#FFD166';
-        ctx.font = '700 22px "JetBrains Mono", monospace';
-        ctx.fillText(`${(data.owner || 'ME').toUpperCase()} REPLIED:`, 540, 1085);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.font = '800 23px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${(data.owner || 'ME').toUpperCase()} REPLIED`, 540, 1080);
 
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'italic 700 44px "Playfair Display", Georgia, serif';
-        const rLines = wrapCanvasLines(ctx, `"${data.reply}"`, 820, 3);
-        rLines.forEach((ln, i) => ctx.fillText(ln, 540, 1170 + i * 58));
+        ctx.font = '800 46px "Bricolage Grotesque", sans-serif';
+        const rLines = wrapCanvasLines(ctx, `"${data.reply}"`, 840, 3);
+        rLines.forEach((ln, i) => ctx.fillText(ln, 540, 1170 + i * 60));
       }
 
-      // Gold CTA Pill
-      cardRoundRect(ctx, 140, 1550, 800, 112, 56);
-      const pg = ctx.createLinearGradient(140, 1550, 940, 1662);
-      pg.addColorStop(0, '#FFF1B8'); pg.addColorStop(0.5, '#FFD166'); pg.addColorStop(1, th.accent);
-      ctx.fillStyle = pg; ctx.fill();
+      // Crisp Jet Black Pill CTA
+      ctx.save();
+      ctx.shadowColor = 'rgba(10, 4, 24, 0.32)';
+      ctx.shadowBlur = 30;
+      cardRoundRect(ctx, 150, 1545, 780, 112, 56);
+      ctx.fillStyle = '#11131C'; ctx.fill();
+      ctx.restore();
 
-      ctx.fillStyle = '#070912';
-      ctx.font = '700 28px "JetBrains Mono", monospace';
-      ctx.fillText('GET YOUR OWN  →  AURAGRAVITY.IN/ASK', 540, 1607);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('GET YOUR OWN  →  AURAGRAVITY.IN/ASK', 540, 1602);
     }
 
     window.renderAskPromptStoryCard = renderAskPromptStoryCard;
@@ -1233,11 +1338,16 @@
       }
       const own = getOwnerData();
       if (own && own.slug) {
-        activeTargetInbox = own;
-        applyTheme(own.theme || 'neon');
+        const resolved = resolveThemeKey(own.theme || 'sunset');
+        selectedTheme = resolved;
+        activeTargetInbox = { ...own, theme: resolved };
+        applyTheme(resolved);
+        document.querySelectorAll('#themePicker .swatch').forEach((b) =>
+          b.classList.toggle('active', b.dataset.theme === resolved)
+        );
         document.getElementById('ownerNameInput').value = own.owner_name || '';
         document.getElementById('promptInput').value = own.prompt || '';
-        showShareBox(own);
+        showShareBox(activeTargetInbox);
         refreshInbox();
       }
     })();

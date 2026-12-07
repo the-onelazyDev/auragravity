@@ -1388,9 +1388,9 @@ button, a, input, select, textarea, canvas {
 }
 
 .ask-launch-btn {
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 46, 147, 0.18));
-  border-color: rgba(0, 240, 255, 0.48);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+  background: linear-gradient(135deg, rgba(255, 88, 88, 0.34), rgba(255, 46, 147, 0.30));
+  border-color: rgba(255, 138, 168, 0.62);
+  box-shadow: 0 0 18px rgba(255, 46, 147, 0.28);
 }
 
 .letter-launch-btn:hover,
