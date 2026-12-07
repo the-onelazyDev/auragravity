@@ -173,3 +173,13 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION public.get_secret_letter(TEXT) TO anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.count_secret_letters()
+RETURNS BIGINT
+LANGUAGE sql
+SECURITY DEFINER
+AS $$
+    SELECT COUNT(*)::BIGINT FROM public.secret_letters;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.count_secret_letters() TO anon, authenticated;

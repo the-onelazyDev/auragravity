@@ -1,11 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/l.js": {
+      "includeFiles": "letter.html"
+    }
+  },
   "rewrites": [
     { "source": "/vs/(.*)", "destination": "/" },
     { "source": "/galaxy/(.*)", "destination": "/" },
     { "source": "/brand/(.*)", "destination": "/" },
-    { "source": "/l/(.*)", "destination": "/letter" }
+    { "source": "/l/:id", "destination": "/api/l?id=:id" }
   ],
   "headers": [
     {

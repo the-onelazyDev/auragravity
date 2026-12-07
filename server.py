@@ -5,10 +5,12 @@ Stores all brands, product moons, rivalries, live votes, and Supernova campaigns
 permanently in `auragravity.db` while mirroring the exact Supabase schema.
 """
 
+import html
 import json
 import os
 import re
 import sqlite3
+import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -244,9 +246,15 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/state":
             self._send_json(read_full_state())
             return
+        if parsed.path == "/api/letters/count":
+            conn = get_conn()
+            cnt = conn.execute("SELECT COUNT(*) FROM secret_letters").fetchone()[0]
+            conn.close()
+            self._send_json({"count": int(cnt)})
+            return
         if parsed.path.startswith("/api/letters/"):
             letter_id = parsed.path[len("/api/letters/"):].strip("/")
-            if not re.fullmatch(r"[a-zA-Z0-9_-]{5,16}", letter_id):
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{4,20}", letter_id):
                 self._send_json({"error": "Invalid letter id"}, 400)
                 return
             conn = get_conn()
@@ -273,7 +281,64 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             )
             return
         if parsed.path.startswith("/l/") and len(parsed.path) > 3:
-            self.path = "/letter.html"
+            letter_id = parsed.path[len("/l/"):].strip("/")
+            page_html = (BASE_DIR / "letter.html").read_text(encoding="utf-8")
+            row = None
+            if re.fullmatch(r"[a-zA-Z0-9_-]{4,20}", letter_id):
+                conn = get_conn()
+                r = conn.execute(
+                    "SELECT to_name, lock_mode FROM secret_letters WHERE id = ?",
+                    (letter_id,),
+                ).fetchone()
+                conn.close()
+                if r:
+                    row = {"to_name": r["to_name"], "lock_mode": r["lock_mode"]}
+                else:
+                    try:
+                        req = urllib.request.Request(
+                            "https://kqgxpxwvmybpahbajcpq.supabase.co/rest/v1/rpc/get_secret_letter",
+                            data=json.dumps({"letter_id": letter_id}).encode("utf-8"),
+                            headers={
+                                "Content-Type": "application/json",
+                                "apikey": "sb_publishable_mf9zS1f9g8-9NuYHYhhWnw_pWFCBkXG",
+                            },
+                        )
+                        with urllib.request.urlopen(req, timeout=2.0) as resp:
+                            rows = json.loads(resp.read().decode("utf-8"))
+                            if isinstance(rows, list) and rows:
+                                row = rows[0]
+                    except Exception:
+                        pass
+            if row:
+                raw_to = str(row.get("to_name") or "").strip()
+                safe_to = html.escape(raw_to, quote=True)
+                og_title = (
+                    f"💌 {safe_to}, someone sealed a Secret 2027 Letter for you"
+                    if raw_to and raw_to.lower() != "you"
+                    else "💌 Someone sealed a Secret 2027 Letter for you"
+                )
+                lock_mode = row.get("lock_mode") or "instant"
+                if lock_mode == "pass":
+                    og_desc = "🔑 Locked with a secret word — tap to guess &amp; break the wax seal on auragravity.in ✨"
+                elif lock_mode == "ny2027":
+                    og_desc = "⏳ Sealed in digital wax until Jan 1, 2027 — tap to see the live countdown on auragravity.in ✨"
+                else:
+                    og_desc = "🕯️ Tap to break the 3D wax seal and read your private 2027 letter on auragravity.in ✨"
+                page_url = f"https://auragravity.in/l/{letter_id}"
+                page_html = re.sub(r"<title>[^<]*</title>", f"<title>{og_title} | AuraGravity</title>", page_html, count=1)
+                page_html = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{page_url}" />', page_html, count=1)
+                page_html = re.sub(r'<meta property="og:title" content="[^"]*" />', f'<meta property="og:title" content="{og_title}" />', page_html, count=1)
+                page_html = re.sub(r'<meta property="og:description" content="[^"]*" />', f'<meta property="og:description" content="{og_desc}" />', page_html, count=1)
+                page_html = re.sub(r'<meta name="twitter:title" content="[^"]*" />', f'<meta name="twitter:title" content="{og_title}" />', page_html, count=1)
+                page_html = re.sub(r'<meta name="twitter:description" content="[^"]*" />', f'<meta name="twitter:description" content="{og_desc}" />', page_html, count=1)
+            raw = page_html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         super().do_GET()
 
     def do_POST(self):
