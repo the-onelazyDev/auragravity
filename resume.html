@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AuraResume — Free 1-Page ATS Resume Builder &amp; Pro Templates | AuraGravity</title>
-  <meta name="description" content="Build a clean, recruiter-approved 1-page ATS resume with zero paywalls. 3 Free ATS templates forever + 5 Pro executive templates, live 6-point ATS audit, and instant vector PDF export on auragravity.in/resume." />
+  <meta name="description" content="Build a clean, recruiter-approved 1-page ATS resume with zero paywalls. 3 Free ATS templates forever + 10 Pro executive templates, live 6-point ATS audit, and instant vector PDF export on auragravity.in/resume." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://auragravity.in/resume" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="AuraGravity" />
   <meta property="og:url" content="https://auragravity.in/resume" />
   <meta property="og:title" content="AuraResume — Free 1-Page ATS Resume Builder (Zero Paywall)" />
-  <meta property="og:description" content="3 Free ATS templates forever + 5 Pro executive designs. 100% private on-device, live ATS audit, instant selectable vector PDF." />
+  <meta property="og:description" content="3 Free ATS templates forever + 10 Pro executive designs. 100% private on-device, live ATS audit, instant selectable vector PDF." />
   <meta property="og:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AuraResume — Free 1-Page ATS Resume Builder" />
@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F8FAFC;
@@ -814,6 +814,50 @@
     #resumeSheet.tpl-studio .r-contact { justify-content: flex-start; font-size: 11px; color: #3f3f46; margin-top: 5px; }
     #resumeSheet.tpl-studio .r-sec-title { font-size: 11.3px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #ffffff; background: #18181b; border-left: 4px solid var(--r-accent); padding: 3px 9px; margin-top: 9px; margin-bottom: 5px; }
 
+    /* PRO TEMPLATE 6: OXFORD EDITORIAL */
+    #resumeSheet.tpl-oxford { font-family: 'Source Serif 4', Georgia, serif; }
+    #resumeSheet.tpl-oxford header { background: #fafaf9; border: 1px solid #d6d3d1; border-top: 3.5px solid var(--r-accent); border-radius: 6px; padding: 12px 16px; text-align: center; margin-bottom: 4px; }
+    #resumeSheet.tpl-oxford .r-name { font-size: 25.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #1c1917; }
+    #resumeSheet.tpl-oxford .r-role { font-size: 12.2px; font-style: italic; font-weight: 600; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-oxford .r-contact { justify-content: center; font-family: 'Inter', sans-serif; font-size: 10.9px; color: #44403c; margin-top: 5px; }
+    #resumeSheet.tpl-oxford .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 12.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--r-accent); border-bottom: 1px solid #a8a29e; padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+
+    /* PRO TEMPLATE 7: WALL STREET QUANT */
+    #resumeSheet.tpl-wallstreet { font-family: 'Source Serif 4', Georgia, serif; }
+    #resumeSheet.tpl-wallstreet header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; border-bottom: 2px solid #0f172a; padding-bottom: 7px; }
+    #resumeSheet.tpl-wallstreet .r-name { font-size: 24px; font-weight: 700; color: #0f172a; line-height: 1.05; }
+    #resumeSheet.tpl-wallstreet .r-role { font-family: 'Inter', sans-serif; font-size: 11.4px; font-weight: 700; color: #334155; grid-column: 1; margin-top: 1px; }
+    #resumeSheet.tpl-wallstreet .r-contact { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; text-align: right; max-width: 310px; font-family: 'Inter', sans-serif; font-size: 10.3px; line-height: 1.35; color: #1e293b; }
+    #resumeSheet.tpl-wallstreet .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 11.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0f172a; border-bottom: 1.5px solid #0f172a; padding-bottom: 1.5px; margin-top: 8px; margin-bottom: 4px; }
+
+    /* PRO TEMPLATE 8: FAANG MONO DEV */
+    #resumeSheet.tpl-faang { font-family: 'Inter', system-ui, sans-serif; }
+    #resumeSheet.tpl-faang header { border-bottom: 2px dashed var(--r-accent); padding-bottom: 8px; }
+    #resumeSheet.tpl-faang .r-name { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: #0f172a; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-faang .r-role { font-family: 'JetBrains Mono', monospace; font-size: 11.6px; font-weight: 700; color: var(--r-accent); margin-top: 3px; }
+    #resumeSheet.tpl-faang .r-contact { justify-content: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 10.2px; color: #334155; margin-top: 5px; }
+    #resumeSheet.tpl-faang .r-entry-date { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    #resumeSheet.tpl-faang .r-sec-title { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--r-accent); border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+    #resumeSheet.tpl-faang .r-sec-title::before { content: '// '; opacity: 0.65; }
+
+    /* PRO TEMPLATE 9: SWISS GRID PRO */
+    #resumeSheet.tpl-swiss { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    #resumeSheet.tpl-swiss header { border-left: 8px solid var(--r-accent); padding-left: 16px; padding-bottom: 6px; }
+    #resumeSheet.tpl-swiss .r-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1.05; letter-spacing: -0.025em; }
+    #resumeSheet.tpl-swiss .r-role { font-size: 12px; font-weight: 700; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-swiss .r-contact { justify-content: flex-start; font-size: 10.9px; color: #334155; margin-top: 5px; }
+    #resumeSheet.tpl-swiss .r-sec-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-top: 2px solid #0f172a; padding-top: 4px; margin-top: 9px; margin-bottom: 5px; }
+
+    /* PRO TEMPLATE 10: EMERALD EXECUTIVE */
+    #resumeSheet.tpl-emerald { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    #resumeSheet.tpl-emerald header { background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%); border-left: 5px solid var(--r-accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 4px; }
+    #resumeSheet.tpl-emerald .r-name { font-size: 25.5px; font-weight: 800; color: #064e3b; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-emerald .r-role { font-size: 12px; font-weight: 700; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-emerald .r-contact { justify-content: flex-start; font-size: 11px; color: #334155; margin-top: 5px; }
+    #resumeSheet.tpl-emerald .r-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; padding: 6px 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; font-family: 'Inter', sans-serif; }
+    #resumeSheet.tpl-emerald .rh-item { font-size: 10.8px; font-weight: 700; color: #065f46; text-align: center; }
+    #resumeSheet.tpl-emerald .r-sec-title { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); background: #f0fdf4; border-left: 3.5px solid var(--r-accent); padding: 3px 8px; border-radius: 0 5px 5px 0; margin-top: 9px; margin-bottom: 5px; }
+
     .mobile-bottom-cta {
       display: none;
       flex-shrink: 0;
@@ -990,7 +1034,7 @@
           <div>Aura<span>Resume</span></div>
         </a>
         <div class="g-nav-links">
-          <a href="#templates">Templates (8)</a>
+          <a href="#templates">Templates (13)</a>
           <a href="#pricing">Pricing</a>
           <a href="/ask">👀 Anon Ask</a>
           <a href="/letter">💌 2027 Letter</a>
@@ -1005,10 +1049,10 @@
     <section class="hero">
       <div class="hero-pill">🔒 100% On-Device Private • Zero Signup • Selectable Vector PDF</div>
       <h1>Build a Recruiter-Approved Resume Without <em>Paywall Traps.</em></h1>
-      <p class="hero-sub">Pick from 3 free ATS templates or 5 executive Pro styles, edit live with our 6-point ATS coach, and export an instant 1-page A4 PDF.</p>
+      <p class="hero-sub">Pick from 3 free ATS templates or 10 executive Pro styles, edit live with our 6-point ATS coach, and export an instant 1-page A4 PDF.</p>
       <div class="hero-ctas">
         <button class="btn-primary" id="heroCtaStudioBtn">✨ Open Resume Studio Free</button>
-        <a href="#templates" class="btn-outline">👀 Browse All 8 Templates</a>
+        <a href="#templates" class="btn-outline">👀 Browse All 13 Templates</a>
       </div>
       <div class="trust-strip">
         <span>✅ Passes Workday &amp; Naukri ATS</span>
@@ -1022,9 +1066,9 @@
       <div class="gal-head">
         <h2 class="gal-title">Pick Your Resume Template</h2>
         <div class="gal-filters" id="galFilters">
-          <button class="gf-btn active" data-filter="all">All (8)</button>
+          <button class="gf-btn active" data-filter="all">All (13)</button>
           <button class="gf-btn" data-filter="free">Free — ₹0 (3)</button>
-          <button class="gf-btn" data-filter="pro">👑 Pro — ₹199 (5)</button>
+          <button class="gf-btn" data-filter="pro">👑 Pro — ₹199 (10)</button>
         </div>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -1050,8 +1094,8 @@
           <div style="font-size:12px;font-weight:800;color:#B45309;text-transform:uppercase">👑 AuraResume Pro</div>
           <div class="p-num">₹199 <span style="font-size:13px;color:#64748B;font-weight:600">one-time</span></div>
           <ul class="p-list">
-            <li>✓ Unlocks All 5 Executive Pro Templates</li>
-            <li>✓ McKinsey 3-Metric Strip &amp; Silicon Banner</li>
+            <li>✓ Unlocks All 10 Executive Pro Templates</li>
+            <li>✓ FAANG Mono, Wall Street, Oxford &amp; McKinsey</li>
             <li>✓ Instant Scan-to-Pay UPI QR (amitcse21@okicici)</li>
             <li>✓ Direct WhatsApp Support on 7417174025</li>
           </ul>
@@ -1111,13 +1155,18 @@
             </div>
           </div>
           <div>
-            <div class="tb-row-lbl" style="color:#B45309">👑 Pro Templates (₹199 Unlock)</div>
+            <div class="tb-row-lbl" style="color:#B45309">👑 Pro Templates (₹199 Unlock — 10 Designs)</div>
             <div class="pill-row" id="proTplRow">
               <button class="ctrl-pill pro-pill" data-tpl="ivy">👑 Ivy Gold</button>
               <button class="ctrl-pill pro-pill" data-tpl="silicon">👑 Silicon Pro</button>
               <button class="ctrl-pill pro-pill" data-tpl="startup">👑 Startup Teal</button>
               <button class="ctrl-pill pro-pill" data-tpl="mckinsey">👑 McKinsey</button>
               <button class="ctrl-pill pro-pill" data-tpl="studio">👑 Studio Noir</button>
+              <button class="ctrl-pill pro-pill" data-tpl="oxford">👑 Oxford</button>
+              <button class="ctrl-pill pro-pill" data-tpl="wallstreet">👑 Wall Street</button>
+              <button class="ctrl-pill pro-pill" data-tpl="faang">👑 FAANG Dev</button>
+              <button class="ctrl-pill pro-pill" data-tpl="swiss">👑 Swiss Grid</button>
+              <button class="ctrl-pill pro-pill" data-tpl="emerald">👑 Emerald Exec</button>
             </div>
           </div>
           <div>
@@ -1164,7 +1213,7 @@
             <div><label class="lbl">LinkedIn</label><input class="inp" data-bind="linkedin" /></div>
           </div>
           <div><label class="lbl">GitHub / Portfolio</label><input class="inp" data-bind="portfolio" /></div>
-          <div><label class="lbl">3 Executive Highlights (for McKinsey Pro Strip, comma-separated)</label><input class="inp" data-bind="highlights" placeholder="2+ Yrs Exp, 42% Latency Cut, NIT Surathkal" /></div>
+          <div><label class="lbl">3 Executive Highlights (for McKinsey &amp; Emerald Strip, comma-separated)</label><input class="inp" data-bind="highlights" placeholder="2+ Yrs Exp, 42% Latency Cut, NIT Surathkal" /></div>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
               <label class="lbl" style="margin:0">Professional Summary (Optional)</label>
@@ -1240,7 +1289,7 @@
   <div class="modal-backdrop hidden" id="proModal">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">👑 Unlock All 5 Pro Templates — ₹199</div>
+        <div class="modal-title">👑 Unlock All 10 Pro Templates — ₹199</div>
         <button class="modal-close" id="closeProModalBtn">✕</button>
       </div>
 
@@ -1278,14 +1327,19 @@
     const STORAGE_KEY = 'auragravity_resume_v2';
 
     const TEMPLATES = [
-      { id: 'classic',  name: "Jake's Classic",    short: "Jake's Classic",    pro: false, accent: '#0f172a', role: 'Top choice for SDE & Engineering ATS' },
-      { id: 'modern',   name: 'Modern Slate',      short: 'Modern Slate',      pro: false, accent: '#1d4ed8', role: 'Crisp blue dividers for Tech & Analysts' },
-      { id: 'minimal',  name: 'Executive Minimal', short: 'Executive Minimal', pro: false, accent: '#18181b', role: 'Ultra-clean section pills for Freshers' },
-      { id: 'ivy',      name: 'Harvard Ivy Gold',  short: 'Ivy Gold',          pro: true,  accent: '#b45309', role: 'Double-rule serif for Consulting & MBA' },
-      { id: 'silicon',  name: 'Silicon Valley Pro',short: 'Silicon Pro',       pro: true,  accent: '#0284c7', role: 'Midnight navy banner for Senior SDE & PM' },
-      { id: 'startup',  name: 'Startup Teal',      short: 'Startup Teal',      pro: true,  accent: '#0f766e', role: 'Modern top stripe & badge for Growth roles' },
-      { id: 'mckinsey', name: 'McKinsey Boardroom',short: 'McKinsey',          pro: true,  accent: '#1e3a8a', role: '3-Metric Executive Strip for Strategy & Finance' },
-      { id: 'studio',   name: 'Studio Noir',       short: 'Studio Noir',       pro: true,  accent: '#e11d48', role: 'Editorial crimson & dark section headers' }
+      { id: 'classic',    name: "Jake's Classic",    short: "Jake's Classic",    pro: false, accent: '#0f172a', role: 'Top choice for SDE & Engineering ATS' },
+      { id: 'modern',     name: 'Modern Slate',      short: 'Modern Slate',      pro: false, accent: '#1d4ed8', role: 'Crisp blue dividers for Tech & Analysts' },
+      { id: 'minimal',    name: 'Executive Minimal', short: 'Executive Minimal', pro: false, accent: '#18181b', role: 'Ultra-clean section pills for Freshers' },
+      { id: 'ivy',        name: 'Harvard Ivy Gold',  short: 'Ivy Gold',          pro: true,  accent: '#b45309', role: 'Double-rule serif for Consulting & MBA' },
+      { id: 'silicon',    name: 'Silicon Valley Pro',short: 'Silicon Pro',       pro: true,  accent: '#0284c7', role: 'Midnight navy banner for Senior SDE & PM' },
+      { id: 'startup',    name: 'Startup Teal',      short: 'Startup Teal',      pro: true,  accent: '#0f766e', role: 'Modern top stripe & badge for Growth roles' },
+      { id: 'mckinsey',   name: 'McKinsey Boardroom',short: 'McKinsey',          pro: true,  accent: '#1e3a8a', role: '3-Metric Executive Strip for Strategy & Finance' },
+      { id: 'studio',     name: 'Studio Noir',       short: 'Studio Noir',       pro: true,  accent: '#e11d48', role: 'Editorial crimson & dark section headers' },
+      { id: 'oxford',     name: 'Oxford Editorial',  short: 'Oxford',            pro: true,  accent: '#7c2d12', role: 'Academic ivory frame for MBA, Law & Research' },
+      { id: 'wallstreet', name: 'Wall Street Quant', short: 'Wall Street',       pro: true,  accent: '#0f172a', role: 'High-density layout for IB, CA & Finance' },
+      { id: 'faang',      name: 'FAANG Mono Dev',    short: 'FAANG Dev',         pro: true,  accent: '#4f46e5', role: 'JetBrains Mono headers for Senior SDE & AI/ML' },
+      { id: 'swiss',      name: 'Swiss Grid Pro',    short: 'Swiss Grid',        pro: true,  accent: '#dc2626', role: 'Bold geometric typography for Design & Product' },
+      { id: 'emerald',    name: 'Emerald Executive', short: 'Emerald Exec',      pro: true,  accent: '#047857', role: 'Leadership gradient + 3-Metric Strip for Managers' }
     ];
     const PRO_MAP = Object.fromEntries(TEMPLATES.filter((t) => t.pro).map((t) => [t.id, t]));
 
@@ -1439,29 +1493,49 @@
         const card = document.createElement('div');
         card.className = 'tpl-card';
         const isDarkHead = tpl.id === 'silicon';
-        const isCenter = tpl.id === 'classic' || tpl.id === 'ivy';
+        const isCenter = tpl.id === 'classic' || tpl.id === 'ivy' || tpl.id === 'oxford';
+        const hasStrip = tpl.id === 'mckinsey' || tpl.id === 'emerald';
+        const secPrefix = tpl.id === 'faang' ? '// ' : '';
         const badgeClass = tpl.pro ? (unlocked ? 'free' : 'pro') : 'free';
         const badgeText = tpl.pro ? (unlocked ? '✓ PRO UNLOCKED' : '👑 PRO • ₹199') : 'FREE • ₹0';
         const headStyle = isDarkHead
           ? `background:#0f172a;padding:7px;border-radius:4px;`
+          : tpl.id === 'oxford'
+          ? `background:#fafaf9;border:1px solid #d6d3d1;border-top:2px solid ${tpl.accent};padding:5px;border-radius:3px;`
+          : tpl.id === 'emerald'
+          ? `background:linear-gradient(90deg,#ecfdf5,#fff);border-left:3px solid ${tpl.accent};padding:5px 6px;border-radius:3px;`
+          : tpl.id === 'swiss'
+          ? `border-left:4px solid ${tpl.accent};padding-left:6px;`
           : tpl.id === 'studio'
           ? `border-left:3px solid ${tpl.accent};padding-left:6px;`
+          : tpl.id === 'faang'
+          ? `border-bottom:1.5px dashed ${tpl.accent};padding-bottom:4px;`
           : `border-bottom:1.5px solid ${tpl.accent};padding-bottom:4px;`;
+
+        const secStyle = tpl.id === 'studio'
+          ? `color:#fff;background:#18181b;padding:2px 4px;border-bottom:none;`
+          : tpl.id === 'minimal'
+          ? `color:#18181b;background:#f4f4f5;padding:2px 4px;border-bottom:none;`
+          : tpl.id === 'emerald'
+          ? `color:${tpl.accent};background:#f0fdf4;border-left:2px solid ${tpl.accent};padding:2px 4px;`
+          : tpl.id === 'swiss'
+          ? `color:#0f172a;border-top:1.5px solid #0f172a;padding:2px 0 0;`
+          : `color:${tpl.accent};background:transparent;padding:0 0 2px;border-bottom:1px solid ${tpl.accent};`;
 
         card.innerHTML = `
           <div class="mini-paper-box">
             <span class="tier-badge ${badgeClass}">${badgeText}</span>
             <div class="mini-paper" style="${tpl.id === 'ivy' || tpl.id === 'startup' ? `border-top:3px solid ${tpl.accent};` : ''}">
               <div style="${headStyle};${isCenter ? 'text-align:center;' : ''}">
-                <div style="font-weight:800;font-size:8.5px;color:${isDarkHead ? '#fff' : '#0f172a'}">AARAV SHARMA</div>
+                <div style="font-weight:800;font-size:8.5px;color:${isDarkHead ? '#fff' : '#0f172a'};${tpl.id === 'faang' ? 'font-family:monospace;' : ''}">AARAV SHARMA</div>
                 <div style="font-weight:700;font-size:5.5px;color:${isDarkHead ? '#38bdf8' : tpl.accent}">Software Engineer • Bengaluru</div>
               </div>
-              ${tpl.id === 'mckinsey' ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#f8fafc;border-left:2px solid ${tpl.accent};padding:3px"><div class="mp-line dark"></div><div class="mp-line dark"></div><div class="mp-line dark"></div></div>` : ''}
-              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">EXPERIENCE</div>
+              ${hasStrip ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:${tpl.id === 'emerald' ? '#ecfdf5' : '#f8fafc'};border-left:2px solid ${tpl.accent};padding:3px"><div class="mp-line dark"></div><div class="mp-line dark"></div><div class="mp-line dark"></div></div>` : ''}
+              <div class="mp-sec" style="${secStyle}">${secPrefix}EXPERIENCE</div>
               <div class="mp-line dark w60"></div><div class="mp-line w95"></div><div class="mp-line w85"></div>
-              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">PROJECTS</div>
+              <div class="mp-sec" style="${secStyle}">${secPrefix}PROJECTS</div>
               <div class="mp-line dark w40"></div><div class="mp-line w95"></div>
-              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">EDUCATION &amp; SKILLS</div>
+              <div class="mp-sec" style="${secStyle}">${secPrefix}EDUCATION &amp; SKILLS</div>
               <div class="mp-line w85"></div><div class="mp-line w60"></div>
             </div>
           </div>
@@ -1943,7 +2017,7 @@
         `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
       document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
       const ref = `AG-${Math.floor(1000 + Math.random() * 9000)}`;
-      const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 5 Pro Templates';
+      const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 10 Pro Templates';
       const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (${PAY_PHONE}) for AuraResume Pro (${tplName}).\nName: ${state.name || 'Candidate'}\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my Unlock Code!`;
       document.getElementById('waScreenshotBtn').href = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
       document.getElementById('proModal').classList.remove('hidden');
@@ -1958,7 +2032,7 @@
       try { localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ unlocked: true, code })); } catch (_) {}
       document.getElementById('proModal').classList.add('hidden');
       syncBasicInputs(); renderResume(); renderGallery();
-      toast('🎉 All 5 Pro Templates Unlocked!');
+      toast('🎉 All 10 Pro Templates Unlocked!');
       return true;
     }
 
