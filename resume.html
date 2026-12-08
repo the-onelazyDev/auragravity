@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AuraResume — Free 1-Page ATS Resume Builder &amp; Pro Templates | AuraGravity</title>
+  <meta name="description" content="Build a clean, recruiter-approved 1-page ATS resume with zero paywalls. 3 Free ATS templates forever + 5 Pro executive templates, live 6-point ATS audit, and instant vector PDF export on auragravity.in/resume." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://auragravity.in/resume" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/auragravity_insta_dp.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuraGravity" />
+  <meta property="og:url" content="https://auragravity.in/resume" />
+  <meta property="og:title" content="AuraResume — Free 1-Page ATS Resume Builder (Zero Paywall)" />
+  <meta property="og:description" content="3 Free ATS templates forever + 5 Pro executive designs. 100% private on-device, live ATS audit, instant selectable vector PDF." />
+  <meta property="og:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AuraResume — Free 1-Page ATS Resume Builder" />
+  <meta name="twitter:description" content="Build and download a crisp 1-page ATS resume for ₹0. No login, zero paywall traps." />
+  <meta name="twitter:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --desk: #E2E8F0;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --brand: #2563EB;
+      --green: #16A34A;
+      --gold: #D97706;
+      --r-accent: #1d4ed8;
+      --sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    body.in-studio {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    input, textarea, select {
+      font-size: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .hidden { display: none !important; }
+
+    /* ================= VIEW 1: LIGHT SAAS LANDING + VISUAL GALLERY ================= */
+    .g-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .g-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .brand span { color: var(--brand); }
+    .g-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .g-nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .g-nav-links a:hover { color: var(--ink); }
+    .g-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      border: none;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+    .btn-primary:hover { background: #1E293B; }
+
+    /* Hero */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 38px 18px 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.08), transparent 42%);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ECFDF5;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin: 0 auto 14px;
+      color: #0F172A;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(14.5px, 2vw, 17.5px);
+      color: #475569;
+      max-width: 630px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-ctas .btn-primary { padding: 13px 24px; font-size: 14.5px; }
+    .hero-ctas .btn-outline { padding: 12px 22px; font-size: 14.5px; }
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Gallery Grid */
+    .section-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+    }
+    .gal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .gal-title {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .gal-filters {
+      display: flex;
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+    .gf-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: var(--sans);
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .gf-btn.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+    .tpl-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tpl-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09);
+    }
+    .mini-paper-box {
+      background: #F1F5F9;
+      border-radius: 13px;
+      padding: 26px 12px 12px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-paper {
+      width: 100%;
+      aspect-ratio: 210 / 260;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+      font-size: 6px;
+    }
+    .tier-badge {
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .tier-badge.free { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .tier-badge.pro { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .tpl-card-name { font-size: 15.5px; font-weight: 800; color: #0F172A; }
+    .tpl-card-sub { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .use-tpl-btn {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: var(--sans);
+      font-size: 12.8px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .tpl-card:hover .use-tpl-btn, .use-tpl-btn.pro-use {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    /* Mini Template Previews inside Gallery */
+    .mp-line { height: 3.5px; border-radius: 2px; background: #E2E8F0; }
+    .mp-line.dark { background: #334155; }
+    .mp-line.w40 { width: 40%; }
+    .mp-line.w60 { width: 60%; }
+    .mp-line.w85 { width: 85%; }
+    .mp-line.w95 { width: 95%; }
+    .mp-sec { font-weight: 800; font-size: 6.5px; letter-spacing: 0.06em; padding-bottom: 2px; margin-top: 4px; }
+
+    /* Pricing Strip */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 860px;
+      margin: 12px auto 0;
+    }
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price-card.pro-card {
+      border: 2px solid #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 35%);
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.10);
+    }
+    .p-num { font-family: var(--display); font-size: 32px; font-weight: 800; }
+    .p-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #334155; font-weight: 600; }
+
+    .g-footer {
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 20px 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .g-footer a { color: #0F172A; font-weight: 700; text-decoration: none; }
+
+    /* ================= VIEW 2: FLOWCV-GRADE LIGHT STUDIO ================= */
+    #viewStudio {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--desk);
+    }
+    .studio-top {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+    .st-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .back-gal-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .st-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-pill.good { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .status-pill.warn { background: #FEF9C3; color: #854D0E; border-color: #FDE047; }
+
+    .pdf-cta {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 12.2px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+    }
+    .pdf-cta.pro-locked {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+    }
+
+    .mobile-tabs {
+      display: none;
+      flex-shrink: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border);
+    }
+    .m-tab {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: var(--sans);
+      font-size: 12.2px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .m-tab.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      overflow: hidden;
+    }
+
+    /* Left Light Editor Pane */
+    .editor-pane {
+      background: #F8FAFC;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sec-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      background: #E2E8F0;
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .sec-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: var(--sans);
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 7px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sec-tab.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .tb-row-lbl {
+      font-size: 10.2px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ctrl-pill {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #1E293B;
+      font-family: var(--sans);
+      font-size: 11.2px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .ctrl-pill.active { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .ctrl-pill.pro-pill { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+    .ctrl-pill.pro-pill.active { background: linear-gradient(135deg, #F59E0B, #D97706); border-color: #D97706; color: #FFFFFF; }
+    .ctrl-pill.danger:hover { border-color: #EF4444; color: #B91C1C; }
+
+    .accent-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .acc-dot {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer;
+      box-shadow: 0 0 0 1px #CBD5E1;
+      transition: transform 0.15s;
+    }
+    .acc-dot.active { box-shadow: 0 0 0 2.5px #0F172A; transform: scale(1.1); }
+
+    .item-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .mini-act-group { display: flex; gap: 4px; }
+    .mv-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .del-btn {
+      border: none;
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .inp, .txt {
+      width: 100%;
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+    }
+    .inp:focus, .txt:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .txt { min-height: 76px; resize: vertical; line-height: 1.4; font-size: 14px; }
+    .add-btn {
+      width: 100%;
+      border: 1.5px dashed #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .bullet-lib {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 11px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bl-chip {
+      text-align: left;
+      border: 1px solid #86EFAC;
+      background: #FFFFFF;
+      color: #14532D;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .bl-chip:hover { background: #DCFCE7; }
+
+    /* Right Live A4 Desk */
+    .preview-pane {
+      background: #DCE3EC;
+      background-image: radial-gradient(#94A3B8 0.8px, transparent 0.8px);
+      background-size: 18px 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .a4-scale-host {
+      position: relative;
+      width: 794px;
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+
+    /* ================= ACTUAL PRINTABLE A4 SHEET (794px = 210mm @ 96dpi) ================= */
+    #resumeSheet {
+      position: relative;
+      overflow: hidden;
+      width: 794px;
+      min-height: 1122px;
+      background: #ffffff;
+      color: #111827;
+      padding: 36px 44px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.36;
+      text-align: left;
+    }
+    #resumeSheet.density-compact { padding: 26px 38px; font-size: 12.2px; line-height: 1.30; }
+    #resumeSheet.density-compact .r-entry { margin-bottom: 5px; }
+    #resumeSheet.density-compact .r-sec-title { margin-top: 7px; margin-bottom: 4px; }
+    #resumeSheet.density-airy { padding: 42px 48px; font-size: 13.6px; line-height: 1.44; }
+    #resumeSheet.density-airy .r-entry { margin-bottom: 9px; }
+
+    .pro-watermark {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .pro-wm-inner {
+      transform: rotate(-28deg);
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+      opacity: 0.22;
+      color: #b45309;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Shared Resume Typography */
+    .r-contact { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .r-contact a { color: inherit; text-decoration: none; }
+    .r-summary { font-family: 'Inter', sans-serif; font-size: 12.1px; color: #1e293b; line-height: 1.4; margin-top: 3px; }
+    .r-entry { margin-bottom: 7px; font-family: 'Inter', sans-serif; }
+    .r-entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .r-entry-title { font-size: 12.8px; font-weight: 700; color: #0f172a; }
+    .r-entry-sub { font-size: 11.9px; font-weight: 600; color: #334155; }
+    .r-entry-date { font-size: 11.2px; font-weight: 600; color: #475569; white-space: nowrap; }
+    .r-ul { margin: 3px 0 0 17px; padding: 0; }
+    .r-ul li { font-size: 12px; line-height: 1.35; color: #1e293b; margin-bottom: 2px; }
+    .r-skill-line { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.38; color: #1e293b; margin-bottom: 3px; }
+    .r-skill-line strong { color: #0f172a; }
+    .r-highlights { display: none; }
+
+    /* 3 FREE TEMPLATES */
+    #resumeSheet.tpl-classic { font-family: 'Source Serif 4', Georgia, serif; }
+    #resumeSheet.tpl-classic .r-name { font-size: 27px; font-weight: 700; text-align: center; color: #0f172a; }
+    #resumeSheet.tpl-classic .r-role { text-align: center; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #334155; margin-top: 2px; }
+    #resumeSheet.tpl-classic .r-contact { justify-content: center; font-family: 'Inter', sans-serif; font-size: 11.3px; color: #1e293b; margin-top: 5px; padding-bottom: 8px; border-bottom: 1.5px solid #0f172a; }
+    #resumeSheet.tpl-classic .r-sec-title { font-family: 'Inter', sans-serif; font-size: 11.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #0f172a; border-bottom: 1.2px solid #0f172a; padding-bottom: 2px; margin-top: 10px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-modern { font-family: 'Inter', system-ui, sans-serif; }
+    #resumeSheet.tpl-modern .r-name { font-size: 26px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-modern .r-role { font-size: 12.4px; font-weight: 700; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-modern .r-contact { justify-content: flex-start; font-size: 11.2px; color: #334155; margin-top: 6px; padding-bottom: 8px; border-bottom: 2px solid var(--r-accent); }
+    #resumeSheet.tpl-modern .r-sec-title { font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--r-accent); border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-top: 10px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-minimal { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    #resumeSheet.tpl-minimal .r-name { font-size: 25px; font-weight: 800; color: #09090b; letter-spacing: -0.015em; }
+    #resumeSheet.tpl-minimal .r-role { font-size: 12px; font-weight: 600; color: #52525b; margin-top: 2px; }
+    #resumeSheet.tpl-minimal .r-contact { justify-content: flex-start; font-size: 11.1px; color: #3f3f46; margin-top: 5px; padding-bottom: 8px; border-bottom: 1px solid #d4d4d8; }
+    #resumeSheet.tpl-minimal .r-sec-title { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #18181b; background: #f4f4f5; padding: 3px 7px; border-radius: 4px; margin-top: 10px; margin-bottom: 5px; }
+
+    /* 5 PRO TEMPLATES (₹199) */
+    #resumeSheet.tpl-ivy { font-family: 'Source Serif 4', Georgia, serif; border-top: 6px solid var(--r-accent); }
+    #resumeSheet.tpl-ivy .r-name { font-size: 27px; font-weight: 700; color: #1c1917; text-align: center; letter-spacing: 0.02em; }
+    #resumeSheet.tpl-ivy .r-role { font-family: 'Inter', sans-serif; font-size: 11.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--r-accent); text-align: center; margin-top: 3px; }
+    #resumeSheet.tpl-ivy .r-contact { justify-content: center; font-family: 'Inter', sans-serif; font-size: 11.1px; color: #44403c; margin-top: 5px; padding-bottom: 8px; border-bottom: 3px double var(--r-accent); }
+    #resumeSheet.tpl-ivy .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 12.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-silicon { font-family: 'Inter', system-ui, sans-serif; }
+    #resumeSheet.tpl-silicon header { background: #0f172a; color: #ffffff; padding: 15px 19px; border-radius: 8px; margin-bottom: 5px; }
+    #resumeSheet.tpl-silicon .r-name { font-size: 25px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-silicon .r-role { font-size: 12px; font-weight: 700; color: #38bdf8; margin-top: 2px; }
+    #resumeSheet.tpl-silicon .r-contact { justify-content: flex-start; font-size: 10.9px; color: #cbd5e1; margin-top: 5px; }
+    #resumeSheet.tpl-silicon .r-sec-title { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #0f172a; border-left: 3.5px solid var(--r-accent); background: #f1f5f9; padding: 3px 8px; margin-top: 9px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-startup { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; border-top: 7px solid var(--r-accent); }
+    #resumeSheet.tpl-startup .r-name { font-size: 25.5px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-startup .r-role { display: inline-block; font-size: 11.3px; font-weight: 800; color: var(--r-accent); background: #f1f5f9; border: 1px solid #cbd5e1; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+    #resumeSheet.tpl-startup .r-contact { justify-content: flex-start; font-size: 11.1px; color: #334155; margin-top: 5px; padding-bottom: 7px; border-bottom: 1.5px solid #cbd5e1; }
+    #resumeSheet.tpl-startup .r-sec-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-mckinsey { font-family: 'Source Serif 4', Georgia, serif; }
+    #resumeSheet.tpl-mckinsey .r-name { font-size: 26px; font-weight: 700; color: #0f172a; }
+    #resumeSheet.tpl-mckinsey .r-role { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-mckinsey .r-contact { justify-content: flex-start; font-family: 'Inter', sans-serif; font-size: 11px; color: #334155; margin-top: 4px; padding-bottom: 7px; border-bottom: 1.5px solid #0f172a; }
+    #resumeSheet.tpl-mckinsey .r-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; padding: 6px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3.5px solid var(--r-accent); border-radius: 6px; font-family: 'Inter', sans-serif; }
+    #resumeSheet.tpl-mckinsey .rh-item { font-size: 10.8px; font-weight: 700; color: #0f172a; text-align: center; }
+    #resumeSheet.tpl-mckinsey .r-sec-title { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+
+    #resumeSheet.tpl-studio { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    #resumeSheet.tpl-studio header { border-left: 5px solid var(--r-accent); padding-left: 14px; padding-bottom: 7px; border-bottom: 1px solid #e4e4e7; }
+    #resumeSheet.tpl-studio .r-name { font-size: 25.5px; font-weight: 800; color: #18181b; letter-spacing: -0.02em; }
+    #resumeSheet.tpl-studio .r-role { font-size: 12px; font-weight: 700; color: var(--r-accent); margin-top: 2px; }
+    #resumeSheet.tpl-studio .r-contact { justify-content: flex-start; font-size: 11px; color: #3f3f46; margin-top: 5px; }
+    #resumeSheet.tpl-studio .r-sec-title { font-size: 11.3px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #ffffff; background: #18181b; border-left: 4px solid var(--r-accent); padding: 3px 9px; margin-top: 9px; margin-bottom: 5px; }
+
+    .mobile-bottom-cta {
+      display: none;
+      flex-shrink: 0;
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= MODALS (ATS AUDIT + ₹199 CHECKOUT) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.25);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-family: var(--display); font-size: 17.5px; font-weight: 800; color: #0F172A; }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #E2E8F0;
+      background: #F8FAFC; color: #334155; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+
+    .audit-list { display: flex; flex-direction: column; gap: 7px; }
+    .audit-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; background: #F8FAFC; border: 1px solid #E2E8F0;
+      font-size: 12.2px; font-weight: 700;
+    }
+    .audit-row.pass { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+    .audit-row.fail { background: #FEFCE8; border-color: #FEF08A; color: #854D0E; }
+
+    .qr-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+    }
+    .qr-img {
+      width: 158px; height: 158px; border-radius: 12px;
+      border: 1px solid #CBD5E1; background: #FFFFFF; padding: 6px; display: block;
+    }
+    .copy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
+    .mini-copy-btn {
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+      font-family: var(--sans); font-size: 11px; font-weight: 700; padding: 7px 6px;
+      border-radius: 9px; cursor: pointer;
+    }
+    .wa-pay-btn {
+      width: 100%; border-radius: 999px; padding: 12px 14px;
+      background: linear-gradient(135deg, #25D366, #16A34A); color: #FFFFFF;
+      font-family: var(--sans); font-size: 13px; font-weight: 800; text-decoration: none;
+      text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+    .unlock-row { display: flex; gap: 6px; }
+    .unlock-row .inp { flex: 1; padding: 8px 10px; font-size: 16px; text-transform: uppercase; }
+    .unlock-btn {
+      border: none; border-radius: 10px; padding: 0 14px;
+      background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFFFFF;
+      font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.2px;
+      font-weight: 700;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      max-width: 92vw;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+    }
+    .toast.show { opacity: 1; }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 920px) {
+      .g-nav-links { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .st-right .pdf-cta { display: none; }
+      .studio-top { padding: 6px 8px; gap: 5px; }
+      .st-left { gap: 5px; min-width: 0; flex-shrink: 0; }
+      .back-gal-btn { font-size: 10.5px; padding: 5px 8px; }
+      .back-gal-btn .m-hide-txt { display: none; }
+      .studio-top .brand { font-size: 11.8px; gap: 4px; }
+      .studio-top .brand-mark { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
+      .st-right { gap: 4px; }
+      .status-pill { font-size: 9px; padding: 3.5px 6px; }
+      .sec-tab { font-size: 9.8px; letter-spacing: -0.02em; padding: 7px 1px; }
+      .sec-tab .tab-ico { display: none; }
+      .mobile-tabs { display: grid; }
+      .mobile-bottom-cta { display: block; }
+      .mobile-bottom-cta .pdf-cta { width: 100%; padding: 11px 14px; font-size: 13.5px; }
+      .workspace { grid-template-columns: 1fr; }
+      .workspace[data-mobile-tab="edit"] .preview-pane { display: none; }
+      .workspace[data-mobile-tab="preview"] .editor-pane { display: none; }
+      .editor-pane { border-right: none; padding: 10px 10px 18px; }
+      .preview-pane { padding: 10px 8px 16px; }
+      .txt { font-size: 16px; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+
+    /* TRUE VECTOR A4 PRINT */
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body, #viewStudio, .workspace, .preview-pane {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #viewGallery, .studio-top, .mobile-tabs, .editor-pane, .mobile-bottom-cta, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #viewStudio { display: block !important; }
+      .a4-scale-host { transform: none !important; width: 210mm !important; height: auto !important; margin: 0 !important; }
+      #resumeSheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 10mm 12mm !important;
+        box-shadow: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= VIEW 1: LANDING + VISUAL TEMPLATE GALLERY ================= -->
+  <div id="viewGallery">
+    <nav class="g-nav">
+      <div class="g-nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">📄</div>
+          <div>Aura<span>Resume</span></div>
+        </a>
+        <div class="g-nav-links">
+          <a href="#templates">Templates (8)</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/ask">👀 Anon Ask</a>
+          <a href="/letter">💌 2027 Letter</a>
+        </div>
+        <div class="g-nav-actions">
+          <a href="/" class="btn-outline">← auragravity.in</a>
+          <button class="btn-primary" id="heroStartBtn">Build Free →</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-pill">🔒 100% On-Device Private • Zero Signup • Selectable Vector PDF</div>
+      <h1>Build a Recruiter-Approved Resume Without <em>Paywall Traps.</em></h1>
+      <p class="hero-sub">Pick from 3 free ATS templates or 5 executive Pro styles, edit live with our 6-point ATS coach, and export an instant 1-page A4 PDF.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" id="heroCtaStudioBtn">✨ Open Resume Studio Free</button>
+        <a href="#templates" class="btn-outline">👀 Browse All 8 Templates</a>
+      </div>
+      <div class="trust-strip">
+        <span>✅ Passes Workday &amp; Naukri ATS</span>
+        <span>📄 Auto 1-Page Fit Check</span>
+        <span>⚡ ₹0 Forever Free Tier</span>
+        <span>🔒 Saved Only on Your Device</span>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="templates">
+      <div class="gal-head">
+        <h2 class="gal-title">Pick Your Resume Template</h2>
+        <div class="gal-filters" id="galFilters">
+          <button class="gf-btn active" data-filter="all">All (8)</button>
+          <button class="gf-btn" data-filter="free">Free — ₹0 (3)</button>
+          <button class="gf-btn" data-filter="pro">👑 Pro — ₹199 (5)</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="section-wrap" id="pricing">
+      <div class="gal-head" style="justify-content:center;text-align:center">
+        <h2 class="gal-title">Simple, Honest Pricing — Zero Subscriptions</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div style="font-size:12px;font-weight:800;color:#16A34A;text-transform:uppercase">Free Forever</div>
+          <div class="p-num">₹0</div>
+          <ul class="p-list">
+            <li>✓ 3 Clean Single-Column ATS Templates</li>
+            <li>✓ Unlimited PDF Downloads (No Watermark)</li>
+            <li>✓ Live 6-Point ATS Score &amp; Bullet Coach</li>
+            <li>✓ 100% Private Local Save &amp; JSON Backup</li>
+          </ul>
+          <button class="btn-outline" style="margin-top:auto" id="pricingFreeBtn">Start Free Now →</button>
+        </div>
+        <div class="price-card pro-card">
+          <div style="font-size:12px;font-weight:800;color:#B45309;text-transform:uppercase">👑 AuraResume Pro</div>
+          <div class="p-num">₹199 <span style="font-size:13px;color:#64748B;font-weight:600">one-time</span></div>
+          <ul class="p-list">
+            <li>✓ Unlocks All 5 Executive Pro Templates</li>
+            <li>✓ McKinsey 3-Metric Strip &amp; Silicon Banner</li>
+            <li>✓ Instant Scan-to-Pay UPI QR (amitcse21@okicici)</li>
+            <li>✓ Direct WhatsApp Support on 7417174025</li>
+          </ul>
+          <button class="btn-primary" style="margin-top:auto;background:linear-gradient(135deg,#F59E0B,#D97706);border:none" id="pricingProBtn">👑 Preview Pro &amp; Unlock ₹199 →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="g-footer">
+      <span>Built on <a href="/">auragravity.in</a></span>
+      <a href="/ask">👀 Anonymous 2026 Confessions</a>
+      <a href="/letter">💌 Wax-Sealed 2027 Letter</a>
+    </footer>
+  </div>
+
+  <!-- ================= VIEW 2: FULL LIGHT-MODE STUDIO ================= -->
+  <div id="viewStudio" class="hidden">
+    <header class="studio-top">
+      <div class="st-left">
+        <button class="back-gal-btn" id="backToGalleryBtn">←<span class="m-hide-txt"> Templates</span></button>
+        <div class="brand" style="font-size:15px">
+          <div class="brand-mark" style="width:26px;height:26px;font-size:13px">📄</div>
+          <div>Aura<span>Resume</span></div>
+        </div>
+      </div>
+      <div class="st-right">
+        <button class="status-pill good" id="atsScoreBadge" title="Click for 6-Point ATS Audit">✅ 100/100 ATS</button>
+        <span class="status-pill good" id="pageFitBadge">📄 Fits 1 Page</span>
+        <button class="pdf-cta" id="downloadPdfDesktopBtn">📄 Download Free PDF</button>
+      </div>
+    </header>
+
+    <div class="mobile-tabs">
+      <button class="m-tab active" id="tabEditBtn">✍️ Edit &amp; Design</button>
+      <button class="m-tab" id="tabPreviewBtn">👁️ Live A4 Preview</button>
+    </div>
+
+    <div class="workspace" id="workspace" data-mobile-tab="edit">
+      <aside class="editor-pane">
+        <nav class="sec-tabs" id="secTabs">
+          <button class="sec-tab active" data-sec="design"><span class="tab-ico">🎨 </span>Design</button>
+          <button class="sec-tab" data-sec="basics"><span class="tab-ico">👤 </span>Basics</button>
+          <button class="sec-tab" data-sec="exp"><span class="tab-ico">💼 </span>Exp</button>
+          <button class="sec-tab" data-sec="proj"><span class="tab-ico">🚀 </span>Proj</button>
+          <button class="sec-tab" data-sec="edu"><span class="tab-ico">🎓 </span>Edu</button>
+          <button class="sec-tab" data-sec="skills"><span class="tab-ico">⚡ </span>Skills</button>
+        </nav>
+
+        <!-- TAB: DESIGN -->
+        <div id="sec-design" class="form-card">
+          <div>
+            <div class="tb-row-lbl">Free ATS Templates (₹0 Forever)</div>
+            <div class="pill-row" id="tplRow">
+              <button class="ctrl-pill active" data-tpl="classic">Jake's Classic</button>
+              <button class="ctrl-pill" data-tpl="modern">Modern Slate</button>
+              <button class="ctrl-pill" data-tpl="minimal">Executive Minimal</button>
+            </div>
+          </div>
+          <div>
+            <div class="tb-row-lbl" style="color:#B45309">👑 Pro Templates (₹199 Unlock)</div>
+            <div class="pill-row" id="proTplRow">
+              <button class="ctrl-pill pro-pill" data-tpl="ivy">👑 Ivy Gold</button>
+              <button class="ctrl-pill pro-pill" data-tpl="silicon">👑 Silicon Pro</button>
+              <button class="ctrl-pill pro-pill" data-tpl="startup">👑 Startup Teal</button>
+              <button class="ctrl-pill pro-pill" data-tpl="mckinsey">👑 McKinsey</button>
+              <button class="ctrl-pill pro-pill" data-tpl="studio">👑 Studio Noir</button>
+            </div>
+          </div>
+          <div>
+            <div class="tb-row-lbl">Accent Color</div>
+            <div class="accent-row" id="accentRow">
+              <button class="acc-dot active" data-accent="#1d4ed8" style="background:#1d4ed8" title="Royal Blue"></button>
+              <button class="acc-dot" data-accent="#0f766e" style="background:#0f766e" title="Startup Teal"></button>
+              <button class="acc-dot" data-accent="#b45309" style="background:#b45309" title="Ivy Gold"></button>
+              <button class="acc-dot" data-accent="#e11d48" style="background:#e11d48" title="Studio Crimson"></button>
+              <button class="acc-dot" data-accent="#4f46e5" style="background:#4f46e5" title="Tech Indigo"></button>
+              <button class="acc-dot" data-accent="#0f172a" style="background:#0f172a" title="Jet Obsidian"></button>
+            </div>
+          </div>
+          <div>
+            <div class="tb-row-lbl">Spacing Density (Auto 1-Page Fit)</div>
+            <div class="pill-row" id="densityRow">
+              <button class="ctrl-pill" data-density="compact">Compact</button>
+              <button class="ctrl-pill active" data-density="balanced">Balanced</button>
+              <button class="ctrl-pill" data-density="airy">Airy</button>
+            </div>
+          </div>
+          <div>
+            <div class="tb-row-lbl">Sample Role Presets &amp; JSON Backup</div>
+            <div class="pill-row">
+              <button class="ctrl-pill" data-preset="tech">💻 Tech / SDE</button>
+              <button class="ctrl-pill" data-preset="mba">📊 MBA / PM</button>
+              <button class="ctrl-pill" data-preset="fresher">🎓 Fresher</button>
+              <button class="ctrl-pill" id="exportJsonBtn">💾 Export JSON</button>
+              <button class="ctrl-pill" id="importJsonBtn">📂 Load JSON</button>
+              <button class="ctrl-pill danger" id="clearAllBtn">🗑️ Clear</button>
+              <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: BASICS -->
+        <div id="sec-basics" class="form-card hidden">
+          <div class="grid2">
+            <div><label class="lbl">Full Name</label><input class="inp" data-bind="name" /></div>
+            <div><label class="lbl">Target Role / Headline</label><input class="inp" data-bind="role" /></div>
+            <div><label class="lbl">Phone</label><input class="inp" data-bind="phone" /></div>
+            <div><label class="lbl">Email</label><input class="inp" data-bind="email" /></div>
+            <div><label class="lbl">City / Country</label><input class="inp" data-bind="city" /></div>
+            <div><label class="lbl">LinkedIn</label><input class="inp" data-bind="linkedin" /></div>
+          </div>
+          <div><label class="lbl">GitHub / Portfolio</label><input class="inp" data-bind="portfolio" /></div>
+          <div><label class="lbl">3 Executive Highlights (for McKinsey Pro Strip, comma-separated)</label><input class="inp" data-bind="highlights" placeholder="2+ Yrs Exp, 42% Latency Cut, NIT Surathkal" /></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+              <label class="lbl" style="margin:0">Professional Summary (Optional)</label>
+              <label style="font-size:11.5px;font-weight:700;color:#334155;display:inline-flex;align-items:center;gap:4px">
+                <input type="checkbox" id="showSummaryChk" /> Show
+              </label>
+            </div>
+            <textarea class="txt" data-bind="summary" placeholder="2-line crisp pitch with key skills & impact..."></textarea>
+          </div>
+        </div>
+
+        <!-- TAB: EXPERIENCE -->
+        <div id="sec-exp" class="form-card hidden">
+          <div class="bullet-lib">
+            <div class="tb-row-lbl" style="color:#15803D;margin:0">✨ 1-Tap Recruiter Bullet Library (Appends to Role #1)</div>
+            <button class="bl-chip" type="button" data-bullet="Engineered scalable REST APIs cutting p95 response latency by 40% across 100K+ daily users.">+ 💻 Cut API latency by 40% (Tech)</button>
+            <button class="bl-chip" type="button" data-bullet="Led onboarding funnel redesign lifting user activation by 28% and driving ₹1.2Cr incremental GMV.">+ 📊 Boosted funnel conversion by 28% (PM/MBA)</button>
+            <button class="bl-chip" type="button" data-bullet="Automated testing & CI/CD workflows reducing deployment failures by 55% and saving 6 hrs/week.">+ 🎓 Automated workflow saving 6 hrs/wk (All)</button>
+          </div>
+          <div id="expEditorList" style="display:flex;flex-direction:column;gap:9px"></div>
+          <button class="add-btn" id="addExpBtn">+ Add Experience / Internship</button>
+        </div>
+
+        <!-- TAB: PROJECTS -->
+        <div id="sec-proj" class="form-card hidden">
+          <div id="projEditorList" style="display:flex;flex-direction:column;gap:9px"></div>
+          <button class="add-btn" id="addProjBtn">+ Add Project</button>
+        </div>
+
+        <!-- TAB: EDUCATION -->
+        <div id="sec-edu" class="form-card hidden">
+          <div id="eduEditorList" style="display:flex;flex-direction:column;gap:9px"></div>
+          <button class="add-btn" id="addEduBtn">+ Add Degree / School</button>
+        </div>
+
+        <!-- TAB: SKILLS -->
+        <div id="sec-skills" class="form-card hidden">
+          <div><label class="lbl">Languages / Core Subjects</label><input class="inp" data-bind="skills1" /></div>
+          <div><label class="lbl">Frameworks / Libraries / Tools</label><input class="inp" data-bind="skills2" /></div>
+          <div><label class="lbl">Databases / Cloud / Software</label><input class="inp" data-bind="skills3" /></div>
+          <div>
+            <label class="lbl">Achievements &amp; Certifications (One per line)</label>
+            <textarea class="txt" data-bind="achievements"></textarea>
+          </div>
+        </div>
+      </aside>
+
+      <main class="preview-pane" id="previewPane">
+        <div class="a4-scale-host" id="a4ScaleHost">
+          <article id="resumeSheet" class="tpl-classic"></article>
+        </div>
+      </main>
+    </div>
+
+    <div class="mobile-bottom-cta">
+      <button class="pdf-cta" id="downloadPdfMobileBtn">📄 Download Free 1-Page ATS PDF</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1: 6-POINT ATS AUDIT ================= -->
+  <div class="modal-backdrop hidden" id="atsAuditModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="auditTitle">✅ 6-Point ATS Resume Audit</div>
+        <button class="modal-close" id="closeAtsModalBtn">✕</button>
+      </div>
+      <div class="audit-list" id="auditList"></div>
+      <button class="btn-outline" id="quickCompactBtn">📏 Switch to Compact Density (Fit 1 Page)</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ₹199 UPI QR & WHATSAPP CHECKOUT ================= -->
+  <div class="modal-backdrop hidden" id="proModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">👑 Unlock All 5 Pro Templates — ₹199</div>
+        <button class="modal-close" id="closeProModalBtn">✕</button>
+      </div>
+
+      <div class="qr-box">
+        <img class="qr-img" id="upiQrImg" alt="Scan to Pay ₹199 UPI QR" />
+        <div style="font-size:14px;font-weight:800;color:#0F172A">Scan &amp; Pay ₹199 to 7417174025</div>
+        <div style="font-size:11.5px;font-weight:700;color:#475569" id="upiIdDisplay">UPI: amitcse21@okicici • GPay / PhonePe / Paytm</div>
+        <div class="copy-row">
+          <button class="mini-copy-btn" id="copyPayUpiBtn">📋 Copy amitcse21@okicici</button>
+          <button class="mini-copy-btn" id="copyPayNumBtn">📋 Copy 7417174025</button>
+        </div>
+      </div>
+
+      <a class="wa-pay-btn" id="waScreenshotBtn" target="_blank" rel="noopener">💬 Send ₹199 Screenshot on WhatsApp</a>
+
+      <div>
+        <label class="lbl" style="margin-bottom:4px">Already Paid? Enter Unlock Code From WhatsApp</label>
+        <div class="unlock-row">
+          <input class="inp" id="proCodeInput" placeholder="Enter code (e.g. AG-XXXX-XXX)" autocomplete="off" />
+          <button class="unlock-btn" id="unlockCodeBtn">🔓 Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved locally!</div>
+
+  <script>
+    // --- LIVE PAYMENT & UNLOCK CONFIGURATION ---
+    const PAY_PHONE = '7417174025';
+    const PAY_WA_NUMBER = '917417174025';
+    const PAY_UPI_ID = 'amitcse21@okicici';
+    const PAY_AMOUNT = 199;
+    const PRO_STORAGE_KEY = 'auragravity_resume_pro_v1';
+    const STORAGE_KEY = 'auragravity_resume_v2';
+
+    const TEMPLATES = [
+      { id: 'classic',  name: "Jake's Classic",    short: "Jake's Classic",    pro: false, accent: '#0f172a', role: 'Top choice for SDE & Engineering ATS' },
+      { id: 'modern',   name: 'Modern Slate',      short: 'Modern Slate',      pro: false, accent: '#1d4ed8', role: 'Crisp blue dividers for Tech & Analysts' },
+      { id: 'minimal',  name: 'Executive Minimal', short: 'Executive Minimal', pro: false, accent: '#18181b', role: 'Ultra-clean section pills for Freshers' },
+      { id: 'ivy',      name: 'Harvard Ivy Gold',  short: 'Ivy Gold',          pro: true,  accent: '#b45309', role: 'Double-rule serif for Consulting & MBA' },
+      { id: 'silicon',  name: 'Silicon Valley Pro',short: 'Silicon Pro',       pro: true,  accent: '#0284c7', role: 'Midnight navy banner for Senior SDE & PM' },
+      { id: 'startup',  name: 'Startup Teal',      short: 'Startup Teal',      pro: true,  accent: '#0f766e', role: 'Modern top stripe & badge for Growth roles' },
+      { id: 'mckinsey', name: 'McKinsey Boardroom',short: 'McKinsey',          pro: true,  accent: '#1e3a8a', role: '3-Metric Executive Strip for Strategy & Finance' },
+      { id: 'studio',   name: 'Studio Noir',       short: 'Studio Noir',       pro: true,  accent: '#e11d48', role: 'Editorial crimson & dark section headers' }
+    ];
+    const PRO_MAP = Object.fromEntries(TEMPLATES.filter((t) => t.pro).map((t) => [t.id, t]));
+
+    const VALID_CODE_HASHES = new Set([
+      '641abc7c', '05264b69', 'a3e7df1c',
+      'ea79822c', 'ed7986e5', 'ec798552', 'e7797d73', 'e6797be0', 'e9798099', 'e8797f06'
+    ]);
+    function fnv1aHex(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return h.toString(16).padStart(8, '0');
+    }
+    const isProTemplate = (id) => Boolean(PRO_MAP[id]);
+    function isProUnlocked() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
+        return Boolean(obj && obj.unlocked && VALID_CODE_HASHES.has(fnv1aHex(String(obj.code || '').toUpperCase())));
+      } catch (_) { return false; }
+    }
+
+    const PRESETS = {
+      tech: {
+        tpl: 'classic', accent: '#1d4ed8', density: 'balanced',
+        name: 'Aarav Sharma', role: 'Software Development Engineer',
+        phone: '+91 98765 43210', email: 'aarav.sharma@gmail.com', city: 'Bengaluru, India',
+        linkedin: 'linkedin.com/in/aaravsharma', portfolio: 'github.com/aaravsharma',
+        highlights: '2+ Yrs SDE Exp, 42% Latency Cut, NIT Surathkal',
+        showSummary: false,
+        summary: 'Full-stack engineer with 2+ years building low-latency React, Node.js, and PostgreSQL web apps serving 50K+ monthly users.',
+        exp: [
+          {
+            title: 'Software Engineer', org: 'FinPulse Technologies', loc: 'Bengaluru, IN', dates: 'Jun 2024 – Present',
+            bullets: [
+              'Engineered real-time UPI ledger API in Node.js and Redis, reducing p95 checkout latency by 42% across 120K+ daily requests.',
+              'Built reusable React + TypeScript analytics dashboard, cutting customer onboarding time by 35% for 80+ SME merchants.',
+              'Automated CI/CD Docker pipelines with GitHub Actions, lowering production deployment errors by 60%.'
+            ]
+          },
+          {
+            title: 'SDE Intern', org: 'CloudKart India', loc: 'Pune, IN', dates: 'Jan 2024 – May 2024',
+            bullets: [
+              'Optimized PostgreSQL search indexing and query caching, improving product catalog load speed by 2.4x.',
+              'Integrated Razorpay webhook verification flow handling ₹18L+ monthly test-to-prod volume with zero downtime.'
+            ]
+          }
+        ],
+        proj: [
+          { title: 'AuraSplit — Zero-Login Expense Splitter', stack: 'TypeScript, React, Web Crypto', dates: '2026', bullets: ['Designed graph-based debt simplification algorithm reducing group settlement transfers by up to 55% with instant UPI QR export.'] },
+          { title: 'DocFixer — Client-Side PDF & ID Compressor', stack: 'HTML5 Canvas, JavaScript', dates: '2025', bullets: ['Shipped 100% browser-only exact-KB image resizer used by 8,500+ Indian exam applicants with zero server cost.'] }
+        ],
+        edu: [{ degree: 'B.Tech in Computer Science & Engineering', school: 'NIT Surathkal', dates: '2020 – 2024', score: 'CGPA: 8.74 / 10' }],
+        skills1: 'JavaScript (ES6+), TypeScript, Python, Java, SQL, HTML5/CSS3',
+        skills2: 'React, Next.js, Node.js, Express, Tailwind CSS, REST APIs',
+        skills3: 'PostgreSQL, Redis, Docker, Git, AWS (EC2/S3), Vercel, Supabase',
+        achievements: [
+          'Winner — Smart India Hackathon (FinTech Track) among 450+ finalist teams (2023).',
+          'Solved 520+ Data Structures & Algorithms problems on LeetCode (Top 8% globally).'
+        ]
+      },
+      mba: {
+        tpl: 'mckinsey', accent: '#1e3a8a', density: 'balanced',
+        name: 'Ananya Verma', role: 'Product & Growth Manager',
+        phone: '+91 98111 22440', email: 'ananya.verma@gmail.com', city: 'Mumbai, India',
+        linkedin: 'linkedin.com/in/ananyaverma', portfolio: 'ananyaverma.in',
+        highlights: '+28% Activation Lift, ₹1.2Cr Incremental GMV, MDI Gurgaon',
+        showSummary: true,
+        summary: 'Data-driven Product & Growth specialist with 3+ years scaling D2C retention, funnel conversion, and revenue ops across Indian consumer apps.',
+        exp: [
+          {
+            title: 'Associate Product Manager', org: 'ZestPay Consumer App', loc: 'Mumbai, IN', dates: 'Jul 2024 – Present',
+            bullets: [
+              'Led redesign of 3-step KYC onboarding funnel, boosting activation conversion by 28% and adding 95K+ monthly active users.',
+              'Launched personalized WhatsApp lifecycle nudges that increased D30 retention by 14% and drove ₹1.2Cr incremental GMV.'
+            ]
+          },
+          {
+            title: 'Business Analyst', org: 'KPMG Advisory India', loc: 'Gurugram, IN', dates: 'Jun 2022 – Jun 2024',
+            bullets: [
+              'Built automated SQL & PowerBI unit-economics dashboards tracking ₹40Cr+ quarterly retail client spend.',
+              'Delivered GTM market-sizing model across 6 FMCG categories, accelerating expansion across 120+ distributors.'
+            ]
+          }
+        ],
+        proj: [{ title: 'Quick-Commerce Retention Teardown', stack: 'SQL, Mixpanel, Figma', dates: '2025', bullets: ['Authored product teardown featured in Top PM newsletters (12K+ reads).'] }],
+        edu: [{ degree: 'MBA — Strategy & Product Management', school: 'MDI Gurgaon', dates: '2022 – 2024', score: 'Top 10% • Dean Merit List' }],
+        skills1: 'Product Strategy, A/B Testing, Funnel Optimization, PRDs, User Research',
+        skills2: 'SQL, Financial Modeling, PowerBI, Mixpanel, Google Analytics',
+        skills3: 'Figma, Jira, Notion, HubSpot, CleverTap, Python (Pandas)',
+        achievements: ['National Runner-Up — Flipkart WiRED Case Competition among 3,200+ B-School teams.']
+      },
+      fresher: {
+        tpl: 'minimal', accent: '#0f172a', density: 'balanced',
+        name: 'Rohan Kulkarni', role: 'Final-Year CS Student • Full-Stack Developer',
+        phone: '+91 97654 11223', email: 'rohan.kulkarni@gmail.com', city: 'Pune, India',
+        linkedin: 'linkedin.com/in/rohankulkarni', portfolio: 'github.com/rohankulkarni',
+        highlights: '9.12 CGPA (PICT), 1,100+ App Users, 300+ DSA Solved',
+        showSummary: true,
+        summary: 'Final-year B.E. Computer Science student passionate about building fast web apps, clean UI, and scalable Python/JavaScript backends.',
+        exp: [
+          {
+            title: 'Web Development Intern', org: 'PixelCraft Studio', loc: 'Pune, IN', dates: 'May 2026 – Jul 2026',
+            bullets: [
+              'Developed responsive React & Tailwind web apps lifting client lead conversion by 22%.',
+              'Reduced initial bundle size by 38% via lazy routing, reaching 97/100 Lighthouse Performance.'
+            ]
+          }
+        ],
+        proj: [
+          { title: 'CampusMess — Smart Hostel Feedback Portal', stack: 'Next.js, Supabase, Tailwind', dates: '2026', bullets: ['Built campus menu & crowd-rating portal adopted by 1,100+ hostel students within 3 weeks.'] },
+          { title: 'ATS-Ready Resume Builder', stack: 'HTML, CSS Print, Vanilla JS', dates: '2025', bullets: ['Created privacy-first 1-page resume generator helping 400+ batchmates export free vector PDFs.'] }
+        ],
+        edu: [
+          { degree: 'B.E. in Computer Engineering', school: 'PICT Pune', dates: '2023 – 2027', score: 'CGPA: 9.12 / 10' },
+          { degree: 'Class XII (CBSE)', school: 'Delhi Public School, Pune', dates: '2023', score: '94.6%' }
+        ],
+        skills1: 'C++, Java, Python, JavaScript (ES6+), SQL',
+        skills2: 'React, Next.js, Node.js, Express, Tailwind CSS',
+        skills3: 'Git, GitHub, MongoDB, PostgreSQL, Supabase, Postman',
+        achievements: ['Core Technical Coordinator — IEEE Student Chapter (Organized 300+ participant hackathon).']
+      }
+    };
+
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+    let state = (() => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (parsed && typeof parsed.name === 'string') return parsed;
+      } catch (_) {}
+      return clone(PRESETS.tech);
+    })();
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // --- VIEW GALLERY RENDERING ---
+    let galleryFilter = 'all';
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const unlocked = isProUnlocked();
+      const items = TEMPLATES.filter((t) => galleryFilter === 'all' || (galleryFilter === 'free' ? !t.pro : t.pro));
+      grid.innerHTML = '';
+      items.forEach((tpl) => {
+        const card = document.createElement('div');
+        card.className = 'tpl-card';
+        const isDarkHead = tpl.id === 'silicon';
+        const isCenter = tpl.id === 'classic' || tpl.id === 'ivy';
+        const badgeClass = tpl.pro ? (unlocked ? 'free' : 'pro') : 'free';
+        const badgeText = tpl.pro ? (unlocked ? '✓ PRO UNLOCKED' : '👑 PRO • ₹199') : 'FREE • ₹0';
+        const headStyle = isDarkHead
+          ? `background:#0f172a;padding:7px;border-radius:4px;`
+          : tpl.id === 'studio'
+          ? `border-left:3px solid ${tpl.accent};padding-left:6px;`
+          : `border-bottom:1.5px solid ${tpl.accent};padding-bottom:4px;`;
+
+        card.innerHTML = `
+          <div class="mini-paper-box">
+            <span class="tier-badge ${badgeClass}">${badgeText}</span>
+            <div class="mini-paper" style="${tpl.id === 'ivy' || tpl.id === 'startup' ? `border-top:3px solid ${tpl.accent};` : ''}">
+              <div style="${headStyle};${isCenter ? 'text-align:center;' : ''}">
+                <div style="font-weight:800;font-size:8.5px;color:${isDarkHead ? '#fff' : '#0f172a'}">AARAV SHARMA</div>
+                <div style="font-weight:700;font-size:5.5px;color:${isDarkHead ? '#38bdf8' : tpl.accent}">Software Engineer • Bengaluru</div>
+              </div>
+              ${tpl.id === 'mckinsey' ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#f8fafc;border-left:2px solid ${tpl.accent};padding:3px"><div class="mp-line dark"></div><div class="mp-line dark"></div><div class="mp-line dark"></div></div>` : ''}
+              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">EXPERIENCE</div>
+              <div class="mp-line dark w60"></div><div class="mp-line w95"></div><div class="mp-line w85"></div>
+              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">PROJECTS</div>
+              <div class="mp-line dark w40"></div><div class="mp-line w95"></div>
+              <div class="mp-sec" style="color:${tpl.pro && tpl.id === 'studio' ? '#fff' : tpl.accent};background:${tpl.id === 'studio' ? '#18181b' : tpl.id === 'minimal' ? '#f4f4f5' : 'transparent'};padding:${tpl.id === 'studio' || tpl.id === 'minimal' ? '2px 4px' : '0 0 2px'};border-bottom:${tpl.id === 'studio' || tpl.id === 'minimal' ? 'none' : `1px solid ${tpl.accent}`}">EDUCATION &amp; SKILLS</div>
+              <div class="mp-line w85"></div><div class="mp-line w60"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tpl-card-name">${esc(tpl.name)}</div>
+            <div class="tpl-card-sub">${esc(tpl.role)}</div>
+          </div>
+          <button class="use-tpl-btn ${tpl.pro ? 'pro-use' : ''}">${tpl.pro && !unlocked ? 'Preview Pro Template →' : 'Use Free Template →'}</button>
+        `;
+        card.querySelector('.use-tpl-btn').onclick = () => openStudio(tpl.id);
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#galFilters .gf-btn').forEach((b) => {
+      b.onclick = () => {
+        galleryFilter = b.dataset.filter;
+        document.querySelectorAll('#galFilters .gf-btn').forEach((x) => x.classList.toggle('active', x === b));
+        renderGallery();
+      };
+    });
+
+    function openGallery() {
+      document.body.classList.remove('in-studio');
+      document.getElementById('viewStudio').classList.add('hidden');
+      document.getElementById('viewGallery').classList.remove('hidden');
+      renderGallery();
+    }
+    function openStudio(tplId) {
+      if (tplId) {
+        state.tpl = tplId;
+        const meta = TEMPLATES.find((t) => t.id === tplId);
+        if (meta && meta.accent) state.accent = meta.accent;
+      }
+      document.getElementById('viewGallery').classList.add('hidden');
+      document.getElementById('viewStudio').classList.remove('hidden');
+      document.body.classList.add('in-studio');
+      syncBasicInputs();
+      renderArrayEditors();
+      renderResume();
+    }
+    document.getElementById('heroStartBtn').onclick = () => openStudio('classic');
+    document.getElementById('heroCtaStudioBtn').onclick = () => openStudio('classic');
+    document.getElementById('pricingFreeBtn').onclick = () => openStudio('classic');
+    document.getElementById('pricingProBtn').onclick = () => openStudio('mckinsey');
+    document.getElementById('backToGalleryBtn').onclick = openGallery;
+
+    // --- 6-POINT ATS AUDIT ENGINE ---
+    const VERB_RE = /\b(built|designed|led|engineered|optimized|reduced|increased|launched|developed|managed|automated|created|improved|delivered|boosted|lifted|authored|integrated|shipped|accelerated|cut|architected)\b/i;
+    const METRIC_RE = /(\d+%|\d+x|\d+\+|\₹[\d,.]+|\$[\d,.]+|\d+k\b|\d+ms\b|\d+\.\d+)/i;
+
+    function computeAtsReport(fitsOnePage) {
+      const checks = [];
+      const allBullets = [
+        ...(state.exp || []).flatMap((e) => e.bullets || []),
+        ...(state.proj || []).flatMap((p) => p.bullets || [])
+      ].map((b) => String(b || '').trim()).filter(Boolean);
+
+      const c1 = Boolean(state.name.trim() && state.email.trim() && state.phone.trim());
+      checks.push({ label: 'Contact Info (Name, Email, Phone)', pts: c1 ? 15 : 0, max: 15, pass: c1 });
+
+      const c2 = Boolean((state.linkedin || '').trim() || (state.portfolio || '').trim());
+      checks.push({ label: 'LinkedIn or GitHub Link', pts: c2 ? 10 : 0, max: 10, pass: c2 });
+
+      const vh = allBullets.filter((b) => VERB_RE.test(b)).length;
+      const c3Pts = vh >= 3 ? 20 : vh >= 1 ? 10 : 0;
+      checks.push({ label: `Strong Action Verbs (${vh}/3+ bullets)`, pts: c3Pts, max: 20, pass: vh >= 3 });
+
+      const mh = allBullets.filter((b) => METRIC_RE.test(b)).length;
+      const c4Pts = mh >= 3 ? 25 : mh >= 1 ? 14 : 0;
+      checks.push({ label: `Quantified Metrics (%, ₹, x) (${mh}/3+ bullets)`, pts: c4Pts, max: 25, pass: mh >= 3 });
+
+      const hasEdu = (state.edu || []).some((e) => (e.degree || '').trim() || (e.school || '').trim());
+      const hasSk = [state.skills1, state.skills2, state.skills3].some((s) => (s || '').trim().length > 3);
+      const c5Pts = hasEdu && hasSk ? 15 : (hasEdu || hasSk) ? 8 : 0;
+      checks.push({ label: 'Education & Categorized Skills', pts: c5Pts, max: 15, pass: hasEdu && hasSk });
+
+      checks.push({ label: 'Clean 1-Page A4 Length Fit', pts: fitsOnePage ? 15 : 0, max: 15, pass: fitsOnePage });
+
+      const score = checks.reduce((sum, x) => sum + x.pts, 0);
+      return { score, fitsOnePage, checks };
+    }
+
+    function openAtsModal() {
+      const rep = renderResume();
+      document.getElementById('auditTitle').textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS Audit Breakdown`;
+      const list = document.getElementById('auditList');
+      list.innerHTML = '';
+      rep.checks.forEach((c) => {
+        const row = document.createElement('div');
+        row.className = `audit-row ${c.pass ? 'pass' : 'fail'}`;
+        row.innerHTML = `<span>${c.pass ? '✓' : '○'} ${esc(c.label)}</span><span>${c.pts}/${c.max}</span>`;
+        list.appendChild(row);
+      });
+      document.getElementById('atsAuditModal').classList.remove('hidden');
+    }
+    document.getElementById('atsScoreBadge').onclick = openAtsModal;
+    document.getElementById('closeAtsModalBtn').onclick = () => document.getElementById('atsAuditModal').classList.add('hidden');
+    document.getElementById('atsAuditModal').onclick = (e) => { if (e.target.id === 'atsAuditModal') document.getElementById('atsAuditModal').classList.add('hidden'); };
+    document.getElementById('quickCompactBtn').onclick = () => {
+      setDensity('compact');
+      document.getElementById('atsAuditModal').classList.add('hidden');
+      toast('📏 Compact spacing applied — fits 1 page!');
+    };
+
+    // --- RENDER A4 SHEET ---
+    function renderResume() {
+      const sheet = document.getElementById('resumeSheet');
+      const tpl = state.tpl || 'classic';
+      const dens = state.density || 'balanced';
+      sheet.className = `tpl-${tpl} density-${dens}`;
+      sheet.style.setProperty('--r-accent', state.accent || '#1d4ed8');
+
+      const contacts = [
+        state.phone ? `📞 ${esc(state.phone)}` : '',
+        state.email ? `<a href="mailto:${esc(state.email)}">${esc(state.email)}</a>` : '',
+        state.city ? esc(state.city) : '',
+        state.linkedin ? esc(state.linkedin) : '',
+        state.portfolio ? esc(state.portfolio) : ''
+      ].filter(Boolean).join(' • ');
+
+      const hlItems = String(state.highlights || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+      let html = `
+        <header>
+          <h1 class="r-name">${esc(state.name || 'Your Full Name')}</h1>
+          ${state.role ? `<div class="r-role">${esc(state.role)}</div>` : ''}
+          ${contacts ? `<div class="r-contact">${contacts}</div>` : ''}
+        </header>
+        ${hlItems.length ? `<div class="r-highlights">${hlItems.map((h) => `<div class="rh-item">✦ ${esc(h)}</div>`).join('')}</div>` : ''}
+      `;
+
+      if (state.showSummary && (state.summary || '').trim()) {
+        html += `<section><h2 class="r-sec-title">Summary</h2><p class="r-summary">${esc(state.summary)}</p></section>`;
+      }
+
+      if ((state.exp || []).length) {
+        html += `<section><h2 class="r-sec-title">Experience</h2>`;
+        state.exp.forEach((e) => {
+          const bullets = (e.bullets || []).filter((b) => String(b).trim());
+          html += `
+            <div class="r-entry">
+              <div class="r-entry-top"><span class="r-entry-title">${esc(e.title)}</span><span class="r-entry-date">${esc(e.dates)}</span></div>
+              <div class="r-entry-top"><span class="r-entry-sub">${esc(e.org)}</span><span class="r-entry-date">${esc(e.loc)}</span></div>
+              ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            </div>`;
+        });
+        html += `</section>`;
+      }
+
+      if ((state.proj || []).length) {
+        html += `<section><h2 class="r-sec-title">Projects</h2>`;
+        state.proj.forEach((p) => {
+          const bullets = (p.bullets || []).filter((b) => String(b).trim());
+          html += `
+            <div class="r-entry">
+              <div class="r-entry-top">
+                <span class="r-entry-title">${esc(p.title)}${p.stack ? ` <span style="font-weight:500;color:#475569">| ${esc(p.stack)}</span>` : ''}</span>
+                <span class="r-entry-date">${esc(p.dates)}</span>
+              </div>
+              ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            </div>`;
+        });
+        html += `</section>`;
+      }
+
+      if ((state.edu || []).length) {
+        html += `<section><h2 class="r-sec-title">Education</h2>`;
+        state.edu.forEach((ed) => {
+          html += `
+            <div class="r-entry">
+              <div class="r-entry-top"><span class="r-entry-title">${esc(ed.school)}</span><span class="r-entry-date">${esc(ed.dates)}</span></div>
+              <div class="r-entry-top"><span class="r-entry-sub">${esc(ed.degree)}</span><span class="r-entry-date">${esc(ed.score)}</span></div>
+            </div>`;
+        });
+        html += `</section>`;
+      }
+
+      const skLines = [
+        state.skills1 ? `<div class="r-skill-line"><strong>Languages &amp; Core:</strong> ${esc(state.skills1)}</div>` : '',
+        state.skills2 ? `<div class="r-skill-line"><strong>Frameworks &amp; Tech:</strong> ${esc(state.skills2)}</div>` : '',
+        state.skills3 ? `<div class="r-skill-line"><strong>Tools &amp; Cloud:</strong> ${esc(state.skills3)}</div>` : ''
+      ].filter(Boolean).join('');
+      if (skLines) html += `<section><h2 class="r-sec-title">Technical Skills</h2>${skLines}</section>`;
+
+      const achs = (state.achievements || []).map((a) => String(a).trim()).filter(Boolean);
+      if (achs.length) {
+        html += `<section><h2 class="r-sec-title">Achievements &amp; Certifications</h2><ul class="r-ul">${achs.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></section>`;
+      }
+
+      if (isProTemplate(tpl) && !isProUnlocked()) {
+        html += `<div class="pro-watermark"><div class="pro-wm-inner"><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span></div></div>`;
+      }
+
+      sheet.innerHTML = html;
+
+      const prevMinH = sheet.style.minHeight;
+      sheet.style.minHeight = '0px';
+      const contentH = sheet.scrollHeight;
+      sheet.style.minHeight = prevMinH || '';
+      const fitsOnePage = contentH <= 1128;
+
+      const rep = computeAtsReport(fitsOnePage);
+      const atsEl = document.getElementById('atsScoreBadge');
+      atsEl.textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS`;
+      atsEl.className = `status-pill ${rep.score >= 80 ? 'good' : 'warn'}`;
+
+      const fitEl = document.getElementById('pageFitBadge');
+      fitEl.textContent = fitsOnePage ? '📄 Fits 1 Page' : '⚠️ Overflows 1P';
+      fitEl.className = `status-pill ${fitsOnePage ? 'good' : 'warn'}`;
+
+      const lockedPro = isProTemplate(tpl) && !isProUnlocked();
+      const dBtn = document.getElementById('downloadPdfDesktopBtn');
+      const mBtn = document.getElementById('downloadPdfMobileBtn');
+      dBtn.classList.toggle('pro-locked', lockedPro);
+      mBtn.classList.toggle('pro-locked', lockedPro);
+      if (lockedPro) {
+        dBtn.textContent = '👑 Unlock Pro PDF — ₹199';
+        mBtn.textContent = '👑 Unlock & Download Pro PDF (₹199)';
+      } else if (isProTemplate(tpl)) {
+        dBtn.textContent = '📄 Download Pro PDF';
+        mBtn.textContent = '📄 Download 1-Page Pro ATS PDF';
+      } else {
+        dBtn.textContent = '📄 Download Free PDF';
+        mBtn.textContent = '📄 Download Free 1-Page ATS PDF';
+      }
+
+      scalePreviewToFit();
+      saveState();
+      return { ...rep, contentH };
+    }
+
+    function scalePreviewToFit() {
+      const pane = document.getElementById('previewPane');
+      const host = document.getElementById('a4ScaleHost');
+      const sheet = document.getElementById('resumeSheet');
+      if (!pane || !host || pane.clientWidth <= 0) return;
+      const availW = Math.max(260, pane.clientWidth - 28);
+      const scale = Math.min(1, availW / 794);
+      host.style.transform = `scale(${scale})`;
+      host.style.height = `${Math.round(sheet.offsetHeight * scale)}px`;
+    }
+    window.addEventListener('resize', scalePreviewToFit);
+
+    // --- SYNC EDITOR CONTROLS ---
+    function syncBasicInputs() {
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        const key = el.dataset.bind;
+        el.value = key === 'achievements' ? (state.achievements || []).join('\n') : (state[key] || '');
+      });
+      document.getElementById('showSummaryChk').checked = Boolean(state.showSummary);
+      const unlocked = isProUnlocked();
+      document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tpl === (state.tpl || 'classic'));
+        const meta = PRO_MAP[b.dataset.tpl];
+        if (meta) b.textContent = `${unlocked ? '✓' : '👑'} ${meta.short}`;
+      });
+      document.querySelectorAll('#accentRow .acc-dot').forEach((d) =>
+        d.classList.toggle('active', d.dataset.accent === (state.accent || '#1d4ed8'))
+      );
+      document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) =>
+        d.classList.toggle('active', d.dataset.density === (state.density || 'balanced'))
+      );
+    }
+
+    function moveArr(arr, idx, dir) {
+      const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      const [item] = arr.splice(idx, 1);
+      arr.splice(to, 0, item);
+      renderArrayEditors();
+      renderResume();
+    }
+
+    function renderArrayEditors() {
+      const expHost = document.getElementById('expEditorList');
+      expHost.innerHTML = '';
+      (state.exp || []).forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-box';
+        box.innerHTML = `
+          <div class="item-head">
+            <span>Role #${idx + 1}</span>
+            <div class="mini-act-group">
+              <button class="mv-btn up" type="button">↑</button>
+              <button class="mv-btn dn" type="button">↓</button>
+              <button class="del-btn" type="button">Remove</button>
+            </div>
+          </div>
+          <div class="grid2">
+            <div><label class="lbl">Job Title</label><input class="inp f-title" /></div>
+            <div><label class="lbl">Company</label><input class="inp f-org" /></div>
+            <div><label class="lbl">Location</label><input class="inp f-loc" /></div>
+            <div><label class="lbl">Dates</label><input class="inp f-dates" /></div>
+          </div>
+          <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>
+        `;
+        box.querySelector('.f-title').value = item.title || '';
+        box.querySelector('.f-org').value = item.org || '';
+        box.querySelector('.f-loc').value = item.loc || '';
+        box.querySelector('.f-dates').value = item.dates || '';
+        box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
+        box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
+        box.querySelector('.f-org').oninput = (e) => { item.org = e.target.value; renderResume(); };
+        box.querySelector('.f-loc').oninput = (e) => { item.loc = e.target.value; renderResume(); };
+        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+        box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
+        box.querySelector('.up').onclick = () => moveArr(state.exp, idx, -1);
+        box.querySelector('.dn').onclick = () => moveArr(state.exp, idx, 1);
+        box.querySelector('.del-btn').onclick = () => { state.exp.splice(idx, 1); renderArrayEditors(); renderResume(); };
+        expHost.appendChild(box);
+      });
+
+      const projHost = document.getElementById('projEditorList');
+      projHost.innerHTML = '';
+      (state.proj || []).forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-box';
+        box.innerHTML = `
+          <div class="item-head">
+            <span>Project #${idx + 1}</span>
+            <div class="mini-act-group">
+              <button class="mv-btn up" type="button">↑</button>
+              <button class="mv-btn dn" type="button">↓</button>
+              <button class="del-btn" type="button">Remove</button>
+            </div>
+          </div>
+          <div><label class="lbl">Project Name</label><input class="inp f-title" /></div>
+          <div class="grid2">
+            <div><label class="lbl">Tech / Tools</label><input class="inp f-stack" /></div>
+            <div><label class="lbl">Year / Link</label><input class="inp f-dates" /></div>
+          </div>
+          <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>
+        `;
+        box.querySelector('.f-title').value = item.title || '';
+        box.querySelector('.f-stack').value = item.stack || '';
+        box.querySelector('.f-dates').value = item.dates || '';
+        box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
+        box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
+        box.querySelector('.f-stack').oninput = (e) => { item.stack = e.target.value; renderResume(); };
+        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+        box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
+        box.querySelector('.up').onclick = () => moveArr(state.proj, idx, -1);
+        box.querySelector('.dn').onclick = () => moveArr(state.proj, idx, 1);
+        box.querySelector('.del-btn').onclick = () => { state.proj.splice(idx, 1); renderArrayEditors(); renderResume(); };
+        projHost.appendChild(box);
+      });
+
+      const eduHost = document.getElementById('eduEditorList');
+      eduHost.innerHTML = '';
+      (state.edu || []).forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-box';
+        box.innerHTML = `
+          <div class="item-head">
+            <span>Education #${idx + 1}</span>
+            <button class="del-btn" type="button">Remove</button>
+          </div>
+          <div><label class="lbl">College / University</label><input class="inp f-school" /></div>
+          <div><label class="lbl">Degree &amp; Branch</label><input class="inp f-degree" /></div>
+          <div class="grid2">
+            <div><label class="lbl">Years</label><input class="inp f-dates" /></div>
+            <div><label class="lbl">CGPA / %</label><input class="inp f-score" /></div>
+          </div>
+        `;
+        box.querySelector('.f-school').value = item.school || '';
+        box.querySelector('.f-degree').value = item.degree || '';
+        box.querySelector('.f-dates').value = item.dates || '';
+        box.querySelector('.f-score').value = item.score || '';
+        box.querySelector('.f-school').oninput = (e) => { item.school = e.target.value; renderResume(); };
+        box.querySelector('.f-degree').oninput = (e) => { item.degree = e.target.value; renderResume(); };
+        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+        box.querySelector('.f-score').oninput = (e) => { item.score = e.target.value; renderResume(); };
+        box.querySelector('.del-btn').onclick = () => { state.edu.splice(idx, 1); renderArrayEditors(); renderResume(); };
+        eduHost.appendChild(box);
+      });
+    }
+
+    document.querySelectorAll('[data-bind]').forEach((el) => {
+      el.oninput = (e) => {
+        const k = el.dataset.bind;
+        if (k === 'achievements') state.achievements = e.target.value.split('\n');
+        else state[k] = e.target.value;
+        renderResume();
+      };
+    });
+    document.getElementById('showSummaryChk').onchange = (e) => { state.showSummary = e.target.checked; renderResume(); };
+
+    document.querySelectorAll('.bl-chip').forEach((btn) => {
+      btn.onclick = () => {
+        if (!state.exp.length) state.exp.push({ title: 'Role', org: 'Company', loc: 'India', dates: '2026', bullets: [] });
+        state.exp[0].bullets.push(btn.dataset.bullet);
+        renderArrayEditors();
+        renderResume();
+        toast('✨ Added strong impact bullet!');
+      };
+    });
+
+    document.getElementById('addExpBtn').onclick = () => { state.exp.push({ title: 'New Role', org: 'Company Name', loc: 'City, IN', dates: '2025 – 2026', bullets: ['Delivered key improvement reducing latency by 25%.'] }); renderArrayEditors(); renderResume(); };
+    document.getElementById('addProjBtn').onclick = () => { state.proj.push({ title: 'New Project', stack: 'React, Node.js', dates: '2026', bullets: ['Built live web tool with 1,000+ monthly visits.'] }); renderArrayEditors(); renderResume(); };
+    document.getElementById('addEduBtn').onclick = () => { state.edu.push({ school: 'University Name', degree: 'B.Tech in Computer Science', dates: '2022 – 2026', score: 'CGPA: 8.5 / 10' }); renderArrayEditors(); renderResume(); };
+
+    document.querySelectorAll('#secTabs .sec-tab').forEach((btn) => {
+      btn.onclick = () => {
+        const target = btn.dataset.sec;
+        document.querySelectorAll('#secTabs .sec-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        ['design', 'basics', 'exp', 'proj', 'edu', 'skills'].forEach((s) =>
+          document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== target)
+        );
+      };
+    });
+
+    function setTemplate(tpl) {
+      state.tpl = tpl;
+      const meta = TEMPLATES.find((t) => t.id === tpl);
+      if (meta && meta.accent) state.accent = meta.accent;
+      syncBasicInputs();
+      renderResume();
+    }
+    function setAccent(hex) { state.accent = hex; syncBasicInputs(); renderResume(); }
+    function setDensity(d) { state.density = d; syncBasicInputs(); renderResume(); }
+    function loadPreset(key) {
+      if (!PRESETS[key]) return;
+      state = clone(PRESETS[key]);
+      syncBasicInputs(); renderArrayEditors(); renderResume();
+      toast(`Loaded ${key.toUpperCase()} ATS template ✨`);
+    }
+    function setMobileTab(tab) {
+      document.getElementById('workspace').dataset.mobileTab = tab;
+      document.getElementById('tabEditBtn').classList.toggle('active', tab === 'edit');
+      document.getElementById('tabPreviewBtn').classList.toggle('active', tab === 'preview');
+      if (tab === 'preview') scalePreviewToFit();
+    }
+
+    document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => { b.onclick = () => setTemplate(b.dataset.tpl); });
+    document.querySelectorAll('#accentRow .acc-dot').forEach((d) => { d.onclick = () => setAccent(d.dataset.accent); });
+    document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) => { d.onclick = () => setDensity(d.dataset.density); });
+    document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => loadPreset(b.dataset.preset); });
+
+    document.getElementById('clearAllBtn').onclick = () => {
+      state = { tpl: state.tpl || 'classic', accent: state.accent || '#1d4ed8', density: 'balanced', name: '', role: '', phone: '', email: '', city: '', linkedin: '', portfolio: '', highlights: '', showSummary: false, summary: '', exp: [], proj: [], edu: [], skills1: '', skills2: '', skills3: '', achievements: [] };
+      syncBasicInputs(); renderArrayEditors(); renderResume();
+      toast('Cleared fields — start fresh!');
+    };
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u; a.download = `${(state.name || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-ats.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+      toast('💾 Exported JSON backup!');
+    };
+    document.getElementById('importJsonBtn').onclick = () => document.getElementById('jsonFileInput').click();
+    document.getElementById('jsonFileInput').onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const p = JSON.parse(await file.text());
+        if (p && typeof p === 'object') { state = p; syncBasicInputs(); renderArrayEditors(); renderResume(); toast('📂 Loaded JSON resume!'); }
+      } catch (_) { toast('⚠️ Invalid JSON file'); }
+      e.target.value = '';
+    };
+
+    document.getElementById('tabEditBtn').onclick = () => setMobileTab('edit');
+    document.getElementById('tabPreviewBtn').onclick = () => setMobileTab('preview');
+
+    // --- ₹199 PRO CHECKOUT & UNLOCK ---
+    function copyText(txt) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => {});
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function openProModal() {
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=AuraGravity&am=${PAY_AMOUNT}&cu=INR&tn=${encodeURIComponent('AuraResume Pro')}`;
+      document.getElementById('upiQrImg').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
+      const ref = `AG-${Math.floor(1000 + Math.random() * 9000)}`;
+      const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 5 Pro Templates';
+      const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (${PAY_PHONE}) for AuraResume Pro (${tplName}).\nName: ${state.name || 'Candidate'}\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my Unlock Code!`;
+      document.getElementById('waScreenshotBtn').href = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('proModal').classList.remove('hidden');
+    }
+
+    function unlockWithCode(raw) {
+      const code = String(raw || '').trim().toUpperCase();
+      if (!code || !VALID_CODE_HASHES.has(fnv1aHex(code))) {
+        toast('⚠️ Invalid Unlock Code — check WhatsApp reply');
+        return false;
+      }
+      try { localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ unlocked: true, code })); } catch (_) {}
+      document.getElementById('proModal').classList.add('hidden');
+      syncBasicInputs(); renderResume(); renderGallery();
+      toast('🎉 All 5 Pro Templates Unlocked!');
+      return true;
+    }
+
+    function resetProUnlock() {
+      try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
+      syncBasicInputs(); renderResume(); renderGallery();
+    }
+
+    document.getElementById('closeProModalBtn').onclick = () => document.getElementById('proModal').classList.add('hidden');
+    document.getElementById('proModal').onclick = (e) => { if (e.target.id === 'proModal') document.getElementById('proModal').classList.add('hidden'); };
+    document.getElementById('copyPayUpiBtn').onclick = () => { copyText(PAY_UPI_ID); toast(`📋 Copied ${PAY_UPI_ID}`); };
+    document.getElementById('copyPayNumBtn').onclick = () => { copyText(PAY_PHONE); toast(`📋 Copied ${PAY_PHONE}`); };
+    document.getElementById('unlockCodeBtn').onclick = () => unlockWithCode(document.getElementById('proCodeInput').value);
+
+    function triggerPdfPrint() {
+      if (isProTemplate(state.tpl) && !isProUnlocked()) { openProModal(); return; }
+      const prevTitle = document.title;
+      document.title = `${(state.name || 'Resume').trim().replace(/[^a-zA-Z0-9]+/g, '_')}_ATS_Resume`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 600);
+    }
+    document.getElementById('downloadPdfDesktopBtn').onclick = triggerPdfPrint;
+    document.getElementById('downloadPdfMobileBtn').onclick = triggerPdfPrint;
+
+    window.openStudio = openStudio;
+    window.openGallery = openGallery;
+    window.setTemplate = setTemplate;
+    window.setAccent = setAccent;
+    window.setDensity = setDensity;
+    window.loadPreset = loadPreset;
+    window.openAtsModal = openAtsModal;
+    window.openProModal = openProModal;
+    window.unlockWithCode = unlockWithCode;
+    window.resetProUnlock = resetProUnlock;
+    window.setMobileTab = setMobileTab;
+    window.getAtsReport = () => renderResume();
+
+    // Init Landing Gallery
+    renderGallery();
+  </script>
+</body>
+</html>
