@@ -641,3 +641,391 @@ GRANT EXECUTE ON FUNCTION public.redeem_resume_pro_code(TEXT, TEXT) TO anon, aut
 --    UPDATE public.resume_pro_codes SET is_active = FALSE WHERE code = 'AGPRO-7417-01';
 -- 3) Disable a template globally:
 --    UPDATE public.resume_pro_templates SET is_active = FALSE WHERE id = 'oxford';
+
+-- ==========================================
+-- 10. AURABIODATA DB-MANAGED PRO TEMPLATES & CODES
+-- RLS is enabled with ZERO public SELECT/INSERT/UPDATE/DELETE policies.
+-- Royal Pro CSS & buyer codes can ONLY be verified via SECURITY DEFINER RPC.
+-- ==========================================
+CREATE TABLE IF NOT EXISTS public.biodata_pro_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    layout TEXT NOT NULL CHECK (layout IN ('framed-ornate', 'masthead-royal', 'sidebar-royal', 'editorial-luxe')),
+    accent TEXT NOT NULL,
+    role_hint TEXT NOT NULL,
+    css TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    sort_order INT NOT NULL DEFAULT 10,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS public.biodata_pro_codes (
+    code TEXT PRIMARY KEY,
+    buyer_name TEXT NOT NULL DEFAULT '',
+    buyer_phone TEXT NOT NULL DEFAULT '',
+    max_uses INT NOT NULL DEFAULT 2,
+    used_count INT NOT NULL DEFAULT 0,
+    device_fingerprints TEXT[] NOT NULL DEFAULT '{}',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ
+);
+
+ALTER TABLE public.biodata_pro_templates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.biodata_pro_codes ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public read biodata pro templates" ON public.biodata_pro_templates;
+DROP POLICY IF EXISTS "Public read biodata pro codes" ON public.biodata_pro_codes;
+
+INSERT INTO public.biodata_pro_templates (id, name, short_name, layout, accent, role_hint, css, is_active, sort_order) VALUES
+(
+    'royal-mandala',
+    'Royal Gold Mandala',
+    'Gold Mandala',
+    'framed-ornate',
+    '#b45309',
+    'Double champagne-gold filigree border with sacred crest',
+    $css$
+    .bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+    .bio-ornate-inner { position: relative; flex: 1; border: 2px solid var(--r-accent); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; }
+    .bio-ornate-body { position: relative; flex: 1; border: 1px solid rgba(180,83,9,0.45); padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .bio-corner { position: absolute; width: 42px; height: 42px; color: var(--r-accent); opacity: 0.78; pointer-events: none; }
+    .bio-corner.tl { top: 4px; left: 4px; }
+    .bio-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .bio-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .bio-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+    .bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(180,83,9,0.32); padding-bottom: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: rgba(255,255,255,0.72); border: 1px solid rgba(180,83,9,0.22); border-radius: 8px; padding: 10px 13px; }
+    .bio-contact-band { margin-top: auto; background: rgba(180,83,9,0.08); border: 1px solid rgba(180,83,9,0.32); border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-royal-mandala .bio-ornate-outer { background: linear-gradient(180deg, #FFFDF7 0%, #FEF8EA 100%); }
+    .a4-sheet.tpl-royal-mandala .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #451A03; line-height: 1.1; }
+    .a4-sheet.tpl-royal-mandala .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: var(--r-accent); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid rgba(180,83,9,0.4); padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    1
+),
+(
+    'udaipur-maroon',
+    'Udaipur Velvet Maroon',
+    'Udaipur Maroon',
+    'framed-ornate',
+    '#7c1d2e',
+    'Rajputana crimson & gold double-framed heirloom design',
+    $css$
+    .bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+    .bio-ornate-inner { position: relative; flex: 1; border: 2px solid var(--r-accent); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; }
+    .bio-ornate-body { position: relative; flex: 1; border: 1px solid rgba(124,29,46,0.4); padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .bio-corner { position: absolute; width: 42px; height: 42px; color: var(--r-accent); opacity: 0.8; pointer-events: none; }
+    .bio-corner.tl { top: 4px; left: 4px; }
+    .bio-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .bio-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .bio-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+    .bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(124,29,46,0.3); padding-bottom: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid rgba(124,29,46,0.18); border-top: 3px solid var(--r-accent); border-radius: 8px; padding: 10px 13px; }
+    .bio-contact-band { margin-top: auto; background: #7C1D2E; color: #FFF8F0; border-radius: 8px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-udaipur-maroon .bio-ornate-outer { background: #FFFBF8; border: 8px solid #7C1D2E; }
+    .a4-sheet.tpl-udaipur-maroon .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #7C1D2E; line-height: 1.1; }
+    .a4-sheet.tpl-udaipur-maroon .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #7C1D2E; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid rgba(124,29,46,0.35); padding-bottom: 3px; margin-bottom: 7px; }
+    .a4-sheet.tpl-udaipur-maroon .bio-contact-band .b-val, .a4-sheet.tpl-udaipur-maroon .bio-contact-band .b-lbl { color: #FFF8F0 !important; }
+    $css$,
+    TRUE,
+    2
+),
+(
+    'pastel-floral',
+    'Rose Petal Floral',
+    'Rose Floral',
+    'framed-ornate',
+    '#be185d',
+    'Soft blush botanical frame for modern graceful profiles',
+    $css$
+    .bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+    .bio-ornate-inner { position: relative; flex: 1; border: 2px solid var(--r-accent); border-radius: 14px; padding: 6px; display: flex; flex-direction: column; }
+    .bio-ornate-body { position: relative; flex: 1; border: 1px dashed rgba(190,24,93,0.45); border-radius: 10px; padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .bio-corner { position: absolute; width: 42px; height: 42px; color: var(--r-accent); opacity: 0.72; pointer-events: none; }
+    .bio-corner.tl { top: 6px; left: 6px; }
+    .bio-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .bio-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .bio-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+    .bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(190,24,93,0.25); padding-bottom: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: rgba(255,255,255,0.86); border: 1px solid #FBCFE8; border-radius: 10px; padding: 10px 13px; }
+    .bio-contact-band { margin-top: auto; background: #FDF2F8; border: 1px solid #F9A8D4; border-radius: 10px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-pastel-floral .bio-ornate-outer { background: linear-gradient(160deg, #FFF5F8 0%, #FFFDFB 50%, #FDF2F8 100%); }
+    .a4-sheet.tpl-pastel-floral .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #831843; line-height: 1.1; }
+    .a4-sheet.tpl-pastel-floral .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #BE185D; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #F9A8D4; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    3
+),
+(
+    'jaipur-arch',
+    'Jaipur Mughal Arch',
+    'Jaipur Arch',
+    'masthead-royal',
+    '#881337',
+    'Royal palace crimson masthead + portrait arch crest',
+    $css$
+    .bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FFFDF9; }
+    .bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+    .bio-contact-band { margin-top: auto; background: #FAF5F0; border: 1px solid #E7E5E4; border-top: 2px solid var(--r-accent); border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-jaipur-arch .bio-mh-top { background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #4C0519 100%); border-bottom: 4px solid #F59E0B; }
+    .a4-sheet.tpl-jaipur-arch .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .a4-sheet.tpl-jaipur-arch .b-sacred { color: #FDE68A !important; }
+    .a4-sheet.tpl-jaipur-arch .b-sub { color: #FECDD3 !important; }
+    .a4-sheet.tpl-jaipur-arch .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #881337; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #FDE68A; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    4
+),
+(
+    'kashi-saffron',
+    'Shubh Saffron Crest',
+    'Shubh Saffron',
+    'masthead-royal',
+    '#c2410c',
+    'Auspicous deep vermilion header + marigold accent border',
+    $css$
+    .bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FFFDF7; }
+    .bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #FED7AA; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+    .bio-contact-band { margin-top: auto; background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-kashi-saffron .bio-mh-top { background: linear-gradient(135deg, #9A3412 0%, #C2410C 55%, #7C2D12 100%); border-bottom: 4px solid #FBBF24; }
+    .a4-sheet.tpl-kashi-saffron .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .a4-sheet.tpl-kashi-saffron .b-sacred { color: #FEF08A !important; }
+    .a4-sheet.tpl-kashi-saffron .b-sub { color: #FFEDD5 !important; }
+    .a4-sheet.tpl-kashi-saffron .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #C2410C; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #FED7AA; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    5
+),
+(
+    'peacock-palace',
+    'Peacock Heritage',
+    'Peacock Teal',
+    'masthead-royal',
+    '#0f4c5c',
+    'Royal peacock teal masthead with antique brass highlights',
+    $css$
+    .bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FCFDFD; }
+    .bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #CCFBF1; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+    .bio-contact-band { margin-top: auto; background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-peacock-palace .bio-mh-top { background: linear-gradient(135deg, #0F4C5C 0%, #115E59 60%, #064E3B 100%); border-bottom: 4px solid #D97706; }
+    .a4-sheet.tpl-peacock-palace .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .a4-sheet.tpl-peacock-palace .b-sacred { color: #FDE68A !important; }
+    .a4-sheet.tpl-peacock-palace .b-sub { color: #CCFBF1 !important; }
+    .a4-sheet.tpl-peacock-palace .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #0F4C5C; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #99F6E4; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    6
+),
+(
+    'emerald-nizam',
+    'Nizam Emerald Gold',
+    'Emerald Gold',
+    'sidebar-royal',
+    '#065f46',
+    'Deep jewel emerald left panel + gold-ring portrait',
+    $css$
+    .bio-sb-grid { display: grid; grid-template-columns: 266px 1fr; min-height: 1122px; width: 100%; }
+    .bio-sb-aside { padding: 26px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .bio-sb-main { padding: 26px 30px; background: #FFFDF9; color: #1C1917; display: flex; flex-direction: column; gap: 12px; }
+    .bio-sb-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #FDE68A; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px; margin-bottom: 7px; }
+    .bio-sb-row { font-size: 11px; line-height: 1.42; color: rgba(255,255,255,0.92); margin-bottom: 5px; }
+    .bio-sb-row strong { color: #FDE68A; font-weight: 700; display: block; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .a4-sheet.tpl-emerald-nizam .bio-sb-aside { background: linear-gradient(180deg, #064E3B 0%, #022C22 100%); border-right: 4px solid #D97706; }
+    .a4-sheet.tpl-emerald-nizam .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; }
+    .a4-sheet.tpl-emerald-nizam .b-sacred { color: #FDE68A !important; text-align: left !important; margin-bottom: 4px !important; }
+    .a4-sheet.tpl-emerald-nizam .b-sub { color: #A7F3D0 !important; text-align: left !important; }
+    .a4-sheet.tpl-emerald-nizam .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #065F46; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #D97706; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    7
+),
+(
+    'midnight-sapphire',
+    'Royal Navy & Gold',
+    'Royal Sapphire',
+    'sidebar-royal',
+    '#1e3a8a',
+    'Midnight sapphire left column + champagne gold accents',
+    $css$
+    .bio-sb-grid { display: grid; grid-template-columns: 266px 1fr; min-height: 1122px; width: 100%; }
+    .bio-sb-aside { padding: 26px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .bio-sb-main { padding: 26px 30px; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; gap: 12px; }
+    .bio-sb-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #FCD34D; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px; margin-bottom: 7px; }
+    .bio-sb-row { font-size: 11px; line-height: 1.42; color: rgba(255,255,255,0.92); margin-bottom: 5px; }
+    .bio-sb-row strong { color: #93C5FD; font-weight: 700; display: block; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .a4-sheet.tpl-midnight-sapphire .bio-sb-aside { background: linear-gradient(180deg, #0F172A 0%, #1E3A8A 100%); border-right: 4px solid #F59E0B; }
+    .a4-sheet.tpl-midnight-sapphire .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; }
+    .a4-sheet.tpl-midnight-sapphire .b-sacred { color: #FCD34D !important; text-align: left !important; margin-bottom: 4px !important; }
+    .a4-sheet.tpl-midnight-sapphire .b-sub { color: #BFDBFE !important; text-align: left !important; }
+    .a4-sheet.tpl-midnight-sapphire .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #1E3A8A; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #F59E0B; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    8
+),
+(
+    'velvet-burgundy',
+    'Burgundy Luxe Split',
+    'Velvet Split',
+    'sidebar-royal',
+    '#6b122b',
+    'Wine velvet sidebar + pearl cream typographic grid',
+    $css$
+    .bio-sb-grid { display: grid; grid-template-columns: 266px 1fr; min-height: 1122px; width: 100%; }
+    .bio-sb-aside { padding: 26px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .bio-sb-main { padding: 26px 30px; background: #FFFDF9; color: #1C1917; display: flex; flex-direction: column; gap: 12px; }
+    .bio-sb-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #FDE68A; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px; margin-bottom: 7px; }
+    .bio-sb-row { font-size: 11px; line-height: 1.42; color: rgba(255,255,255,0.92); margin-bottom: 5px; }
+    .bio-sb-row strong { color: #FECDD3; font-weight: 700; display: block; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .a4-sheet.tpl-velvet-burgundy .bio-sb-aside { background: linear-gradient(180deg, #581024 0%, #3B0716 100%); border-right: 4px solid #D97706; }
+    .a4-sheet.tpl-velvet-burgundy .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; }
+    .a4-sheet.tpl-velvet-burgundy .b-sacred { color: #FDE68A !important; text-align: left !important; margin-bottom: 4px !important; }
+    .a4-sheet.tpl-velvet-burgundy .b-sub { color: #FECDD3 !important; text-align: left !important; }
+    .a4-sheet.tpl-velvet-burgundy .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #6B122B; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #D97706; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    9
+),
+(
+    'champagne-editorial',
+    'Champagne Editorial',
+    'Champagne Luxe',
+    'editorial-luxe',
+    '#92400e',
+    'Vogue-inspired ivory magazine spread with serif elegance',
+    $css$
+    .bio-ed-wrap { min-height: 1122px; width: 100%; background: #FBF8F1; padding: 26px 36px; display: flex; flex-direction: column; gap: 14px; border-top: 10px solid var(--r-accent); border-bottom: 10px solid var(--r-accent); }
+    .bio-ed-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; padding-bottom: 14px; border-bottom: 2px solid #D6D3D1; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 6px; padding: 11px 15px; }
+    .bio-contact-band { margin-top: auto; background: #FFFFFF; border: 1.5px solid var(--r-accent); border-radius: 6px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-champagne-editorial .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 33px; font-weight: 800; color: #1C1917; letter-spacing: -0.01em; line-height: 1.05; }
+    .a4-sheet.tpl-champagne-editorial .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13.5px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1.5px solid #92400E; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    10
+)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    short_name = EXCLUDED.short_name,
+    layout = EXCLUDED.layout,
+    accent = EXCLUDED.accent,
+    role_hint = EXCLUDED.role_hint,
+    css = EXCLUDED.css,
+    is_active = EXCLUDED.is_active,
+    sort_order = EXCLUDED.sort_order,
+    updated_at = NOW();
+
+INSERT INTO public.biodata_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES
+    ('AGBIO-7417-01', 'Biodata Slot 1', '7417174025', 2, TRUE),
+    ('AGBIO-7417-02', 'Biodata Slot 2', '7417174025', 2, TRUE),
+    ('AGBIO-7417-03', 'Biodata Slot 3', '7417174025', 2, TRUE),
+    ('AGBIO-7417-04', 'Biodata Slot 4', '7417174025', 2, TRUE),
+    ('AGBIO-7417-05', 'Biodata Slot 5', '7417174025', 2, TRUE),
+    ('AGBIO-7417-06', 'Biodata Slot 6', '7417174025', 2, TRUE),
+    ('AGBIO-7417-07', 'Biodata Slot 7', '7417174025', 2, TRUE),
+    ('AGBIO-7417-08', 'Biodata Slot 8', '7417174025', 2, TRUE),
+    ('AGBIO-7417-09', 'Biodata Slot 9', '7417174025', 2, TRUE),
+    ('AGBIO-7417-10', 'Biodata Slot 10', '7417174025', 2, TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION public.redeem_biodata_pro_code(input_code TEXT, device_id TEXT)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+    v_code TEXT := UPPER(TRIM(COALESCE(input_code, '')));
+    v_dev  TEXT := LEFT(TRIM(COALESCE(device_id, '')), 80);
+    v_rec  public.biodata_pro_codes%ROWTYPE;
+    v_new_used INT;
+    v_tpls JSONB;
+BEGIN
+    IF char_length(v_code) < 6 OR char_length(v_dev) < 6 THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Enter a valid Unlock Code');
+    END IF;
+
+    SELECT * INTO v_rec
+    FROM public.biodata_pro_codes
+    WHERE code = v_code
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Invalid Unlock Code. Check your WhatsApp reply from 7417174025.');
+    END IF;
+
+    IF NOT v_rec.is_active THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has been revoked.');
+    END IF;
+
+    IF v_rec.expires_at IS NOT NULL AND v_rec.expires_at < NOW() THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has expired.');
+    END IF;
+
+    IF v_dev = ANY(v_rec.device_fingerprints) THEN
+        v_new_used := v_rec.used_count;
+        UPDATE public.biodata_pro_codes
+        SET last_used_at = NOW()
+        WHERE code = v_code;
+    ELSE
+        IF v_rec.used_count >= v_rec.max_uses THEN
+            RETURN jsonb_build_object('ok', FALSE, 'error', 'Device limit reached for this code. WhatsApp 7417174025 for help.');
+        END IF;
+        v_new_used := v_rec.used_count + 1;
+        UPDATE public.biodata_pro_codes
+        SET used_count = v_new_used,
+            device_fingerprints = array_append(device_fingerprints, v_dev),
+            last_used_at = NOW()
+        WHERE code = v_code;
+    END IF;
+
+    SELECT COALESCE(
+        jsonb_agg(
+            jsonb_build_object(
+                'id', id,
+                'name', name,
+                'short', short_name,
+                'layout', layout,
+                'accent', accent,
+                'role', role_hint,
+                'css', css
+            ) ORDER BY sort_order
+        ),
+        '[]'::jsonb
+    )
+    INTO v_tpls
+    FROM public.biodata_pro_templates
+    WHERE is_active = TRUE;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'uses_left', GREATEST(0, v_rec.max_uses - v_new_used),
+        'max_uses', v_rec.max_uses,
+        'templates', v_tpls
+    );
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.redeem_biodata_pro_code(TEXT, TEXT) TO anon, authenticated;
+
+-- Admin Quick Commands for AuraBiodata:
+-- 1) Mint a new buyer code:
+--    INSERT INTO public.biodata_pro_codes (code, buyer_name, buyer_phone, max_uses) VALUES ('AGBIO-9102-A1', 'Priya Family', '9876543210', 2);
+-- 2) Revoke a leaked code:
+--    UPDATE public.biodata_pro_codes SET is_active = FALSE WHERE code = 'AGBIO-7417-01';
+-- 3) Disable a template globally:
+--    UPDATE public.biodata_pro_templates SET is_active = FALSE WHERE id = 'pastel-floral';

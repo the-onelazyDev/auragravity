@@ -116,6 +116,64 @@ SEED_PRO_TEMPLATES = [
 
 SEED_PRO_CODES = [f"AGPRO-7417-{i:02d}" for i in range(1, 11)]
 
+_BIO_ORNATE_BASE = """
+.bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+.bio-ornate-inner { position: relative; flex: 1; border: 2px solid var(--r-accent); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; }
+.bio-ornate-body { position: relative; flex: 1; border: 1px solid rgba(180,83,9,0.45); padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+.bio-corner { position: absolute; width: 42px; height: 42px; color: var(--r-accent); opacity: 0.78; pointer-events: none; }
+.bio-corner.tl { top: 4px; left: 4px; }
+.bio-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.bio-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.bio-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+.bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(180,83,9,0.32); padding-bottom: 12px; }
+.bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bio-sec-card { background: rgba(255,255,255,0.72); border: 1px solid rgba(180,83,9,0.22); border-radius: 8px; padding: 10px 13px; }
+.bio-contact-band { margin-top: auto; background: rgba(180,83,9,0.08); border: 1px solid rgba(180,83,9,0.32); border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+"""
+
+_BIO_MH_BASE = """
+.bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FFFDF9; }
+.bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+.bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bio-sec-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+.bio-contact-band { margin-top: auto; background: #FAF5F0; border: 1px solid #E7E5E4; border-top: 2px solid var(--r-accent); border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+"""
+
+_BIO_SB_BASE = """
+.bio-sb-grid { display: grid; grid-template-columns: 266px 1fr; min-height: 1122px; width: 100%; }
+.bio-sb-aside { padding: 26px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+.bio-sb-main { padding: 26px 30px; background: #FFFDF9; color: #1C1917; display: flex; flex-direction: column; gap: 12px; }
+.bio-sb-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #FDE68A; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px; margin-bottom: 7px; }
+.bio-sb-row { font-size: 11px; line-height: 1.42; color: rgba(255,255,255,0.92); margin-bottom: 5px; }
+.bio-sb-row strong { color: #FDE68A; font-weight: 700; display: block; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.05em; }
+"""
+
+SEED_BIODATA_PRO_TEMPLATES = [
+    ("royal-mandala", "Royal Gold Mandala", "Gold Mandala", "framed-ornate", "#b45309", "Double champagne-gold filigree border with sacred crest",
+     _BIO_ORNATE_BASE + ".a4-sheet.tpl-royal-mandala .bio-ornate-outer { background: linear-gradient(180deg, #FFFDF7 0%, #FEF8EA 100%); } .a4-sheet.tpl-royal-mandala .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #451A03; line-height: 1.1; } .a4-sheet.tpl-royal-mandala .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: var(--r-accent); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid rgba(180,83,9,0.4); padding-bottom: 3px; margin-bottom: 7px; }", 1, 1),
+    ("udaipur-maroon", "Udaipur Velvet Maroon", "Udaipur Maroon", "framed-ornate", "#7c1d2e", "Rajputana crimson & gold double-framed heirloom design",
+     _BIO_ORNATE_BASE + ".a4-sheet.tpl-udaipur-maroon .bio-ornate-outer { background: #FFFBF8; border: 8px solid #7C1D2E; } .a4-sheet.tpl-udaipur-maroon .bio-ornate-body { border-color: rgba(124,29,46,0.4); } .a4-sheet.tpl-udaipur-maroon .bio-sec-card { background: #FFFFFF; border-color: rgba(124,29,46,0.18); border-top: 3px solid var(--r-accent); } .a4-sheet.tpl-udaipur-maroon .bio-contact-band { background: #7C1D2E; color: #FFF8F0; border: none; } .a4-sheet.tpl-udaipur-maroon .bio-contact-band .b-val, .a4-sheet.tpl-udaipur-maroon .bio-contact-band .b-lbl { color: #FFF8F0 !important; } .a4-sheet.tpl-udaipur-maroon .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #7C1D2E; line-height: 1.1; } .a4-sheet.tpl-udaipur-maroon .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #7C1D2E; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid rgba(124,29,46,0.35); padding-bottom: 3px; margin-bottom: 7px; }", 1, 2),
+    ("pastel-floral", "Rose Petal Floral", "Rose Floral", "framed-ornate", "#be185d", "Soft blush botanical frame for modern graceful profiles",
+     _BIO_ORNATE_BASE + ".a4-sheet.tpl-pastel-floral .bio-ornate-outer { background: linear-gradient(160deg, #FFF5F8 0%, #FFFDFB 50%, #FDF2F8 100%); } .a4-sheet.tpl-pastel-floral .bio-ornate-inner { border-radius: 14px; } .a4-sheet.tpl-pastel-floral .bio-ornate-body { border-style: dashed; border-color: rgba(190,24,93,0.45); border-radius: 10px; } .a4-sheet.tpl-pastel-floral .bio-sec-card { background: rgba(255,255,255,0.86); border-color: #FBCFE8; border-radius: 10px; } .a4-sheet.tpl-pastel-floral .bio-contact-band { background: #FDF2F8; border-color: #F9A8D4; border-radius: 10px; } .a4-sheet.tpl-pastel-floral .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #831843; line-height: 1.1; } .a4-sheet.tpl-pastel-floral .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #BE185D; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #F9A8D4; padding-bottom: 3px; margin-bottom: 7px; }", 1, 3),
+    ("jaipur-arch", "Jaipur Mughal Arch", "Jaipur Arch", "masthead-royal", "#881337", "Royal palace crimson masthead + portrait arch crest",
+     _BIO_MH_BASE + ".a4-sheet.tpl-jaipur-arch .bio-mh-top { background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #4C0519 100%); border-bottom: 4px solid #F59E0B; } .a4-sheet.tpl-jaipur-arch .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; } .a4-sheet.tpl-jaipur-arch .b-sacred { color: #FDE68A !important; } .a4-sheet.tpl-jaipur-arch .b-sub { color: #FECDD3 !important; } .a4-sheet.tpl-jaipur-arch .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #881337; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #FDE68A; padding-bottom: 3px; margin-bottom: 7px; }", 1, 4),
+    ("kashi-saffron", "Shubh Saffron Crest", "Shubh Saffron", "masthead-royal", "#c2410c", "Auspicious deep vermilion header + marigold accent border",
+     _BIO_MH_BASE + ".a4-sheet.tpl-kashi-saffron .bio-mh-top { background: linear-gradient(135deg, #9A3412 0%, #C2410C 55%, #7C2D12 100%); border-bottom: 4px solid #FBBF24; } .a4-sheet.tpl-kashi-saffron .bio-sec-card { border-color: #FED7AA; } .a4-sheet.tpl-kashi-saffron .bio-contact-band { background: #FFF7ED; border-color: #FDBA74; } .a4-sheet.tpl-kashi-saffron .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; } .a4-sheet.tpl-kashi-saffron .b-sacred { color: #FEF08A !important; } .a4-sheet.tpl-kashi-saffron .b-sub { color: #FFEDD5 !important; } .a4-sheet.tpl-kashi-saffron .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #C2410C; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #FED7AA; padding-bottom: 3px; margin-bottom: 7px; }", 1, 5),
+    ("peacock-palace", "Peacock Heritage", "Peacock Teal", "masthead-royal", "#0f4c5c", "Royal peacock teal masthead with antique brass highlights",
+     _BIO_MH_BASE + ".a4-sheet.tpl-peacock-palace .bio-mh-top { background: linear-gradient(135deg, #0F4C5C 0%, #115E59 60%, #064E3B 100%); border-bottom: 4px solid #D97706; } .a4-sheet.tpl-peacock-palace .bio-sec-card { border-color: #CCFBF1; } .a4-sheet.tpl-peacock-palace .bio-contact-band { background: #F0FDFA; border-color: #99F6E4; } .a4-sheet.tpl-peacock-palace .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; } .a4-sheet.tpl-peacock-palace .b-sacred { color: #FDE68A !important; } .a4-sheet.tpl-peacock-palace .b-sub { color: #CCFBF1 !important; } .a4-sheet.tpl-peacock-palace .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #0F4C5C; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #99F6E4; padding-bottom: 3px; margin-bottom: 7px; }", 1, 6),
+    ("emerald-nizam", "Nizam Emerald Gold", "Emerald Gold", "sidebar-royal", "#065f46", "Deep jewel emerald left panel + gold-ring portrait",
+     _BIO_SB_BASE + ".a4-sheet.tpl-emerald-nizam .bio-sb-aside { background: linear-gradient(180deg, #064E3B 0%, #022C22 100%); border-right: 4px solid #D97706; } .a4-sheet.tpl-emerald-nizam .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; } .a4-sheet.tpl-emerald-nizam .b-sacred { color: #FDE68A !important; margin-bottom: 4px !important; } .a4-sheet.tpl-emerald-nizam .b-sub { color: #A7F3D0 !important; } .a4-sheet.tpl-emerald-nizam .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #065F46; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #D97706; padding-bottom: 3px; margin-bottom: 7px; }", 1, 7),
+    ("midnight-sapphire", "Royal Navy & Gold", "Royal Sapphire", "sidebar-royal", "#1e3a8a", "Midnight sapphire left column + champagne gold accents",
+     _BIO_SB_BASE + ".a4-sheet.tpl-midnight-sapphire .bio-sb-aside { background: linear-gradient(180deg, #0F172A 0%, #1E3A8A 100%); border-right: 4px solid #F59E0B; } .a4-sheet.tpl-midnight-sapphire .bio-sb-row strong { color: #93C5FD; } .a4-sheet.tpl-midnight-sapphire .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; } .a4-sheet.tpl-midnight-sapphire .b-sacred { color: #FCD34D !important; margin-bottom: 4px !important; } .a4-sheet.tpl-midnight-sapphire .b-sub { color: #BFDBFE !important; } .a4-sheet.tpl-midnight-sapphire .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #1E3A8A; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #F59E0B; padding-bottom: 3px; margin-bottom: 7px; }", 1, 8),
+    ("velvet-burgundy", "Burgundy Luxe Split", "Velvet Split", "sidebar-royal", "#6b122b", "Wine velvet sidebar + pearl cream typographic grid",
+     _BIO_SB_BASE + ".a4-sheet.tpl-velvet-burgundy .bio-sb-aside { background: linear-gradient(180deg, #581024 0%, #3B0716 100%); border-right: 4px solid #D97706; } .a4-sheet.tpl-velvet-burgundy .bio-sb-row strong { color: #FECDD3; } .a4-sheet.tpl-velvet-burgundy .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; } .a4-sheet.tpl-velvet-burgundy .b-sacred { color: #FDE68A !important; margin-bottom: 4px !important; } .a4-sheet.tpl-velvet-burgundy .b-sub { color: #FECDD3 !important; } .a4-sheet.tpl-velvet-burgundy .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #6B122B; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #D97706; padding-bottom: 3px; margin-bottom: 7px; }", 1, 9),
+    ("champagne-editorial", "Champagne Editorial", "Champagne Luxe", "editorial-luxe", "#92400e", "Vogue-inspired ivory magazine spread with serif elegance",
+     ".bio-ed-wrap { min-height: 1122px; width: 100%; background: #FBF8F1; padding: 26px 36px; display: flex; flex-direction: column; gap: 14px; border-top: 10px solid var(--r-accent); border-bottom: 10px solid var(--r-accent); } .bio-ed-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; padding-bottom: 14px; border-bottom: 2px solid #D6D3D1; } .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .bio-sec-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 6px; padding: 11px 15px; } .bio-contact-band { margin-top: auto; background: #FFFFFF; border: 1.5px solid var(--r-accent); border-radius: 6px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; } .a4-sheet.tpl-champagne-editorial .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 33px; font-weight: 800; color: #1C1917; letter-spacing: -0.01em; line-height: 1.05; } .a4-sheet.tpl-champagne-editorial .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13.5px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1.5px solid #92400E; padding-bottom: 3px; margin-bottom: 7px; }", 1, 10),
+]
+
+SEED_BIODATA_PRO_CODES = [f"AGBIO-7417-{i:02d}" for i in range(1, 11)]
+
 
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(str(DB_PATH), timeout=10)
@@ -219,6 +277,30 @@ def init_db() -> None:
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             last_used_at DATETIME
         );
+
+        CREATE TABLE IF NOT EXISTS biodata_pro_templates (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            short_name TEXT NOT NULL,
+            layout TEXT NOT NULL,
+            accent TEXT NOT NULL,
+            role_hint TEXT NOT NULL,
+            css TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            sort_order INTEGER NOT NULL DEFAULT 10
+        );
+
+        CREATE TABLE IF NOT EXISTS biodata_pro_codes (
+            code TEXT PRIMARY KEY,
+            buyer_name TEXT NOT NULL DEFAULT '',
+            buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+            max_uses INTEGER NOT NULL DEFAULT 2,
+            used_count INTEGER NOT NULL DEFAULT 0,
+            device_fingerprints TEXT NOT NULL DEFAULT '[]',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            last_used_at DATETIME
+        );
         """
     )
 
@@ -244,6 +326,30 @@ def init_db() -> None:
         cur.execute(
             "INSERT OR IGNORE INTO resume_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
             (c, f"Batch 1 Slot {idx}"),
+        )
+
+    for row in SEED_BIODATA_PRO_TEMPLATES:
+        cur.execute(
+            """
+            INSERT INTO biodata_pro_templates (id, name, short_name, layout, accent, role_hint, css, is_active, sort_order)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                name=excluded.name,
+                short_name=excluded.short_name,
+                layout=excluded.layout,
+                accent=excluded.accent,
+                role_hint=excluded.role_hint,
+                css=excluded.css,
+                is_active=excluded.is_active,
+                sort_order=excluded.sort_order
+            """,
+            row,
+        )
+
+    for idx, c in enumerate(SEED_BIODATA_PRO_CODES, start=1):
+        cur.execute(
+            "INSERT OR IGNORE INTO biodata_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
+            (c, f"Biodata Slot {idx}"),
         )
 
     if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
@@ -529,16 +635,202 @@ def build_pro_resume_html(tpl_id: str, layout: str, raw_data: dict) -> str:
     return f'<div class="fb-wrap">{header_tag}{body_inner}</div>'
 
 
-def redeem_resume_pro(code: str, device_id: str) -> dict:
+_BIO_SACRED = {
+    "ganesh": "॥ श्री गणेशाय नमः ॥",
+    "om": "ॐ श्री परमात्मने नमः",
+    "bismillah": "﷽ Bismillah-ir-Rahman-ir-Rahim",
+    "ikonkar": "ੴ ਸਤਿ ਨਾਮੁ ॥",
+    "cross": "✝ With God’s Grace & Family Blessings",
+    "neutral": "✦ FAMILY & MARRIAGE BIODATA ✦",
+}
+
+_BIO_CORNER_SVG = (
+    '<svg class="bio-corner __POS__" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M4 4H46M4 4V46M4 4C18 4 22 18 14 26C9 31 4 26 4 20M12 12H32M12 12V32M22 4C22 14 14 22 4 22" '
+    'stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+    '<circle cx="14" cy="14" r="2.6" fill="currentColor"/><circle cx="38" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="38" r="1.8" fill="currentColor"/>'
+    "</svg>"
+)
+
+
+def _bio_kv(pairs) -> str:
+    parts = []
+    for k, v in pairs:
+        if str(v or "").strip():
+            parts.append(f'<div class="b-kv"><span class="b-lbl">{_esc_html(k)}</span><span class="b-val">{_esc_html(v)}</span></div>')
+    return "".join(parts)
+
+
+def _safe_bio_photo(raw) -> str:
+    s = str(raw or "").strip()
+    if re.fullmatch(r"data:image/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,280000}", s, re.I):
+        return s
+    return ""
+
+
+def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
+    d = raw_data if isinstance(raw_data, dict) else {}
+    sacred_key = d.get("sacred") if d.get("sacred") in _BIO_SACRED else "ganesh"
+    sacred_line = _BIO_SACRED[sacred_key]
+    shape = d.get("photoShape") if d.get("photoShape") in ("circle", "arch", "rounded") else "arch"
+    initials = _initials(d.get("fullName") or "AS")
+    safe_photo = _safe_bio_photo(d.get("photo", ""))
+    portrait_html = (
+        f'<img class="b-photo shape-{shape}" src="{safe_photo}" alt="{_esc_html(d.get("fullName"))}" />'
+        if safe_photo
+        else f'<div class="b-monogram shape-{shape}">{_esc_html(initials)}</div>'
+    )
+
+    dob_comb = " • ".join([x for x in [d.get("dob"), f'at {d.get("birthTime")}' if d.get("birthTime") else "", d.get("birthPlace")] if x])
+    personal_html = _bio_kv(
+        [
+            ("Full Name", d.get("fullName")),
+            ("Date & Time", dob_comb),
+            ("Age / Height", " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
+            ("Religion / Caste", " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
+            ("Gotra / Manglik", " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
+            ("Complexion / Diet", " • ".join([x for x in [d.get("complexion"), d.get("diet")] if x])),
+            ("Languages", d.get("languages")),
+        ]
+    )
+    career_html = _bio_kv(
+        [
+            ("Highest Degree", d.get("education")),
+            ("College / Institute", d.get("college")),
+            ("Profession / Role", d.get("occupation")),
+            ("Organization", d.get("company")),
+            ("Annual Income", d.get("income")),
+            ("Work Location", d.get("workCity")),
+        ]
+    )
+    f_str = " ".join([x for x in [d.get("fatherName"), f'({d.get("fatherOcc")})' if d.get("fatherOcc") else ""] if x])
+    m_str = " ".join([x for x in [d.get("motherName"), f'({d.get("motherOcc")})' if d.get("motherOcc") else ""] if x])
+    family_html = _bio_kv(
+        [
+            ("Father's Name", f_str),
+            ("Mother's Name", m_str),
+            ("Siblings", d.get("siblings")),
+            ("Maternal (Nana/Mama)", d.get("maternal")),
+            ("Family Type / Values", d.get("familyType")),
+            ("Native / Hometown", d.get("hometown")),
+        ]
+    )
+    contact_html = _bio_kv(
+        [
+            ("Contact Person", d.get("contactPerson")),
+            ("Mobile / WhatsApp", d.get("phone")),
+            ("Email", d.get("email")),
+            ("Residence Address", d.get("address")),
+        ]
+    )
+    about_txt = str(d.get("about") or "").strip()
+    partner_txt = str(d.get("expectations") or "").strip()
+    sub_line = " • ".join([x for x in [d.get("occupation"), d.get("workCity") or d.get("hometown")] if x])
+
+    if layout == "sidebar-royal":
+        vitals_rows = "".join(
+            f'<div class="bio-sb-row"><strong>{_esc_html(k)}</strong>{_esc_html(v)}</div>'
+            for k, v in [
+                ("Date of Birth", d.get("dob")),
+                ("Birth Time & Place", ", ".join([x for x in [d.get("birthTime"), d.get("birthPlace")] if x])),
+                ("Age / Height", " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
+                ("Religion / Caste", " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
+                ("Gotra / Manglik", " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
+                ("Diet / Complexion", " • ".join([x for x in [d.get("diet"), d.get("complexion")] if x])),
+                ("Languages", d.get("languages")),
+            ]
+            if str(v or "").strip()
+        )
+        contact_rows = "".join(
+            f'<div class="bio-sb-row"><strong>{_esc_html(k)}</strong>{_esc_html(v)}</div>'
+            for k, v in [
+                ("Contact", d.get("contactPerson")),
+                ("Phone", d.get("phone")),
+                ("Email", d.get("email")),
+                ("Address", d.get("address")),
+            ]
+            if str(v or "").strip()
+        )
+        sub_div = f'<div class="b-sub" style="text-align:center">{_esc_html(sub_line)}</div>' if sub_line else ""
+        sb_v = f'<div><div class="bio-sb-h">Personal Profile</div>{vitals_rows}</div>' if vitals_rows else ""
+        sb_c = f'<div><div class="bio-sb-h">Family Contact</div>{contact_rows}</div>' if contact_rows else ""
+        sec_car = f'<section><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</section>' if career_html else ""
+        sec_fam = f'<section><h2 class="b-sec-h">Family Background</h2>{family_html}</section>' if family_html else ""
+        sec_abt = f'<section><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">{_esc_html(about_txt)}</p></section>' if about_txt else ""
+        sec_prt = f'<section><h2 class="b-sec-h">Partner Preference</h2><p class="b-about">{_esc_html(partner_txt)}</p></section>' if partner_txt else ""
+        return (
+            '<div class="bio-sb-grid"><aside class="bio-sb-aside">'
+            '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">'
+            f'{portrait_html}<div class="b-sacred" style="text-align:center">{_esc_html(sacred_line)}</div>'
+            f'<h1 class="b-name" style="text-align:center">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_div}'
+            f"</div>{sb_v}{sb_c}</aside>"
+            f'<div class="bio-sb-main">{sec_car}{sec_fam}{sec_abt}{sec_prt}</div></div>'
+        )
+
+    sub_el = f'<div class="b-sub">{_esc_html(sub_line)}</div>' if sub_line else ""
+    about_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">{_esc_html(about_txt)}</p></div>' if about_txt else ""
+    partner_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">Partner Expectations</h2><p class="b-about">{_esc_html(partner_txt)}</p></div>' if partner_txt else ""
+    extra_row = f'<div class="bio-2col">{about_card}{partner_card}</div>' if (about_txt or partner_txt) else ""
+    contact_band = (
+        f'<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">Contact &amp; Residence</h2><div class="bio-2col">{contact_html}</div></div></div>'
+        if contact_html
+        else ""
+    )
+
+    if layout == "masthead-royal":
+        return (
+            '<div class="bio-mh-wrap"><header class="bio-mh-top"><div style="flex:1">'
+            f'<div class="b-sacred">{_esc_html(sacred_line)}</div>'
+            f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_el}'
+            f"</div>{portrait_html}</header>"
+            '<div class="bio-mh-body"><div class="bio-2col">'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>{family_html}</div>'
+            f"{extra_row}{contact_band}</div></div>"
+        )
+
+    if layout == "editorial-luxe":
+        sub_ed = f'<div class="b-sub" style="color:#57534E;margin-top:4px">{_esc_html(sub_line)}</div>' if sub_line else ""
+        return (
+            '<div class="bio-ed-wrap"><header class="bio-ed-head"><div>'
+            f'<div class="b-sacred" style="color:var(--r-accent)">{_esc_html(sacred_line)}</div>'
+            f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_ed}'
+            f"</div>{portrait_html}</header>"
+            '<div class="bio-2col">'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Heritage</h2>{family_html}</div>'
+            f"{extra_row}{contact_band}</div>"
+        )
+
+    corners = "".join(_BIO_CORNER_SVG.replace("__POS__", pos) for pos in ("tl", "tr", "bl", "br"))
+    meta_bits = " • ".join([x for x in [d.get("dob"), d.get("age"), d.get("height")] if x])
+    meta_div = f'<div style="font-size:11.2px;font-weight:600;color:#44403C;margin-top:6px">{_esc_html(meta_bits)}</div>' if meta_bits else ""
+    sub_orn = f'<div class="b-sub" style="color:#57534E;margin-top:3px">{_esc_html(sub_line)}</div>' if sub_line else ""
+    return (
+        '<div class="bio-ornate-outer"><div class="bio-ornate-inner"><div class="bio-ornate-body">'
+        f'{corners}<div class="b-sacred" style="text-align:center;color:var(--r-accent)">{_esc_html(sacred_line)}</div>'
+        '<div class="bio-hero-row"><div style="flex:1">'
+        f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_orn}{meta_div}'
+        f"</div>{portrait_html}</div>"
+        '<div class="bio-2col">'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>{family_html}</div>'
+        f"{extra_row}{contact_band}</div></div></div>"
+    )
+
+
+def _redeem_pro_unified(code: str, device_id: str, rpc_name: str, codes_table: str, tpl_table: str) -> dict:
     v_code = str(code or "").strip().upper()
     v_dev = str(device_id or "").strip()[:80]
     if len(v_code) < 6 or len(v_dev) < 6:
         return {"ok": False, "error": "Enter a valid Unlock Code"}
 
-    # Try live Supabase RPC first so local & production stay unified once SQL is applied
     try:
         req = urllib.request.Request(
-            "https://kqgxpxwvmybpahbajcpq.supabase.co/rest/v1/rpc/redeem_resume_pro_code",
+            f"https://kqgxpxwvmybpahbajcpq.supabase.co/rest/v1/rpc/{rpc_name}",
             data=json.dumps({"input_code": v_code, "device_id": v_dev}).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
@@ -553,10 +845,9 @@ def redeem_resume_pro(code: str, device_id: str) -> dict:
     except Exception:
         pass
 
-    # Fallback to local SQLite DB mirror
     conn = get_conn()
     cur = conn.cursor()
-    rec = cur.execute("SELECT * FROM resume_pro_codes WHERE code = ?", (v_code,)).fetchone()
+    rec = cur.execute(f"SELECT * FROM {codes_table} WHERE code = ?", (v_code,)).fetchone()
     if not rec:
         conn.close()
         return {"ok": False, "error": "Invalid Unlock Code. Check your WhatsApp reply from 7417174025."}
@@ -567,7 +858,7 @@ def redeem_resume_pro(code: str, device_id: str) -> dict:
     fps = json.loads(rec["device_fingerprints"] or "[]")
     if v_dev in fps:
         new_used = int(rec["used_count"])
-        cur.execute("UPDATE resume_pro_codes SET last_used_at = CURRENT_TIMESTAMP WHERE code = ?", (v_code,))
+        cur.execute(f"UPDATE {codes_table} SET last_used_at = CURRENT_TIMESTAMP WHERE code = ?", (v_code,))
     else:
         if int(rec["used_count"]) >= int(rec["max_uses"]):
             conn.close()
@@ -575,34 +866,29 @@ def redeem_resume_pro(code: str, device_id: str) -> dict:
         new_used = int(rec["used_count"]) + 1
         fps.append(v_dev)
         cur.execute(
-            "UPDATE resume_pro_codes SET used_count = ?, device_fingerprints = ?, last_used_at = CURRENT_TIMESTAMP WHERE code = ?",
+            f"UPDATE {codes_table} SET used_count = ?, device_fingerprints = ?, last_used_at = CURRENT_TIMESTAMP WHERE code = ?",
             (new_used, json.dumps(fps), v_code),
         )
     conn.commit()
 
     rows = cur.execute(
-        "SELECT id, name, short_name, layout, accent, role_hint, css FROM resume_pro_templates WHERE is_active = 1 ORDER BY sort_order"
+        f"SELECT id, name, short_name, layout, accent, role_hint, css FROM {tpl_table} WHERE is_active = 1 ORDER BY sort_order"
     ).fetchall()
     conn.close()
 
     tpls = [
-        {
-            "id": r["id"],
-            "name": r["name"],
-            "short": r["short_name"],
-            "layout": r["layout"],
-            "accent": r["accent"],
-            "role": r["role_hint"],
-            "css": r["css"],
-        }
+        {"id": r["id"], "name": r["name"], "short": r["short_name"], "layout": r["layout"], "accent": r["accent"], "role": r["role_hint"], "css": r["css"]}
         for r in rows
     ]
-    return {
-        "ok": True,
-        "uses_left": max(0, int(rec["max_uses"]) - new_used),
-        "max_uses": int(rec["max_uses"]),
-        "templates": tpls,
-    }
+    return {"ok": True, "uses_left": max(0, int(rec["max_uses"]) - new_used), "max_uses": int(rec["max_uses"]), "templates": tpls}
+
+
+def redeem_resume_pro(code: str, device_id: str) -> dict:
+    return _redeem_pro_unified(code, device_id, "redeem_resume_pro_code", "resume_pro_codes", "resume_pro_templates")
+
+
+def redeem_biodata_pro(code: str, device_id: str) -> dict:
+    return _redeem_pro_unified(code, device_id, "redeem_biodata_pro_code", "biodata_pro_codes", "biodata_pro_templates")
 
 
 class AuraGravityHandler(SimpleHTTPRequestHandler):
@@ -1003,11 +1289,12 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self._send_json({"ok": True})
             return
 
-        if parsed.path == "/api/resume-pro":
+        if parsed.path in ("/api/resume-pro", "/api/biodata-pro"):
+            is_bio = parsed.path == "/api/biodata-pro"
             action = str(body.get("action", "verify")).strip().lower()
             code = str(body.get("code", "")).strip().upper()
             device_id = str(body.get("device_id", "")).strip()[:80]
-            res = redeem_resume_pro(code, device_id)
+            res = redeem_biodata_pro(code, device_id) if is_bio else redeem_resume_pro(code, device_id)
             if not res.get("ok"):
                 self._send_json({"ok": False, "error": res.get("error", "Invalid Unlock Code")}, 403)
                 return
@@ -1019,7 +1306,8 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
                 if not tpl_meta:
                     self._send_json({"ok": False, "error": "Selected Pro template is not active."}, 404)
                     return
-                rendered_html = build_pro_resume_html(tpl_meta["id"], tpl_meta["layout"], body.get("data"))
+                builder = build_pro_biodata_html if is_bio else build_pro_resume_html
+                rendered_html = builder(tpl_meta["id"], tpl_meta["layout"], body.get("data"))
                 self._send_json(
                     {
                         "ok": True,
