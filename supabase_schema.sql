@@ -918,6 +918,149 @@ INSERT INTO public.biodata_pro_templates (id, name, short_name, layout, accent, 
     $css$,
     TRUE,
     10
+),
+(
+    'banaras-silk',
+    'Banarasi Gold Brocade',
+    'Banarasi Silk',
+    'framed-ornate',
+    '#9a3412',
+    'Warm silk-cream weave with crimson & antique gold frame',
+    $css$
+    .bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+    .bio-ornate-inner { position: relative; flex: 1; border: 2px solid #D97706; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; }
+    .bio-ornate-body { position: relative; flex: 1; border: 1.5px solid rgba(154,52,18,0.48); padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .bio-corner { position: absolute; width: 42px; height: 42px; color: #B45309; opacity: 0.84; pointer-events: none; }
+    .bio-corner.tl { top: 4px; left: 4px; }
+    .bio-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .bio-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .bio-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+    .bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(180,83,9,0.38); padding-bottom: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: rgba(255,255,255,0.84); border: 1px solid #FDE68A; border-left: 3px solid #9A3412; border-radius: 8px; padding: 10px 13px; }
+    .bio-contact-band { margin-top: auto; background: linear-gradient(90deg, #7C2D12 0%, #9A3412 100%); color: #FEF3C7; border-radius: 8px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-banaras-silk .bio-ornate-outer { background: linear-gradient(160deg, #FFFBF0 0%, #FEF3D9 100%); border: 8px solid #9A3412; }
+    .a4-sheet.tpl-banaras-silk .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #7C2D12; line-height: 1.1; }
+    .a4-sheet.tpl-banaras-silk .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #9A3412; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #F59E0B; padding-bottom: 3px; margin-bottom: 7px; }
+    .a4-sheet.tpl-banaras-silk .bio-contact-band .b-val, .a4-sheet.tpl-banaras-silk .bio-contact-band .b-lbl, .a4-sheet.tpl-banaras-silk .bio-contact-band .b-sec-h { color: #FEF3C7 !important; border-color: rgba(254,243,199,0.35); }
+    $css$,
+    TRUE,
+    11
+),
+(
+    'jodhpur-royal',
+    'Jodhpur Royal Indigo',
+    'Jodhpur Indigo',
+    'masthead-royal',
+    '#1e40af',
+    'Rajwada cobalt-indigo masthead + antique brass border',
+    $css$
+    .bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FAFBFD; }
+    .bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #DBEAFE; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+    .bio-contact-band { margin-top: auto; background: #EFF6FF; border: 1px solid #BFDBFE; border-top: 2px solid #1E40AF; border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-jodhpur-royal .bio-mh-top { background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 55%, #172554 100%); border-bottom: 4px solid #F59E0B; }
+    .a4-sheet.tpl-jodhpur-royal .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .a4-sheet.tpl-jodhpur-royal .b-sacred { color: #FDE68A !important; }
+    .a4-sheet.tpl-jodhpur-royal .b-sub { color: #DBEAFE !important; }
+    .a4-sheet.tpl-jodhpur-royal .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #1E40AF; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #BFDBFE; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    12
+),
+(
+    'mysore-sandal',
+    'Mysore Sandalwood Gold',
+    'Mysore Sandal',
+    'editorial-luxe',
+    '#78350f',
+    'Warm sandalwood ivory editorial spread with bronze serif trim',
+    $css$
+    .bio-ed-wrap { min-height: 1122px; width: 100%; background: #FAF3E8; padding: 26px 36px; display: flex; flex-direction: column; gap: 14px; border-top: 10px solid #78350F; border-bottom: 10px solid #78350F; }
+    .bio-ed-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; padding-bottom: 14px; border-bottom: 2px solid #D97706; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .bio-sec-card { background: #FFFDF9; border: 1px solid #E7D8C0; border-radius: 6px; padding: 11px 15px; }
+    .bio-contact-band { margin-top: auto; background: #FFFDF9; border: 1.5px solid #78350F; border-radius: 6px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-mysore-sandal .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 33px; font-weight: 800; color: #451A03; letter-spacing: -0.01em; line-height: 1.05; }
+    .a4-sheet.tpl-mysore-sandal .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13.5px; font-weight: 800; color: #78350F; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1.5px solid #B45309; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    13
+),
+(
+    'lotus-blush',
+    'Lotus Ivory & Sage',
+    'Lotus Sage',
+    'framed-ornate',
+    '#047857',
+    'Botanical sage-emerald filigree frame on pearl ivory',
+    $css$
+    .bio-ornate-outer { position: relative; min-height: 1122px; width: 100%; padding: 18px; display: flex; flex-direction: column; }
+    .bio-ornate-inner { position: relative; flex: 1; border: 2px solid var(--r-accent); border-radius: 14px; padding: 6px; display: flex; flex-direction: column; }
+    .bio-ornate-body { position: relative; flex: 1; border: 1px dashed rgba(4,120,87,0.45); border-radius: 10px; padding: 20px 28px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .bio-corner { position: absolute; width: 42px; height: 42px; color: var(--r-accent); opacity: 0.76; pointer-events: none; }
+    .bio-corner.tl { top: 6px; left: 6px; }
+    .bio-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .bio-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .bio-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+    .bio-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1.5px solid rgba(4,120,87,0.25); padding-bottom: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: rgba(255,255,255,0.9); border: 1px solid #A7F3D0; border-radius: 10px; padding: 10px 13px; }
+    .bio-contact-band { margin-top: auto; background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 10px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-lotus-blush .bio-ornate-outer { background: linear-gradient(160deg, #F2FBF7 0%, #FFFDFB 50%, #ECFDF5 100%); }
+    .a4-sheet.tpl-lotus-blush .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; font-weight: 800; color: #064E3B; line-height: 1.1; }
+    .a4-sheet.tpl-lotus-blush .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #6EE7B7; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    14
+),
+(
+    'obsidian-gold',
+    'Black Tie Gold Foil',
+    'Black Tie Gold',
+    'sidebar-royal',
+    '#a16207',
+    'Matte obsidian charcoal sidebar + 24k gold trim',
+    $css$
+    .bio-sb-grid { display: grid; grid-template-columns: 266px 1fr; min-height: 1122px; width: 100%; }
+    .bio-sb-aside { padding: 26px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .bio-sb-main { padding: 26px 30px; background: #FFFDF9; color: #18181B; display: flex; flex-direction: column; gap: 12px; }
+    .bio-sb-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #FBBF24; border-bottom: 1px solid rgba(251,191,36,0.28); padding-bottom: 4px; margin-bottom: 7px; }
+    .bio-sb-row { font-size: 11px; line-height: 1.42; color: rgba(255,255,255,0.92); margin-bottom: 5px; }
+    .bio-sb-row strong { color: #FDE68A; font-weight: 700; display: block; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .a4-sheet.tpl-obsidian-gold .bio-sb-aside { background: linear-gradient(180deg, #111113 0%, #27272A 100%); border-right: 4px solid #F59E0B; }
+    .a4-sheet.tpl-obsidian-gold .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.12; }
+    .a4-sheet.tpl-obsidian-gold .b-sacred { color: #FBBF24 !important; margin-bottom: 4px !important; }
+    .a4-sheet.tpl-obsidian-gold .b-sub { color: #FDE68A !important; }
+    .a4-sheet.tpl-obsidian-gold .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid #F59E0B; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    15
+),
+(
+    'taj-pearl',
+    'Taj Mahal Pearl Arch',
+    'Taj Pearl',
+    'masthead-royal',
+    '#6d28d9',
+    'Deep royal plum-amethyst masthead + champagne pearl frame',
+    $css$
+    .bio-mh-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; background: #FDFBFF; }
+    .bio-mh-top { padding: 22px 34px 18px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .bio-mh-body { flex: 1; padding: 18px 34px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .bio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .bio-sec-card { background: #FFFFFF; border: 1px solid #E9D5FF; border-left: 3.5px solid var(--r-accent); border-radius: 8px; padding: 10px 14px; }
+    .bio-contact-band { margin-top: auto; background: #FAF5FF; border: 1px solid #D8B4FE; border-top: 2px solid #6D28D9; border-radius: 8px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .a4-sheet.tpl-taj-pearl .bio-mh-top { background: linear-gradient(135deg, #3B0764 0%, #581C87 60%, #4C1D95 100%); border-bottom: 4px solid #F59E0B; }
+    .a4-sheet.tpl-taj-pearl .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .a4-sheet.tpl-taj-pearl .b-sacred { color: #FDE68A !important; }
+    .a4-sheet.tpl-taj-pearl .b-sub { color: #E9D5FF !important; }
+    .a4-sheet.tpl-taj-pearl .b-sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 800; color: #6D28D9; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid #D8B4FE; padding-bottom: 3px; margin-bottom: 7px; }
+    $css$,
+    TRUE,
+    16
 )
 ON CONFLICT (id) DO UPDATE SET
     name = EXCLUDED.name,

@@ -547,6 +547,38 @@
     .free-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 1.5px solid rgba(120, 113, 108, 0.25); }
     .free-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
+    /* Page 2 Photo Album Sheet */
+    .extra-photo-box { background: #FAF6EE; border: 1px dashed #D6CCC2; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .extra-photo-list { display: flex; flex-direction: column; gap: 7px; }
+    .extra-photo-item { display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+    .extra-photo-thumb { width: 42px; height: 42px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid #D6CCC2; }
+    .extra-photo-cap { flex: 1; min-width: 0; border: 1px solid #E7DEC8; border-radius: 7px; padding: 5px 8px; font-size: 13px; font-weight: 600; color: #1C1917; }
+    .mini-act-btn { border: 1px solid #D6CCC2; background: #FAF8F5; color: #44403C; font-size: 11px; font-weight: 800; padding: 4px 7px; border-radius: 6px; cursor: pointer; }
+    .mini-act-btn.del { border-color: #FECACA; background: #FEE2E2; color: #B91C1C; }
+
+    .a4-sheet.photo-album-sheet {
+      margin-top: 22px;
+      height: 1122px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFDF9;
+    }
+    .album-outer { flex: 1; border: 2px solid var(--r-accent); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; min-height: 0; }
+    .album-inner { flex: 1; border: 1px solid rgba(180,83,9,0.4); border-radius: 5px; padding: 20px 26px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .album-head { text-align: center; border-bottom: 1.5px solid rgba(180,83,9,0.28); padding-bottom: 10px; }
+    .album-title { font-family: var(--display); font-size: 25px; font-weight: 800; color: #1C1917; margin-top: 2px; }
+    .album-sub { font-size: 11.8px; font-weight: 600; color: #78716C; margin-top: 2px; }
+    .album-grid { flex: 1; min-height: 0; display: grid; gap: 14px; }
+    .album-grid.count-1 { grid-template-columns: 1fr; place-items: center; }
+    .album-grid.count-1 .album-card { width: 82%; height: 92%; }
+    .album-grid.count-2 { grid-template-columns: 1fr 1fr; }
+    .album-grid.count-many { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .album-card { background: #FFFFFF; border: 1px solid #E7DEC8; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px; min-height: 0; box-shadow: 0 4px 12px rgba(28,25,23,0.05); }
+    .album-img { width: 100%; flex: 1; min-height: 0; object-fit: contain; border-radius: 7px; background: #FAF6EE; }
+    .album-cap { font-family: var(--display); font-size: 13.5px; font-weight: 700; color: #1C1917; text-align: center; flex-shrink: 0; }
+    .album-foot { text-align: center; font-size: 11.2px; font-weight: 700; color: #57534E; border-top: 1px dashed rgba(120,113,108,0.28); padding-top: 8px; }
+
     .mobile-bottom-cta {
       display: none; flex-shrink: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom));
       background: #FFFFFF; border-top: 1px solid var(--border);
@@ -627,8 +659,16 @@
         print-color-adjust: exact; -webkit-print-color-adjust: exact;
       }
       #biodataSheet.is-fullbleed { padding: 0 !important; }
-      #biodataSheet.fits-1p { height: 297mm !important; overflow: hidden !important; }
+      #biodataSheet.fits-1p { height: 296.5mm !important; overflow: hidden !important; }
       #biodataSheet.is-locked-pro { display: none !important; }
+      #biodataPhotoPage {
+        display: flex !important;
+        width: 210mm !important; height: 296.5mm !important; min-height: 296.5mm !important;
+        margin: 0 !important; padding: 8mm !important; box-shadow: none !important;
+        page-break-before: always; break-before: page;
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      #biodataPhotoPage.hidden, #biodataPhotoPage.is-locked-pro { display: none !important; }
       .print-locked-banner.is-visible-print {
         display: block !important;
         padding: 40mm 20mm;
@@ -652,7 +692,7 @@
           <div>Aura<span>Biodata</span></div>
         </a>
         <div class="g-nav-links">
-          <a href="#templates">Templates (13)</a>
+          <a href="#templates">Templates (19)</a>
           <a href="#pricing">Pricing</a>
           <a href="/resume">📄 Resume</a>
           <a href="/ask">👀 Anon Ask</a>
@@ -666,12 +706,12 @@
     </nav>
 
     <section class="hero">
-      <div class="hero-pill">💍 Zero Watermarks • All Faiths Supported • 1-Page Printable A4 PDF</div>
+      <div class="hero-pill">💍 Zero Watermarks • All Faiths Supported • Optional Page 2 Photo Album</div>
       <h1>Graceful Indian Marriage Biodata Without <em>Paywall Traps.</em></h1>
-      <p class="hero-sub">Build a clean, family-ready biodata in 2 minutes using 3 free timeless layouts, or unlock 10 Royal Gold Mandala, Mughal Arch &amp; Emerald Pro designs for ₹199.</p>
+      <p class="hero-sub">Build a clean, family-ready biodata in 2 minutes using 3 free timeless layouts, or unlock 16 Royal Gold Mandala, Mughal Arch &amp; Banarasi Silk Pro designs for ₹199.</p>
       <div class="hero-ctas">
         <button class="btn-primary" id="heroCtaStudioBtn">✨ Open Biodata Studio Free</button>
-        <a href="#templates" class="btn-outline">👀 Explore All 13 Templates</a>
+        <a href="#templates" class="btn-outline">👀 Explore All 19 Templates</a>
       </div>
       <div class="trust-strip">
         <span>🙏 Ganesh Ji, Om, Bismillah, Ik Onkar, Cross &amp; Neutral</span>
@@ -685,9 +725,9 @@
       <div class="gal-head">
         <h2 class="gal-title">Marriage Biodata Gallery</h2>
         <div class="gal-filters" id="galFilters">
-          <button class="gf-btn active" data-filter="all">All (13)</button>
+          <button class="gf-btn active" data-filter="all">All (19)</button>
           <button class="gf-btn" data-filter="free">Free — ₹0 (3)</button>
-          <button class="gf-btn" data-filter="pro">👑 Royal Pro — ₹199 (10)</button>
+          <button class="gf-btn" data-filter="pro">👑 Royal Pro — ₹199 (16)</button>
         </div>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -713,8 +753,8 @@
           <div style="font-size:12px;font-weight:800;color:#B45309;text-transform:uppercase">👑 Royal Pro Suite</div>
           <div class="p-num">₹199 <span style="font-size:13px;color:#78716C;font-weight:600">one-time</span></div>
           <ul class="p-list">
-            <li>✓ All 10 Royal Gold Mandala, Mughal Arch &amp; Velvet Pro Designs</li>
-            <li>✓ Ornate SVG Filigree Borders &amp; Jewel Sidebars</li>
+            <li>✓ All 16 Royal Gold Mandala, Banarasi Silk &amp; Arch Pro Designs</li>
+            <li>✓ Ornate SVG Filigree Borders, Jewel Sidebars &amp; Page 2 Photo Album</li>
             <li>✓ Instant Scan-to-Pay UPI QR (amitcse21@okicici)</li>
             <li>✓ Direct WhatsApp Code Support on 7417174025</li>
           </ul>
@@ -775,7 +815,7 @@
             </div>
           </div>
           <div>
-            <div class="tb-row-lbl" style="color:#B45309">👑 Royal Pro Templates (₹199 DB-Verified — 10 Designs)</div>
+            <div class="tb-row-lbl" style="color:#B45309">👑 Royal Pro Templates (₹199 DB-Verified — 16 Designs)</div>
             <div class="pill-row" id="proTplRow">
               <button class="ctrl-pill pro-pill" data-tpl="royal-mandala">👑 Gold Mandala</button>
               <button class="ctrl-pill pro-pill" data-tpl="udaipur-maroon">👑 Udaipur Maroon</button>
@@ -787,6 +827,12 @@
               <button class="ctrl-pill pro-pill" data-tpl="midnight-sapphire">👑 Royal Sapphire</button>
               <button class="ctrl-pill pro-pill" data-tpl="velvet-burgundy">👑 Velvet Split</button>
               <button class="ctrl-pill pro-pill" data-tpl="champagne-editorial">👑 Champagne Luxe</button>
+              <button class="ctrl-pill pro-pill" data-tpl="banaras-silk">👑 Banarasi Silk</button>
+              <button class="ctrl-pill pro-pill" data-tpl="jodhpur-royal">👑 Jodhpur Indigo</button>
+              <button class="ctrl-pill pro-pill" data-tpl="mysore-sandal">👑 Mysore Sandal</button>
+              <button class="ctrl-pill pro-pill" data-tpl="lotus-blush">👑 Lotus Sage</button>
+              <button class="ctrl-pill pro-pill" data-tpl="obsidian-gold">👑 Black Tie Gold</button>
+              <button class="ctrl-pill pro-pill" data-tpl="taj-pearl">👑 Taj Pearl</button>
             </div>
           </div>
           <div class="grid2">
@@ -822,11 +868,12 @@
             </div>
           </div>
           <div>
-            <div class="tb-row-lbl">Sample Presets &amp; JSON Backup</div>
+            <div class="tb-row-lbl">Sample Presets, Photos &amp; JSON Backup</div>
             <div class="pill-row">
               <button class="ctrl-pill" data-preset="bride">👰 Bride (Product Mgr)</button>
               <button class="ctrl-pill" data-preset="groom">🤵 Groom (Tech Lead)</button>
               <button class="ctrl-pill" data-preset="doctor">🩺 Doctor / CA</button>
+              <button class="ctrl-pill" type="button" id="jumpPhotosBtn">📸 Add Page 2 Photos</button>
               <button class="ctrl-pill" id="exportJsonBtn">💾 Export JSON</button>
               <button class="ctrl-pill" id="importJsonBtn">📂 Load JSON</button>
               <button class="ctrl-pill danger" id="clearAllBtn">🗑️ Clear</button>
@@ -847,6 +894,17 @@
                 <input type="file" id="photoFileInput" accept="image/*" hidden />
               </div>
             </div>
+          </div>
+          <div class="extra-photo-box" id="extraPhotoBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <div class="lbl" style="margin:0;color:#7C1D2E">📸 Page 2 Photo Album (Optional • Up to 4 Extra Photos)</div>
+                <div style="font-size:11px;color:#78716C;font-weight:500">Adds a framed Page 2 photo sheet (full-length / family photos) to your PDF</div>
+              </div>
+              <button class="ctrl-pill" type="button" id="addExtraPhotoBtn">+ Add Page 2 Photo(s)</button>
+              <input type="file" id="extraPhotoInput" accept="image/*" multiple hidden />
+            </div>
+            <div class="extra-photo-list" id="extraPhotosList"></div>
           </div>
           <div class="grid2">
             <div><label class="lbl">Full Name</label><input class="inp" data-bind="fullName" /></div>
@@ -919,6 +977,7 @@
       <main class="preview-pane" id="previewPane">
         <div class="a4-scale-host" id="a4ScaleHost">
           <article id="biodataSheet" class="a4-sheet tpl-classic-ivory"></article>
+          <article id="biodataPhotoPage" class="a4-sheet photo-album-sheet hidden"></article>
         </div>
         <div class="print-locked-banner" id="printLockedBanner">🔒 Unlock AuraBiodata Royal Pro (₹199) on auragravity.in/biodata to print or download Pro PDFs.</div>
       </main>
@@ -945,7 +1004,7 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="modal-title">👑 Unlock All 10 Royal Pro Templates — ₹199</div>
+          <div class="modal-title">👑 Unlock All 16 Royal Pro Templates — ₹199</div>
           <div style="font-size:11.5px;font-weight:700;color:#78716C;margin-top:2px">DB-Verified • Up to 2 Devices • Instant Unlock</div>
         </div>
         <button class="modal-close" id="closeProModalBtn">✕</button>
@@ -1007,7 +1066,13 @@
         { id: 'emerald-nizam',       name: 'Nizam Emerald Gold',     short: 'Emerald Gold',    pro: true,  layout: 'sidebar-royal', accent: '#065f46', role: 'Deep jewel emerald left panel + gold-ring portrait' },
         { id: 'midnight-sapphire',   name: 'Royal Navy & Gold',      short: 'Royal Sapphire',  pro: true,  layout: 'sidebar-royal', accent: '#1e3a8a', role: 'Midnight sapphire left column + champagne gold accents' },
         { id: 'velvet-burgundy',     name: 'Burgundy Luxe Split',    short: 'Velvet Split',    pro: true,  layout: 'sidebar-royal', accent: '#6b122b', role: 'Wine velvet sidebar + pearl cream typographic grid' },
-        { id: 'champagne-editorial', name: 'Champagne Editorial',    short: 'Champagne Luxe',  pro: true,  layout: 'editorial-luxe', accent: '#92400e', role: 'Vogue-inspired ivory magazine spread with serif elegance' }
+        { id: 'champagne-editorial', name: 'Champagne Editorial',    short: 'Champagne Luxe',  pro: true,  layout: 'editorial-luxe', accent: '#92400e', role: 'Vogue-inspired ivory magazine spread with serif elegance' },
+        { id: 'banaras-silk',        name: 'Banarasi Gold Brocade',  short: 'Banarasi Silk',   pro: true,  layout: 'framed-ornate', accent: '#9a3412', role: 'Warm silk-cream weave with crimson & antique gold frame' },
+        { id: 'jodhpur-royal',       name: 'Jodhpur Royal Indigo',   short: 'Jodhpur Indigo',  pro: true,  layout: 'masthead-royal', accent: '#1e40af', role: 'Rajwada cobalt-indigo masthead + antique brass border' },
+        { id: 'mysore-sandal',       name: 'Mysore Sandalwood Gold', short: 'Mysore Sandal',   pro: true,  layout: 'editorial-luxe', accent: '#78350f', role: 'Warm sandalwood ivory editorial spread with bronze serif trim' },
+        { id: 'lotus-blush',         name: 'Lotus Ivory & Sage',     short: 'Lotus Sage',      pro: true,  layout: 'framed-ornate', accent: '#047857', role: 'Botanical sage-emerald filigree frame on pearl ivory' },
+        { id: 'obsidian-gold',       name: 'Black Tie Gold Foil',    short: 'Black Tie Gold',  pro: true,  layout: 'sidebar-royal', accent: '#a16207', role: 'Matte obsidian charcoal sidebar + 24k gold trim' },
+        { id: 'taj-pearl',           name: 'Taj Mahal Pearl Arch',   short: 'Taj Pearl',       pro: true,  layout: 'masthead-royal', accent: '#6d28d9', role: 'Deep royal plum-amethyst masthead + champagne pearl frame' }
       ];
       const TPL_MAP = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
       const PRO_MAP = Object.fromEntries(TEMPLATES.filter((t) => t.pro).map((t) => [t.id, t]));
@@ -1301,10 +1366,16 @@
         compEl.textContent = `${rep.score >= 85 ? '✅' : '⚠️'} ${rep.score}% Complete`;
         compEl.className = `status-pill ${rep.score >= 85 ? 'good' : 'warn'}`;
 
+        const extraCount = Array.isArray(state.extraPhotos) ? state.extraPhotos.length : 0;
+        const hasAlbum = extraCount > 0 && !isLockedState;
+
         const fitEl = document.getElementById('pageFitBadge');
         if (isLockedState) {
           fitEl.textContent = '🔒 Pro Locked';
           fitEl.className = 'status-pill warn';
+        } else if (hasAlbum && fitsOnePage) {
+          fitEl.textContent = '📸 2 Pages (With Photos)';
+          fitEl.className = 'status-pill good';
         } else {
           fitEl.textContent = fitsOnePage ? '📄 Fits 1 Page' : '⚠️ Overflows 1P';
           fitEl.className = `status-pill ${fitsOnePage ? 'good' : 'warn'}`;
@@ -1315,17 +1386,52 @@
         const mBtn = document.getElementById('downloadPdfMobileBtn');
         dBtn.classList.toggle('pro-locked', lockedPro);
         mBtn.classList.toggle('pro-locked', lockedPro);
+        const pageTag = extraCount > 0 ? '2-Page' : '1-Page';
         if (lockedPro) {
           dBtn.textContent = '👑 Unlock Pro PDF — ₹199';
           mBtn.textContent = '👑 Unlock & Download Pro PDF (₹199)';
         } else if (meta.pro) {
           dBtn.textContent = '📄 Download Royal PDF';
-          mBtn.textContent = '📄 Download 1-Page Royal PDF';
+          mBtn.textContent = `📄 Download ${pageTag} Royal PDF`;
         } else {
           dBtn.textContent = '📄 Download Free PDF';
-          mBtn.textContent = '📄 Download Free 1-Page Biodata PDF';
+          mBtn.textContent = `📄 Download Free ${pageTag} Biodata PDF`;
         }
         return rep;
+      }
+
+      function renderPhotoAlbumPage(lockedPro) {
+        const page = document.getElementById('biodataPhotoPage');
+        const extras = Array.isArray(state.extraPhotos) ? state.extraPhotos.slice(0, 4) : [];
+        if (!extras.length || lockedPro) {
+          page.classList.add('hidden');
+          page.classList.toggle('is-locked-pro', Boolean(lockedPro));
+          page.innerHTML = '';
+          return;
+        }
+        const meta = TPL_MAP[state.tpl] || TPL_MAP['classic-ivory'];
+        const sacred = SACRED_HEADERS[state.sacred] || SACRED_HEADERS.ganesh;
+        const cntCls = extras.length === 1 ? 'count-1' : extras.length === 2 ? 'count-2' : 'count-many';
+        const cardsHtml = extras.map((item, idx) => `
+          <div class="album-card">
+            <img class="album-img" src="${item.src}" alt="${esc(item.caption || ('Photo ' + (idx + 1)))}" />
+            ${(item.caption || '').trim() ? `<div class="album-cap">${esc(item.caption)}</div>` : ''}
+          </div>`).join('');
+
+        page.className = 'a4-sheet photo-album-sheet';
+        page.style.setProperty('--r-accent', state.accent || meta.accent);
+        page.innerHTML = `
+          <div class="album-outer">
+            <div class="album-inner">
+              <div class="album-head">
+                <div class="b-sacred">${esc(sacred)}</div>
+                <div class="album-title">Photo Gallery &bull; ${esc(state.fullName || 'Candidate')}</div>
+                <div class="album-sub">Page 2 &bull; Family &amp; Personal Portraits</div>
+              </div>
+              <div class="album-grid ${cntCls}">${cardsHtml}</div>
+              ${state.phone || state.contactPerson ? `<div class="album-foot">Contact: ${esc([state.contactPerson, state.phone].filter(Boolean).join(' • '))}</div>` : ''}
+            </div>
+          </div>`;
       }
 
       function openAuditModal() {
@@ -1367,6 +1473,7 @@
       async function fetchServerProRender(tpl, seq) {
         const sheet = document.getElementById('biodataSheet');
         const meta = TPL_MAP[tpl] || TPL_MAP['royal-mandala'];
+        const { extraPhotos, ...page1Data } = state;
         try {
           const resp = await fetch('/api/biodata-pro', {
             method: 'POST',
@@ -1376,7 +1483,7 @@
               code: proSession.code,
               device_id: getDeviceId(),
               tpl,
-              data: state
+              data: page1Data
             })
           });
           const data = await resp.json().catch(() => ({}));
@@ -1393,6 +1500,7 @@
           document.getElementById('printLockedBanner').classList.remove('is-visible-print');
           sheet.innerHTML = data.html;
           const { fitsOnePage } = measureAndApplyFit(sheet);
+          renderPhotoAlbumPage(false);
           updateStatusPills(meta, true, fitsOnePage, false);
           scalePreviewToFit();
           return true;
@@ -1418,6 +1526,7 @@
           sheet.style.setProperty('--r-accent', state.accent || meta.accent);
           sheet.innerHTML = buildFreeBiodataMarkup(state);
           const { contentH, fitsOnePage } = measureAndApplyFit(sheet);
+          renderPhotoAlbumPage(false);
           const rep = updateStatusPills(meta, proSession.unlocked, fitsOnePage, false);
           scalePreviewToFit();
           return { ...rep, contentH };
@@ -1428,6 +1537,7 @@
           clearTimeout(proRenderTimer);
           sheet.className = 'a4-sheet is-fullbleed is-locked-pro';
           printBanner.classList.add('is-visible-print');
+          renderPhotoAlbumPage(true);
           sheet.innerHTML = `
             <div class="locked-pro-wrap">
               <img class="locked-pro-img" src="/assets/biodata_previews/${encodeURIComponent(tpl)}.jpg" alt="${esc(meta.name)} Preview" />
@@ -1435,8 +1545,8 @@
                 <div class="locked-pro-card">
                   <div class="locked-pro-pill">🔒 DB-Verified Royal Pro • ₹199</div>
                   <div class="locked-pro-title">${esc(meta.name)}</div>
-                  <p class="locked-pro-desc">${esc(meta.role)}. Unlock all 10 Royal Mandala, Mughal Arch &amp; Emerald Pro templates with a verified one-time code.</p>
-                  <button class="locked-pro-btn" type="button">👑 Unlock All 10 Royal Pro Templates — ₹199</button>
+                  <p class="locked-pro-desc">${esc(meta.role)}. Unlock all 16 Royal Mandala, Mughal Arch &amp; Banarasi Silk Pro templates with a verified one-time code.</p>
+                  <button class="locked-pro-btn" type="button">👑 Unlock All 16 Royal Pro Templates — ₹199</button>
                   <button class="locked-pro-subbtn" type="button">Already paid? Enter your WhatsApp Unlock Code →</button>
                 </div>
               </div>
@@ -1466,11 +1576,13 @@
         const pane = document.getElementById('previewPane');
         const host = document.getElementById('a4ScaleHost');
         const sheet = document.getElementById('biodataSheet');
+        const page2 = document.getElementById('biodataPhotoPage');
         if (!pane || !host || pane.clientWidth <= 0) return;
         const availW = Math.max(260, pane.clientWidth - 28);
         const scale = Math.min(1, availW / 794);
+        const totalH = sheet.offsetHeight + (page2 && !page2.classList.contains('hidden') ? page2.offsetHeight + 22 : 0);
         host.style.transform = `scale(${scale})`;
-        host.style.height = `${Math.round(sheet.offsetHeight * scale)}px`;
+        host.style.height = `${Math.round(totalH * scale)}px`;
       }
       window.addEventListener('resize', scalePreviewToFit);
 
@@ -1506,6 +1618,94 @@
         e.target.value = '';
       };
 
+      // --- PAGE 2 EXTRA PHOTO ALBUM (UP TO 4 ON-DEVICE PHOTOS) ---
+      const DEFAULT_CAPTIONS = ['Full-Length Portrait', 'With Family', 'Festive Attire', 'Casual / Travel'];
+
+      function renderExtraPhotoEditor() {
+        const host = document.getElementById('extraPhotosList');
+        const extras = Array.isArray(state.extraPhotos) ? state.extraPhotos : [];
+        host.innerHTML = '';
+        extras.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'extra-photo-item';
+          row.innerHTML = `
+            <img class="extra-photo-thumb" src="${item.src}" alt="Extra Photo ${idx + 1}" />
+            <input class="extra-photo-cap" placeholder="Photo caption (e.g. Family Photo)" />
+            <button class="mini-act-btn up" type="button" title="Move Up">↑</button>
+            <button class="mini-act-btn del" type="button" title="Remove">✕</button>
+          `;
+          const inp = row.querySelector('.extra-photo-cap');
+          inp.value = item.caption || '';
+          inp.oninput = (e) => {
+            item.caption = e.target.value;
+            saveState();
+            renderPhotoAlbumPage(isProTemplate(state.tpl) && !proSession.unlocked);
+          };
+          row.querySelector('.up').onclick = () => {
+            if (idx === 0) return;
+            const [moved] = state.extraPhotos.splice(idx, 1);
+            state.extraPhotos.splice(idx - 1, 0, moved);
+            renderExtraPhotoEditor();
+            renderBiodata(true);
+          };
+          row.querySelector('.del').onclick = () => {
+            state.extraPhotos.splice(idx, 1);
+            renderExtraPhotoEditor();
+            renderBiodata(true);
+          };
+          host.appendChild(row);
+        });
+      }
+
+      document.getElementById('addExtraPhotoBtn').onclick = () => document.getElementById('extraPhotoInput').click();
+      document.getElementById('extraPhotoInput').onchange = async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        if (!Array.isArray(state.extraPhotos)) state.extraPhotos = [];
+        const slots = 4 - state.extraPhotos.length;
+        if (slots <= 0) {
+          toast('⚠️ Maximum 4 Page 2 photos supported');
+          e.target.value = '';
+          return;
+        }
+        const toAdd = files.slice(0, slots);
+        for (const f of toAdd) {
+          await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = new Image();
+              img.onload = () => {
+                const maxSide = 820;
+                const sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = Math.max(120, Math.round(img.width * sc));
+                c.height = Math.max(120, Math.round(img.height * sc));
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                const cap = DEFAULT_CAPTIONS[state.extraPhotos.length] || `Photo ${state.extraPhotos.length + 1}`;
+                state.extraPhotos.push({ src: c.toDataURL('image/jpeg', 0.84), caption: cap });
+                resolve();
+              };
+              img.onerror = resolve;
+              img.src = reader.result;
+            };
+            reader.onerror = resolve;
+            reader.readAsDataURL(f);
+          });
+        }
+        renderExtraPhotoEditor();
+        renderBiodata(true);
+        toast(`📸 Added ${toAdd.length} photo(s) to Page 2 PDF!`);
+        e.target.value = '';
+      };
+
+      document.getElementById('jumpPhotosBtn').onclick = () => {
+        document.querySelectorAll('#secTabs .sec-tab').forEach((b) => b.classList.toggle('active', b.dataset.sec === 'personal'));
+        ['design', 'personal', 'career', 'family', 'about', 'contact'].forEach((s) =>
+          document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== 'personal')
+        );
+        document.getElementById('extraPhotoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
       function syncBasicInputs() {
         document.querySelectorAll('[data-bind]').forEach((el) => {
           el.value = state[el.dataset.bind] || '';
@@ -1530,6 +1730,7 @@
         document.querySelectorAll('#accentRow .acc-dot').forEach((d) =>
           d.classList.toggle('active', d.dataset.accent === (state.accent || '#b45309'))
         );
+        renderExtraPhotoEditor();
       }
 
       document.querySelectorAll('[data-bind]').forEach((el) => {
@@ -1562,7 +1763,9 @@
       function loadPreset(key) {
         if (!PRESETS[key]) return;
         const keepTpl = state.tpl;
+        const keepExtras = Array.isArray(state.extraPhotos) ? state.extraPhotos : [];
         state = clone(PRESETS[key]);
+        state.extraPhotos = keepExtras;
         if (keepTpl && TPL_MAP[keepTpl]) {
           state.tpl = keepTpl;
           state.accent = TPL_MAP[keepTpl].accent;
@@ -1582,7 +1785,7 @@
       document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => loadPreset(b.dataset.preset); });
 
       document.getElementById('clearAllBtn').onclick = () => {
-        state = { tpl: state.tpl || 'classic-ivory', accent: state.accent || '#b45309', sacred: state.sacred || 'ganesh', photoShape: 'arch', photo: '', fullName: '', dob: '', age: '', height: '', birthTime: '', birthPlace: '', religion: '', caste: '', gotra: '', manglik: '', complexion: '', diet: '', languages: '', education: '', college: '', occupation: '', company: '', income: '', workCity: '', fatherName: '', fatherOcc: '', motherName: '', motherOcc: '', siblings: '', maternal: '', familyType: '', hometown: '', about: '', expectations: '', contactPerson: '', phone: '', email: '', address: '' };
+        state = { tpl: state.tpl || 'classic-ivory', accent: state.accent || '#b45309', sacred: state.sacred || 'ganesh', photoShape: 'arch', photo: '', extraPhotos: [], fullName: '', dob: '', age: '', height: '', birthTime: '', birthPlace: '', religion: '', caste: '', gotra: '', manglik: '', complexion: '', diet: '', languages: '', education: '', college: '', occupation: '', company: '', income: '', workCity: '', fatherName: '', fatherOcc: '', motherName: '', motherOcc: '', siblings: '', maternal: '', familyType: '', hometown: '', about: '', expectations: '', contactPerson: '', phone: '', email: '', address: '' };
         syncBasicInputs(); renderBiodata(true); toast('Cleared fields — start fresh!');
       };
       document.getElementById('exportJsonBtn').onclick = () => {
@@ -1620,7 +1823,7 @@
           `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
         document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
         const ref = `AGB-${Math.floor(1000 + Math.random() * 9000)}`;
-        const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 10 Royal Pro Templates';
+        const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 16 Royal Pro Templates';
         const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (${PAY_PHONE}) for AuraBiodata Royal Pro (${tplName}).\nName: ${state.fullName || 'Candidate'}\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my Biodata Unlock Code!`;
         document.getElementById('waScreenshotBtn').href = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('proModal').classList.remove('hidden');
@@ -1659,7 +1862,7 @@
           }
           if (!silent) {
             const extra = typeof proSession.usesLeft === 'number' ? ` (${proSession.usesLeft} extra device left)` : '';
-            toast(`🎉 All 10 Royal Pro Templates Unlocked!${extra}`);
+            toast(`🎉 All 16 Royal Pro Templates Unlocked!${extra}`);
           }
           return true;
         } catch (_) {
