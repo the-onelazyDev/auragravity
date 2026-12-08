@@ -251,6 +251,15 @@
       pointer-events: none;
       box-shadow: none !important;
     }
+    .mini-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
     .tier-badge {
       position: absolute;
       top: 10px;
@@ -423,15 +432,97 @@
     .a4-sheet.density-airy:not(.is-fullbleed) { padding: 42px 48px; font-size: 13.4px; line-height: 1.42; }
     .a4-sheet.density-airy .r-entry { margin-bottom: 9px; }
 
-    .pro-watermark {
-      position: absolute; inset: 0; z-index: 9; pointer-events: none;
-      display: grid; place-items: center; overflow: hidden;
+    .locked-pro-wrap {
+      position: relative;
+      width: 794px;
+      height: 1122px;
+      overflow: hidden;
+      background: #F8FAFC;
     }
-    .pro-wm-inner {
-      transform: rotate(-28deg); display: flex; flex-direction: column; gap: 96px;
-      opacity: 0.22; color: #b45309; font-family: 'Inter', sans-serif; font-weight: 900;
-      font-size: 34px; letter-spacing: 0.14em; white-space: nowrap; text-align: center;
+    .locked-pro-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: blur(0.6px);
+      user-select: none;
+      -webkit-user-drag: none;
     }
+    .locked-pro-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.56) 55%, rgba(15, 23, 42, 0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .locked-pro-card {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #FCD34D;
+      border-radius: 22px;
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .locked-pro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .locked-pro-title {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+    .locked-pro-desc {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.48;
+      font-weight: 500;
+    }
+    .locked-pro-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.32);
+    }
+    .locked-pro-subbtn {
+      border: none;
+      background: transparent;
+      color: #1D4ED8;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .print-locked-banner { display: none; }
 
     /* Shared Inner Typo & Widgets */
     .r-contact { display: flex; flex-wrap: wrap; gap: 4px 10px; }
@@ -467,7 +558,8 @@
       margin-bottom: 10px; letter-spacing: 0.04em;
     }
 
-    /* ===== ENGINE 1: FREE SINGLE-COLUMN TEMPLATES (₹0) ===== */
+    /* ===== ENGINE 1: FREE SINGLE-COLUMN TEMPLATES (₹0) =====
+       (All 10 Pro templates' CSS & layouts are loaded strictly server-side from Supabase after DB verification.) */
     .a4-sheet.tpl-classic { font-family: 'Source Serif 4', Georgia, serif; }
     .a4-sheet.tpl-classic .r-name { font-size: 27px; font-weight: 700; text-align: center; color: #0f172a; }
     .a4-sheet.tpl-classic .r-role { text-align: center; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #334155; margin-top: 2px; }
@@ -485,155 +577,6 @@
     .a4-sheet.tpl-minimal .r-role { font-size: 12px; font-weight: 600; color: #52525b; margin-top: 2px; }
     .a4-sheet.tpl-minimal .r-contact { justify-content: flex-start; font-size: 11px; color: #3f3f46; margin-top: 5px; padding-bottom: 8px; border-bottom: 1px solid #d4d4d8; }
     .a4-sheet.tpl-minimal .r-sec-title { font-size: 11.2px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #18181b; background: #f4f4f5; padding: 3px 7px; border-radius: 4px; margin-top: 10px; margin-bottom: 5px; }
-
-    /* ===== ENGINE 2: FULL-BLEED LEFT SIDEBAR PRO (SILICON / EMERALD / STUDIO) ===== */
-    .sb-grid {
-      display: grid;
-      grid-template-columns: 256px 1fr;
-      min-height: 1122px;
-      width: 100%;
-    }
-    .sb-aside {
-      padding: 28px 20px;
-      color: #F8FAFC;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .sb-aside .r-name { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.1; color: #FFFFFF; }
-    .sb-aside .r-role { font-size: 11.2px; font-weight: 700; color: var(--r-accent); margin-top: 4px; line-height: 1.3; }
-    .sb-sec-h {
-      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.62); border-bottom: 1px solid rgba(255,255,255,0.16);
-      padding-bottom: 4px; margin-bottom: 6px;
-    }
-    .sb-contact-item { font-size: 10.6px; color: rgba(255,255,255,0.9); line-height: 1.45; margin-bottom: 4px; word-break: break-word; }
-    .sb-pill {
-      display: inline-block; font-size: 9.8px; font-weight: 700;
-      padding: 3px 7px; border-radius: 5px;
-      background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18);
-    }
-    .sb-edu-title { font-size: 11.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
-    .sb-edu-sub { font-size: 10.2px; color: rgba(255,255,255,0.75); line-height: 1.3; margin-top: 2px; }
-    .sb-main { padding: 30px 30px; background: #FFFFFF; color: #0F172A; }
-    .sb-main .r-sec-title {
-      font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em;
-      color: #0F172A; border-bottom: 2px solid var(--r-accent); padding-bottom: 3px; margin-top: 12px; margin-bottom: 8px;
-    }
-    .sb-main .r-sec-title:first-child { margin-top: 0; }
-    .tl-entry {
-      position: relative;
-      padding-left: 14px;
-      border-left: 2px solid #E2E8F0;
-      margin-bottom: 11px;
-    }
-    .tl-entry::before {
-      content: '';
-      position: absolute;
-      left: -5px;
-      top: 4px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--r-accent);
-    }
-    .a4-sheet.tpl-silicon .sb-aside { background: #0F172A; }
-    .a4-sheet.tpl-silicon .sb-aside .r-role { color: #38BDF8; }
-    .a4-sheet.tpl-emerald .sb-aside { background: #064E3B; }
-    .a4-sheet.tpl-emerald .sb-aside .r-role { color: #6EE7B7; }
-    .a4-sheet.tpl-studio .sb-aside { background: #111113; border-right: 4px solid var(--r-accent); }
-    .a4-sheet.tpl-studio .sb-aside .r-role { color: #FDA4AF; }
-
-    /* ===== ENGINE 3: TOP MASTHEAD + RIGHT KPI SIDEBAR PRO (MCKINSEY / STARTUP) ===== */
-    .sr-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
-    .sr-banner {
-      padding: 24px 34px 20px;
-      color: #FFFFFF;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .a4-sheet.tpl-mckinsey .sr-banner { background: #0F172A; border-bottom: 4px solid var(--r-accent); }
-    .a4-sheet.tpl-startup .sr-banner { background: linear-gradient(135deg, #0F766E 0%, #0F172A 100%); }
-    .sr-banner .r-name { font-family: var(--display); font-size: 27px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
-    .sr-banner .r-role { font-size: 12.2px; font-weight: 700; color: #93C5FD; margin-top: 3px; }
-    .a4-sheet.tpl-startup .sr-banner .r-role { color: #5EEAD4; }
-    .sr-banner .r-contact { font-size: 10.6px; color: rgba(255,255,255,0.85); margin-top: 7px; }
-    .sr-body { flex: 1; display: grid; grid-template-columns: 1fr 248px; }
-    .sr-left { padding: 22px 26px 24px 32px; background: #FFFFFF; }
-    .sr-right { padding: 22px 22px; background: #F8FAFC; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 14px; }
-    .a4-sheet.tpl-startup .sr-right { background: #F0FDFA; border-left-color: #CCFBF1; }
-    .sr-left .r-sec-title, .sr-right .r-sec-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 7px;
-    }
-    .sr-left .r-sec-title:first-child, .sr-right .r-sec-title:first-child { margin-top: 0; }
-    .kpi-card {
-      background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3.5px solid var(--r-accent);
-      border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0F172A;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
-
-    /* ===== ENGINE 4: FULL-BLEED LUXURY EDITORIAL & DEV PRO (IVY / OXFORD / FAANG / SWISS / WALL STREET) ===== */
-    .fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
-    .fb-body { padding: 18px 38px 26px; flex: 1; display: flex; flex-direction: column; }
-    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
-
-    /* Ivy Gold: Champagne Masthead + Playfair Display */
-    .a4-sheet.tpl-ivy .fb-head {
-      background: #FBF7EE; padding: 24px 38px 16px; text-align: center;
-      border-top: 6px solid var(--r-accent); border-bottom: 3px double var(--r-accent);
-    }
-    .a4-sheet.tpl-ivy .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 31px; font-weight: 800; color: #1C1917; letter-spacing: 0.01em; }
-    .a4-sheet.tpl-ivy .r-role { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--r-accent); margin-top: 4px; }
-    .a4-sheet.tpl-ivy .r-contact { justify-content: center; font-size: 10.8px; color: #44403C; margin-top: 6px; }
-    .a4-sheet.tpl-ivy .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; }
-
-    /* FAANG Dev: Dark Terminal Banner + JetBrains Mono + Code Skill Pills */
-    .a4-sheet.tpl-faang .fb-head {
-      background: #0B1120; color: #FFFFFF; padding: 24px 38px 18px;
-      border-bottom: 4px solid var(--r-accent);
-    }
-    .a4-sheet.tpl-faang .r-name { font-family: 'JetBrains Mono', monospace; font-size: 27px; font-weight: 700; color: #FFFFFF; }
-    .a4-sheet.tpl-faang .r-role { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.2px; font-weight: 700; color: #A5B4FC; background: rgba(99,102,241,0.18); border: 1px solid rgba(165,180,252,0.35); padding: 3px 10px; border-radius: 5px; margin-top: 5px; }
-    .a4-sheet.tpl-faang .r-contact { font-family: 'JetBrains Mono', monospace; font-size: 10.2px; color: #CBD5E1; margin-top: 8px; }
-    .a4-sheet.tpl-faang .r-sec-title { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 700; text-transform: uppercase; color: var(--r-accent); border-bottom: 1px dashed #CBD5E1; padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; }
-    .a4-sheet.tpl-faang .r-sec-title::before { content: '> '; opacity: 0.7; }
-    .a4-sheet.tpl-faang .r-pill { font-family: 'JetBrains Mono', monospace; font-size: 9.8px; background: #EEF2FF; color: #312E81; border-color: #C7D2FE; }
-
-    /* Swiss Grid Pro: Full-Height 16px Edge Stripe + Asymmetric Geometric Header */
-    .a4-sheet.tpl-swiss { border-left: 16px solid var(--r-accent); }
-    .a4-sheet.tpl-swiss .fb-head { padding: 24px 34px 12px; border-bottom: 2px solid #0F172A; }
-    .a4-sheet.tpl-swiss .fb-body { padding: 14px 34px 24px; }
-    .a4-sheet.tpl-swiss .r-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; line-height: 1.0; letter-spacing: -0.03em; }
-    .a4-sheet.tpl-swiss .r-role { font-size: 12.2px; font-weight: 800; color: var(--r-accent); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
-    .a4-sheet.tpl-swiss .r-contact { font-size: 10.8px; color: #334155; margin-top: 6px; }
-    .a4-sheet.tpl-swiss .r-sec-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0F172A; border-top: 2px solid #0F172A; padding-top: 4px; margin-top: 10px; margin-bottom: 5px; }
-
-    /* Oxford Prestige: Double Framed Page Certificate Border + Ivory Masthead */
-    .a4-sheet.tpl-oxford { padding: 14px; background: #FFFFFF; }
-    .ox-frame { border: 2px solid var(--r-accent); padding: 4px; min-height: 1094px; display: flex; flex-direction: column; }
-    .ox-inner { border: 1px solid #D6D3D1; flex: 1; display: flex; flex-direction: column; }
-    .a4-sheet.tpl-oxford .fb-head { background: #FAF8F5; padding: 18px 28px 14px; text-align: center; border-bottom: 1.5px solid var(--r-accent); }
-    .a4-sheet.tpl-oxford .fb-body { padding: 14px 28px 18px; }
-    .a4-sheet.tpl-oxford .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #1C1917; }
-    .a4-sheet.tpl-oxford .r-role { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 13px; font-weight: 600; color: var(--r-accent); margin-top: 2px; }
-    .a4-sheet.tpl-oxford .r-contact { justify-content: center; font-size: 10.5px; color: #44403C; margin-top: 6px; }
-    .a4-sheet.tpl-oxford .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 12.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--r-accent); border-bottom: 1px solid #A8A29E; padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
-
-    /* Wall Street Quant: Split 2-Side IB Header + Executive Metric Band */
-    .a4-sheet.tpl-wallstreet .fb-head {
-      background: #F8FAFC; border-top: 6px solid var(--r-accent); border-bottom: 2px solid #0F172A;
-      padding: 20px 36px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
-    }
-    .a4-sheet.tpl-wallstreet .fb-body { padding: 14px 36px 22px; }
-    .a4-sheet.tpl-wallstreet .r-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; font-weight: 700; color: #0F172A; line-height: 1.05; }
-    .a4-sheet.tpl-wallstreet .r-role { font-size: 11.6px; font-weight: 700; color: var(--r-accent); margin-top: 3px; }
-    .a4-sheet.tpl-wallstreet .r-contact { max-width: 280px; justify-content: flex-end; text-align: right; font-size: 10.2px; line-height: 1.38; color: #1E293B; }
-    .ws-kpi-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; padding: 6px 10px; background: #F1F5F9; border-radius: 5px; }
-    .ws-kpi-band div { font-size: 10.6px; font-weight: 700; color: #0F172A; text-align: center; }
-    .a4-sheet.tpl-wallstreet .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 11.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0F172A; border-bottom: 1.5px solid #0F172A; padding-bottom: 2px; margin-top: 8px; margin-bottom: 5px; }
 
     .mobile-bottom-cta {
       display: none; flex-shrink: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom));
@@ -720,8 +663,19 @@
       #resumeSheet:not(.is-fullbleed) { padding: 10mm 12mm !important; }
       #resumeSheet.is-fullbleed { padding: 0 !important; }
       #resumeSheet.fits-1p { height: 297mm !important; overflow: hidden !important; }
+      #resumeSheet.is-locked-pro { display: none !important; }
+      .print-locked-banner.is-visible-print {
+        display: block !important;
+        padding: 40mm 20mm;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+        font-size: 16pt;
+        font-weight: 800;
+        color: #0F172A;
+      }
     }
   </style>
+  <style id="proTplCss"></style>
 </head>
 <body>
   <!-- ================= VIEW 1: LANDING + LIVE MINIATURE GALLERY ================= -->
@@ -975,6 +929,7 @@
         <div class="a4-scale-host" id="a4ScaleHost">
           <article id="resumeSheet" class="a4-sheet tpl-classic"></article>
         </div>
+        <div class="print-locked-banner" id="printLockedBanner">🔒 Unlock AuraResume Pro (₹199) on auragravity.in/resume to print or download Pro PDFs.</div>
       </main>
     </div>
 
@@ -999,7 +954,10 @@
   <div class="modal-backdrop hidden" id="proModal">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">👑 Unlock All 10 Pro Templates — ₹199</div>
+        <div>
+          <div class="modal-title">👑 Unlock All 10 Pro Templates — ₹199</div>
+          <div style="font-size:11.5px;font-weight:700;color:#64748B;margin-top:2px">DB-Verified • Up to 2 Devices • Instant Unlock</div>
+        </div>
         <button class="modal-close" id="closeProModalBtn">✕</button>
       </div>
 
@@ -1028,336 +986,249 @@
   <div class="toast" id="toast">Saved locally!</div>
 
   <script>
-    const PAY_PHONE = '7417174025';
-    const PAY_WA_NUMBER = '917417174025';
-    const PAY_UPI_ID = 'amitcse21@okicici';
-    const PAY_AMOUNT = 199;
-    const PRO_STORAGE_KEY = 'auragravity_resume_pro_v1';
-    const STORAGE_KEY = 'auragravity_resume_v2';
+    (function () {
+      const PAY_PHONE = '7417174025';
+      const PAY_WA_NUMBER = '917417174025';
+      const PAY_UPI_ID = 'amitcse21@okicici';
+      const PAY_AMOUNT = 199;
+      const PRO_STORAGE_KEY = 'auragravity_resume_pro_v2';
+      const DEVICE_STORAGE_KEY = 'auragravity_device_id_v1';
+      const STORAGE_KEY = 'auragravity_resume_v2';
 
-    const TEMPLATES = [
-      { id: 'classic',    name: "Jake's Classic",     short: "Jake's Classic", pro: false, layout: 'single',        accent: '#0f172a', role: 'Minimal serif ATS standard for Engineering' },
-      { id: 'modern',     name: 'Modern Slate',       short: 'Modern Slate',   pro: false, layout: 'single',        accent: '#1d4ed8', role: 'Crisp blue dividers for Tech & Analysts' },
-      { id: 'minimal',    name: 'Executive Minimal',  short: 'Minimal',        pro: false, layout: 'single',        accent: '#18181b', role: 'Ultra-clean section pills for Freshers' },
-      { id: 'silicon',    name: 'Silicon Navy',       short: 'Silicon Navy',   pro: true,  layout: 'sidebar-left',  accent: '#0284c7', role: 'Full-bleed dark navy sidebar + timeline rail' },
-      { id: 'emerald',    name: 'Forest Executive',   short: 'Forest Exec',    pro: true,  layout: 'sidebar-left',  accent: '#059669', role: 'Deep emerald sidebar + monogram & skill pills' },
-      { id: 'studio',     name: 'Obsidian Noir',      short: 'Obsidian Noir',  pro: true,  layout: 'sidebar-left',  accent: '#e11d48', role: 'Matte black sidebar with crimson vertical stripe' },
-      { id: 'mckinsey',   name: 'McKinsey Partner',   short: 'McKinsey',       pro: true,  layout: 'sidebar-right', accent: '#1d4ed8', role: 'Dark masthead + 3 stacked KPI metric cards' },
-      { id: 'startup',    name: 'Startup Product',    short: 'Startup Teal',   pro: true,  layout: 'sidebar-right', accent: '#0f766e', role: 'Gradient banner + soft-mint right skill panel' },
-      { id: 'ivy',        name: 'Harvard Ivy Gold',   short: 'Ivy Gold',       pro: true,  layout: 'fullbleed',     accent: '#b45309', role: 'Champagne Playfair masthead + 2-col footer grid' },
-      { id: 'faang',      name: 'FAANG Systems Dev',  short: 'FAANG Dev',      pro: true,  layout: 'fullbleed',     accent: '#4f46e5', role: 'Dark terminal banner + JetBrains Mono skill pills' },
-      { id: 'swiss',      name: 'Swiss Grid Pro',     short: 'Swiss Grid',     pro: true,  layout: 'fullbleed',     accent: '#dc2626', role: 'Full-height crimson spine + Bauhaus typography' },
-      { id: 'oxford',     name: 'Oxford Prestige',    short: 'Oxford Frame',   pro: true,  layout: 'fullbleed',     accent: '#7c2d12', role: 'Double-framed editorial crest + ivory masthead' },
-      { id: 'wallstreet', name: 'Wall Street Quant',  short: 'Wall Street',    pro: true,  layout: 'fullbleed',     accent: '#0f172a', role: 'Split IB header + executive KPI metric band' }
-    ];
-    const TPL_MAP = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
-    const PRO_MAP = Object.fromEntries(TEMPLATES.filter((t) => t.pro).map((t) => [t.id, t]));
+      const TEMPLATES = [
+        { id: 'classic',    name: "Jake's Classic",     short: "Jake's Classic", pro: false, layout: 'single',        accent: '#0f172a', role: 'Minimal serif ATS standard for Engineering' },
+        { id: 'modern',     name: 'Modern Slate',       short: 'Modern Slate',   pro: false, layout: 'single',        accent: '#1d4ed8', role: 'Crisp blue dividers for Tech & Analysts' },
+        { id: 'minimal',    name: 'Executive Minimal',  short: 'Minimal',        pro: false, layout: 'single',        accent: '#18181b', role: 'Ultra-clean section pills for Freshers' },
+        { id: 'silicon',    name: 'Silicon Navy',       short: 'Silicon Navy',   pro: true,  layout: 'sidebar-left',  accent: '#0284c7', role: 'Full-bleed dark navy sidebar + timeline rail' },
+        { id: 'emerald',    name: 'Forest Executive',   short: 'Forest Exec',    pro: true,  layout: 'sidebar-left',  accent: '#059669', role: 'Deep emerald sidebar + monogram & skill pills' },
+        { id: 'studio',     name: 'Obsidian Noir',      short: 'Obsidian Noir',  pro: true,  layout: 'sidebar-left',  accent: '#e11d48', role: 'Matte black sidebar with crimson vertical stripe' },
+        { id: 'mckinsey',   name: 'McKinsey Partner',   short: 'McKinsey',       pro: true,  layout: 'sidebar-right', accent: '#1d4ed8', role: 'Dark masthead + 3 stacked KPI metric cards' },
+        { id: 'startup',    name: 'Startup Product',    short: 'Startup Teal',   pro: true,  layout: 'sidebar-right', accent: '#0f766e', role: 'Gradient banner + soft-mint right skill panel' },
+        { id: 'ivy',        name: 'Harvard Ivy Gold',   short: 'Ivy Gold',       pro: true,  layout: 'fullbleed',     accent: '#b45309', role: 'Champagne Playfair masthead + 2-col footer grid' },
+        { id: 'faang',      name: 'FAANG Systems Dev',  short: 'FAANG Dev',      pro: true,  layout: 'fullbleed',     accent: '#4f46e5', role: 'Dark terminal banner + JetBrains Mono skill pills' },
+        { id: 'swiss',      name: 'Swiss Grid Pro',     short: 'Swiss Grid',     pro: true,  layout: 'fullbleed',     accent: '#dc2626', role: 'Full-height crimson spine + Bauhaus typography' },
+        { id: 'oxford',     name: 'Oxford Prestige',    short: 'Oxford Frame',   pro: true,  layout: 'fullbleed',     accent: '#7c2d12', role: 'Double-framed editorial crest + ivory masthead' },
+        { id: 'wallstreet', name: 'Wall Street Quant',  short: 'Wall Street',    pro: true,  layout: 'fullbleed',     accent: '#0f172a', role: 'Split IB header + executive KPI metric band' }
+      ];
+      const TPL_MAP = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
+      const PRO_MAP = Object.fromEntries(TEMPLATES.filter((t) => t.pro).map((t) => [t.id, t]));
+      const isProTemplate = (id) => Boolean(PRO_MAP[id]);
 
-    const VALID_CODE_HASHES = new Set([
-      '641abc7c', '05264b69', 'a3e7df1c',
-      'ea79822c', 'ed7986e5', 'ec798552', 'e7797d73', 'e6797be0', 'e9798099', 'e8797f06'
-    ]);
-    function fnv1aHex(str) {
-      let h = 0x811c9dc5;
-      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-      return h.toString(16).padStart(8, '0');
-    }
-    const isProTemplate = (id) => Boolean(PRO_MAP[id]);
-    function isProUnlocked() {
-      try {
-        const obj = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
-        return Boolean(obj && obj.unlocked && VALID_CODE_HASHES.has(fnv1aHex(String(obj.code || '').toUpperCase())));
-      } catch (_) { return false; }
-    }
+      // Remove legacy v1 localStorage key so nothing client-side can masquerade as unlocked
+      try { localStorage.removeItem('auragravity_resume_pro_v1'); } catch (_) {}
 
-    const PRESETS = {
-      tech: {
-        tpl: 'classic', accent: '#0284c7', density: 'balanced', photo: '',
-        name: 'Aarav Sharma', role: 'Software Development Engineer',
-        phone: '+91 98765 43210', email: 'aarav.sharma@gmail.com', city: 'Bengaluru, India',
-        linkedin: 'linkedin.com/in/aaravsharma', portfolio: 'github.com/aaravsharma',
-        highlights: '2+ Yrs SDE Exp, 42% Latency Cut, NIT Surathkal',
-        showSummary: false,
-        summary: 'Full-stack engineer with 2+ years building low-latency React, Node.js, and PostgreSQL web apps serving 50K+ monthly users.',
-        exp: [
-          {
-            title: 'Software Engineer', org: 'FinPulse Technologies', loc: 'Bengaluru, IN', dates: 'Jun 2024 – Present',
-            bullets: [
-              'Engineered real-time UPI ledger API in Node.js and Redis, reducing p95 checkout latency by 42% across 120K+ daily requests.',
-              'Built reusable React + TypeScript analytics dashboard, cutting customer onboarding time by 35% for 80+ SME merchants.',
-              'Automated CI/CD Docker pipelines with GitHub Actions, lowering production deployment errors by 60%.'
-            ]
-          },
-          {
-            title: 'SDE Intern', org: 'CloudKart India', loc: 'Pune, IN', dates: 'Jan 2024 – May 2024',
-            bullets: [
-              'Optimized PostgreSQL search indexing and query caching, improving product catalog load speed by 2.4x.',
-              'Integrated Razorpay webhook verification flow handling ₹18L+ monthly test-to-prod volume with zero downtime.'
-            ]
+      const proSession = {
+        unlocked: false,
+        code: '',
+        css: '',
+        usesLeft: null,
+        maxUses: 2
+      };
+
+      function getDeviceId() {
+        try {
+          let dev = localStorage.getItem(DEVICE_STORAGE_KEY);
+          if (dev && dev.length >= 10) return dev;
+          const bytes = new Uint8Array(12);
+          if (window.crypto && crypto.getRandomValues) {
+            crypto.getRandomValues(bytes);
+          } else {
+            for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
           }
-        ],
-        proj: [
-          { title: 'AuraSplit — Zero-Login Expense Splitter', stack: 'TypeScript, React, Web Crypto', dates: '2026', bullets: ['Designed graph-based debt simplification algorithm reducing group settlement transfers by up to 55% with instant UPI QR export.'] },
-          { title: 'DocFixer — Client-Side PDF & ID Compressor', stack: 'HTML5 Canvas, JavaScript', dates: '2025', bullets: ['Shipped 100% browser-only exact-KB image resizer used by 8,500+ Indian exam applicants with zero server cost.'] }
-        ],
-        edu: [{ degree: 'B.Tech in Computer Science & Engineering', school: 'NIT Surathkal', dates: '2020 – 2024', score: 'CGPA: 8.74 / 10' }],
-        skills1: 'JavaScript (ES6+), TypeScript, Python, Java, SQL',
-        skills2: 'React, Next.js, Node.js, Express, Tailwind CSS',
-        skills3: 'PostgreSQL, Redis, Docker, Git, AWS, Supabase',
-        achievements: [
-          'Winner — Smart India Hackathon (FinTech Track) among 450+ teams (2023).',
-          'Solved 520+ DSA problems on LeetCode (Top 8% globally).'
-        ]
-      },
-      mba: {
-        tpl: 'mckinsey', accent: '#1d4ed8', density: 'balanced', photo: '',
-        name: 'Ananya Verma', role: 'Product & Growth Manager',
-        phone: '+91 98111 22440', email: 'ananya.verma@gmail.com', city: 'Mumbai, India',
-        linkedin: 'linkedin.com/in/ananyaverma', portfolio: 'ananyaverma.in',
-        highlights: '+28% Activation Lift, ₹1.2Cr GMV Added, MDI Gurgaon',
-        showSummary: true,
-        summary: 'Data-driven Product & Growth specialist with 3+ years scaling D2C retention, funnel conversion, and revenue ops across Indian consumer apps.',
-        exp: [
-          {
-            title: 'Associate Product Manager', org: 'ZestPay Consumer App', loc: 'Mumbai, IN', dates: 'Jul 2024 – Present',
-            bullets: [
-              'Led redesign of 3-step KYC onboarding funnel, boosting activation conversion by 28% and adding 95K+ monthly active users.',
-              'Launched personalized WhatsApp lifecycle nudges increasing D30 retention by 14% and driving ₹1.2Cr incremental GMV.'
-            ]
-          },
-          {
-            title: 'Business Analyst', org: 'KPMG Advisory India', loc: 'Gurugram, IN', dates: 'Jun 2022 – Jun 2024',
-            bullets: [
-              'Built automated SQL & PowerBI unit-economics dashboards tracking ₹40Cr+ quarterly retail client spend.',
-              'Delivered GTM market-sizing model across 6 FMCG categories, accelerating expansion across 120+ distributors.'
-            ]
-          }
-        ],
-        proj: [{ title: 'Quick-Commerce Retention Teardown', stack: 'SQL, Mixpanel, Figma', dates: '2025', bullets: ['Authored product teardown featured in Top PM newsletters (12K+ reads).'] }],
-        edu: [{ degree: 'MBA — Strategy & Product Management', school: 'MDI Gurgaon', dates: '2022 – 2024', score: 'Top 10% • Dean Merit List' }],
-        skills1: 'Product Strategy, A/B Testing, Funnel Optimization, PRDs',
-        skills2: 'SQL, Financial Modeling, PowerBI, Mixpanel, GA4',
-        skills3: 'Figma, Jira, Notion, HubSpot, CleverTap, Python',
-        achievements: ['National Runner-Up — Flipkart WiRED Case Competition among 3,200+ B-School teams.']
-      },
-      fresher: {
-        tpl: 'minimal', accent: '#0f172a', density: 'balanced', photo: '',
-        name: 'Rohan Kulkarni', role: 'Final-Year CS Student • Full-Stack Developer',
-        phone: '+91 97654 11223', email: 'rohan.kulkarni@gmail.com', city: 'Pune, India',
-        linkedin: 'linkedin.com/in/rohankulkarni', portfolio: 'github.com/rohankulkarni',
-        highlights: '9.12 CGPA (PICT), 1,100+ Users, 300+ DSA Solved',
-        showSummary: true,
-        summary: 'Final-year B.E. Computer Science student passionate about building fast web apps, clean UI, and scalable Python/JavaScript backends.',
-        exp: [
-          {
-            title: 'Web Development Intern', org: 'PixelCraft Studio', loc: 'Pune, IN', dates: 'May 2026 – Jul 2026',
-            bullets: [
-              'Developed responsive React & Tailwind web apps lifting client lead conversion by 22%.',
-              'Reduced initial bundle size by 38% via lazy routing, reaching 97/100 Lighthouse Performance.'
-            ]
-          }
-        ],
-        proj: [
-          { title: 'CampusMess — Smart Hostel Feedback Portal', stack: 'Next.js, Supabase, Tailwind', dates: '2026', bullets: ['Built campus menu & crowd-rating portal adopted by 1,100+ hostel students within 3 weeks.'] },
-          { title: 'ATS-Ready Resume Builder', stack: 'HTML, CSS Print, Vanilla JS', dates: '2025', bullets: ['Created privacy-first 1-page resume generator helping 400+ batchmates export free vector PDFs.'] }
-        ],
-        edu: [
-          { degree: 'B.E. in Computer Engineering', school: 'PICT Pune', dates: '2023 – 2027', score: 'CGPA: 9.12 / 10' },
-          { degree: 'Class XII (CBSE)', school: 'Delhi Public School, Pune', dates: '2023', score: '94.6%' }
-        ],
-        skills1: 'C++, Java, Python, JavaScript (ES6+), SQL',
-        skills2: 'React, Next.js, Node.js, Express, Tailwind CSS',
-        skills3: 'Git, GitHub, MongoDB, PostgreSQL, Supabase',
-        achievements: ['Core Technical Coordinator — IEEE Student Chapter (Organized 300+ participant hackathon).']
+          dev = 'dev_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+          localStorage.setItem(DEVICE_STORAGE_KEY, dev);
+          return dev;
+        } catch (_) {
+          return 'dev_session_' + Math.random().toString(36).slice(2, 12);
+        }
       }
-    };
 
-    const clone = (o) => JSON.parse(JSON.stringify(o));
-    let state = (() => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (parsed && typeof parsed.name === 'string') return parsed;
-      } catch (_) {}
-      return clone(PRESETS.tech);
-    })();
-    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
-    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function applyProCss(cssText) {
+        const tag = document.getElementById('proTplCss');
+        if (tag) tag.textContent = String(cssText || '');
+      }
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
-    }
+      function revokeProSession(msg) {
+        proSession.unlocked = false;
+        proSession.code = '';
+        proSession.css = '';
+        proSession.usesLeft = null;
+        applyProCss('');
+        try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
+        syncBasicInputs();
+        renderGallery();
+        if (!document.getElementById('viewStudio').classList.contains('hidden')) {
+          renderResume(true);
+        }
+        if (msg) toast(msg);
+      }
 
-    function getInitials(name) {
-      const parts = String(name || 'AS').trim().split(/\s+/).filter(Boolean);
-      return ((parts[0]?.[0] || 'A') + (parts[1]?.[0] || parts[0]?.[1] || 'S')).toUpperCase();
-    }
+      const PRESETS = {
+        tech: {
+          tpl: 'classic', accent: '#0284c7', density: 'balanced', photo: '',
+          name: 'Aarav Sharma', role: 'Software Development Engineer',
+          phone: '+91 98765 43210', email: 'aarav.sharma@gmail.com', city: 'Bengaluru, India',
+          linkedin: 'linkedin.com/in/aaravsharma', portfolio: 'github.com/aaravsharma',
+          highlights: '2+ Yrs SDE Exp, 42% Latency Cut, NIT Surathkal',
+          showSummary: false,
+          summary: 'Full-stack engineer with 2+ years building low-latency React, Node.js, and PostgreSQL web apps serving 50K+ monthly users.',
+          exp: [
+            {
+              title: 'Software Engineer', org: 'FinPulse Technologies', loc: 'Bengaluru, IN', dates: 'Jun 2024 – Present',
+              bullets: [
+                'Engineered real-time UPI ledger API in Node.js and Redis, reducing p95 checkout latency by 42% across 120K+ daily requests.',
+                'Built reusable React + TypeScript analytics dashboard, cutting customer onboarding time by 35% for 80+ SME merchants.',
+                'Automated CI/CD Docker pipelines with GitHub Actions, lowering production deployment errors by 60%.'
+              ]
+            },
+            {
+              title: 'SDE Intern', org: 'CloudKart India', loc: 'Pune, IN', dates: 'Jan 2024 – May 2024',
+              bullets: [
+                'Optimized PostgreSQL search indexing and query caching, improving product catalog load speed by 2.4x.',
+                'Integrated Razorpay webhook verification flow handling ₹18L+ monthly test-to-prod volume with zero downtime.'
+              ]
+            }
+          ],
+          proj: [
+            { title: 'AuraSplit — Zero-Login Expense Splitter', stack: 'TypeScript, React, Web Crypto', dates: '2026', bullets: ['Designed graph-based debt simplification algorithm reducing group settlement transfers by up to 55% with instant UPI QR export.'] },
+            { title: 'DocFixer — Client-Side PDF & ID Compressor', stack: 'HTML5 Canvas, JavaScript', dates: '2025', bullets: ['Shipped 100% browser-only exact-KB image resizer used by 8,500+ Indian exam applicants with zero server cost.'] }
+          ],
+          edu: [{ degree: 'B.Tech in Computer Science & Engineering', school: 'NIT Surathkal', dates: '2020 – 2024', score: 'CGPA: 8.74 / 10' }],
+          skills1: 'JavaScript (ES6+), TypeScript, Python, Java, SQL',
+          skills2: 'React, Next.js, Node.js, Express, Tailwind CSS',
+          skills3: 'PostgreSQL, Redis, Docker, Git, AWS, Supabase',
+          achievements: [
+            'Winner — Smart India Hackathon (FinTech Track) among 450+ teams (2023).',
+            'Solved 520+ DSA problems on LeetCode (Top 8% globally).'
+          ]
+        },
+        mba: {
+          tpl: 'mckinsey', accent: '#1d4ed8', density: 'balanced', photo: '',
+          name: 'Ananya Verma', role: 'Product & Growth Manager',
+          phone: '+91 98111 22440', email: 'ananya.verma@gmail.com', city: 'Mumbai, India',
+          linkedin: 'linkedin.com/in/ananyaverma', portfolio: 'ananyaverma.in',
+          highlights: '+28% Activation Lift, ₹1.2Cr GMV Added, MDI Gurgaon',
+          showSummary: true,
+          summary: 'Data-driven Product & Growth specialist with 3+ years scaling D2C retention, funnel conversion, and revenue ops across Indian consumer apps.',
+          exp: [
+            {
+              title: 'Associate Product Manager', org: 'ZestPay Consumer App', loc: 'Mumbai, IN', dates: 'Jul 2024 – Present',
+              bullets: [
+                'Led redesign of 3-step KYC onboarding funnel, boosting activation conversion by 28% and adding 95K+ monthly active users.',
+                'Launched personalized WhatsApp lifecycle nudges increasing D30 retention by 14% and driving ₹1.2Cr incremental GMV.'
+              ]
+            },
+            {
+              title: 'Business Analyst', org: 'KPMG Advisory India', loc: 'Gurugram, IN', dates: 'Jun 2022 – Jun 2024',
+              bullets: [
+                'Built automated SQL & PowerBI unit-economics dashboards tracking ₹40Cr+ quarterly retail client spend.',
+                'Delivered GTM market-sizing model across 6 FMCG categories, accelerating expansion across 120+ distributors.'
+              ]
+            }
+          ],
+          proj: [{ title: 'Quick-Commerce Retention Teardown', stack: 'SQL, Mixpanel, Figma', dates: '2025', bullets: ['Authored product teardown featured in Top PM newsletters (12K+ reads).'] }],
+          edu: [{ degree: 'MBA — Strategy & Product Management', school: 'MDI Gurgaon', dates: '2022 – 2024', score: 'Top 10% • Dean Merit List' }],
+          skills1: 'Product Strategy, A/B Testing, Funnel Optimization, PRDs',
+          skills2: 'SQL, Financial Modeling, PowerBI, Mixpanel, GA4',
+          skills3: 'Figma, Jira, Notion, HubSpot, CleverTap, Python',
+          achievements: ['National Runner-Up — Flipkart WiRED Case Competition among 3,200+ B-School teams.']
+        },
+        fresher: {
+          tpl: 'minimal', accent: '#0f172a', density: 'balanced', photo: '',
+          name: 'Rohan Kulkarni', role: 'Final-Year CS Student • Full-Stack Developer',
+          phone: '+91 97654 11223', email: 'rohan.kulkarni@gmail.com', city: 'Pune, India',
+          linkedin: 'linkedin.com/in/rohankulkarni', portfolio: 'github.com/rohankulkarni',
+          highlights: '9.12 CGPA (PICT), 1,100+ Users, 300+ DSA Solved',
+          showSummary: true,
+          summary: 'Final-year B.E. Computer Science student passionate about building fast web apps, clean UI, and scalable Python/JavaScript backends.',
+          exp: [
+            {
+              title: 'Web Development Intern', org: 'PixelCraft Studio', loc: 'Pune, IN', dates: 'May 2026 – Jul 2026',
+              bullets: [
+                'Developed responsive React & Tailwind web apps lifting client lead conversion by 22%.',
+                'Reduced initial bundle size by 38% via lazy routing, reaching 97/100 Lighthouse Performance.'
+              ]
+            }
+          ],
+          proj: [
+            { title: 'CampusMess — Smart Hostel Feedback Portal', stack: 'Next.js, Supabase, Tailwind', dates: '2026', bullets: ['Built campus menu & crowd-rating portal adopted by 1,100+ hostel students within 3 weeks.'] },
+            { title: 'ATS-Ready Resume Builder', stack: 'HTML, CSS Print, Vanilla JS', dates: '2025', bullets: ['Created privacy-first 1-page resume generator helping 400+ batchmates export free vector PDFs.'] }
+          ],
+          edu: [
+            { degree: 'B.E. in Computer Engineering', school: 'PICT Pune', dates: '2023 – 2027', score: 'CGPA: 9.12 / 10' },
+            { degree: 'Class XII (CBSE)', school: 'Delhi Public School, Pune', dates: '2023', score: '94.6%' }
+          ],
+          skills1: 'C++, Java, Python, JavaScript (ES6+), SQL',
+          skills2: 'React, Next.js, Node.js, Express, Tailwind CSS',
+          skills3: 'Git, GitHub, MongoDB, PostgreSQL, Supabase',
+          achievements: ['Core Technical Coordinator — IEEE Student Chapter (Organized 300+ participant hackathon).']
+        }
+      };
 
-    function splitSkills(d) {
-      return [d.skills1, d.skills2, d.skills3]
-        .flatMap((s) => String(s || '').split(','))
-        .map((s) => s.trim())
-        .filter(Boolean);
-    }
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      let state = (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (parsed && typeof parsed.name === 'string') return parsed;
+        } catch (_) {}
+        return clone(PRESETS.tech);
+      })();
+      const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-    // --- UNIFIED ARCHITECTURAL TEMPLATE RENDERER (USED IN BOTH GALLERY & STUDIO) ---
-    function buildResumeMarkup(tplId, d, unlocked) {
-      const meta = TPL_MAP[tplId] || TPL_MAP.classic;
-      const layout = meta.layout;
-      const initials = getInitials(d.name);
-      const avatarHtml = d.photo
-        ? `<img class="r-avatar" src="${d.photo}" alt="${esc(d.name)}" />`
-        : `<div class="r-monogram">${esc(initials)}</div>`;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg; el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2600);
+      }
 
-      const expHtml = (d.exp || []).map((e) => {
-        const bullets = (e.bullets || []).filter((b) => String(b).trim());
-        const useTl = layout === 'sidebar-left';
-        return `
-          <div class="${useTl ? 'tl-entry' : 'r-entry'}">
-            <div class="r-entry-top"><span class="r-entry-title">${esc(e.title)}</span><span class="r-entry-date">${esc(e.dates)}</span></div>
-            <div class="r-entry-top"><span class="r-entry-sub">${esc(e.org)}</span><span class="r-entry-date">${esc(e.loc)}</span></div>
-            ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-          </div>`;
-      }).join('');
+      // --- FREE SINGLE-COLUMN RENDERER ONLY (Pro templates are built strictly server-side!) ---
+      function buildFreeResumeMarkup(d) {
+        const expHtml = (d.exp || []).map((e) => {
+          const bullets = (e.bullets || []).filter((b) => String(b).trim());
+          return `
+            <div class="r-entry">
+              <div class="r-entry-top"><span class="r-entry-title">${esc(e.title)}</span><span class="r-entry-date">${esc(e.dates)}</span></div>
+              <div class="r-entry-top"><span class="r-entry-sub">${esc(e.org)}</span><span class="r-entry-date">${esc(e.loc)}</span></div>
+              ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            </div>`;
+        }).join('');
 
-      const projHtml = (d.proj || []).map((p) => {
-        const bullets = (p.bullets || []).filter((b) => String(b).trim());
-        return `
+        const projHtml = (d.proj || []).map((p) => {
+          const bullets = (p.bullets || []).filter((b) => String(b).trim());
+          return `
+            <div class="r-entry">
+              <div class="r-entry-top">
+                <span class="r-entry-title">${esc(p.title)}${p.stack ? ` <span style="font-weight:500;color:#475569">| ${esc(p.stack)}</span>` : ''}</span>
+                <span class="r-entry-date">${esc(p.dates)}</span>
+              </div>
+              ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            </div>`;
+        }).join('');
+
+        const eduHtml = (d.edu || []).map((ed) => `
           <div class="r-entry">
-            <div class="r-entry-top">
-              <span class="r-entry-title">${esc(p.title)}${p.stack ? ` <span style="font-weight:500;color:#475569">| ${esc(p.stack)}</span>` : ''}</span>
-              <span class="r-entry-date">${esc(p.dates)}</span>
-            </div>
-            ${bullets.length ? `<ul class="r-ul">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-          </div>`;
-      }).join('');
-
-      const eduHtml = (d.edu || []).map((ed) => `
-        <div class="r-entry">
-          <div class="r-entry-top"><span class="r-entry-title">${esc(ed.school)}</span><span class="r-entry-date">${esc(ed.dates)}</span></div>
-          <div class="r-entry-top"><span class="r-entry-sub">${esc(ed.degree)}</span><span class="r-entry-date">${esc(ed.score)}</span></div>
-        </div>`).join('');
-
-      const achs = (d.achievements || []).map((a) => String(a).trim()).filter(Boolean);
-      const achHtml = achs.length ? `<ul class="r-ul">${achs.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
-      const hlItems = String(d.highlights || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3);
-      const allSkills = splitSkills(d);
-      const skillPillsDark = allSkills.map((s) => `<span class="sb-pill">${esc(s)}</span>`).join('');
-      const skillPillsLight = allSkills.map((s) => `<span class="r-pill">${esc(s)}</span>`).join('');
-      const skillLinesHtml = [
-        d.skills1 ? `<div class="r-skill-line"><strong>Languages &amp; Core:</strong> ${esc(d.skills1)}</div>` : '',
-        d.skills2 ? `<div class="r-skill-line"><strong>Frameworks &amp; Tech:</strong> ${esc(d.skills2)}</div>` : '',
-        d.skills3 ? `<div class="r-skill-line"><strong>Tools &amp; Cloud:</strong> ${esc(d.skills3)}</div>` : ''
-      ].filter(Boolean).join('');
-
-      const contactsInline = [
-        d.phone ? `📞 ${esc(d.phone)}` : '',
-        d.email ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : '',
-        d.city ? esc(d.city) : '',
-        d.linkedin ? esc(d.linkedin) : '',
-        d.portfolio ? esc(d.portfolio) : ''
-      ].filter(Boolean).join(' • ');
-
-      let bodyHtml = '';
-
-      if (layout === 'sidebar-left') {
-        const contactBlock = [
-          d.phone ? `<div class="sb-contact-item">📞 ${esc(d.phone)}</div>` : '',
-          d.email ? `<div class="sb-contact-item">✉️ ${esc(d.email)}</div>` : '',
-          d.city ? `<div class="sb-contact-item">📍 ${esc(d.city)}</div>` : '',
-          d.linkedin ? `<div class="sb-contact-item">🔗 ${esc(d.linkedin)}</div>` : '',
-          d.portfolio ? `<div class="sb-contact-item">💻 ${esc(d.portfolio)}</div>` : ''
-        ].filter(Boolean).join('');
-
-        const sbEdu = (d.edu || []).map((ed) => `
-          <div style="margin-bottom:8px">
-            <div class="sb-edu-title">${esc(ed.school)}</div>
-            <div class="sb-edu-sub">${esc(ed.degree)}</div>
-            <div class="sb-edu-sub">${esc(ed.dates)} • ${esc(ed.score)}</div>
+            <div class="r-entry-top"><span class="r-entry-title">${esc(ed.school)}</span><span class="r-entry-date">${esc(ed.dates)}</span></div>
+            <div class="r-entry-top"><span class="r-entry-sub">${esc(ed.degree)}</span><span class="r-entry-date">${esc(ed.score)}</span></div>
           </div>`).join('');
 
-        const sbAch = achs.map((a) => `<div class="sb-edu-sub" style="margin-bottom:4px">• ${esc(a)}</div>`).join('');
+        const achs = (d.achievements || []).map((a) => String(a).trim()).filter(Boolean);
+        const achHtml = achs.length ? `<ul class="r-ul">${achs.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
+        const skillLinesHtml = [
+          d.skills1 ? `<div class="r-skill-line"><strong>Languages &amp; Core:</strong> ${esc(d.skills1)}</div>` : '',
+          d.skills2 ? `<div class="r-skill-line"><strong>Frameworks &amp; Tech:</strong> ${esc(d.skills2)}</div>` : '',
+          d.skills3 ? `<div class="r-skill-line"><strong>Tools &amp; Cloud:</strong> ${esc(d.skills3)}</div>` : ''
+        ].filter(Boolean).join('');
 
-        bodyHtml = `
-          <div class="sb-grid">
-            <aside class="sb-aside">
-              <div>
-                ${avatarHtml}
-                <h1 class="r-name">${esc(d.name || 'Your Full Name')}</h1>
-                ${d.role ? `<div class="r-role">${esc(d.role)}</div>` : ''}
-              </div>
-              <div><div class="sb-sec-h">Contact</div>${contactBlock}</div>
-              ${allSkills.length ? `<div><div class="sb-sec-h">Skills</div><div class="r-pill-wrap">${skillPillsDark}</div></div>` : ''}
-              ${sbEdu ? `<div><div class="sb-sec-h">Education</div>${sbEdu}</div>` : ''}
-              ${sbAch ? `<div><div class="sb-sec-h">Achievements</div>${sbAch}</div>` : ''}
-            </aside>
-            <div class="sb-main">
-              ${d.showSummary && (d.summary || '').trim() ? `<section><h2 class="r-sec-title">Profile</h2><p class="r-summary">${esc(d.summary)}</p></section>` : ''}
-              ${expHtml ? `<section><h2 class="r-sec-title">Experience</h2>${expHtml}</section>` : ''}
-              ${projHtml ? `<section><h2 class="r-sec-title">Key Projects</h2>${projHtml}</section>` : ''}
-            </div>
-          </div>`;
-      } else if (layout === 'sidebar-right') {
-        const kpiCards = hlItems.map((h) => `<div class="kpi-card">✦ ${esc(h)}</div>`).join('');
-        bodyHtml = `
-          <div class="sr-wrap">
-            <header class="sr-banner">
-              <div>
-                <h1 class="r-name">${esc(d.name || 'Your Full Name')}</h1>
-                ${d.role ? `<div class="r-role">${esc(d.role)}</div>` : ''}
-                ${contactsInline ? `<div class="r-contact">${contactsInline}</div>` : ''}
-              </div>
-              ${d.photo ? `<img class="r-avatar" style="margin:0;width:68px;height:68px" src="${d.photo}" alt="${esc(d.name)}" />` : `<div class="r-monogram" style="margin:0;width:60px;height:60px;font-size:20px">${esc(initials)}</div>`}
-            </header>
-            <div class="sr-body">
-              <div class="sr-left">
-                ${d.showSummary && (d.summary || '').trim() ? `<section><h2 class="r-sec-title">Executive Summary</h2><p class="r-summary">${esc(d.summary)}</p></section>` : ''}
-                ${expHtml ? `<section><h2 class="r-sec-title">Experience</h2>${expHtml}</section>` : ''}
-                ${projHtml ? `<section><h2 class="r-sec-title">Projects</h2>${projHtml}</section>` : ''}
-              </div>
-              <aside class="sr-right">
-                ${kpiCards ? `<div><h2 class="r-sec-title">Key Impact</h2><div style="display:flex;flex-direction:column;gap:6px">${kpiCards}</div></div>` : ''}
-                ${allSkills.length ? `<div><h2 class="r-sec-title">Core Skills</h2><div class="r-pill-wrap">${skillPillsLight}</div></div>` : ''}
-                ${eduHtml ? `<div><h2 class="r-sec-title">Education</h2>${eduHtml}</div>` : ''}
-                ${achHtml ? `<div><h2 class="r-sec-title">Achievements</h2>${achHtml}</div>` : ''}
-              </aside>
-            </div>
-          </div>`;
-      } else if (layout === 'fullbleed') {
-        const headerTag = `
-          <header class="fb-head">
-            <div>
-              <h1 class="r-name">${esc(d.name || 'Your Full Name')}</h1>
-              ${d.role ? `<div class="r-role">${esc(d.role)}</div>` : ''}
-              ${tplId !== 'wallstreet' && contactsInline ? `<div class="r-contact">${contactsInline}</div>` : ''}
-            </div>
-            ${tplId === 'wallstreet' && contactsInline ? `<div class="r-contact">${contactsInline}</div>` : ''}
-          </header>`;
+        const contactsInline = [
+          d.phone ? `📞 ${esc(d.phone)}` : '',
+          d.email ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : '',
+          d.city ? esc(d.city) : '',
+          d.linkedin ? esc(d.linkedin) : '',
+          d.portfolio ? esc(d.portfolio) : ''
+        ].filter(Boolean).join(' • ');
 
-        const bodyInner = `
-          <div class="fb-body">
-            ${tplId === 'wallstreet' && hlItems.length ? `<div class="ws-kpi-band">${hlItems.map((h) => `<div>✦ ${esc(h)}</div>`).join('')}</div>` : ''}
-            ${d.showSummary && (d.summary || '').trim() ? `<section><h2 class="r-sec-title">Summary</h2><p class="r-summary">${esc(d.summary)}</p></section>` : ''}
-            ${expHtml ? `<section><h2 class="r-sec-title">Experience</h2>${expHtml}</section>` : ''}
-            ${projHtml ? `<section><h2 class="r-sec-title">Projects</h2>${projHtml}</section>` : ''}
-            <div class="fb-2col">
-              <div>
-                ${eduHtml ? `<section><h2 class="r-sec-title">Education</h2>${eduHtml}</section>` : ''}
-                ${achHtml ? `<section><h2 class="r-sec-title">Achievements</h2>${achHtml}</section>` : ''}
-              </div>
-              <div>
-                ${allSkills.length ? `<section><h2 class="r-sec-title">Technical Skills</h2>${tplId === 'faang' || tplId === 'swiss' ? `<div class="r-pill-wrap">${skillPillsLight}</div>` : skillLinesHtml}</section>` : ''}
-              </div>
-            </div>
-          </div>`;
-
-        bodyHtml = tplId === 'oxford'
-          ? `<div class="ox-frame"><div class="ox-inner">${headerTag}${bodyInner}</div></div>`
-          : `<div class="fb-wrap">${headerTag}${bodyInner}</div>`;
-      } else {
-        // Free Single-Column Templates
-        bodyHtml = `
+        return `
           <header>
             <h1 class="r-name">${esc(d.name || 'Your Full Name')}</h1>
             ${d.role ? `<div class="r-role">${esc(d.role)}</div>` : ''}
@@ -1372,505 +1243,635 @@
         `;
       }
 
-      if (meta.pro && !unlocked) {
-        bodyHtml += `<div class="pro-watermark"><div class="pro-wm-inner"><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span><span>PRO PREVIEW • ₹199 • AURAGRAVITY</span></div></div>`;
+      // --- GALLERY (LIVE MINIATURES FOR 3 FREE TEMPLATES, STATIC SERVER IMAGES FOR 10 PRO) ---
+      let galleryFilter = 'all';
+      function scaleGalleryMinis() {
+        document.querySelectorAll('.mini-a4-frame').forEach((fr) => {
+          const w = fr.clientWidth;
+          if (w > 0) fr.style.setProperty('--mini-scale', String(w / 794));
+        });
       }
-      return bodyHtml;
-    }
+      window.addEventListener('resize', scaleGalleryMinis);
 
-    // --- LIVE MINIATURE GALLERY RENDERING ---
-    let galleryFilter = 'all';
-    function scaleGalleryMinis() {
-      document.querySelectorAll('.mini-a4-frame').forEach((fr) => {
-        const w = fr.clientWidth;
-        if (w > 0) fr.style.setProperty('--mini-scale', String(w / 794));
-      });
-    }
-    window.addEventListener('resize', scaleGalleryMinis);
+      function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        const unlocked = proSession.unlocked;
+        const items = TEMPLATES.filter((t) => galleryFilter === 'all' || (galleryFilter === 'free' ? !t.pro : t.pro));
+        grid.innerHTML = '';
+        items.forEach((tpl) => {
+          const card = document.createElement('div');
+          card.className = 'tpl-card';
+          const badgeClass = tpl.pro ? (unlocked ? 'free' : 'pro') : 'free';
+          const badgeText = tpl.pro ? (unlocked ? '✓ UNLOCKED' : '👑 PRO • ₹199') : 'FREE • ₹0';
+          const thumbHtml = tpl.pro
+            ? `<img class="mini-preview-img" src="/assets/resume_previews/${encodeURIComponent(tpl.id)}.jpg" alt="${esc(tpl.name)} Preview" loading="lazy" />`
+            : `<div class="a4-sheet tpl-${tpl.id}" style="--r-accent:${tpl.accent}">${buildFreeResumeMarkup(PRESETS.tech)}</div>`;
 
-    function renderGallery() {
-      const grid = document.getElementById('galleryGrid');
-      const unlocked = isProUnlocked();
-      const items = TEMPLATES.filter((t) => galleryFilter === 'all' || (galleryFilter === 'free' ? !t.pro : t.pro));
-      grid.innerHTML = '';
-      items.forEach((tpl) => {
-        const card = document.createElement('div');
-        card.className = 'tpl-card';
-        const isFullBleed = tpl.layout !== 'single';
-        const badgeClass = tpl.pro ? (unlocked ? 'free' : 'pro') : 'free';
-        const badgeText = tpl.pro ? (unlocked ? '✓ UNLOCKED' : '👑 PRO • ₹199') : 'FREE • ₹0';
-        const sampleData = tpl.id === 'mckinsey' || tpl.id === 'ivy' || tpl.id === 'wallstreet' ? PRESETS.mba : PRESETS.tech;
-
-        card.innerHTML = `
-          <div class="mini-paper-box">
-            <span class="tier-badge ${badgeClass}">${badgeText}</span>
-            <div class="mini-a4-frame">
-              <div class="a4-sheet tpl-${tpl.id} ${isFullBleed ? 'is-fullbleed' : ''}" style="--r-accent:${tpl.accent}">
-                ${buildResumeMarkup(tpl.id, sampleData, true)}
-              </div>
+          card.innerHTML = `
+            <div class="mini-paper-box">
+              <span class="tier-badge ${badgeClass}">${badgeText}</span>
+              <div class="mini-a4-frame">${thumbHtml}</div>
             </div>
-          </div>
-          <div>
-            <div class="tpl-card-name">${esc(tpl.name)}</div>
-            <div class="tpl-card-sub">${esc(tpl.role)}</div>
-          </div>
-          <button class="use-tpl-btn ${tpl.pro ? 'pro-use' : ''}">${tpl.pro && !unlocked ? 'Preview Pro Template →' : 'Use Template →'}</button>
-        `;
-        card.querySelector('.use-tpl-btn').onclick = () => openStudio(tpl.id);
-        grid.appendChild(card);
-      });
-      requestAnimationFrame(scaleGalleryMinis);
-    }
-
-    document.querySelectorAll('#galFilters .gf-btn').forEach((b) => {
-      b.onclick = () => {
-        galleryFilter = b.dataset.filter;
-        document.querySelectorAll('#galFilters .gf-btn').forEach((x) => x.classList.toggle('active', x === b));
-        renderGallery();
-      };
-    });
-
-    function openGallery() {
-      document.body.classList.remove('in-studio');
-      document.getElementById('viewStudio').classList.add('hidden');
-      document.getElementById('viewGallery').classList.remove('hidden');
-      renderGallery();
-    }
-    function openStudio(tplId) {
-      if (tplId && TPL_MAP[tplId]) {
-        state.tpl = tplId;
-        state.accent = TPL_MAP[tplId].accent;
-      }
-      document.getElementById('viewGallery').classList.add('hidden');
-      document.getElementById('viewStudio').classList.remove('hidden');
-      document.body.classList.add('in-studio');
-      syncBasicInputs();
-      renderArrayEditors();
-      renderResume();
-    }
-    document.getElementById('heroStartBtn').onclick = () => openStudio('classic');
-    document.getElementById('heroCtaStudioBtn').onclick = () => openStudio('classic');
-    document.getElementById('pricingFreeBtn').onclick = () => openStudio('classic');
-    document.getElementById('pricingProBtn').onclick = () => openStudio('silicon');
-    document.getElementById('backToGalleryBtn').onclick = openGallery;
-
-    // --- 6-POINT ATS AUDIT ENGINE ---
-    const VERB_RE = /\b(built|designed|led|engineered|optimized|reduced|increased|launched|developed|managed|automated|created|improved|delivered|boosted|lifted|authored|integrated|shipped|accelerated|cut|architected)\b/i;
-    const METRIC_RE = /(\d+%|\d+x|\d+\+|\₹[\d,.]+|\$[\d,.]+|\d+k\b|\d+ms\b|\d+\.\d+)/i;
-
-    function computeAtsReport(fitsOnePage) {
-      const checks = [];
-      const allBullets = [
-        ...(state.exp || []).flatMap((e) => e.bullets || []),
-        ...(state.proj || []).flatMap((p) => p.bullets || [])
-      ].map((b) => String(b || '').trim()).filter(Boolean);
-
-      const c1 = Boolean(state.name.trim() && state.email.trim() && state.phone.trim());
-      checks.push({ label: 'Contact Info (Name, Email, Phone)', pts: c1 ? 15 : 0, max: 15, pass: c1 });
-      const c2 = Boolean((state.linkedin || '').trim() || (state.portfolio || '').trim());
-      checks.push({ label: 'LinkedIn or GitHub Link', pts: c2 ? 10 : 0, max: 10, pass: c2 });
-      const vh = allBullets.filter((b) => VERB_RE.test(b)).length;
-      const c3Pts = vh >= 3 ? 20 : vh >= 1 ? 10 : 0;
-      checks.push({ label: `Strong Action Verbs (${vh}/3+ bullets)`, pts: c3Pts, max: 20, pass: vh >= 3 });
-      const mh = allBullets.filter((b) => METRIC_RE.test(b)).length;
-      const c4Pts = mh >= 3 ? 25 : mh >= 1 ? 14 : 0;
-      checks.push({ label: `Quantified Metrics (%, ₹, x) (${mh}/3+ bullets)`, pts: c4Pts, max: 25, pass: mh >= 3 });
-      const hasEdu = (state.edu || []).some((e) => (e.degree || '').trim() || (e.school || '').trim());
-      const hasSk = [state.skills1, state.skills2, state.skills3].some((s) => (s || '').trim().length > 3);
-      const c5Pts = hasEdu && hasSk ? 15 : (hasEdu || hasSk) ? 8 : 0;
-      checks.push({ label: 'Education & Categorized Skills', pts: c5Pts, max: 15, pass: hasEdu && hasSk });
-      checks.push({ label: 'Clean 1-Page A4 Length Fit', pts: fitsOnePage ? 15 : 0, max: 15, pass: fitsOnePage });
-      return { score: checks.reduce((s, x) => s + x.pts, 0), fitsOnePage, checks };
-    }
-
-    function openAtsModal() {
-      const rep = renderResume();
-      document.getElementById('auditTitle').textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS Audit Breakdown`;
-      const list = document.getElementById('auditList');
-      list.innerHTML = '';
-      rep.checks.forEach((c) => {
-        const row = document.createElement('div');
-        row.className = `audit-row ${c.pass ? 'pass' : 'fail'}`;
-        row.innerHTML = `<span>${c.pass ? '✓' : '○'} ${esc(c.label)}</span><span>${c.pts}/${c.max}</span>`;
-        list.appendChild(row);
-      });
-      document.getElementById('atsAuditModal').classList.remove('hidden');
-    }
-    document.getElementById('atsScoreBadge').onclick = openAtsModal;
-    document.getElementById('closeAtsModalBtn').onclick = () => document.getElementById('atsAuditModal').classList.add('hidden');
-    document.getElementById('atsAuditModal').onclick = (e) => { if (e.target.id === 'atsAuditModal') document.getElementById('atsAuditModal').classList.add('hidden'); };
-    document.getElementById('quickCompactBtn').onclick = () => {
-      setDensity('compact');
-      document.getElementById('atsAuditModal').classList.add('hidden');
-      toast('📏 Compact spacing applied — fits 1 page!');
-    };
-
-    // --- STUDIO SHEET RENDERING ---
-    function renderResume() {
-      const sheet = document.getElementById('resumeSheet');
-      const tpl = state.tpl || 'classic';
-      const meta = TPL_MAP[tpl] || TPL_MAP.classic;
-      const dens = state.density || 'balanced';
-      const isFullBleed = meta.layout !== 'single';
-      const unlocked = isProUnlocked();
-
-      sheet.className = `a4-sheet tpl-${tpl} density-${dens}${isFullBleed ? ' is-fullbleed' : ''}`;
-      sheet.style.setProperty('--r-accent', state.accent || meta.accent);
-      sheet.innerHTML = buildResumeMarkup(tpl, state, unlocked);
-
-      // Measure natural 1-page fit
-      const prevMinH = sheet.style.minHeight;
-      sheet.style.minHeight = '0px';
-      const innerCol = sheet.querySelector('.sb-grid, .sr-wrap, .fb-wrap, .ox-frame');
-      const prevInnerMin = innerCol ? innerCol.style.minHeight : '';
-      if (innerCol) innerCol.style.minHeight = '0px';
-      const contentH = sheet.scrollHeight;
-      if (innerCol) innerCol.style.minHeight = prevInnerMin;
-      sheet.style.minHeight = prevMinH || '';
-
-      const fitsOnePage = contentH <= 1128;
-      sheet.classList.toggle('fits-1p', fitsOnePage);
-
-      const rep = computeAtsReport(fitsOnePage);
-      const atsEl = document.getElementById('atsScoreBadge');
-      atsEl.textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS`;
-      atsEl.className = `status-pill ${rep.score >= 80 ? 'good' : 'warn'}`;
-
-      const fitEl = document.getElementById('pageFitBadge');
-      fitEl.textContent = fitsOnePage ? '📄 Fits 1 Page' : '⚠️ Overflows 1P';
-      fitEl.className = `status-pill ${fitsOnePage ? 'good' : 'warn'}`;
-
-      const lockedPro = meta.pro && !unlocked;
-      const dBtn = document.getElementById('downloadPdfDesktopBtn');
-      const mBtn = document.getElementById('downloadPdfMobileBtn');
-      dBtn.classList.toggle('pro-locked', lockedPro);
-      mBtn.classList.toggle('pro-locked', lockedPro);
-      if (lockedPro) {
-        dBtn.textContent = '👑 Unlock Pro PDF — ₹199';
-        mBtn.textContent = '👑 Unlock & Download Pro PDF (₹199)';
-      } else if (meta.pro) {
-        dBtn.textContent = '📄 Download Pro PDF';
-        mBtn.textContent = '📄 Download 1-Page Pro ATS PDF';
-      } else {
-        dBtn.textContent = '📄 Download Free PDF';
-        mBtn.textContent = '📄 Download Free 1-Page ATS PDF';
+            <div>
+              <div class="tpl-card-name">${esc(tpl.name)}</div>
+              <div class="tpl-card-sub">${esc(tpl.role)}</div>
+            </div>
+            <button class="use-tpl-btn ${tpl.pro ? 'pro-use' : ''}">${tpl.pro && !unlocked ? 'Preview Pro Template →' : 'Use Template →'}</button>
+          `;
+          card.querySelector('.use-tpl-btn').onclick = () => openStudio(tpl.id);
+          grid.appendChild(card);
+        });
+        requestAnimationFrame(scaleGalleryMinis);
       }
 
-      scalePreviewToFit();
-      saveState();
-      return { ...rep, contentH };
-    }
-
-    function scalePreviewToFit() {
-      const pane = document.getElementById('previewPane');
-      const host = document.getElementById('a4ScaleHost');
-      const sheet = document.getElementById('resumeSheet');
-      if (!pane || !host || pane.clientWidth <= 0) return;
-      const availW = Math.max(260, pane.clientWidth - 28);
-      const scale = Math.min(1, availW / 794);
-      host.style.transform = `scale(${scale})`;
-      host.style.height = `${Math.round(sheet.offsetHeight * scale)}px`;
-    }
-    window.addEventListener('resize', scalePreviewToFit);
-
-    // --- PROFILE PHOTO UPLOAD (100% ON-DEVICE RESIZED) ---
-    document.getElementById('addPhotoBtn').onclick = () => document.getElementById('photoFileInput').click();
-    document.getElementById('removePhotoBtn').onclick = () => {
-      state.photo = '';
-      syncBasicInputs();
-      renderResume();
-      toast('Removed photo — using monogram crest');
-    };
-    document.getElementById('photoFileInput').onchange = (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = 220; c.height = 220;
-          const ctx = c.getContext('2d');
-          const sc = Math.max(220 / img.width, 220 / img.height);
-          const dw = img.width * sc, dh = img.height * sc;
-          ctx.drawImage(img, (220 - dw) / 2, (220 - dh) / 2, dw, dh);
-          state.photo = c.toDataURL('image/jpeg', 0.86);
-          syncBasicInputs();
-          renderResume();
-          toast('📷 Headshot added cleanly!');
+      document.querySelectorAll('#galFilters .gf-btn').forEach((b) => {
+        b.onclick = () => {
+          galleryFilter = b.dataset.filter;
+          document.querySelectorAll('#galFilters .gf-btn').forEach((x) => x.classList.toggle('active', x === b));
+          renderGallery();
         };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    };
-
-    // --- SYNC EDITOR CONTROLS ---
-    function syncBasicInputs() {
-      document.querySelectorAll('[data-bind]').forEach((el) => {
-        const k = el.dataset.bind;
-        el.value = k === 'achievements' ? (state.achievements || []).join('\n') : (state[k] || '');
       });
-      document.getElementById('showSummaryChk').checked = Boolean(state.showSummary);
-      const ph = document.getElementById('editorPhotoPreview');
-      const rm = document.getElementById('removePhotoBtn');
-      if (state.photo) {
-        ph.src = state.photo; ph.classList.remove('hidden'); rm.classList.remove('hidden');
-      } else {
-        ph.classList.add('hidden'); rm.classList.add('hidden');
+
+      function openGallery() {
+        document.body.classList.remove('in-studio');
+        document.getElementById('viewStudio').classList.add('hidden');
+        document.getElementById('viewGallery').classList.remove('hidden');
+        renderGallery();
       }
-      const unlocked = isProUnlocked();
-      document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tpl === (state.tpl || 'classic'));
-        const m = PRO_MAP[b.dataset.tpl];
-        if (m) b.textContent = `${unlocked ? '✓' : '👑'} ${m.short}`;
-      });
-      document.querySelectorAll('#accentRow .acc-dot').forEach((d) =>
-        d.classList.toggle('active', d.dataset.accent === (state.accent || '#0284c7'))
-      );
-      document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) =>
-        d.classList.toggle('active', d.dataset.density === (state.density || 'balanced'))
-      );
-    }
+      function openStudio(tplId) {
+        if (tplId && TPL_MAP[tplId]) {
+          state.tpl = tplId;
+          state.accent = TPL_MAP[tplId].accent;
+        }
+        document.getElementById('viewGallery').classList.add('hidden');
+        document.getElementById('viewStudio').classList.remove('hidden');
+        document.body.classList.add('in-studio');
+        syncBasicInputs();
+        renderArrayEditors();
+        renderResume(true);
+      }
+      document.getElementById('heroStartBtn').onclick = () => openStudio('classic');
+      document.getElementById('heroCtaStudioBtn').onclick = () => openStudio('classic');
+      document.getElementById('pricingFreeBtn').onclick = () => openStudio('classic');
+      document.getElementById('pricingProBtn').onclick = () => openStudio('silicon');
+      document.getElementById('backToGalleryBtn').onclick = openGallery;
 
-    function moveArr(arr, idx, dir) {
-      const to = idx + dir;
-      if (to < 0 || to >= arr.length) return;
-      const [item] = arr.splice(idx, 1);
-      arr.splice(to, 0, item);
-      renderArrayEditors(); renderResume();
-    }
+      // --- 6-POINT ATS AUDIT ENGINE ---
+      const VERB_RE = /\b(built|designed|led|engineered|optimized|reduced|increased|launched|developed|managed|automated|created|improved|delivered|boosted|lifted|authored|integrated|shipped|accelerated|cut|architected)\b/i;
+      const METRIC_RE = /(\d+%|\d+x|\d+\+|\₹[\d,.]+|\$[\d,.]+|\d+k\b|\d+ms\b|\d+\.\d+)/i;
+      let lastFitsOnePage = true;
 
-    function renderArrayEditors() {
-      const expHost = document.getElementById('expEditorList');
-      expHost.innerHTML = '';
-      (state.exp || []).forEach((item, idx) => {
-        const box = document.createElement('div');
-        box.className = 'item-box';
-        box.innerHTML = `
-          <div class="item-head"><span>Role #${idx + 1}</span>
-            <div class="mini-act-group"><button class="mv-btn up" type="button">↑</button><button class="mv-btn dn" type="button">↓</button><button class="del-btn" type="button">Remove</button></div>
-          </div>
-          <div class="grid2">
-            <div><label class="lbl">Job Title</label><input class="inp f-title" /></div>
-            <div><label class="lbl">Company</label><input class="inp f-org" /></div>
-            <div><label class="lbl">Location</label><input class="inp f-loc" /></div>
-            <div><label class="lbl">Dates</label><input class="inp f-dates" /></div>
-          </div>
-          <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>`;
-        box.querySelector('.f-title').value = item.title || '';
-        box.querySelector('.f-org').value = item.org || '';
-        box.querySelector('.f-loc').value = item.loc || '';
-        box.querySelector('.f-dates').value = item.dates || '';
-        box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
-        box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
-        box.querySelector('.f-org').oninput = (e) => { item.org = e.target.value; renderResume(); };
-        box.querySelector('.f-loc').oninput = (e) => { item.loc = e.target.value; renderResume(); };
-        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
-        box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
-        box.querySelector('.up').onclick = () => moveArr(state.exp, idx, -1);
-        box.querySelector('.dn').onclick = () => moveArr(state.exp, idx, 1);
-        box.querySelector('.del-btn').onclick = () => { state.exp.splice(idx, 1); renderArrayEditors(); renderResume(); };
-        expHost.appendChild(box);
-      });
+      function computeAtsReport(fitsOnePage) {
+        const checks = [];
+        const allBullets = [
+          ...(state.exp || []).flatMap((e) => e.bullets || []),
+          ...(state.proj || []).flatMap((p) => p.bullets || [])
+        ].map((b) => String(b || '').trim()).filter(Boolean);
 
-      const projHost = document.getElementById('projEditorList');
-      projHost.innerHTML = '';
-      (state.proj || []).forEach((item, idx) => {
-        const box = document.createElement('div');
-        box.className = 'item-box';
-        box.innerHTML = `
-          <div class="item-head"><span>Project #${idx + 1}</span>
-            <div class="mini-act-group"><button class="mv-btn up" type="button">↑</button><button class="mv-btn dn" type="button">↓</button><button class="del-btn" type="button">Remove</button></div>
-          </div>
-          <div><label class="lbl">Project Name</label><input class="inp f-title" /></div>
-          <div class="grid2"><div><label class="lbl">Tech / Tools</label><input class="inp f-stack" /></div><div><label class="lbl">Year / Link</label><input class="inp f-dates" /></div></div>
-          <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>`;
-        box.querySelector('.f-title').value = item.title || '';
-        box.querySelector('.f-stack').value = item.stack || '';
-        box.querySelector('.f-dates').value = item.dates || '';
-        box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
-        box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
-        box.querySelector('.f-stack').oninput = (e) => { item.stack = e.target.value; renderResume(); };
-        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
-        box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
-        box.querySelector('.up').onclick = () => moveArr(state.proj, idx, -1);
-        box.querySelector('.dn').onclick = () => moveArr(state.proj, idx, 1);
-        box.querySelector('.del-btn').onclick = () => { state.proj.splice(idx, 1); renderArrayEditors(); renderResume(); };
-        projHost.appendChild(box);
-      });
+        const c1 = Boolean(state.name.trim() && state.email.trim() && state.phone.trim());
+        checks.push({ label: 'Contact Info (Name, Email, Phone)', pts: c1 ? 15 : 0, max: 15, pass: c1 });
+        const c2 = Boolean((state.linkedin || '').trim() || (state.portfolio || '').trim());
+        checks.push({ label: 'LinkedIn or GitHub Link', pts: c2 ? 10 : 0, max: 10, pass: c2 });
+        const vh = allBullets.filter((b) => VERB_RE.test(b)).length;
+        const c3Pts = vh >= 3 ? 20 : vh >= 1 ? 10 : 0;
+        checks.push({ label: `Strong Action Verbs (${vh}/3+ bullets)`, pts: c3Pts, max: 20, pass: vh >= 3 });
+        const mh = allBullets.filter((b) => METRIC_RE.test(b)).length;
+        const c4Pts = mh >= 3 ? 25 : mh >= 1 ? 14 : 0;
+        checks.push({ label: `Quantified Metrics (%, ₹, x) (${mh}/3+ bullets)`, pts: c4Pts, max: 25, pass: mh >= 3 });
+        const hasEdu = (state.edu || []).some((e) => (e.degree || '').trim() || (e.school || '').trim());
+        const hasSk = [state.skills1, state.skills2, state.skills3].some((s) => (s || '').trim().length > 3);
+        const c5Pts = hasEdu && hasSk ? 15 : (hasEdu || hasSk) ? 8 : 0;
+        checks.push({ label: 'Education & Categorized Skills', pts: c5Pts, max: 15, pass: hasEdu && hasSk });
+        checks.push({ label: 'Clean 1-Page A4 Length Fit', pts: fitsOnePage ? 15 : 0, max: 15, pass: fitsOnePage });
+        return { score: checks.reduce((s, x) => s + x.pts, 0), fitsOnePage, checks };
+      }
 
-      const eduHost = document.getElementById('eduEditorList');
-      eduHost.innerHTML = '';
-      (state.edu || []).forEach((item, idx) => {
-        const box = document.createElement('div');
-        box.className = 'item-box';
-        box.innerHTML = `
-          <div class="item-head"><span>Education #${idx + 1}</span><button class="del-btn" type="button">Remove</button></div>
-          <div><label class="lbl">College / University</label><input class="inp f-school" /></div>
-          <div><label class="lbl">Degree &amp; Branch</label><input class="inp f-degree" /></div>
-          <div class="grid2"><div><label class="lbl">Years</label><input class="inp f-dates" /></div><div><label class="lbl">CGPA / %</label><input class="inp f-score" /></div></div>`;
-        box.querySelector('.f-school').value = item.school || '';
-        box.querySelector('.f-degree').value = item.degree || '';
-        box.querySelector('.f-dates').value = item.dates || '';
-        box.querySelector('.f-score').value = item.score || '';
-        box.querySelector('.f-school').oninput = (e) => { item.school = e.target.value; renderResume(); };
-        box.querySelector('.f-degree').oninput = (e) => { item.degree = e.target.value; renderResume(); };
-        box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
-        box.querySelector('.f-score').oninput = (e) => { item.score = e.target.value; renderResume(); };
-        box.querySelector('.del-btn').onclick = () => { state.edu.splice(idx, 1); renderArrayEditors(); renderResume(); };
-        eduHost.appendChild(box);
-      });
-    }
+      function updateStatusPills(meta, unlocked, fitsOnePage, isLockedState) {
+        lastFitsOnePage = fitsOnePage;
+        const rep = computeAtsReport(fitsOnePage);
+        const atsEl = document.getElementById('atsScoreBadge');
+        atsEl.textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS`;
+        atsEl.className = `status-pill ${rep.score >= 80 ? 'good' : 'warn'}`;
 
-    document.querySelectorAll('[data-bind]').forEach((el) => {
-      el.oninput = (e) => {
-        const k = el.dataset.bind;
-        if (k === 'achievements') state.achievements = e.target.value.split('\n');
-        else state[k] = e.target.value;
-        renderResume();
+        const fitEl = document.getElementById('pageFitBadge');
+        if (isLockedState) {
+          fitEl.textContent = '🔒 Pro Locked';
+          fitEl.className = 'status-pill warn';
+        } else {
+          fitEl.textContent = fitsOnePage ? '📄 Fits 1 Page' : '⚠️ Overflows 1P';
+          fitEl.className = `status-pill ${fitsOnePage ? 'good' : 'warn'}`;
+        }
+
+        const lockedPro = meta.pro && !unlocked;
+        const dBtn = document.getElementById('downloadPdfDesktopBtn');
+        const mBtn = document.getElementById('downloadPdfMobileBtn');
+        dBtn.classList.toggle('pro-locked', lockedPro);
+        mBtn.classList.toggle('pro-locked', lockedPro);
+        if (lockedPro) {
+          dBtn.textContent = '👑 Unlock Pro PDF — ₹199';
+          mBtn.textContent = '👑 Unlock & Download Pro PDF (₹199)';
+        } else if (meta.pro) {
+          dBtn.textContent = '📄 Download Pro PDF';
+          mBtn.textContent = '📄 Download 1-Page Pro ATS PDF';
+        } else {
+          dBtn.textContent = '📄 Download Free PDF';
+          mBtn.textContent = '📄 Download Free 1-Page ATS PDF';
+        }
+        return rep;
+      }
+
+      function openAtsModal() {
+        const rep = computeAtsReport(lastFitsOnePage);
+        document.getElementById('auditTitle').textContent = `${rep.score >= 80 ? '✅' : '⚠️'} ${rep.score}/100 ATS Audit Breakdown`;
+        const list = document.getElementById('auditList');
+        list.innerHTML = '';
+        rep.checks.forEach((c) => {
+          const row = document.createElement('div');
+          row.className = `audit-row ${c.pass ? 'pass' : 'fail'}`;
+          row.innerHTML = `<span>${c.pass ? '✓' : '○'} ${esc(c.label)}</span><span>${c.pts}/${c.max}</span>`;
+          list.appendChild(row);
+        });
+        document.getElementById('atsAuditModal').classList.remove('hidden');
+      }
+      document.getElementById('atsScoreBadge').onclick = openAtsModal;
+      document.getElementById('closeAtsModalBtn').onclick = () => document.getElementById('atsAuditModal').classList.add('hidden');
+      document.getElementById('atsAuditModal').onclick = (e) => { if (e.target.id === 'atsAuditModal') document.getElementById('atsAuditModal').classList.add('hidden'); };
+      document.getElementById('quickCompactBtn').onclick = () => {
+        setDensity('compact');
+        document.getElementById('atsAuditModal').classList.add('hidden');
+        toast('📏 Compact spacing applied — fits 1 page!');
       };
-    });
-    document.getElementById('showSummaryChk').onchange = (e) => { state.showSummary = e.target.checked; renderResume(); };
-    document.querySelectorAll('.bl-chip').forEach((btn) => {
-      btn.onclick = () => {
-        if (!state.exp.length) state.exp.push({ title: 'Role', org: 'Company', loc: 'India', dates: '2026', bullets: [] });
-        state.exp[0].bullets.push(btn.dataset.bullet);
-        renderArrayEditors(); renderResume(); toast('✨ Added strong impact bullet!');
-      };
-    });
-    document.getElementById('addExpBtn').onclick = () => { state.exp.push({ title: 'New Role', org: 'Company Name', loc: 'City, IN', dates: '2025 – 2026', bullets: ['Delivered key improvement reducing latency by 25%.'] }); renderArrayEditors(); renderResume(); };
-    document.getElementById('addProjBtn').onclick = () => { state.proj.push({ title: 'New Project', stack: 'React, Node.js', dates: '2026', bullets: ['Built live web tool with 1,000+ monthly visits.'] }); renderArrayEditors(); renderResume(); };
-    document.getElementById('addEduBtn').onclick = () => { state.edu.push({ school: 'University Name', degree: 'B.Tech in Computer Science', dates: '2022 – 2026', score: 'CGPA: 8.5 / 10' }); renderArrayEditors(); renderResume(); };
 
-    document.querySelectorAll('#secTabs .sec-tab').forEach((btn) => {
-      btn.onclick = () => {
-        const t = btn.dataset.sec;
-        document.querySelectorAll('#secTabs .sec-tab').forEach((b) => b.classList.toggle('active', b === btn));
-        ['design', 'basics', 'exp', 'proj', 'edu', 'skills'].forEach((s) =>
-          document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== t)
+      // --- STUDIO SHEET RENDERING (SERVER-SIDE RENDERING FOR VERIFIED PRO) ---
+      let proRenderTimer = null;
+      let proRenderSeq = 0;
+      let proPendingPromise = null;
+
+      function measureAndApplyFit(sheet) {
+        const prevMinH = sheet.style.minHeight;
+        sheet.style.minHeight = '0px';
+        const innerCol = sheet.classList.contains('is-fullbleed') ? sheet.firstElementChild : null;
+        const prevInnerMin = innerCol ? innerCol.style.minHeight : '';
+        if (innerCol) innerCol.style.minHeight = '0px';
+        const contentH = sheet.scrollHeight;
+        if (innerCol) innerCol.style.minHeight = prevInnerMin;
+        sheet.style.minHeight = prevMinH || '';
+        const fitsOnePage = contentH <= 1128;
+        sheet.classList.toggle('fits-1p', fitsOnePage);
+        return { contentH, fitsOnePage };
+      }
+
+      async function fetchServerProRender(tpl, seq) {
+        const sheet = document.getElementById('resumeSheet');
+        const meta = TPL_MAP[tpl] || TPL_MAP.silicon;
+        const dens = state.density || 'balanced';
+        try {
+          const resp = await fetch('/api/resume-pro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'render',
+              code: proSession.code,
+              device_id: getDeviceId(),
+              tpl,
+              data: state
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            revokeProSession(data.error || '🔒 Pro verification expired or revoked.');
+            return false;
+          }
+          if (seq !== proRenderSeq || state.tpl !== tpl || !proSession.unlocked) return false;
+          if (data.css && !document.getElementById('proTplCss').textContent) {
+            applyProCss(data.css);
+          }
+          const isFullBleed = data.layout !== 'single';
+          sheet.className = `a4-sheet tpl-${tpl} density-${dens}${isFullBleed ? ' is-fullbleed' : ''}`;
+          sheet.style.setProperty('--r-accent', state.accent || meta.accent);
+          document.getElementById('printLockedBanner').classList.remove('is-visible-print');
+          sheet.innerHTML = data.html;
+          const { fitsOnePage } = measureAndApplyFit(sheet);
+          updateStatusPills(meta, true, fitsOnePage, false);
+          scalePreviewToFit();
+          return true;
+        } catch (_) {
+          toast('⚠️ Server unreachable — retrying...');
+          return false;
+        }
+      }
+
+      function renderResume(immediate) {
+        const sheet = document.getElementById('resumeSheet');
+        const printBanner = document.getElementById('printLockedBanner');
+        const tpl = state.tpl || 'classic';
+        const meta = TPL_MAP[tpl] || TPL_MAP.classic;
+        const dens = state.density || 'balanced';
+
+        saveState();
+
+        if (!meta.pro) {
+          proRenderSeq++;
+          clearTimeout(proRenderTimer);
+          printBanner.classList.remove('is-visible-print');
+          sheet.className = `a4-sheet tpl-${tpl} density-${dens}`;
+          sheet.style.setProperty('--r-accent', state.accent || meta.accent);
+          sheet.innerHTML = buildFreeResumeMarkup(state);
+          const { contentH, fitsOnePage } = measureAndApplyFit(sheet);
+          const rep = updateStatusPills(meta, proSession.unlocked, fitsOnePage, false);
+          scalePreviewToFit();
+          return { ...rep, contentH };
+        }
+
+        if (!proSession.unlocked) {
+          proRenderSeq++;
+          clearTimeout(proRenderTimer);
+          sheet.className = 'a4-sheet is-fullbleed is-locked-pro';
+          printBanner.classList.add('is-visible-print');
+          sheet.innerHTML = `
+            <div class="locked-pro-wrap">
+              <img class="locked-pro-img" src="/assets/resume_previews/${encodeURIComponent(tpl)}.jpg" alt="${esc(meta.name)} Preview" />
+              <div class="locked-pro-overlay">
+                <div class="locked-pro-card">
+                  <div class="locked-pro-pill">🔒 DB-Verified Pro Template • ₹199</div>
+                  <div class="locked-pro-title">${esc(meta.name)}</div>
+                  <p class="locked-pro-desc">${esc(meta.role)}. Unlock all 10 executive Pro layouts &amp; live server-rendered PDF export with a verified one-time code.</p>
+                  <button class="locked-pro-btn" type="button">👑 Unlock All 10 Pro Templates — ₹199</button>
+                  <button class="locked-pro-subbtn" type="button">Already paid? Enter your WhatsApp Unlock Code →</button>
+                </div>
+              </div>
+            </div>`;
+          sheet.querySelector('.locked-pro-btn').onclick = openProModal;
+          sheet.querySelector('.locked-pro-subbtn').onclick = openProModal;
+          const rep = updateStatusPills(meta, false, true, true);
+          scalePreviewToFit();
+          return { ...rep, contentH: 1122 };
+        }
+
+        // DB-Verified Pro Template -> render server-side
+        clearTimeout(proRenderTimer);
+        const seq = ++proRenderSeq;
+        if (immediate) {
+          proPendingPromise = fetchServerProRender(tpl, seq);
+        } else {
+          proPendingPromise = new Promise((resolve) => {
+            proRenderTimer = setTimeout(async () => {
+              resolve(await fetchServerProRender(tpl, seq));
+            }, 180);
+          });
+        }
+        return updateStatusPills(meta, true, lastFitsOnePage, false);
+      }
+
+      function scalePreviewToFit() {
+        const pane = document.getElementById('previewPane');
+        const host = document.getElementById('a4ScaleHost');
+        const sheet = document.getElementById('resumeSheet');
+        if (!pane || !host || pane.clientWidth <= 0) return;
+        const availW = Math.max(260, pane.clientWidth - 28);
+        const scale = Math.min(1, availW / 794);
+        host.style.transform = `scale(${scale})`;
+        host.style.height = `${Math.round(sheet.offsetHeight * scale)}px`;
+      }
+      window.addEventListener('resize', scalePreviewToFit);
+
+      // --- PROFILE PHOTO UPLOAD (100% ON-DEVICE RESIZED) ---
+      document.getElementById('addPhotoBtn').onclick = () => document.getElementById('photoFileInput').click();
+      document.getElementById('removePhotoBtn').onclick = () => {
+        state.photo = '';
+        syncBasicInputs();
+        renderResume(true);
+        toast('Removed photo — using monogram crest');
+      };
+      document.getElementById('photoFileInput').onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 220; c.height = 220;
+            const ctx = c.getContext('2d');
+            const sc = Math.max(220 / img.width, 220 / img.height);
+            const dw = img.width * sc, dh = img.height * sc;
+            ctx.drawImage(img, (220 - dw) / 2, (220 - dh) / 2, dw, dh);
+            state.photo = c.toDataURL('image/jpeg', 0.86);
+            syncBasicInputs();
+            renderResume(true);
+            toast('📷 Headshot added cleanly!');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      };
+
+      // --- SYNC EDITOR CONTROLS ---
+      function syncBasicInputs() {
+        document.querySelectorAll('[data-bind]').forEach((el) => {
+          const k = el.dataset.bind;
+          el.value = k === 'achievements' ? (state.achievements || []).join('\n') : (state[k] || '');
+        });
+        document.getElementById('showSummaryChk').checked = Boolean(state.showSummary);
+        const ph = document.getElementById('editorPhotoPreview');
+        const rm = document.getElementById('removePhotoBtn');
+        if (state.photo) {
+          ph.src = state.photo; ph.classList.remove('hidden'); rm.classList.remove('hidden');
+        } else {
+          ph.classList.add('hidden'); rm.classList.add('hidden');
+        }
+        const unlocked = proSession.unlocked;
+        document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tpl === (state.tpl || 'classic'));
+          const m = PRO_MAP[b.dataset.tpl];
+          if (m) b.textContent = `${unlocked ? '✓' : '👑'} ${m.short}`;
+        });
+        document.querySelectorAll('#accentRow .acc-dot').forEach((d) =>
+          d.classList.toggle('active', d.dataset.accent === (state.accent || '#0284c7'))
         );
-      };
-    });
-
-    function setTemplate(tpl) {
-      state.tpl = tpl;
-      if (TPL_MAP[tpl]) state.accent = TPL_MAP[tpl].accent;
-      syncBasicInputs(); renderResume();
-    }
-    function setAccent(hex) { state.accent = hex; syncBasicInputs(); renderResume(); }
-    function setDensity(d) { state.density = d; syncBasicInputs(); renderResume(); }
-    function loadPreset(key) {
-      if (!PRESETS[key]) return;
-      state = clone(PRESETS[key]);
-      syncBasicInputs(); renderArrayEditors(); renderResume();
-      toast(`Loaded ${key.toUpperCase()} ATS template ✨`);
-    }
-    function setMobileTab(tab) {
-      document.getElementById('workspace').dataset.mobileTab = tab;
-      document.getElementById('tabEditBtn').classList.toggle('active', tab === 'edit');
-      document.getElementById('tabPreviewBtn').classList.toggle('active', tab === 'preview');
-      if (tab === 'preview') scalePreviewToFit();
-    }
-
-    document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => { b.onclick = () => setTemplate(b.dataset.tpl); });
-    document.querySelectorAll('#accentRow .acc-dot').forEach((d) => { d.onclick = () => setAccent(d.dataset.accent); });
-    document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) => { d.onclick = () => setDensity(d.dataset.density); });
-    document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => loadPreset(b.dataset.preset); });
-
-    document.getElementById('clearAllBtn').onclick = () => {
-      state = { tpl: state.tpl || 'classic', accent: state.accent || '#0284c7', density: 'balanced', photo: '', name: '', role: '', phone: '', email: '', city: '', linkedin: '', portfolio: '', highlights: '', showSummary: false, summary: '', exp: [], proj: [], edu: [], skills1: '', skills2: '', skills3: '', achievements: [] };
-      syncBasicInputs(); renderArrayEditors(); renderResume(); toast('Cleared fields — start fresh!');
-    };
-    document.getElementById('exportJsonBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const u = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = u;
-      a.download = `${(state.name || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-ats.json`;
-      a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('💾 Exported JSON backup!');
-    };
-    document.getElementById('importJsonBtn').onclick = () => document.getElementById('jsonFileInput').click();
-    document.getElementById('jsonFileInput').onchange = async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const p = JSON.parse(await file.text());
-        if (p && typeof p === 'object') { state = p; syncBasicInputs(); renderArrayEditors(); renderResume(); toast('📂 Loaded JSON resume!'); }
-      } catch (_) { toast('⚠️ Invalid JSON file'); }
-      e.target.value = '';
-    };
-    document.getElementById('tabEditBtn').onclick = () => setMobileTab('edit');
-    document.getElementById('tabPreviewBtn').onclick = () => setMobileTab('preview');
-
-    function copyText(txt) {
-      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => {});
-      const ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      document.body.removeChild(ta);
-    }
-
-    function openProModal() {
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=AuraGravity&am=${PAY_AMOUNT}&cu=INR&tn=${encodeURIComponent('AuraResume Pro')}`;
-      document.getElementById('upiQrImg').src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
-      document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
-      const ref = `AG-${Math.floor(1000 + Math.random() * 9000)}`;
-      const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 10 Pro Templates';
-      const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (${PAY_PHONE}) for AuraResume Pro (${tplName}).\nName: ${state.name || 'Candidate'}\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my Unlock Code!`;
-      document.getElementById('waScreenshotBtn').href = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById('proModal').classList.remove('hidden');
-    }
-
-    function unlockWithCode(raw) {
-      const code = String(raw || '').trim().toUpperCase();
-      if (!code || !VALID_CODE_HASHES.has(fnv1aHex(code))) {
-        toast('⚠️ Invalid Unlock Code — check WhatsApp reply');
-        return false;
+        document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) =>
+          d.classList.toggle('active', d.dataset.density === (state.density || 'balanced'))
+        );
       }
-      try { localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ unlocked: true, code })); } catch (_) {}
-      document.getElementById('proModal').classList.add('hidden');
-      syncBasicInputs(); renderResume(); renderGallery();
-      toast('🎉 All 10 Pro Templates Unlocked!');
-      return true;
-    }
 
-    function resetProUnlock() {
-      try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
-      syncBasicInputs(); renderResume(); renderGallery();
-    }
+      function moveArr(arr, idx, dir) {
+        const to = idx + dir;
+        if (to < 0 || to >= arr.length) return;
+        const [item] = arr.splice(idx, 1);
+        arr.splice(to, 0, item);
+        renderArrayEditors(); renderResume(true);
+      }
 
-    document.getElementById('closeProModalBtn').onclick = () => document.getElementById('proModal').classList.add('hidden');
-    document.getElementById('proModal').onclick = (e) => { if (e.target.id === 'proModal') document.getElementById('proModal').classList.add('hidden'); };
-    document.getElementById('copyPayUpiBtn').onclick = () => { copyText(PAY_UPI_ID); toast(`📋 Copied ${PAY_UPI_ID}`); };
-    document.getElementById('copyPayNumBtn').onclick = () => { copyText(PAY_PHONE); toast(`📋 Copied ${PAY_PHONE}`); };
-    document.getElementById('unlockCodeBtn').onclick = () => unlockWithCode(document.getElementById('proCodeInput').value);
+      function renderArrayEditors() {
+        const expHost = document.getElementById('expEditorList');
+        expHost.innerHTML = '';
+        (state.exp || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `
+            <div class="item-head"><span>Role #${idx + 1}</span>
+              <div class="mini-act-group"><button class="mv-btn up" type="button">↑</button><button class="mv-btn dn" type="button">↓</button><button class="del-btn" type="button">Remove</button></div>
+            </div>
+            <div class="grid2">
+              <div><label class="lbl">Job Title</label><input class="inp f-title" /></div>
+              <div><label class="lbl">Company</label><input class="inp f-org" /></div>
+              <div><label class="lbl">Location</label><input class="inp f-loc" /></div>
+              <div><label class="lbl">Dates</label><input class="inp f-dates" /></div>
+            </div>
+            <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>`;
+          box.querySelector('.f-title').value = item.title || '';
+          box.querySelector('.f-org').value = item.org || '';
+          box.querySelector('.f-loc').value = item.loc || '';
+          box.querySelector('.f-dates').value = item.dates || '';
+          box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
+          box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
+          box.querySelector('.f-org').oninput = (e) => { item.org = e.target.value; renderResume(); };
+          box.querySelector('.f-loc').oninput = (e) => { item.loc = e.target.value; renderResume(); };
+          box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+          box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
+          box.querySelector('.up').onclick = () => moveArr(state.exp, idx, -1);
+          box.querySelector('.dn').onclick = () => moveArr(state.exp, idx, 1);
+          box.querySelector('.del-btn').onclick = () => { state.exp.splice(idx, 1); renderArrayEditors(); renderResume(true); };
+          expHost.appendChild(box);
+        });
 
-    function triggerPdfPrint() {
-      if (isProTemplate(state.tpl) && !isProUnlocked()) { openProModal(); return; }
-      const prevTitle = document.title;
-      document.title = `${(state.name || 'Resume').trim().replace(/[^a-zA-Z0-9]+/g, '_')}_ATS_Resume`;
-      window.print();
-      setTimeout(() => { document.title = prevTitle; }, 600);
-    }
-    document.getElementById('downloadPdfDesktopBtn').onclick = triggerPdfPrint;
-    document.getElementById('downloadPdfMobileBtn').onclick = triggerPdfPrint;
+        const projHost = document.getElementById('projEditorList');
+        projHost.innerHTML = '';
+        (state.proj || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `
+            <div class="item-head"><span>Project #${idx + 1}</span>
+              <div class="mini-act-group"><button class="mv-btn up" type="button">↑</button><button class="mv-btn dn" type="button">↓</button><button class="del-btn" type="button">Remove</button></div>
+            </div>
+            <div><label class="lbl">Project Name</label><input class="inp f-title" /></div>
+            <div class="grid2"><div><label class="lbl">Tech / Tools</label><input class="inp f-stack" /></div><div><label class="lbl">Year / Link</label><input class="inp f-dates" /></div></div>
+            <div><label class="lbl">Impact Bullets (1 per line)</label><textarea class="txt f-bullets"></textarea></div>`;
+          box.querySelector('.f-title').value = item.title || '';
+          box.querySelector('.f-stack').value = item.stack || '';
+          box.querySelector('.f-dates').value = item.dates || '';
+          box.querySelector('.f-bullets').value = (item.bullets || []).join('\n');
+          box.querySelector('.f-title').oninput = (e) => { item.title = e.target.value; renderResume(); };
+          box.querySelector('.f-stack').oninput = (e) => { item.stack = e.target.value; renderResume(); };
+          box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+          box.querySelector('.f-bullets').oninput = (e) => { item.bullets = e.target.value.split('\n'); renderResume(); };
+          box.querySelector('.up').onclick = () => moveArr(state.proj, idx, -1);
+          box.querySelector('.dn').onclick = () => moveArr(state.proj, idx, 1);
+          box.querySelector('.del-btn').onclick = () => { state.proj.splice(idx, 1); renderArrayEditors(); renderResume(true); };
+          projHost.appendChild(box);
+        });
 
-    window.openStudio = openStudio;
-    window.openGallery = openGallery;
-    window.setTemplate = setTemplate;
-    window.setAccent = setAccent;
-    window.setDensity = setDensity;
-    window.loadPreset = loadPreset;
-    window.openAtsModal = openAtsModal;
-    window.openProModal = openProModal;
-    window.unlockWithCode = unlockWithCode;
-    window.resetProUnlock = resetProUnlock;
-    window.setMobileTab = setMobileTab;
-    window.getAtsReport = () => renderResume();
+        const eduHost = document.getElementById('eduEditorList');
+        eduHost.innerHTML = '';
+        (state.edu || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `
+            <div class="item-head"><span>Education #${idx + 1}</span><button class="del-btn" type="button">Remove</button></div>
+            <div><label class="lbl">College / University</label><input class="inp f-school" /></div>
+            <div><label class="lbl">Degree &amp; Branch</label><input class="inp f-degree" /></div>
+            <div class="grid2"><div><label class="lbl">Years</label><input class="inp f-dates" /></div><div><label class="lbl">CGPA / %</label><input class="inp f-score" /></div></div>`;
+          box.querySelector('.f-school').value = item.school || '';
+          box.querySelector('.f-degree').value = item.degree || '';
+          box.querySelector('.f-dates').value = item.dates || '';
+          box.querySelector('.f-score').value = item.score || '';
+          box.querySelector('.f-school').oninput = (e) => { item.school = e.target.value; renderResume(); };
+          box.querySelector('.f-degree').oninput = (e) => { item.degree = e.target.value; renderResume(); };
+          box.querySelector('.f-dates').oninput = (e) => { item.dates = e.target.value; renderResume(); };
+          box.querySelector('.f-score').oninput = (e) => { item.score = e.target.value; renderResume(); };
+          box.querySelector('.del-btn').onclick = () => { state.edu.splice(idx, 1); renderArrayEditors(); renderResume(true); };
+          eduHost.appendChild(box);
+        });
+      }
 
-    renderGallery();
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        el.oninput = (e) => {
+          const k = el.dataset.bind;
+          if (k === 'achievements') state.achievements = e.target.value.split('\n');
+          else state[k] = e.target.value;
+          renderResume();
+        };
+      });
+      document.getElementById('showSummaryChk').onchange = (e) => { state.showSummary = e.target.checked; renderResume(true); };
+      document.querySelectorAll('.bl-chip').forEach((btn) => {
+        btn.onclick = () => {
+          if (!state.exp.length) state.exp.push({ title: 'Role', org: 'Company', loc: 'India', dates: '2026', bullets: [] });
+          state.exp[0].bullets.push(btn.dataset.bullet);
+          renderArrayEditors(); renderResume(true); toast('✨ Added strong impact bullet!');
+        };
+      });
+      document.getElementById('addExpBtn').onclick = () => { state.exp.push({ title: 'New Role', org: 'Company Name', loc: 'City, IN', dates: '2025 – 2026', bullets: ['Delivered key improvement reducing latency by 25%.'] }); renderArrayEditors(); renderResume(true); };
+      document.getElementById('addProjBtn').onclick = () => { state.proj.push({ title: 'New Project', stack: 'React, Node.js', dates: '2026', bullets: ['Built live web tool with 1,000+ monthly visits.'] }); renderArrayEditors(); renderResume(true); };
+      document.getElementById('addEduBtn').onclick = () => { state.edu.push({ school: 'University Name', degree: 'B.Tech in Computer Science', dates: '2022 – 2026', score: 'CGPA: 8.5 / 10' }); renderArrayEditors(); renderResume(true); };
+
+      document.querySelectorAll('#secTabs .sec-tab').forEach((btn) => {
+        btn.onclick = () => {
+          const t = btn.dataset.sec;
+          document.querySelectorAll('#secTabs .sec-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          ['design', 'basics', 'exp', 'proj', 'edu', 'skills'].forEach((s) =>
+            document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== t)
+          );
+        };
+      });
+
+      function setTemplate(tpl) {
+        state.tpl = tpl;
+        if (TPL_MAP[tpl]) state.accent = TPL_MAP[tpl].accent;
+        syncBasicInputs(); renderResume(true);
+      }
+      function setAccent(hex) { state.accent = hex; syncBasicInputs(); renderResume(true); }
+      function setDensity(d) { state.density = d; syncBasicInputs(); renderResume(true); }
+      function loadPreset(key) {
+        if (!PRESETS[key]) return;
+        state = clone(PRESETS[key]);
+        syncBasicInputs(); renderArrayEditors(); renderResume(true);
+        toast(`Loaded ${key.toUpperCase()} ATS template ✨`);
+      }
+      function setMobileTab(tab) {
+        document.getElementById('workspace').dataset.mobileTab = tab;
+        document.getElementById('tabEditBtn').classList.toggle('active', tab === 'edit');
+        document.getElementById('tabPreviewBtn').classList.toggle('active', tab === 'preview');
+        if (tab === 'preview') scalePreviewToFit();
+      }
+
+      document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => { b.onclick = () => setTemplate(b.dataset.tpl); });
+      document.querySelectorAll('#accentRow .acc-dot').forEach((d) => { d.onclick = () => setAccent(d.dataset.accent); });
+      document.querySelectorAll('#densityRow .ctrl-pill').forEach((d) => { d.onclick = () => setDensity(d.dataset.density); });
+      document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => loadPreset(b.dataset.preset); });
+
+      document.getElementById('clearAllBtn').onclick = () => {
+        state = { tpl: state.tpl || 'classic', accent: state.accent || '#0284c7', density: 'balanced', photo: '', name: '', role: '', phone: '', email: '', city: '', linkedin: '', portfolio: '', highlights: '', showSummary: false, summary: '', exp: [], proj: [], edu: [], skills1: '', skills2: '', skills3: '', achievements: [] };
+        syncBasicInputs(); renderArrayEditors(); renderResume(true); toast('Cleared fields — start fresh!');
+      };
+      document.getElementById('exportJsonBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u;
+        a.download = `${(state.name || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-ats.json`;
+        a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('💾 Exported JSON backup!');
+      };
+      document.getElementById('importJsonBtn').onclick = () => document.getElementById('jsonFileInput').click();
+      document.getElementById('jsonFileInput').onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const p = JSON.parse(await file.text());
+          if (p && typeof p === 'object') { state = p; syncBasicInputs(); renderArrayEditors(); renderResume(true); toast('📂 Loaded JSON resume!'); }
+        } catch (_) { toast('⚠️ Invalid JSON file'); }
+        e.target.value = '';
+      };
+      document.getElementById('tabEditBtn').onclick = () => setMobileTab('edit');
+      document.getElementById('tabPreviewBtn').onclick = () => setMobileTab('preview');
+
+      function copyText(txt) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => {});
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function openProModal() {
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=AuraGravity&am=${PAY_AMOUNT}&cu=INR&tn=${encodeURIComponent('AuraResume Pro')}`;
+        document.getElementById('upiQrImg').src =
+          `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
+        document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
+        const ref = `AG-${Math.floor(1000 + Math.random() * 9000)}`;
+        const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 10 Pro Templates';
+        const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (${PAY_PHONE}) for AuraResume Pro (${tplName}).\nName: ${state.name || 'Candidate'}\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my Unlock Code!`;
+        document.getElementById('waScreenshotBtn').href = `https://wa.me/${PAY_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('proModal').classList.remove('hidden');
+      }
+
+      async function verifyCodeWithServer(raw, silent) {
+        const code = String(raw || '').trim().toUpperCase();
+        if (code.length < 6) {
+          if (!silent) toast('⚠️ Enter a valid Unlock Code');
+          return false;
+        }
+        try {
+          const resp = await fetch('/api/resume-pro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'verify', code, device_id: getDeviceId() })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            if (silent) {
+              revokeProSession('');
+            } else {
+              toast(`⚠️ ${data.error || 'Invalid Unlock Code'}`);
+            }
+            return false;
+          }
+          proSession.unlocked = true;
+          proSession.code = code;
+          proSession.css = data.css || '';
+          proSession.usesLeft = data.uses_left;
+          proSession.maxUses = data.max_uses || 2;
+          applyProCss(proSession.css);
+          try { localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ code })); } catch (_) {}
+          document.getElementById('proModal').classList.add('hidden');
+          syncBasicInputs();
+          renderGallery();
+          if (!document.getElementById('viewStudio').classList.contains('hidden')) {
+            await renderResume(true);
+          }
+          if (!silent) {
+            const extra = typeof proSession.usesLeft === 'number' ? ` (${proSession.usesLeft} extra device left)` : '';
+            toast(`🎉 All 10 Pro Templates Unlocked!${extra}`);
+          }
+          return true;
+        } catch (_) {
+          if (!silent) toast('⚠️ Network error — please try again');
+          return false;
+        }
+      }
+
+      document.getElementById('closeProModalBtn').onclick = () => document.getElementById('proModal').classList.add('hidden');
+      document.getElementById('proModal').onclick = (e) => { if (e.target.id === 'proModal') document.getElementById('proModal').classList.add('hidden'); };
+      document.getElementById('copyPayUpiBtn').onclick = () => { copyText(PAY_UPI_ID); toast(`📋 Copied ${PAY_UPI_ID}`); };
+      document.getElementById('copyPayNumBtn').onclick = () => { copyText(PAY_PHONE); toast(`📋 Copied ${PAY_PHONE}`); };
+      document.getElementById('unlockCodeBtn').onclick = async () => {
+        const btn = document.getElementById('unlockCodeBtn');
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+        await verifyCodeWithServer(document.getElementById('proCodeInput').value, false);
+        btn.disabled = false;
+        btn.textContent = prev;
+      };
+
+      async function triggerPdfPrint() {
+        if (isProTemplate(state.tpl) && !proSession.unlocked) {
+          openProModal();
+          return;
+        }
+        if (isProTemplate(state.tpl) && proSession.unlocked) {
+          renderResume(true);
+          if (proPendingPromise) await proPendingPromise;
+          if (!proSession.unlocked) return;
+        }
+        const prevTitle = document.title;
+        document.title = `${(state.name || 'Resume').trim().replace(/[^a-zA-Z0-9]+/g, '_')}_ATS_Resume`;
+        window.print();
+        setTimeout(() => { document.title = prevTitle; }, 600);
+      }
+      document.getElementById('downloadPdfDesktopBtn').onclick = triggerPdfPrint;
+      document.getElementById('downloadPdfMobileBtn').onclick = triggerPdfPrint;
+
+      renderGallery();
+
+      // Always re-verify saved Unlock Code against DB on every page load
+      try {
+        const savedPro = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
+        if (savedPro && savedPro.code) {
+          verifyCodeWithServer(savedPro.code, true);
+        }
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>

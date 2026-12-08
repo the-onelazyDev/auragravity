@@ -250,3 +250,394 @@ $$;
 GRANT EXECUTE ON FUNCTION public.get_ask_inbox(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.get_ask_messages(TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.count_ask_messages() TO anon, authenticated;
+
+-- ==========================================
+-- 9. AURARESUME DB-MANAGED PRO TEMPLATES & CODES
+-- RLS is enabled with ZERO public SELECT/INSERT/UPDATE/DELETE policies.
+-- Pro CSS & buyer codes can ONLY be verified via SECURITY DEFINER RPC.
+-- ==========================================
+CREATE TABLE IF NOT EXISTS public.resume_pro_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    layout TEXT NOT NULL CHECK (layout IN ('sidebar-left', 'sidebar-right', 'fullbleed')),
+    accent TEXT NOT NULL,
+    role_hint TEXT NOT NULL,
+    css TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    sort_order INT NOT NULL DEFAULT 10,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS public.resume_pro_codes (
+    code TEXT PRIMARY KEY,
+    buyer_name TEXT NOT NULL DEFAULT '',
+    buyer_phone TEXT NOT NULL DEFAULT '',
+    max_uses INT NOT NULL DEFAULT 2,
+    used_count INT NOT NULL DEFAULT 0,
+    device_fingerprints TEXT[] NOT NULL DEFAULT '{}',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ
+);
+
+ALTER TABLE public.resume_pro_templates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.resume_pro_codes ENABLE ROW LEVEL SECURITY;
+
+-- Drop any accidental permissive policies if re-run
+DROP POLICY IF EXISTS "Public read resume pro templates" ON public.resume_pro_templates;
+DROP POLICY IF EXISTS "Public read resume pro codes" ON public.resume_pro_codes;
+
+INSERT INTO public.resume_pro_templates (id, name, short_name, layout, accent, role_hint, css, is_active, sort_order) VALUES
+(
+    'silicon',
+    'Silicon Navy',
+    'Silicon Navy',
+    'sidebar-left',
+    '#0284c7',
+    'Full-bleed dark navy sidebar + timeline rail',
+    $css$
+    .sb-grid { display: grid; grid-template-columns: 256px 1fr; min-height: 1122px; width: 100%; }
+    .sb-aside { padding: 28px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .sb-aside .r-name { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.1; color: #FFFFFF; }
+    .sb-aside .r-role { font-size: 11.2px; font-weight: 700; color: var(--r-accent); margin-top: 4px; line-height: 1.3; }
+    .sb-sec-h { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.62); border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 4px; margin-bottom: 6px; }
+    .sb-contact-item { font-size: 10.6px; color: rgba(255,255,255,0.9); line-height: 1.45; margin-bottom: 4px; word-break: break-word; }
+    .sb-pill { display: inline-block; font-size: 9.8px; font-weight: 700; padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
+    .sb-edu-title { font-size: 11.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+    .sb-edu-sub { font-size: 10.2px; color: rgba(255,255,255,0.75); line-height: 1.3; margin-top: 2px; }
+    .sb-main { padding: 30px 30px; background: #FFFFFF; color: #0F172A; }
+    .sb-main .r-sec-title { font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #0F172A; border-bottom: 2px solid var(--r-accent); padding-bottom: 3px; margin-top: 12px; margin-bottom: 8px; }
+    .sb-main .r-sec-title:first-child { margin-top: 0; }
+    .tl-entry { position: relative; padding-left: 14px; border-left: 2px solid #E2E8F0; margin-bottom: 11px; }
+    .tl-entry::before { content: ''; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--r-accent); }
+    .a4-sheet.tpl-silicon .sb-aside { background: #0F172A; }
+    .a4-sheet.tpl-silicon .sb-aside .r-role { color: #38BDF8; }
+    $css$,
+    TRUE,
+    1
+),
+(
+    'emerald',
+    'Forest Executive',
+    'Forest Exec',
+    'sidebar-left',
+    '#059669',
+    'Deep emerald sidebar + monogram & skill pills',
+    $css$
+    .sb-grid { display: grid; grid-template-columns: 256px 1fr; min-height: 1122px; width: 100%; }
+    .sb-aside { padding: 28px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .sb-aside .r-name { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.1; color: #FFFFFF; }
+    .sb-aside .r-role { font-size: 11.2px; font-weight: 700; color: var(--r-accent); margin-top: 4px; line-height: 1.3; }
+    .sb-sec-h { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.62); border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 4px; margin-bottom: 6px; }
+    .sb-contact-item { font-size: 10.6px; color: rgba(255,255,255,0.9); line-height: 1.45; margin-bottom: 4px; word-break: break-word; }
+    .sb-pill { display: inline-block; font-size: 9.8px; font-weight: 700; padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
+    .sb-edu-title { font-size: 11.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+    .sb-edu-sub { font-size: 10.2px; color: rgba(255,255,255,0.75); line-height: 1.3; margin-top: 2px; }
+    .sb-main { padding: 30px 30px; background: #FFFFFF; color: #0F172A; }
+    .sb-main .r-sec-title { font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #0F172A; border-bottom: 2px solid var(--r-accent); padding-bottom: 3px; margin-top: 12px; margin-bottom: 8px; }
+    .sb-main .r-sec-title:first-child { margin-top: 0; }
+    .tl-entry { position: relative; padding-left: 14px; border-left: 2px solid #E2E8F0; margin-bottom: 11px; }
+    .tl-entry::before { content: ''; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--r-accent); }
+    .a4-sheet.tpl-emerald .sb-aside { background: #064E3B; }
+    .a4-sheet.tpl-emerald .sb-aside .r-role { color: #6EE7B7; }
+    $css$,
+    TRUE,
+    2
+),
+(
+    'studio',
+    'Obsidian Noir',
+    'Obsidian Noir',
+    'sidebar-left',
+    '#e11d48',
+    'Matte black sidebar with crimson vertical stripe',
+    $css$
+    .sb-grid { display: grid; grid-template-columns: 256px 1fr; min-height: 1122px; width: 100%; }
+    .sb-aside { padding: 28px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+    .sb-aside .r-name { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.1; color: #FFFFFF; }
+    .sb-aside .r-role { font-size: 11.2px; font-weight: 700; color: var(--r-accent); margin-top: 4px; line-height: 1.3; }
+    .sb-sec-h { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.62); border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 4px; margin-bottom: 6px; }
+    .sb-contact-item { font-size: 10.6px; color: rgba(255,255,255,0.9); line-height: 1.45; margin-bottom: 4px; word-break: break-word; }
+    .sb-pill { display: inline-block; font-size: 9.8px; font-weight: 700; padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
+    .sb-edu-title { font-size: 11.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+    .sb-edu-sub { font-size: 10.2px; color: rgba(255,255,255,0.75); line-height: 1.3; margin-top: 2px; }
+    .sb-main { padding: 30px 30px; background: #FFFFFF; color: #0F172A; }
+    .sb-main .r-sec-title { font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #0F172A; border-bottom: 2px solid var(--r-accent); padding-bottom: 3px; margin-top: 12px; margin-bottom: 8px; }
+    .sb-main .r-sec-title:first-child { margin-top: 0; }
+    .tl-entry { position: relative; padding-left: 14px; border-left: 2px solid #E2E8F0; margin-bottom: 11px; }
+    .tl-entry::before { content: ''; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--r-accent); }
+    .a4-sheet.tpl-studio .sb-aside { background: #111113; border-right: 4px solid var(--r-accent); }
+    .a4-sheet.tpl-studio .sb-aside .r-role { color: #FDA4AF; }
+    $css$,
+    TRUE,
+    3
+),
+(
+    'mckinsey',
+    'McKinsey Partner',
+    'McKinsey',
+    'sidebar-right',
+    '#1d4ed8',
+    'Dark masthead + 3 stacked KPI metric cards',
+    $css$
+    .sr-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .sr-banner { padding: 24px 34px 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .sr-banner .r-name { font-family: var(--display); font-size: 27px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
+    .sr-banner .r-role { font-size: 12.2px; font-weight: 700; color: #93C5FD; margin-top: 3px; }
+    .sr-banner .r-contact { font-size: 10.6px; color: rgba(255,255,255,0.85); margin-top: 7px; }
+    .sr-body { flex: 1; display: grid; grid-template-columns: 1fr 248px; }
+    .sr-left { padding: 22px 26px 24px 32px; background: #FFFFFF; }
+    .sr-right { padding: 22px 22px; background: #F8FAFC; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 14px; }
+    .sr-left .r-sec-title, .sr-right .r-sec-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 7px; }
+    .sr-left .r-sec-title:first-child, .sr-right .r-sec-title:first-child { margin-top: 0; }
+    .kpi-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3.5px solid var(--r-accent); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0F172A; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .a4-sheet.tpl-mckinsey .sr-banner { background: #0F172A; border-bottom: 4px solid var(--r-accent); }
+    $css$,
+    TRUE,
+    4
+),
+(
+    'startup',
+    'Startup Product',
+    'Startup Teal',
+    'sidebar-right',
+    '#0f766e',
+    'Gradient banner + soft-mint right skill panel',
+    $css$
+    .sr-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .sr-banner { padding: 24px 34px 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .sr-banner .r-name { font-family: var(--display); font-size: 27px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
+    .sr-banner .r-role { font-size: 12.2px; font-weight: 700; color: #93C5FD; margin-top: 3px; }
+    .sr-banner .r-contact { font-size: 10.6px; color: rgba(255,255,255,0.85); margin-top: 7px; }
+    .sr-body { flex: 1; display: grid; grid-template-columns: 1fr 248px; }
+    .sr-left { padding: 22px 26px 24px 32px; background: #FFFFFF; }
+    .sr-right { padding: 22px 22px; background: #F8FAFC; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 14px; }
+    .sr-left .r-sec-title, .sr-right .r-sec-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 7px; }
+    .sr-left .r-sec-title:first-child, .sr-right .r-sec-title:first-child { margin-top: 0; }
+    .kpi-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3.5px solid var(--r-accent); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0F172A; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .a4-sheet.tpl-startup .sr-banner { background: linear-gradient(135deg, #0F766E 0%, #0F172A 100%); }
+    .a4-sheet.tpl-startup .sr-banner .r-role { color: #5EEAD4; }
+    .a4-sheet.tpl-startup .sr-right { background: #F0FDFA; border-left-color: #CCFBF1; }
+    $css$,
+    TRUE,
+    5
+),
+(
+    'ivy',
+    'Harvard Ivy Gold',
+    'Ivy Gold',
+    'fullbleed',
+    '#b45309',
+    'Champagne Playfair masthead + 2-col footer grid',
+    $css$
+    .fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .fb-body { padding: 18px 38px 26px; flex: 1; display: flex; flex-direction: column; }
+    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+    .a4-sheet.tpl-ivy .fb-head { background: #FBF7EE; padding: 24px 38px 16px; text-align: center; border-top: 6px solid var(--r-accent); border-bottom: 3px double var(--r-accent); }
+    .a4-sheet.tpl-ivy .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 31px; font-weight: 800; color: #1C1917; letter-spacing: 0.01em; }
+    .a4-sheet.tpl-ivy .r-role { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--r-accent); margin-top: 4px; }
+    .a4-sheet.tpl-ivy .r-contact { justify-content: center; font-size: 10.8px; color: #44403C; margin-top: 6px; }
+    .a4-sheet.tpl-ivy .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; }
+    $css$,
+    TRUE,
+    6
+),
+(
+    'faang',
+    'FAANG Systems Dev',
+    'FAANG Dev',
+    'fullbleed',
+    '#4f46e5',
+    'Dark terminal banner + JetBrains Mono skill pills',
+    $css$
+    .fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .fb-body { padding: 18px 38px 26px; flex: 1; display: flex; flex-direction: column; }
+    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+    .a4-sheet.tpl-faang .fb-head { background: #0B1120; color: #FFFFFF; padding: 24px 38px 18px; border-bottom: 4px solid var(--r-accent); }
+    .a4-sheet.tpl-faang .r-name { font-family: 'JetBrains Mono', monospace; font-size: 27px; font-weight: 700; color: #FFFFFF; }
+    .a4-sheet.tpl-faang .r-role { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.2px; font-weight: 700; color: #A5B4FC; background: rgba(99,102,241,0.18); border: 1px solid rgba(165,180,252,0.35); padding: 3px 10px; border-radius: 5px; margin-top: 5px; }
+    .a4-sheet.tpl-faang .r-contact { font-family: 'JetBrains Mono', monospace; font-size: 10.2px; color: #CBD5E1; margin-top: 8px; }
+    .a4-sheet.tpl-faang .r-sec-title { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 700; text-transform: uppercase; color: var(--r-accent); border-bottom: 1px dashed #CBD5E1; padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; }
+    .a4-sheet.tpl-faang .r-sec-title::before { content: '> '; opacity: 0.7; }
+    .a4-sheet.tpl-faang .r-pill { font-family: 'JetBrains Mono', monospace; font-size: 9.8px; background: #EEF2FF; color: #312E81; border-color: #C7D2FE; }
+    $css$,
+    TRUE,
+    7
+),
+(
+    'swiss',
+    'Swiss Grid Pro',
+    'Swiss Grid',
+    'fullbleed',
+    '#dc2626',
+    'Full-height crimson spine + Bauhaus typography',
+    $css$
+    .fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .fb-body { padding: 14px 34px 24px; flex: 1; display: flex; flex-direction: column; }
+    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+    .a4-sheet.tpl-swiss { border-left: 16px solid var(--r-accent); }
+    .a4-sheet.tpl-swiss .fb-head { padding: 24px 34px 12px; border-bottom: 2px solid #0F172A; }
+    .a4-sheet.tpl-swiss .r-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; line-height: 1.0; letter-spacing: -0.03em; }
+    .a4-sheet.tpl-swiss .r-role { font-size: 12.2px; font-weight: 800; color: var(--r-accent); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .a4-sheet.tpl-swiss .r-contact { font-size: 10.8px; color: #334155; margin-top: 6px; }
+    .a4-sheet.tpl-swiss .r-sec-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0F172A; border-top: 2px solid #0F172A; padding-top: 4px; margin-top: 10px; margin-bottom: 5px; }
+    $css$,
+    TRUE,
+    8
+),
+(
+    'oxford',
+    'Oxford Prestige',
+    'Oxford Frame',
+    'fullbleed',
+    '#7c2d12',
+    'Double-framed editorial crest + ivory masthead',
+    $css$
+    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+    .a4-sheet.tpl-oxford { padding: 14px; background: #FFFFFF; }
+    .ox-frame { border: 2px solid var(--r-accent); padding: 4px; min-height: 1094px; display: flex; flex-direction: column; }
+    .ox-inner { border: 1px solid #D6D3D1; flex: 1; display: flex; flex-direction: column; }
+    .a4-sheet.tpl-oxford .fb-head { background: #FAF8F5; padding: 18px 28px 14px; text-align: center; border-bottom: 1.5px solid var(--r-accent); }
+    .a4-sheet.tpl-oxford .fb-body { padding: 14px 28px 18px; flex: 1; display: flex; flex-direction: column; }
+    .a4-sheet.tpl-oxford .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #1C1917; }
+    .a4-sheet.tpl-oxford .r-role { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 13px; font-weight: 600; color: var(--r-accent); margin-top: 2px; }
+    .a4-sheet.tpl-oxford .r-contact { justify-content: center; font-size: 10.5px; color: #44403C; margin-top: 6px; }
+    .a4-sheet.tpl-oxford .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 12.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--r-accent); border-bottom: 1px solid #A8A29E; padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }
+    $css$,
+    TRUE,
+    9
+),
+(
+    'wallstreet',
+    'Wall Street Quant',
+    'Wall Street',
+    'fullbleed',
+    '#0f172a',
+    'Split IB header + executive KPI metric band',
+    $css$
+    .fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+    .fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+    .a4-sheet.tpl-wallstreet .fb-head { background: #F8FAFC; border-top: 6px solid var(--r-accent); border-bottom: 2px solid #0F172A; padding: 20px 36px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+    .a4-sheet.tpl-wallstreet .fb-body { padding: 14px 36px 22px; flex: 1; display: flex; flex-direction: column; }
+    .a4-sheet.tpl-wallstreet .r-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; font-weight: 700; color: #0F172A; line-height: 1.05; }
+    .a4-sheet.tpl-wallstreet .r-role { font-size: 11.6px; font-weight: 700; color: var(--r-accent); margin-top: 3px; }
+    .a4-sheet.tpl-wallstreet .r-contact { max-width: 280px; justify-content: flex-end; text-align: right; font-size: 10.2px; line-height: 1.38; color: #1E293B; }
+    .ws-kpi-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; padding: 6px 10px; background: #F1F5F9; border-radius: 5px; }
+    .ws-kpi-band div { font-size: 10.6px; font-weight: 700; color: #0F172A; text-align: center; }
+    .a4-sheet.tpl-wallstreet .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 11.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0F172A; border-bottom: 1.5px solid #0F172A; padding-bottom: 2px; margin-top: 8px; margin-bottom: 5px; }
+    $css$,
+    TRUE,
+    10
+)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    short_name = EXCLUDED.short_name,
+    layout = EXCLUDED.layout,
+    accent = EXCLUDED.accent,
+    role_hint = EXCLUDED.role_hint,
+    css = EXCLUDED.css,
+    is_active = EXCLUDED.is_active,
+    sort_order = EXCLUDED.sort_order,
+    updated_at = NOW();
+
+INSERT INTO public.resume_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES
+    ('AGPRO-7417-01', 'Batch 1 Slot 1', '7417174025', 2, TRUE),
+    ('AGPRO-7417-02', 'Batch 1 Slot 2', '7417174025', 2, TRUE),
+    ('AGPRO-7417-03', 'Batch 1 Slot 3', '7417174025', 2, TRUE),
+    ('AGPRO-7417-04', 'Batch 1 Slot 4', '7417174025', 2, TRUE),
+    ('AGPRO-7417-05', 'Batch 1 Slot 5', '7417174025', 2, TRUE),
+    ('AGPRO-7417-06', 'Batch 1 Slot 6', '7417174025', 2, TRUE),
+    ('AGPRO-7417-07', 'Batch 1 Slot 7', '7417174025', 2, TRUE),
+    ('AGPRO-7417-08', 'Batch 1 Slot 8', '7417174025', 2, TRUE),
+    ('AGPRO-7417-09', 'Batch 1 Slot 9', '7417174025', 2, TRUE),
+    ('AGPRO-7417-10', 'Batch 1 Slot 10', '7417174025', 2, TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION public.redeem_resume_pro_code(input_code TEXT, device_id TEXT)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+    v_code TEXT := UPPER(TRIM(COALESCE(input_code, '')));
+    v_dev  TEXT := LEFT(TRIM(COALESCE(device_id, '')), 80);
+    v_rec  public.resume_pro_codes%ROWTYPE;
+    v_new_used INT;
+    v_tpls JSONB;
+BEGIN
+    IF char_length(v_code) < 6 OR char_length(v_dev) < 6 THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Enter a valid Unlock Code');
+    END IF;
+
+    SELECT * INTO v_rec
+    FROM public.resume_pro_codes
+    WHERE code = v_code
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Invalid Unlock Code. Check your WhatsApp reply from 7417174025.');
+    END IF;
+
+    IF NOT v_rec.is_active THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has been revoked.');
+    END IF;
+
+    IF v_rec.expires_at IS NOT NULL AND v_rec.expires_at < NOW() THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has expired.');
+    END IF;
+
+    IF v_dev = ANY(v_rec.device_fingerprints) THEN
+        v_new_used := v_rec.used_count;
+        UPDATE public.resume_pro_codes
+        SET last_used_at = NOW()
+        WHERE code = v_code;
+    ELSE
+        IF v_rec.used_count >= v_rec.max_uses THEN
+            RETURN jsonb_build_object('ok', FALSE, 'error', 'Device limit reached for this code. WhatsApp 7417174025 for help.');
+        END IF;
+        v_new_used := v_rec.used_count + 1;
+        UPDATE public.resume_pro_codes
+        SET used_count = v_new_used,
+            device_fingerprints = array_append(device_fingerprints, v_dev),
+            last_used_at = NOW()
+        WHERE code = v_code;
+    END IF;
+
+    SELECT COALESCE(
+        jsonb_agg(
+            jsonb_build_object(
+                'id', id,
+                'name', name,
+                'short', short_name,
+                'layout', layout,
+                'accent', accent,
+                'role', role_hint,
+                'css', css
+            ) ORDER BY sort_order
+        ),
+        '[]'::jsonb
+    )
+    INTO v_tpls
+    FROM public.resume_pro_templates
+    WHERE is_active = TRUE;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'uses_left', GREATEST(0, v_rec.max_uses - v_new_used),
+        'max_uses', v_rec.max_uses,
+        'templates', v_tpls
+    );
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.redeem_resume_pro_code(TEXT, TEXT) TO anon, authenticated;
+
+-- Admin Quick Commands (Run inside Supabase SQL Editor):
+-- 1) Mint a new buyer code:
+--    INSERT INTO public.resume_pro_codes (code, buyer_name, buyer_phone, max_uses) VALUES ('AGPRO-9102-A1', 'Rahul', '9876543210', 2);
+-- 2) Revoke a leaked code (instantly blocks on next reload/render):
+--    UPDATE public.resume_pro_codes SET is_active = FALSE WHERE code = 'AGPRO-7417-01';
+-- 3) Disable a template globally:
+--    UPDATE public.resume_pro_templates SET is_active = FALSE WHERE id = 'oxford';

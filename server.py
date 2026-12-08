@@ -54,6 +54,68 @@ SEED_RIVALRIES = [
     ("zomato-vs-swiggy", "zomato", "swiggy", '"India’s #1 Food & 10-Min Delivery App?"', "zomato-blinkit-vs-swiggy-instamart-battle", 24190, 22850),
 ]
 
+_SB_BASE_CSS = """
+.sb-grid { display: grid; grid-template-columns: 256px 1fr; min-height: 1122px; width: 100%; }
+.sb-aside { padding: 28px 20px; color: #F8FAFC; display: flex; flex-direction: column; gap: 14px; }
+.sb-aside .r-name { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.1; color: #FFFFFF; }
+.sb-aside .r-role { font-size: 11.2px; font-weight: 700; color: var(--r-accent); margin-top: 4px; line-height: 1.3; }
+.sb-sec-h { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.62); border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 4px; margin-bottom: 6px; }
+.sb-contact-item { font-size: 10.6px; color: rgba(255,255,255,0.9); line-height: 1.45; margin-bottom: 4px; word-break: break-word; }
+.sb-pill { display: inline-block; font-size: 9.8px; font-weight: 700; padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
+.sb-edu-title { font-size: 11.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+.sb-edu-sub { font-size: 10.2px; color: rgba(255,255,255,0.75); line-height: 1.3; margin-top: 2px; }
+.sb-main { padding: 30px 30px; background: #FFFFFF; color: #0F172A; }
+.sb-main .r-sec-title { font-size: 11.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #0F172A; border-bottom: 2px solid var(--r-accent); padding-bottom: 3px; margin-top: 12px; margin-bottom: 8px; }
+.sb-main .r-sec-title:first-child { margin-top: 0; }
+.tl-entry { position: relative; padding-left: 14px; border-left: 2px solid #E2E8F0; margin-bottom: 11px; }
+.tl-entry::before { content: ''; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--r-accent); }
+"""
+
+_SR_BASE_CSS = """
+.sr-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+.sr-banner { padding: 24px 34px 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.sr-banner .r-name { font-family: var(--display); font-size: 27px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
+.sr-banner .r-role { font-size: 12.2px; font-weight: 700; color: #93C5FD; margin-top: 3px; }
+.sr-banner .r-contact { font-size: 10.6px; color: rgba(255,255,255,0.85); margin-top: 7px; }
+.sr-body { flex: 1; display: grid; grid-template-columns: 1fr 248px; }
+.sr-left { padding: 22px 26px 24px 32px; background: #FFFFFF; }
+.sr-right { padding: 22px 22px; background: #F8FAFC; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 14px; }
+.sr-left .r-sec-title, .sr-right .r-sec-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 7px; }
+.sr-left .r-sec-title:first-child, .sr-right .r-sec-title:first-child { margin-top: 0; }
+.kpi-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3.5px solid var(--r-accent); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0F172A; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+"""
+
+_FB_BASE_CSS = """
+.fb-wrap { display: flex; flex-direction: column; min-height: 1122px; width: 100%; }
+.fb-body { padding: 18px 38px 26px; flex: 1; display: flex; flex-direction: column; }
+.fb-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+"""
+
+SEED_PRO_TEMPLATES = [
+    ("silicon", "Silicon Navy", "Silicon Navy", "sidebar-left", "#0284c7", "Full-bleed dark navy sidebar + timeline rail",
+     _SB_BASE_CSS + ".a4-sheet.tpl-silicon .sb-aside { background: #0F172A; } .a4-sheet.tpl-silicon .sb-aside .r-role { color: #38BDF8; }", 1, 1),
+    ("emerald", "Forest Executive", "Forest Exec", "sidebar-left", "#059669", "Deep emerald sidebar + monogram & skill pills",
+     _SB_BASE_CSS + ".a4-sheet.tpl-emerald .sb-aside { background: #064E3B; } .a4-sheet.tpl-emerald .sb-aside .r-role { color: #6EE7B7; }", 1, 2),
+    ("studio", "Obsidian Noir", "Obsidian Noir", "sidebar-left", "#e11d48", "Matte black sidebar with crimson vertical stripe",
+     _SB_BASE_CSS + ".a4-sheet.tpl-studio .sb-aside { background: #111113; border-right: 4px solid var(--r-accent); } .a4-sheet.tpl-studio .sb-aside .r-role { color: #FDA4AF; }", 1, 3),
+    ("mckinsey", "McKinsey Partner", "McKinsey", "sidebar-right", "#1d4ed8", "Dark masthead + 3 stacked KPI metric cards",
+     _SR_BASE_CSS + ".a4-sheet.tpl-mckinsey .sr-banner { background: #0F172A; border-bottom: 4px solid var(--r-accent); }", 1, 4),
+    ("startup", "Startup Product", "Startup Teal", "sidebar-right", "#0f766e", "Gradient banner + soft-mint right skill panel",
+     _SR_BASE_CSS + ".a4-sheet.tpl-startup .sr-banner { background: linear-gradient(135deg, #0F766E 0%, #0F172A 100%); } .a4-sheet.tpl-startup .sr-banner .r-role { color: #5EEAD4; } .a4-sheet.tpl-startup .sr-right { background: #F0FDFA; border-left-color: #CCFBF1; }", 1, 5),
+    ("ivy", "Harvard Ivy Gold", "Ivy Gold", "fullbleed", "#b45309", "Champagne Playfair masthead + 2-col footer grid",
+     _FB_BASE_CSS + ".a4-sheet.tpl-ivy .fb-head { background: #FBF7EE; padding: 24px 38px 16px; text-align: center; border-top: 6px solid var(--r-accent); border-bottom: 3px double var(--r-accent); } .a4-sheet.tpl-ivy .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 31px; font-weight: 800; color: #1C1917; letter-spacing: 0.01em; } .a4-sheet.tpl-ivy .r-role { font-size: 11.4px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--r-accent); margin-top: 4px; } .a4-sheet.tpl-ivy .r-contact { justify-content: center; font-size: 10.8px; color: #44403C; margin-top: 6px; } .a4-sheet.tpl-ivy .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--r-accent); border-bottom: 1.5px solid var(--r-accent); padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; }", 1, 6),
+    ("faang", "FAANG Systems Dev", "FAANG Dev", "fullbleed", "#4f46e5", "Dark terminal banner + JetBrains Mono skill pills",
+     _FB_BASE_CSS + ".a4-sheet.tpl-faang .fb-head { background: #0B1120; color: #FFFFFF; padding: 24px 38px 18px; border-bottom: 4px solid var(--r-accent); } .a4-sheet.tpl-faang .r-name { font-family: 'JetBrains Mono', monospace; font-size: 27px; font-weight: 700; color: #FFFFFF; } .a4-sheet.tpl-faang .r-role { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.2px; font-weight: 700; color: #A5B4FC; background: rgba(99,102,241,0.18); border: 1px solid rgba(165,180,252,0.35); padding: 3px 10px; border-radius: 5px; margin-top: 5px; } .a4-sheet.tpl-faang .r-contact { font-family: 'JetBrains Mono', monospace; font-size: 10.2px; color: #CBD5E1; margin-top: 8px; } .a4-sheet.tpl-faang .r-sec-title { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 700; text-transform: uppercase; color: var(--r-accent); border-bottom: 1px dashed #CBD5E1; padding-bottom: 2px; margin-top: 10px; margin-bottom: 6px; } .a4-sheet.tpl-faang .r-sec-title::before { content: '> '; opacity: 0.7; } .a4-sheet.tpl-faang .r-pill { font-family: 'JetBrains Mono', monospace; font-size: 9.8px; background: #EEF2FF; color: #312E81; border-color: #C7D2FE; }", 1, 7),
+    ("swiss", "Swiss Grid Pro", "Swiss Grid", "fullbleed", "#dc2626", "Full-height crimson spine + Bauhaus typography",
+     _FB_BASE_CSS + ".a4-sheet.tpl-swiss { border-left: 16px solid var(--r-accent); } .a4-sheet.tpl-swiss .fb-head { padding: 24px 34px 12px; border-bottom: 2px solid #0F172A; } .a4-sheet.tpl-swiss .fb-body { padding: 14px 34px 24px; } .a4-sheet.tpl-swiss .r-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; line-height: 1.0; letter-spacing: -0.03em; } .a4-sheet.tpl-swiss .r-role { font-size: 12.2px; font-weight: 800; color: var(--r-accent); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; } .a4-sheet.tpl-swiss .r-contact { font-size: 10.8px; color: #334155; margin-top: 6px; } .a4-sheet.tpl-swiss .r-sec-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0F172A; border-top: 2px solid #0F172A; padding-top: 4px; margin-top: 10px; margin-bottom: 5px; }", 1, 8),
+    ("oxford", "Oxford Prestige", "Oxford Frame", "fullbleed", "#7c2d12", "Double-framed editorial crest + ivory masthead",
+     _FB_BASE_CSS + ".a4-sheet.tpl-oxford { padding: 14px; background: #FFFFFF; } .ox-frame { border: 2px solid var(--r-accent); padding: 4px; min-height: 1094px; display: flex; flex-direction: column; } .ox-inner { border: 1px solid #D6D3D1; flex: 1; display: flex; flex-direction: column; } .a4-sheet.tpl-oxford .fb-head { background: #FAF8F5; padding: 18px 28px 14px; text-align: center; border-bottom: 1.5px solid var(--r-accent); } .a4-sheet.tpl-oxford .fb-body { padding: 14px 28px 18px; } .a4-sheet.tpl-oxford .r-name { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #1C1917; } .a4-sheet.tpl-oxford .r-role { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 13px; font-weight: 600; color: var(--r-accent); margin-top: 2px; } .a4-sheet.tpl-oxford .r-contact { justify-content: center; font-size: 10.5px; color: #44403C; margin-top: 6px; } .a4-sheet.tpl-oxford .r-sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: 12.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--r-accent); border-bottom: 1px solid #A8A29E; padding-bottom: 2px; margin-top: 9px; margin-bottom: 5px; }", 1, 9),
+    ("wallstreet", "Wall Street Quant", "Wall Street", "fullbleed", "#0f172a", "Split IB header + executive KPI metric band",
+     _FB_BASE_CSS + ".a4-sheet.tpl-wallstreet .fb-head { background: #F8FAFC; border-top: 6px solid var(--r-accent); border-bottom: 2px solid #0F172A; padding: 20px 36px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; } .a4-sheet.tpl-wallstreet .fb-body { padding: 14px 36px 22px; } .a4-sheet.tpl-wallstreet .r-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; font-weight: 700; color: #0F172A; line-height: 1.05; } .a4-sheet.tpl-wallstreet .r-role { font-size: 11.6px; font-weight: 700; color: var(--r-accent); margin-top: 3px; } .a4-sheet.tpl-wallstreet .r-contact { max-width: 280px; justify-content: flex-end; text-align: right; font-size: 10.2px; line-height: 1.38; color: #1E293B; } .ws-kpi-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; padding: 6px 10px; background: #F1F5F9; border-radius: 5px; } .ws-kpi-band div { font-size: 10.6px; font-weight: 700; color: #0F172A; text-align: center; } .a4-sheet.tpl-wallstreet .r-sec-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 11.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0F172A; border-bottom: 1.5px solid #0F172A; padding-bottom: 2px; margin-top: 8px; margin-bottom: 5px; }", 1, 10),
+]
+
+SEED_PRO_CODES = [f"AGPRO-7417-{i:02d}" for i in range(1, 11)]
+
 
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(str(DB_PATH), timeout=10)
@@ -133,8 +195,56 @@ def init_db() -> None:
             message TEXT NOT NULL,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         );
+
+        CREATE TABLE IF NOT EXISTS resume_pro_templates (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            short_name TEXT NOT NULL,
+            layout TEXT NOT NULL,
+            accent TEXT NOT NULL,
+            role_hint TEXT NOT NULL,
+            css TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            sort_order INTEGER NOT NULL DEFAULT 10
+        );
+
+        CREATE TABLE IF NOT EXISTS resume_pro_codes (
+            code TEXT PRIMARY KEY,
+            buyer_name TEXT NOT NULL DEFAULT '',
+            buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+            max_uses INTEGER NOT NULL DEFAULT 2,
+            used_count INTEGER NOT NULL DEFAULT 0,
+            device_fingerprints TEXT NOT NULL DEFAULT '[]',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            last_used_at DATETIME
+        );
         """
     )
+
+    for row in SEED_PRO_TEMPLATES:
+        cur.execute(
+            """
+            INSERT INTO resume_pro_templates (id, name, short_name, layout, accent, role_hint, css, is_active, sort_order)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                name=excluded.name,
+                short_name=excluded.short_name,
+                layout=excluded.layout,
+                accent=excluded.accent,
+                role_hint=excluded.role_hint,
+                css=excluded.css,
+                is_active=excluded.is_active,
+                sort_order=excluded.sort_order
+            """,
+            row,
+        )
+
+    for idx, c in enumerate(SEED_PRO_CODES, start=1):
+        cur.execute(
+            "INSERT OR IGNORE INTO resume_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
+            (c, f"Batch 1 Slot {idx}"),
+        )
 
     if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
         for b in SEED_BRANDS:
@@ -229,6 +339,270 @@ def read_full_state() -> dict:
     )
 
     return {"dbMode": "sqlite-local", "brands": brands, "rivalries": rivalries, "supernova": supernova}
+
+
+def _esc_html(val) -> str:
+    return html.escape(str(val or ""), quote=True)
+
+
+def _safe_photo(raw) -> str:
+    s = str(raw or "").strip()
+    if re.fullmatch(r"data:image/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,220000}", s, re.I):
+        return s
+    return ""
+
+
+def _initials(name: str) -> str:
+    parts = [p for p in str(name or "AS").strip().split() if p]
+    first = parts[0][0] if parts else "A"
+    second = parts[1][0] if len(parts) > 1 else (parts[0][1] if parts and len(parts[0]) > 1 else "S")
+    return (first + second).upper()
+
+
+def build_pro_resume_html(tpl_id: str, layout: str, raw_data: dict) -> str:
+    d = raw_data if isinstance(raw_data, dict) else {}
+    initials = _initials(d.get("name", "AS"))
+    safe_photo = _safe_photo(d.get("photo", ""))
+    avatar_html = (
+        f'<img class="r-avatar" src="{safe_photo}" alt="{_esc_html(d.get("name"))}" />'
+        if safe_photo
+        else f'<div class="r-monogram">{_esc_html(initials)}</div>'
+    )
+
+    exp_list = d.get("exp") if isinstance(d.get("exp"), list) else []
+    proj_list = d.get("proj") if isinstance(d.get("proj"), list) else []
+    edu_list = d.get("edu") if isinstance(d.get("edu"), list) else []
+    ach_list = [str(a).strip() for a in (d.get("achievements") if isinstance(d.get("achievements"), list) else []) if str(a or "").strip()]
+
+    exp_parts = []
+    for e in exp_list:
+        if not isinstance(e, dict):
+            continue
+        bullets = [str(b).strip() for b in (e.get("bullets") or []) if str(b or "").strip()]
+        cls = "tl-entry" if layout == "sidebar-left" else "r-entry"
+        ul_html = f'<ul class="r-ul">{"".join(f"<li>{_esc_html(b)}</li>" for b in bullets)}</ul>' if bullets else ""
+        exp_parts.append(
+            f'<div class="{cls}">'
+            f'<div class="r-entry-top"><span class="r-entry-title">{_esc_html(e.get("title"))}</span><span class="r-entry-date">{_esc_html(e.get("dates"))}</span></div>'
+            f'<div class="r-entry-top"><span class="r-entry-sub">{_esc_html(e.get("org"))}</span><span class="r-entry-date">{_esc_html(e.get("loc"))}</span></div>'
+            f"{ul_html}</div>"
+        )
+    exp_html = "".join(exp_parts)
+
+    proj_parts = []
+    for p in proj_list:
+        if not isinstance(p, dict):
+            continue
+        bullets = [str(b).strip() for b in (p.get("bullets") or []) if str(b or "").strip()]
+        stack = f' <span style="font-weight:500;color:#475569">| {_esc_html(p.get("stack"))}</span>' if p.get("stack") else ""
+        ul_html = f'<ul class="r-ul">{"".join(f"<li>{_esc_html(b)}</li>" for b in bullets)}</ul>' if bullets else ""
+        proj_parts.append(
+            f'<div class="r-entry">'
+            f'<div class="r-entry-top"><span class="r-entry-title">{_esc_html(p.get("title"))}{stack}</span><span class="r-entry-date">{_esc_html(p.get("dates"))}</span></div>'
+            f"{ul_html}</div>"
+        )
+    proj_html = "".join(proj_parts)
+
+    edu_html = "".join(
+        f'<div class="r-entry">'
+        f'<div class="r-entry-top"><span class="r-entry-title">{_esc_html(ed.get("school"))}</span><span class="r-entry-date">{_esc_html(ed.get("dates"))}</span></div>'
+        f'<div class="r-entry-top"><span class="r-entry-sub">{_esc_html(ed.get("degree"))}</span><span class="r-entry-date">{_esc_html(ed.get("score"))}</span></div>'
+        f"</div>"
+        for ed in edu_list
+        if isinstance(ed, dict)
+    )
+
+    ach_html = f'<ul class="r-ul">{"".join(f"<li>{_esc_html(a)}</li>" for a in ach_list)}</ul>' if ach_list else ""
+    hl_items = [s.strip() for s in str(d.get("highlights") or "").split(",") if s.strip()][:3]
+    all_skills = [
+        s.strip()
+        for field in ("skills1", "skills2", "skills3")
+        for s in str(d.get(field) or "").split(",")
+        if s.strip()
+    ]
+    skill_pills_dark = "".join(f'<span class="sb-pill">{_esc_html(s)}</span>' for s in all_skills)
+    skill_pills_light = "".join(f'<span class="r-pill">{_esc_html(s)}</span>' for s in all_skills)
+    skill_lines_html = "".join(
+        [
+            f'<div class="r-skill-line"><strong>Languages &amp; Core:</strong> {_esc_html(d.get("skills1"))}</div>' if d.get("skills1") else "",
+            f'<div class="r-skill-line"><strong>Frameworks &amp; Tech:</strong> {_esc_html(d.get("skills2"))}</div>' if d.get("skills2") else "",
+            f'<div class="r-skill-line"><strong>Tools &amp; Cloud:</strong> {_esc_html(d.get("skills3"))}</div>' if d.get("skills3") else "",
+        ]
+    )
+
+    contacts_inline = " • ".join(
+        [
+            x
+            for x in [
+                f'📞 {_esc_html(d.get("phone"))}' if d.get("phone") else "",
+                f'<a href="mailto:{_esc_html(d.get("email"))}">{_esc_html(d.get("email"))}</a>' if d.get("email") else "",
+                _esc_html(d.get("city")) if d.get("city") else "",
+                _esc_html(d.get("linkedin")) if d.get("linkedin") else "",
+                _esc_html(d.get("portfolio")) if d.get("portfolio") else "",
+            ]
+            if x
+        ]
+    )
+    summary_html = f'<p class="r-summary">{_esc_html(d.get("summary"))}</p>' if d.get("showSummary") and str(d.get("summary") or "").strip() else ""
+
+    if layout == "sidebar-left":
+        contact_block = "".join(
+            [
+                f'<div class="sb-contact-item">📞 {_esc_html(d.get("phone"))}</div>' if d.get("phone") else "",
+                f'<div class="sb-contact-item">✉️ {_esc_html(d.get("email"))}</div>' if d.get("email") else "",
+                f'<div class="sb-contact-item">📍 {_esc_html(d.get("city"))}</div>' if d.get("city") else "",
+                f'<div class="sb-contact-item">🔗 {_esc_html(d.get("linkedin"))}</div>' if d.get("linkedin") else "",
+                f'<div class="sb-contact-item">💻 {_esc_html(d.get("portfolio"))}</div>' if d.get("portfolio") else "",
+            ]
+        )
+        sb_edu = "".join(
+            f'<div style="margin-bottom:8px"><div class="sb-edu-title">{_esc_html(ed.get("school"))}</div><div class="sb-edu-sub">{_esc_html(ed.get("degree"))}</div><div class="sb-edu-sub">{_esc_html(ed.get("dates"))} • {_esc_html(ed.get("score"))}</div></div>'
+            for ed in edu_list
+            if isinstance(ed, dict)
+        )
+        sb_ach = "".join(f'<div class="sb-edu-sub" style="margin-bottom:4px">• {_esc_html(a)}</div>' for a in ach_list)
+        role_div = f'<div class="r-role">{_esc_html(d.get("role"))}</div>' if d.get("role") else ""
+        sb_skills = f'<div><div class="sb-sec-h">Skills</div><div class="r-pill-wrap">{skill_pills_dark}</div></div>' if all_skills else ""
+        sb_edu_blk = f'<div><div class="sb-sec-h">Education</div>{sb_edu}</div>' if sb_edu else ""
+        sb_ach_blk = f'<div><div class="sb-sec-h">Achievements</div>{sb_ach}</div>' if sb_ach else ""
+        sec_prof = f'<section><h2 class="r-sec-title">Profile</h2>{summary_html}</section>' if summary_html else ""
+        sec_exp = f'<section><h2 class="r-sec-title">Experience</h2>{exp_html}</section>' if exp_html else ""
+        sec_proj = f'<section><h2 class="r-sec-title">Key Projects</h2>{proj_html}</section>' if proj_html else ""
+        return (
+            '<div class="sb-grid"><aside class="sb-aside">'
+            f'<div>{avatar_html}<h1 class="r-name">{_esc_html(d.get("name") or "Your Full Name")}</h1>{role_div}</div>'
+            f'<div><div class="sb-sec-h">Contact</div>{contact_block}</div>'
+            f"{sb_skills}{sb_edu_blk}{sb_ach_blk}"
+            f'</aside><div class="sb-main">{sec_prof}{sec_exp}{sec_proj}</div></div>'
+        )
+
+    if layout == "sidebar-right":
+        kpi_cards = "".join(f'<div class="kpi-card">✦ {_esc_html(h)}</div>' for h in hl_items)
+        small_avatar = (
+            f'<img class="r-avatar" style="margin:0;width:68px;height:68px" src="{safe_photo}" alt="{_esc_html(d.get("name"))}" />'
+            if safe_photo
+            else f'<div class="r-monogram" style="margin:0;width:60px;height:60px;font-size:20px">{_esc_html(initials)}</div>'
+        )
+        role_div = f'<div class="r-role">{_esc_html(d.get("role"))}</div>' if d.get("role") else ""
+        c_div = f'<div class="r-contact">{contacts_inline}</div>' if contacts_inline else ""
+        sec_sum = f'<section><h2 class="r-sec-title">Executive Summary</h2>{summary_html}</section>' if summary_html else ""
+        sec_exp = f'<section><h2 class="r-sec-title">Experience</h2>{exp_html}</section>' if exp_html else ""
+        sec_proj = f'<section><h2 class="r-sec-title">Projects</h2>{proj_html}</section>' if proj_html else ""
+        blk_kpi = f'<div><h2 class="r-sec-title">Key Impact</h2><div style="display:flex;flex-direction:column;gap:6px">{kpi_cards}</div></div>' if kpi_cards else ""
+        blk_sk = f'<div><h2 class="r-sec-title">Core Skills</h2><div class="r-pill-wrap">{skill_pills_light}</div></div>' if all_skills else ""
+        blk_edu = f'<div><h2 class="r-sec-title">Education</h2>{edu_html}</div>' if edu_html else ""
+        blk_ach = f'<div><h2 class="r-sec-title">Achievements</h2>{ach_html}</div>' if ach_html else ""
+        return (
+            '<div class="sr-wrap"><header class="sr-banner"><div>'
+            f'<h1 class="r-name">{_esc_html(d.get("name") or "Your Full Name")}</h1>{role_div}{c_div}'
+            f"</div>{small_avatar}</header>"
+            f'<div class="sr-body"><div class="sr-left">{sec_sum}{sec_exp}{sec_proj}</div>'
+            f'<aside class="sr-right">{blk_kpi}{blk_sk}{blk_edu}{blk_ach}</aside></div></div>'
+        )
+
+    role_div = f'<div class="r-role">{_esc_html(d.get("role"))}</div>' if d.get("role") else ""
+    c_left = f'<div class="r-contact">{contacts_inline}</div>' if tpl_id != "wallstreet" and contacts_inline else ""
+    c_right = f'<div class="r-contact">{contacts_inline}</div>' if tpl_id == "wallstreet" and contacts_inline else ""
+    header_tag = (
+        '<header class="fb-head"><div>'
+        f'<h1 class="r-name">{_esc_html(d.get("name") or "Your Full Name")}</h1>{role_div}{c_left}'
+        f"</div>{c_right}</header>"
+    )
+    kpi_band = (
+        f'<div class="ws-kpi-band">{"".join(f"<div>✦ {_esc_html(h)}</div>" for h in hl_items)}</div>'
+        if tpl_id == "wallstreet" and hl_items
+        else ""
+    )
+    skills_inner = f'<div class="r-pill-wrap">{skill_pills_light}</div>' if tpl_id in ("faang", "swiss") else skill_lines_html
+    sec_sum = f'<section><h2 class="r-sec-title">Summary</h2>{summary_html}</section>' if summary_html else ""
+    sec_exp = f'<section><h2 class="r-sec-title">Experience</h2>{exp_html}</section>' if exp_html else ""
+    sec_proj = f'<section><h2 class="r-sec-title">Projects</h2>{proj_html}</section>' if proj_html else ""
+    sec_edu = f'<section><h2 class="r-sec-title">Education</h2>{edu_html}</section>' if edu_html else ""
+    sec_ach = f'<section><h2 class="r-sec-title">Achievements</h2>{ach_html}</section>' if ach_html else ""
+    sec_sk = f'<section><h2 class="r-sec-title">Technical Skills</h2>{skills_inner}</section>' if all_skills else ""
+    body_inner = (
+        f'<div class="fb-body">{kpi_band}{sec_sum}{sec_exp}{sec_proj}'
+        f'<div class="fb-2col"><div>{sec_edu}{sec_ach}</div><div>{sec_sk}</div></div></div>'
+    )
+    if tpl_id == "oxford":
+        return f'<div class="ox-frame"><div class="ox-inner">{header_tag}{body_inner}</div></div>'
+    return f'<div class="fb-wrap">{header_tag}{body_inner}</div>'
+
+
+def redeem_resume_pro(code: str, device_id: str) -> dict:
+    v_code = str(code or "").strip().upper()
+    v_dev = str(device_id or "").strip()[:80]
+    if len(v_code) < 6 or len(v_dev) < 6:
+        return {"ok": False, "error": "Enter a valid Unlock Code"}
+
+    # Try live Supabase RPC first so local & production stay unified once SQL is applied
+    try:
+        req = urllib.request.Request(
+            "https://kqgxpxwvmybpahbajcpq.supabase.co/rest/v1/rpc/redeem_resume_pro_code",
+            data=json.dumps({"input_code": v_code, "device_id": v_dev}).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "apikey": "sb_publishable_mf9zS1f9g8-9NuYHYhhWnw_pWFCBkXG",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=2.5) as resp:
+            if resp.status == 200:
+                payload = json.loads(resp.read().decode("utf-8"))
+                if isinstance(payload, dict) and "ok" in payload:
+                    return payload
+    except Exception:
+        pass
+
+    # Fallback to local SQLite DB mirror
+    conn = get_conn()
+    cur = conn.cursor()
+    rec = cur.execute("SELECT * FROM resume_pro_codes WHERE code = ?", (v_code,)).fetchone()
+    if not rec:
+        conn.close()
+        return {"ok": False, "error": "Invalid Unlock Code. Check your WhatsApp reply from 7417174025."}
+    if not rec["is_active"]:
+        conn.close()
+        return {"ok": False, "error": "This Unlock Code has been revoked."}
+
+    fps = json.loads(rec["device_fingerprints"] or "[]")
+    if v_dev in fps:
+        new_used = int(rec["used_count"])
+        cur.execute("UPDATE resume_pro_codes SET last_used_at = CURRENT_TIMESTAMP WHERE code = ?", (v_code,))
+    else:
+        if int(rec["used_count"]) >= int(rec["max_uses"]):
+            conn.close()
+            return {"ok": False, "error": "Device limit reached for this code. WhatsApp 7417174025 for help."}
+        new_used = int(rec["used_count"]) + 1
+        fps.append(v_dev)
+        cur.execute(
+            "UPDATE resume_pro_codes SET used_count = ?, device_fingerprints = ?, last_used_at = CURRENT_TIMESTAMP WHERE code = ?",
+            (new_used, json.dumps(fps), v_code),
+        )
+    conn.commit()
+
+    rows = cur.execute(
+        "SELECT id, name, short_name, layout, accent, role_hint, css FROM resume_pro_templates WHERE is_active = 1 ORDER BY sort_order"
+    ).fetchall()
+    conn.close()
+
+    tpls = [
+        {
+            "id": r["id"],
+            "name": r["name"],
+            "short": r["short_name"],
+            "layout": r["layout"],
+            "accent": r["accent"],
+            "role": r["role_hint"],
+            "css": r["css"],
+        }
+        for r in rows
+    ]
+    return {
+        "ok": True,
+        "uses_left": max(0, int(rec["max_uses"]) - new_used),
+        "max_uses": int(rec["max_uses"]),
+        "templates": tpls,
+    }
 
 
 class AuraGravityHandler(SimpleHTTPRequestHandler):
@@ -627,6 +1001,49 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             conn.commit()
             conn.close()
             self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/resume-pro":
+            action = str(body.get("action", "verify")).strip().lower()
+            code = str(body.get("code", "")).strip().upper()
+            device_id = str(body.get("device_id", "")).strip()[:80]
+            res = redeem_resume_pro(code, device_id)
+            if not res.get("ok"):
+                self._send_json({"ok": False, "error": res.get("error", "Invalid Unlock Code")}, 403)
+                return
+
+            templates = res.get("templates") or []
+            if action == "render":
+                tpl_id = str(body.get("tpl", "")).strip().lower()
+                tpl_meta = next((t for t in templates if t.get("id") == tpl_id), None)
+                if not tpl_meta:
+                    self._send_json({"ok": False, "error": "Selected Pro template is not active."}, 404)
+                    return
+                rendered_html = build_pro_resume_html(tpl_meta["id"], tpl_meta["layout"], body.get("data"))
+                self._send_json(
+                    {
+                        "ok": True,
+                        "tpl": tpl_meta["id"],
+                        "layout": tpl_meta["layout"],
+                        "html": rendered_html,
+                        "css": tpl_meta.get("css", ""),
+                        "uses_left": res.get("uses_left"),
+                        "max_uses": res.get("max_uses"),
+                    }
+                )
+                return
+
+            combined_css = "\n".join(t.get("css", "") for t in templates)
+            meta_only = [{k: v for k, v in t.items() if k != "css"} for t in templates]
+            self._send_json(
+                {
+                    "ok": True,
+                    "uses_left": res.get("uses_left"),
+                    "max_uses": res.get("max_uses"),
+                    "css": combined_css,
+                    "templates": meta_only,
+                }
+            )
             return
 
         if parsed.path == "/api/sync-trends":
