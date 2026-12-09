@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AuraCarousel — Free 4:5 Instagram &amp; LinkedIn Carousel Maker + Panorama Photo Splitter | AuraGravity</title>
+  <meta name="description" content="Free zero-paywall 4:5 (1080×1350) Instagram &amp; LinkedIn Carousel Studio with English + Hindi support, 1-click LinkedIn Swipe PDF export, and Seamless Panorama Photo Splitter — 100% browser-based, ₹0 forever." />
+  <meta name="keywords" content="free instagram carousel maker india, linkedin carousel pdf generator free, seamless panorama splitter 4:5 instagram, hindi carousel maker online, auragravity carousel" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://auragravity.in/carousel" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/auragravity_insta_dp.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuraGravity" />
+  <meta property="og:url" content="https://auragravity.in/carousel" />
+  <meta property="og:title" content="AuraCarousel — Free 4:5 Instagram &amp; LinkedIn Carousel Studio" />
+  <meta property="og:description" content="Create crisp 1080×1350 carousels in English or Hindi, export multi-page LinkedIn Swipe PDFs, or slice wide panoramas seamlessly — ₹0 zero watermarks." />
+  <meta property="og:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AuraCarousel — Free IG &amp; LinkedIn Carousel + Panorama Splitter" />
+  <meta name="twitter:description" content="Zero-paywall 4:5 carousel maker with LinkedIn PDF export &amp; seamless Instagram photo splitter." />
+  <meta name="twitter:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraCarousel — Free Instagram & LinkedIn Carousel Studio",
+        "url": "https://auragravity.in/carousel",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "1080x1350 (4:5) swipeable Instagram & LinkedIn carousel builder with zero paywalls",
+          "1-click multi-page LinkedIn Document Swipe PDF generator built locally in browser",
+          "English and Hindi / Devanagari Unicode font support with 5 designer themes",
+          "Seamless Panorama Photo Splitter for 2 to 5 pixel-aligned 4:5 or 1:1 Instagram slides",
+          "Custom creator avatar upload, handle branding, and 100% on-device privacy"
+        ],
+        "description": "Free browser-based 4:5 Instagram Carousel Maker, LinkedIn Swipe PDF creator, and Seamless Panorama Splitter built for creators, founders, and small businesses."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is AuraCarousel really free without watermarks or monthly limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can create unlimited slides, download all 1080×1350 PNGs, export multi-page LinkedIn Swipe PDFs, and split wide panoramas for ₹0 forever with zero signup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I upload a carousel to LinkedIn using AuraCarousel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Design your slides in the Text to Carousel tab, click Download LinkedIn PDF, and upload the generated PDF directly in LinkedIn's Document Post option so viewers can swipe slide by slide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write Hindi or Hinglish text inside Instagram carousel slides?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AuraCarousel loads crisp Devanagari fonts natively on HTML5 Canvas, including a ready-to-edit Hindi / Hinglish starter deck and Bharat Bold theme."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Seamless Panorama Photo Splitter work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to Seamless Panorama Splitter, upload any wide photo, pick 2 to 5 slides in 4:5 or 1:1 Instagram aspect ratio, adjust zoom, and download pixel-aligned individual PNG slides that connect smoothly on Instagram."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --emerald: #047857;
+      --sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+    input, textarea, select, button { font-family: inherit; }
+    input, textarea, select { font-size: 15px; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* Nav */
+    .g-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .g-nav-inner {
+      max-width: 1260px; margin: 0 auto; padding: 11px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 800; font-size: 17px; flex-shrink: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #4F46E5, #EC4899); color: #FFFFFF;
+      display: grid; place-items: center; font-size: 16px; box-shadow: 0 4px 12px rgba(79,70,229,0.28);
+    }
+    .brand span { color: var(--indigo); }
+    .g-nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .g-nav-links a:hover { color: var(--ink); }
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      background: #ECFDF5; color: var(--emerald); border: 1px solid #A7F3D0;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .btn-outline {
+      background: #fff; color: var(--ink); border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 8px 13px; font-weight: 700; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--ink); background: #F8FAFC; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), #6D28D9); color: #fff; border: none; border-radius: 11px;
+      padding: 11px 16px; font-weight: 800; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.34); transition: transform 0.14s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { max-width: 1020px; margin: 0 auto; padding: 24px 18px 16px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      background: #EEF2FF; color: var(--indigo-dark); border: 1px solid #C7D2FE;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 12px; max-width: 100%;
+    }
+    .hero h1 { font-family: var(--display); font-size: clamp(27px, 4.2vw, 43px); font-weight: 800; line-height: 1.09; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; color: var(--indigo); }
+    .hero-sub { font-size: 14.5px; color: var(--muted); max-width: 680px; margin: 0 auto 16px; }
+
+    .mode-switch {
+      display: inline-flex; padding: 4px; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); gap: 4px; flex-wrap: wrap; justify-content: center;
+      max-width: 100%;
+    }
+    .mode-btn {
+      border: none; background: transparent; padding: 10px 17px; border-radius: 10px;
+      font-weight: 700; font-size: 13px; color: var(--muted); cursor: pointer; transition: all 0.16s ease;
+    }
+    .mode-btn.active { background: var(--ink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(15,23,42,0.16); }
+
+    /* Studio Layout */
+    .studio-wrap {
+      max-width: 1260px; margin: 12px auto 34px; padding: 0 18px;
+      display: grid; grid-template-columns: 470px 1fr; gap: 22px; align-items: start;
+    }
+    .panel {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.05); display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    }
+    .sec-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-h {
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--indigo); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .theme-chip {
+      border: 1.5px solid #CBD5E1; background: #FFFFFF; border-radius: 11px; padding: 8px 5px;
+      text-align: center; cursor: pointer; transition: all 0.14s ease; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .theme-chip .sw { width: 24px; height: 24px; border-radius: 999px; border: 2px solid rgba(15,23,42,0.14); }
+    .theme-chip strong { font-size: 10.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+    .theme-chip.active { border-color: var(--indigo); background: var(--indigo-soft); box-shadow: 0 0 0 2px rgba(79,70,229,0.14); }
+
+    .deck-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .deck-btn {
+      border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 8px; padding: 6px 10px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--ink);
+    }
+    .deck-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+
+    .slide-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .slide-tab {
+      border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 8px; padding: 6px 11px;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .slide-tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .f-full { grid-column: 1 / -1; }
+    .f-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .f-in, .f-sel, .f-ta {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF;
+      color: var(--ink); font-size: 13.5px; outline: none;
+    }
+    .f-ta { min-height: 82px; resize: vertical; line-height: 1.45; }
+    .f-in:focus, .f-sel:focus, .f-ta:focus { border-color: var(--indigo); }
+
+    /* Live Swipe Stage */
+    .stage-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .carousel-stage-box {
+      background: #E2E8F0; border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .nav-canvas-row {
+      display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%;
+    }
+    .arrow-btn {
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF;
+      font-size: 20px; font-weight: 800; cursor: pointer; color: var(--ink); flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.08);
+    }
+    .arrow-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+    #slideCanvas {
+      width: min(370px, 100%); height: auto; aspect-ratio: 4 / 5;
+      border-radius: 12px; box-shadow: 0 20px 42px rgba(15,23,42,0.22); background: #FFFFFF;
+    }
+
+    .thumb-strip {
+      display: flex; gap: 10px; overflow-x: auto; max-width: 100%; padding: 4px 2px;
+    }
+    .mini-slide {
+      width: 68px; aspect-ratio: 4 / 5; border-radius: 7px; border: 2px solid transparent; overflow: hidden;
+      cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15,23,42,0.12); background: #FFFFFF;
+    }
+    .mini-slide.active { border-color: var(--indigo); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); transform: translateY(-2px); }
+    .mini-slide canvas { width: 100%; height: 100%; display: block; }
+
+    .dl-bar { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 9px; width: 100%; }
+
+    /* Splitter Tab 2 */
+    .split-wrap {
+      max-width: 1260px; margin: 12px auto 34px; padding: 0 18px;
+      display: grid; grid-template-columns: 420px 1fr; gap: 22px; align-items: start;
+    }
+    .pano-box {
+      background: #E2E8F0; border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    #panoPreviewCanvas {
+      max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 26px rgba(15,23,42,0.16); background: #FFFFFF;
+    }
+    .slice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; width: 100%;
+    }
+    .slice-card {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+      display: flex; flex-direction: column; gap: 7px; align-items: center;
+    }
+    .slice-card img { width: 100%; border-radius: 7px; border: 1px solid #CBD5E1; display: block; }
+
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+    .slider-top span.val { font-family: var(--mono); color: var(--indigo); }
+    input[type="range"] { width: 100%; accent-color: var(--indigo); cursor: pointer; }
+
+    /* Cross-Sell, FAQ & Footer */
+    .eco-sec { max-width: 1260px; margin: 0 auto 30px; padding: 0 18px; }
+    .eco-box {
+      background: linear-gradient(135deg, #0F172A, #312E81); color: #F8FAFC; border-radius: 20px; padding: 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .eco-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF;
+      padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+    }
+    .eco-pill:hover { background: rgba(255,255,255,0.22); }
+
+    .faq-sec { max-width: 1260px; margin: 0 auto 28px; padding: 0 18px; }
+    .faq-sec h2 { font-family: var(--display); font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .faq-q summary { font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--indigo); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .g-footer { max-width: 1260px; margin: 0 auto; padding: 22px 18px 34px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+    .g-footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .g-nav-links { display: none; }
+      .studio-wrap, .split-wrap { grid-template-columns: 1fr; padding: 0 14px; }
+      .dl-bar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .privacy-pill { display: none; }
+      .f-grid, .faq-list { grid-template-columns: 1fr; }
+      .theme-grid { grid-template-columns: repeat(3, 1fr); }
+      .mode-switch { width: 100%; }
+      .mode-btn { flex: 1 1 auto; padding: 9px 10px; font-size: 12px; }
+      .nav-canvas-row { gap: 8px; }
+      .arrow-btn { width: 32px; height: 32px; font-size: 16px; }
+    }
+    @media print {
+      .g-nav, .hero, .eco-sec, .faq-sec, .g-footer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="g-nav">
+    <div class="g-nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">🎠</div>
+        <div>Aura<span>Carousel</span></div>
+      </a>
+      <div class="g-nav-links">
+        <a href="/pdf">📑 Private PDF</a>
+        <a href="/passport">📸 Passport Photo</a>
+        <a href="/resume">📄 Resume</a>
+        <a href="/invoice">🧾 Invoice &amp; HRA</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="privacy-pill">🔒 ₹0 Free Forever • Zero Watermarks</span>
+        <a href="/" class="btn-outline">← All Studios</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-pill">✨ ZERO PAYWALL • 1080×1350 (4:5) IG PNG + LINKEDIN SWIPE PDF • ENGLISH &amp; हिन्दी</div>
+    <h1>Free <em>Instagram &amp; LinkedIn</em> Carousel Studio.</h1>
+    <p class="hero-sub">Design crisp <strong>1080×1350 (4:5)</strong> swipeable carousels in English or हिन्दी with 1-click <strong>LinkedIn Swipe PDF</strong> export, or slice wide photos into seamless Instagram panoramas — zero monthly paywalls.</p>
+
+    <div class="mode-switch" role="tablist" aria-label="Carousel Mode">
+      <button type="button" class="mode-btn active" id="tabMakerBtn">🎠 Text → Carousel &amp; LinkedIn PDF</button>
+      <button type="button" class="mode-btn" id="tabSplitBtn">🖼️ Seamless Panorama Splitter (4:5)</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1: CAROUSEL MAKER ================= -->
+  <section class="studio-wrap" id="makerWrap">
+    <div class="panel">
+      <div class="sec-card">
+        <div class="sec-h"><span>1. Starter Template Decks (Click to Try)</span></div>
+        <div class="deck-btns">
+          <button type="button" class="deck-btn" id="deckTechBtn">🚀 Tech &amp; Creator Tips</button>
+          <button type="button" class="deck-btn" id="deckFinBtn">💰 Finance Truths</button>
+          <button type="button" class="deck-btn" id="deckHindiBtn">🇮🇳 हिन्दी / Hinglish</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>2. Theme Aesthetic (5 Styles)</span></div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>3. Creator Footer &amp; Branding</span></div>
+        <div class="f-grid">
+          <div>
+            <label class="f-lbl" for="inAuthorName">Creator Name</label>
+            <input class="f-in" id="inAuthorName" value="Aarav Sharma" maxlength="28" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inAuthorHandle">@Handle / Website</label>
+            <input class="f-in" id="inAuthorHandle" value="@aarav.builds" maxlength="32" />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
+          <label class="btn-outline" style="cursor:pointer;font-size:12px;padding:6px 10px;">
+            👤 Upload Profile Pic
+            <input type="file" id="avatarInput" accept="image/*" class="hidden" />
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="inSwipeCue" checked style="width:16px;height:16px;accent-color:var(--indigo)" />
+            Show “Swipe →” &amp; Slide Numbers
+          </label>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h">
+          <span>4. Edit Slide <span id="editIdxLabel">1</span></span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn-outline" id="moveLeftBtn" style="padding:4px 8px;font-size:11px">←</button>
+            <button type="button" class="btn-outline" id="moveRightBtn" style="padding:4px 8px;font-size:11px">→</button>
+            <button type="button" class="btn-outline" id="delSlideBtn" style="padding:4px 8px;font-size:11px;color:#DC2626">✕</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" id="slideTabsRow"></div>
+
+        <div class="f-grid">
+          <div>
+            <label class="f-lbl" for="inSlideType">Slide Role</label>
+            <select class="f-sel" id="inSlideType">
+              <option value="cover">Hook Cover (Slide 1)</option>
+              <option value="body">Content Slide (Points)</option>
+              <option value="cta">Final Save / Follow CTA</option>
+            </select>
+          </div>
+          <div>
+            <label class="f-lbl" for="inSlideTag">Top Kicker / Badge</label>
+            <input class="f-in" id="inSlideTag" maxlength="34" />
+          </div>
+          <div class="f-full">
+            <label class="f-lbl" for="inSlideHeadline">Slide Headline</label>
+            <input class="f-in" id="inSlideHeadline" maxlength="84" />
+          </div>
+          <div class="f-full">
+            <label class="f-lbl" for="inSlideBody">Body Text / Bullet Lines (Press Enter for new bullet)</label>
+            <textarea class="f-ta" id="inSlideBody" maxlength="260"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Stage -->
+    <div class="stage-col">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="font-family:var(--display);font-size:18px;font-weight:800">Live 4:5 Carousel Preview (1080×1350)</h2>
+            <span style="font-size:12px;color:var(--muted)" id="carouselStatusLbl">5 Slides • Ready for Instagram PNGs &amp; LinkedIn Document PDF</span>
+          </div>
+          <span style="font-family:var(--mono);font-size:11px;font-weight:800;color:#047857;background:#ECFDF5;padding:5px 10px;border-radius:999px;border:1px solid #A7F3D0">₹0 NO WATERMARK</span>
+        </div>
+
+        <div class="carousel-stage-box">
+          <div class="nav-canvas-row">
+            <button type="button" class="arrow-btn" id="prevSlideBtn" aria-label="Previous Slide">‹</button>
+            <canvas id="slideCanvas" width="1080" height="1350"></canvas>
+            <button type="button" class="arrow-btn" id="nextSlideBtn" aria-label="Next Slide">›</button>
+          </div>
+          <div class="thumb-strip" id="thumbStrip"></div>
+        </div>
+
+        <div class="dl-bar">
+          <button type="button" class="btn-primary" id="dlLinkedinPdfBtn">📑 Download LinkedIn PDF</button>
+          <button type="button" class="btn-outline" id="dlOnePngBtn">⬇️ Current Slide PNG</button>
+          <button type="button" class="btn-outline" id="dlAllPngBtn">📦 All Slides PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: SEAMLESS PANORAMA SPLITTER ================= -->
+  <section class="split-wrap hidden" id="splitterWrap">
+    <div class="panel">
+      <div class="sec-card">
+        <div class="sec-h"><span>Step 1: Add Wide Photo / Panorama</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <label class="btn-primary" style="cursor:pointer;flex:1;">
+            📤 Upload Wide Photo
+            <input type="file" id="panoInput" accept="image/*" class="hidden" />
+          </label>
+          <button type="button" class="btn-outline" id="loadSamplePanoBtn">✨ Try Sample Panorama</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>Step 2: Slice Grid &amp; Aspect Ratio</span></div>
+        <div class="f-grid">
+          <div>
+            <label class="f-lbl" for="splitCountSel">Number of Slides</label>
+            <select class="f-sel" id="splitCountSel">
+              <option value="2">2 Seamless Slides</option>
+              <option value="3" selected>3 Seamless Slides (Classic)</option>
+              <option value="4">4 Seamless Slides</option>
+              <option value="5">5 Seamless Slides</option>
+            </select>
+          </div>
+          <div>
+            <label class="f-lbl" for="splitRatioSel">Instagram Ratio</label>
+            <select class="f-sel" id="splitRatioSel">
+              <option value="4:5" selected>4:5 Portrait (1080×1350)</option>
+              <option value="1:1">1:1 Square (1080×1080)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top"><span>Zoom</span><span class="val" id="splitZoomVal">1.00×</span></div>
+          <input type="range" id="splitZoomIn" min="1.0" max="2.0" step="0.02" value="1.0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Vertical Offset</span><span class="val" id="splitYVal">0%</span></div>
+          <input type="range" id="splitYIn" min="-50" max="50" step="1" value="0" />
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn-primary" id="dlAllSlicesBtn" style="width:100%">📦 Download All Seamless Slices (PNG)</button>
+        <button type="button" class="btn-outline" id="dlSlicesPdfBtn" style="width:100%">📑 Export Slices as Swipe PDF</button>
+      </div>
+    </div>
+
+    <div class="stage-col">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="font-family:var(--display);font-size:18px;font-weight:800">Seamless Cut Preview &amp; Individual Slides</h2>
+            <span style="font-size:12px;color:var(--muted)" id="splitStatusLbl">3 × (1080×1350 px) slices ready</span>
+          </div>
+        </div>
+
+        <div class="pano-box">
+          <canvas id="panoPreviewCanvas" width="1080" height="450"></canvas>
+        </div>
+
+        <div class="slice-grid" id="sliceGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Sell Strip -->
+  <section class="eco-sec">
+    <div class="eco-box">
+      <div>
+        <strong style="font-size:17px;display:block;margin-bottom:4px">More Zero-Paywall Everyday Studios on AuraGravity</strong>
+        <span style="font-size:13.5px;color:#C7D2FE">Client invoices, Aadhaar/PAN 1-page PDFs, passport photos &amp; resumes — all 100% browser-private:</span>
+      </div>
+      <div class="eco-links">
+        <a href="/pdf" class="eco-pill">📑 Private PDF Studio</a>
+        <a href="/passport" class="eco-pill">📸 Passport &amp; Exam Photo</a>
+        <a href="/invoice" class="eco-pill">🧾 UPI-QR Invoice &amp; HRA</a>
+        <a href="/resume" class="eco-pill">📄 1-Page ATS Resume</a>
+        <a href="/biodata" class="eco-pill">💍 Marriage Biodata</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <h2>Instagram &amp; LinkedIn Carousel Studio — Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-q" open>
+        <summary>Is AuraCarousel really free without watermarks or monthly limits?</summary>
+        <p>Yes. Every creator theme, Hindi/English typography, multi-page LinkedIn Document PDF export, and Panorama Splitter tool is ₹0 forever with zero signup.</p>
+      </details>
+      <details class="faq-q" open>
+        <summary>How do I post the downloaded PDF as a swipeable LinkedIn Carousel?</summary>
+        <p>Click "Download LinkedIn PDF" inside AuraCarousel, then open LinkedIn → Start a Post → Add a Document, and upload the PDF. LinkedIn renders it as an interactive multi-slide carousel automatically.</p>
+      </details>
+      <details class="faq-q">
+        <summary>Does AuraCarousel support Hindi or Hinglish slides cleanly?</summary>
+        <p>Yes. Click the "हिन्दी / Hinglish" starter deck or select the "भारत Bold" theme — Devanagari script renders crisp and vector-clean on every slide.</p>
+      </details>
+      <details class="faq-q">
+        <summary>How do I split one wide panorama photo into seamless Instagram slides?</summary>
+        <p>Open the Seamless Panorama Splitter tab, upload a wide horizontal image, pick 2 to 5 slides (4:5 or 1:1), adjust zoom/offset, and download all slices in exact left-to-right order.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="g-footer">
+    <span>Built on <a href="/" style="font-weight:800;color:var(--indigo)">auragravity.in</a> • Zero-Paywall Creator Studio</span>
+    <div class="g-footer-links">
+      <a href="/pdf">📑 Private PDF</a>
+      <a href="/passport">📸 Passport Photo</a>
+      <a href="/invoice">🧾 Invoice &amp; HRA</a>
+      <a href="/resume">📄 Resume Studio</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const enc = new TextEncoder();
+
+      // ================= PURE-JS ZERO-DEPENDENCY 4:5 PDF BUILDER =================
+      function dataUrlToUint8(dataUrl) {
+        const b64 = dataUrl.split(',')[1] || '';
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function buildJpegPdfBlob(canvases) {
+        const parts = [];
+        let offset = 0;
+        const pushBytes = (u8) => { parts.push(u8); offset += u8.length; };
+        const pushStr = (s) => pushBytes(enc.encode(s));
+
+        pushStr('%PDF-1.4\n%');
+        pushBytes(new Uint8Array([0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+        const totalObjs = 2 + canvases.length * 3;
+        const offsets = new Array(totalObjs + 1).fill(0);
+        const beginObj = (num) => { offsets[num] = offset; pushStr(`${num} 0 obj\n`); };
+
+        beginObj(1);
+        pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        const kidRefs = canvases.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+        beginObj(2);
+        pushStr(`<< /Type /Pages /Kids [${kidRefs}] /Count ${canvases.length} >>\nendobj\n`);
+
+        canvases.forEach((cv, i) => {
+          const pObj = 3 + i * 3, cObj = pObj + 1, iObj = pObj + 2;
+          const pw = 540.0;
+          const ph = Number(((cv.height / Math.max(1, cv.width)) * pw).toFixed(2));
+          const u8 = dataUrlToUint8(cv.toDataURL('image/jpeg', 0.92));
+
+          beginObj(pObj);
+          pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Resources << /XObject << /Im0 ${iObj} 0 R >> >> /Contents ${cObj} 0 R >>\nendobj\n`);
+
+          const cmd = `q\n${pw.toFixed(2)} 0 0 ${ph.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
+          beginObj(cObj);
+          pushStr(`<< /Length ${cmd.length} >>\nstream\n${cmd}endstream\nendobj\n`);
+
+          beginObj(iObj);
+          pushStr(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${u8.length} >>\nstream\n`);
+          pushBytes(u8);
+          pushStr('\nendstream\nendobj\n');
+        });
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+        for (let i = 1; i <= totalObjs; i++) pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+        pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+        const blob = new Blob(parts, { type: 'application/pdf' });
+        window.__auraCarouselPdf = { bytes: blob.size, pages: canvases.length, header: '%PDF-1.4' };
+        return blob;
+      }
+
+      function downloadUrl(url, filename) {
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        downloadUrl(url, filename);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      // ================= THEMES & STARTER DECKS =================
+      const THEMES = {
+        editorial: {
+          name: 'Editorial', swatch: 'linear-gradient(135deg,#FAF6EE 55%,#B45309 55%)',
+          bg: '#FAF6EE', bg2: '#F3EBDD', ink: '#0F172A', muted: '#57534E', accent: '#B45309',
+          pillBg: '#FEF3C7', pillInk: '#92400E', cardBg: '#FFFFFF', border: '#E7DEC8', headFont: '"Playfair Display", Georgia, serif', dark: false
+        },
+        obsidian: {
+          name: 'Dark Tech', swatch: 'linear-gradient(135deg,#0B0F1A 55%,#38BDF8 55%)',
+          bg: '#0B0F1A', bg2: '#131B2E', ink: '#F8FAFC', muted: '#94A3B8', accent: '#38BDF8',
+          pillBg: 'rgba(56,189,248,0.16)', pillInk: '#38BDF8', cardBg: '#161F33', border: '#27354D', headFont: '"Bricolage Grotesque", sans-serif', dark: true
+        },
+        bold: {
+          name: 'Viral Bold', swatch: 'linear-gradient(135deg,#FACC15 55%,#0F172A 55%)',
+          bg: '#FACC15', bg2: '#EAB308', ink: '#0F172A', muted: '#1E293B', accent: '#DC2626',
+          pillBg: '#0F172A', pillInk: '#FACC15', cardBg: '#FFFBEB', border: '#0F172A', headFont: '"Bricolage Grotesque", sans-serif', dark: false
+        },
+        emerald: {
+          name: 'Emerald Pro', swatch: 'linear-gradient(135deg,#064E3B 55%,#FDE047 55%)',
+          bg: '#064E3B', bg2: '#065F46', ink: '#ECFDF5', muted: '#A7F3D0', accent: '#FDE047',
+          pillBg: 'rgba(253,224,71,0.16)', pillInk: '#FDE047', cardBg: '#0B5D47', border: '#10B981', headFont: '"Bricolage Grotesque", sans-serif', dark: true
+        },
+        bharat: {
+          name: 'भारत Bold', swatch: 'linear-gradient(135deg,#FFF7ED 55%,#EA580C 55%)',
+          bg: '#FFF7ED', bg2: '#FFEDD5', ink: '#1E293B', muted: '#64748B', accent: '#EA580C',
+          pillBg: '#FFEDD5', pillInk: '#9A3412', cardBg: '#FFFFFF', border: '#FDBA74', headFont: '"Noto Sans Devanagari", "Bricolage Grotesque", sans-serif', dark: false
+        }
+      };
+
+      const DECKS = {
+        tech: {
+          theme: 'editorial',
+          slides: [
+            { type: 'cover', tag: 'GROWTH PLAYBOOK • 2026', headline: '5 Free Web Tools Saving Indian Creators 10 Hours Weekly', body: 'Zero monthly subscriptions, zero login walls, and 100% browser-only privacy.' },
+            { type: 'body', tag: '01 • LINKEDIN CAROUSELS', headline: 'Turn Plain Notes Into 4:5 PDFs in 60 Seconds', body: '• Upload your bullet points once\n• Auto-sized for Instagram 4:5 & LinkedIn PDF\n• Zero watermarks on clean exports' },
+            { type: 'body', tag: '02 • CLIENT INVOICING', headline: 'Stop Sending Naked PDFs Without UPI QRs', body: '• Embed an Exact-Amount Scan & Pay QR\n• Clients pay right when they read the bill\n• Auto CGST / SGST + Lakhs formatting' },
+            { type: 'body', tag: '03 • PRIVATE PDF HYGIENE', headline: 'Keep Aadhaar & Bank KYC Off Random Servers', body: '• Combine Front + Back ID onto 1 A4 page\n• Compress scans cleanly under 200 KB\n• Everything renders locally in browser' },
+            { type: 'cta', tag: 'SAVE THIS GUIDE', headline: 'Bookmark AuraGravity for Every Daily Document', body: 'Try Carousels, ATS Resumes, Invoices & Private PDF Tools free at auragravity.in' }
+          ]
+        },
+        finance: {
+          theme: 'obsidian',
+          slides: [
+            { type: 'cover', tag: 'PERSONAL FINANCE • INDIA', headline: 'Why “No-Cost EMI” Actually Costs You Extra ₹₹₹', body: 'The 3 hidden charges most checkout pages never show you upfront.' },
+            { type: 'body', tag: 'TRAP #1 • HIDDEN GST', headline: '18% GST Still Applies on Interest Component', body: '• Even when merchant discounts the base interest\n• Your bank statement charges 18% GST every month\n• Zero refunds if you foreclose early' },
+            { type: 'body', tag: 'TRAP #2 • LOST CASH DISCOUNT', headline: 'Instant Bank Discount Beats No-Cost EMI', body: '• Pay upfront or wait 1 month to save ₹3,000+\n• Compare final total outflow, not monthly EMI\n• Avoid ₹199–₹499 EMI processing fees' },
+            { type: 'body', tag: 'SMART RULE', headline: 'Check the Effective Total Outflow First', body: '• Add Processing Fee + GST + Lost Card Discount\n• Put 1 extra EMI per year toward home loans\n• Save lakhs without earning extra salary' },
+            { type: 'cta', tag: 'SHARE WITH A FRIEND', headline: 'Send This to Someone Buying a Phone on EMI', body: 'Follow @aarav.builds for simple Indian money breakdowns every week.' }
+          ]
+        },
+        hindi: {
+          theme: 'bharat',
+          slides: [
+            { type: 'cover', tag: 'हिन्दी क्रिएटर गाइड • 2026', headline: 'सिर्फ 2 मिनट में शानदार Instagram & LinkedIn Carousel बनाएं', body: 'बिना किसी महंगे ऐप या वॉटरमार्क के — सीधा अपने फोन के ब्राउज़र में।' },
+            { type: 'body', tag: 'टिप 01 • साफ हुक', headline: 'पहली स्लाइड पर सिर्फ 1 बड़ा सवाल या फायदा लिखें', body: '• छोटे और आसान शब्दों का इस्तेमाल करें\n• 4:5 (1080×1350) साइज सबसे ज्यादा रीच देता है\n• पढ़ने वाले को आगे स्वाइप करने की वजह दें' },
+            { type: 'body', tag: 'टिप 02 • भरोसेमंद ब्रांडिंग', headline: 'हर स्लाइड के नीचे अपना नाम और @Handle जोड़ें', body: '• जब लोग आपकी पोस्ट सेव या शेयर करेंगे\n• आपका नाम अपने-आप नए लोगों तक पहुंचेगा\n• रोज़ एक ही रंग और स्टाइल बनाए रखें' },
+            { type: 'cta', tag: 'पोस्ट को सेव करें 📌', headline: 'इस आसान टूल को आज ही फ्री ट्राई करें', body: 'अपनी खुद की हिन्दी या इंग्लिश कैरोसेल बनाने के लिए auragravity.in पर जाएं।' }
+          ]
+        }
+      };
+
+      const state = {
+        tab: 'maker',
+        theme: 'editorial',
+        authorName: 'Aarav Sharma',
+        authorHandle: '@aarav.builds',
+        avatarImg: null,
+        showSwipe: true,
+        slides: DECKS.tech.slides.map((s) => ({ ...s })),
+        currentSlide: 0,
+
+        panoImg: null,
+        splitCount: 3,
+        splitRatio: '4:5',
+        splitZoom: 1.0,
+        splitY: 0,
+        sliceCanvases: []
+      };
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function wrapLines(ctx, text, maxW, maxLines) {
+        const rawParagraphs = String(text || '').split('\n');
+        const allLines = [];
+        for (const para of rawParagraphs) {
+          const words = para.trim().split(/\s+/).filter(Boolean);
+          if (!words.length) continue;
+          let line = '';
+          for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > maxW && line) {
+              allLines.push(line);
+              line = w;
+            } else {
+              line = test;
+            }
+          }
+          if (line) allLines.push(line);
+        }
+        if (maxLines && allLines.length > maxLines) {
+          const trimmed = allLines.slice(0, maxLines);
+          trimmed[maxLines - 1] = trimmed[maxLines - 1].replace(/\s*\S{1,3}$/, '') + '…';
+          return trimmed;
+        }
+        return allLines;
+      }
+
+      function renderSlideToCanvas(canvas, slideIdx, showBrand, themeObj, totalSlides) {
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const t = themeObj;
+        const sl = state.slides[slideIdx];
+        if (!sl) return;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, t.bg);
+        bgGrad.addColorStop(1, t.bg2);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        if (t.dark) {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          for (let y = 70; y < H; y += 56) {
+            for (let x = 70; x < W; x += 56) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.strokeStyle = t.border;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(42, 42, W - 84, H - 84);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.font = '800 24px "JetBrains Mono", "Noto Sans Devanagari", monospace';
+        const tagText = (sl.tag || 'SLIDE').toUpperCase();
+        const tagW = Math.min(720, Math.max(200, ctx.measureText(tagText).width + 52));
+        ctx.fillStyle = t.pillBg;
+        roundRect(ctx, 88, 92, tagW, 54, 27); ctx.fill();
+        ctx.fillStyle = t.pillInk;
+        ctx.fillText(tagText, 114, 127, tagW - 50);
+
+        if (state.showSwipe) {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = t.muted;
+          ctx.font = '800 24px "JetBrains Mono", monospace';
+          ctx.fillText(`${String(slideIdx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`, W - 88, 127);
+        }
+
+        ctx.textAlign = 'left';
+        if (sl.type === 'cover') {
+          ctx.fillStyle = t.accent;
+          ctx.fillRect(88, 250, 96, 10);
+
+          ctx.fillStyle = t.ink;
+          ctx.font = `800 76px ${t.headFont}`;
+          const hLines = wrapLines(ctx, sl.headline, W - 176, 5);
+          let cy = 350;
+          hLines.forEach((ln) => { ctx.fillText(ln, 88, cy); cy += 94; });
+
+          ctx.fillStyle = t.muted;
+          ctx.font = '600 36px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
+          const bLines = wrapLines(ctx, sl.body, W - 176, 4);
+          cy += 34;
+          bLines.forEach((ln) => { ctx.fillText(ln, 88, cy); cy += 52; });
+
+          if (state.showSwipe && slideIdx < totalSlides - 1) {
+            ctx.fillStyle = t.accent;
+            roundRect(ctx, 88, 1030, 310, 66, 33); ctx.fill();
+            ctx.fillStyle = t.dark ? '#0B0F1A' : '#FFFFFF';
+            ctx.font = '800 26px "JetBrains Mono", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SWIPE LEFT →', 243, 1072);
+          }
+        } else if (sl.type === 'cta') {
+          ctx.fillStyle = t.cardBg;
+          roundRect(ctx, 88, 260, W - 176, 760, 32); ctx.fill();
+          ctx.strokeStyle = t.accent; ctx.lineWidth = 4; ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = t.ink;
+          ctx.font = `800 62px ${t.headFont}`;
+          const hLines = wrapLines(ctx, sl.headline, W - 270, 4);
+          let cy = 410;
+          hLines.forEach((ln) => { ctx.fillText(ln, W / 2, cy); cy += 78; });
+
+          ctx.fillStyle = t.muted;
+          ctx.font = '600 34px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
+          const bLines = wrapLines(ctx, sl.body, W - 280, 4);
+          cy += 34;
+          bLines.forEach((ln) => { ctx.fillText(ln, W / 2, cy); cy += 50; });
+
+          ctx.fillStyle = t.accent;
+          roundRect(ctx, W / 2 - 210, 880, 420, 74, 37); ctx.fill();
+          ctx.fillStyle = t.dark ? '#0B0F1A' : '#FFFFFF';
+          ctx.font = '800 26px "JetBrains Mono", sans-serif';
+          ctx.fillText('SAVE • SHARE • FOLLOW', W / 2, 926);
+        } else {
+          ctx.fillStyle = t.ink;
+          ctx.font = `800 56px ${t.headFont}`;
+          const hLines = wrapLines(ctx, sl.headline, W - 176, 3);
+          let cy = 275;
+          hLines.forEach((ln) => { ctx.fillText(ln, 88, cy); cy += 72; });
+
+          const cardTop = Math.max(430, cy + 28);
+          const cardH = 1090 - cardTop;
+          ctx.fillStyle = t.cardBg;
+          roundRect(ctx, 88, cardTop, W - 176, cardH, 28); ctx.fill();
+          ctx.strokeStyle = t.border; ctx.lineWidth = 3; ctx.stroke();
+
+          const rawRows = String(sl.body || '').split('\n').map((s) => s.trim()).filter(Boolean);
+          let by = cardTop + 82;
+          ctx.font = '600 34px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
+          rawRows.forEach((row) => {
+            const clean = row.replace(/^[•\-*]\s*/, '');
+            ctx.fillStyle = t.accent;
+            ctx.beginPath(); ctx.arc(146, by - 11, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = t.ink;
+            const wrapped = wrapLines(ctx, clean, W - 320, 3);
+            wrapped.forEach((wLine) => {
+              if (by < cardTop + cardH - 34) ctx.fillText(wLine, 176, by);
+              by += 48;
+            });
+            by += 26;
+          });
+        }
+
+        ctx.textAlign = 'left';
+        ctx.strokeStyle = t.border;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(88, 1142); ctx.lineTo(W - 88, 1142); ctx.stroke();
+
+        const ax = 128, ay = 1218, ar = 40;
+        if (state.avatarImg) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.clip();
+          const sc = Math.max((ar * 2) / state.avatarImg.width, (ar * 2) / state.avatarImg.height);
+          const dw = state.avatarImg.width * sc, dh = state.avatarImg.height * sc;
+          ctx.drawImage(state.avatarImg, ax - dw / 2, ay - dh / 2, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = t.accent;
+          ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = t.dark ? '#0B0F1A' : '#FFFFFF';
+          ctx.font = '800 32px "Bricolage Grotesque", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText((state.authorName || 'A').charAt(0).toUpperCase(), ax, ay + 11);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = t.ink;
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(state.authorName || 'Creator', 186, 1208, 430);
+        ctx.fillStyle = t.muted;
+        ctx.font = '600 23px "JetBrains Mono", monospace';
+        ctx.fillText(state.authorHandle || '@auragravity', 186, 1244, 430);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = t.muted;
+        ctx.font = '700 20px "JetBrains Mono", monospace';
+        if (state.showSwipe && slideIdx < totalSlides - 1) {
+          ctx.fillStyle = t.accent;
+          ctx.fillText('SWIPE →', W - 88, 1214);
+          ctx.fillStyle = t.muted;
+          ctx.font = '600 18px "JetBrains Mono", monospace';
+          ctx.fillText('auragravity.in/carousel', W - 88, 1246);
+        } else {
+          ctx.fillText('auragravity.in/carousel', W - 88, 1228);
+        }
+      }
+
+      function renderThemes() {
+        document.getElementById('themeGrid').innerHTML = Object.entries(THEMES).map(([id, t]) => `
+          <button type="button" class="theme-chip${state.theme === id ? ' active' : ''}" data-tid="${id}">
+            <div class="sw" style="background:${t.swatch}"></div>
+            <strong>${t.name}</strong>
+          </button>`).join('');
+        document.getElementById('themeGrid').querySelectorAll('[data-tid]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.theme = btn.dataset.tid;
+            renderThemes();
+            renderCarouselStage();
+          });
+        });
+      }
+
+      function renderSlideTabs() {
+        const row = document.getElementById('slideTabsRow');
+        row.innerHTML = state.slides.map((_, i) => `
+          <button type="button" class="slide-tab${i === state.currentSlide ? ' active' : ''}" data-sidx="${i}">${i + 1}</button>
+        `).join('') + (state.slides.length < 10 ? `<button type="button" class="slide-tab" id="addSlideInlineBtn" style="color:var(--indigo);border-color:var(--indigo)">+ Slide</button>` : '');
+
+        row.querySelectorAll('[data-sidx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.currentSlide = Number(btn.dataset.sidx);
+            syncEditorFromCurrentSlide();
+            renderCarouselStage();
+          });
+        });
+        const addBtn = document.getElementById('addSlideInlineBtn');
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            state.slides.push({
+              type: 'body',
+              tag: `0${state.slides.length} • INSIGHT`,
+              headline: 'Add Your Key Takeaway Here',
+              body: '• Write one crisp bullet per line\n• Keep sentences short & scannable'
+            });
+            state.currentSlide = state.slides.length - 1;
+            syncEditorFromCurrentSlide();
+            renderCarouselStage();
+          });
+        }
+      }
+
+      function syncEditorFromCurrentSlide() {
+        const sl = state.slides[state.currentSlide];
+        document.getElementById('editIdxLabel').textContent = String(state.currentSlide + 1);
+        document.getElementById('inSlideType').value = sl.type;
+        document.getElementById('inSlideTag').value = sl.tag;
+        document.getElementById('inSlideHeadline').value = sl.headline;
+        document.getElementById('inSlideBody').value = sl.body;
+        renderSlideTabs();
+      }
+
+      function renderCarouselStage() {
+        const themeObj = THEMES[state.theme] || THEMES.editorial;
+        const canvas = document.getElementById('slideCanvas');
+        renderSlideToCanvas(canvas, state.currentSlide, true, themeObj, state.slides.length);
+        document.getElementById('carouselStatusLbl').textContent = `${state.slides.length} Slides (1080×1350) • Slide ${state.currentSlide + 1} active`;
+
+        const strip = document.getElementById('thumbStrip');
+        strip.innerHTML = '';
+        state.slides.forEach((_, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'mini-slide' + (idx === state.currentSlide ? ' active' : '');
+          const mc = document.createElement('canvas');
+          mc.width = 270; mc.height = 338;
+          const off = document.createElement('canvas');
+          off.width = 1080; off.height = 1350;
+          renderSlideToCanvas(off, idx, true, themeObj, state.slides.length);
+          mc.getContext('2d').drawImage(off, 0, 0, mc.width, mc.height);
+          wrap.appendChild(mc);
+          wrap.addEventListener('click', () => {
+            state.currentSlide = idx;
+            syncEditorFromCurrentSlide();
+            renderCarouselStage();
+          });
+          strip.appendChild(wrap);
+        });
+      }
+
+      function renderAllSlideCanvases() {
+        const themeObj = THEMES[state.theme] || THEMES.editorial;
+        return state.slides.map((_, idx) => {
+          const c = document.createElement('canvas');
+          c.width = 1080; c.height = 1350;
+          renderSlideToCanvas(c, idx, true, themeObj, state.slides.length);
+          return c;
+        });
+      }
+
+      window.__buildCarouselPdf = () => buildJpegPdfBlob(renderAllSlideCanvases());
+
+      function makeSamplePanorama() {
+        const c = document.createElement('canvas');
+        c.width = 3000; c.height = 1250;
+        const ctx = c.getContext('2d');
+        const sky = ctx.createLinearGradient(0, 0, 0, c.height);
+        sky.addColorStop(0, '#0F172A');
+        sky.addColorStop(0.42, '#BE185D');
+        sky.addColorStop(0.75, '#F59E0B');
+        sky.addColorStop(1, '#FDE68A');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath(); ctx.arc(1500, 560, 190, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#31102F';
+        ctx.beginPath();
+        ctx.moveTo(0, 1250); ctx.lineTo(0, 740);
+        ctx.lineTo(420, 540); ctx.lineTo(880, 760); ctx.lineTo(1360, 490);
+        ctx.lineTo(1890, 730); ctx.lineTo(2400, 520); ctx.lineTo(3000, 710);
+        ctx.lineTo(3000, 1250); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath();
+        ctx.moveTo(0, 1250); ctx.lineTo(0, 910);
+        ctx.lineTo(650, 780); ctx.lineTo(1250, 920); ctx.lineTo(1920, 810);
+        ctx.lineTo(2550, 900); ctx.lineTo(3000, 820);
+        ctx.lineTo(3000, 1250); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.font = '800 66px "Bricolage Grotesque", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GOLDEN HOUR • SEAMLESS 3-SLIDE PANORAMA', 1500, 220);
+        return c;
+      }
+
+      function renderPanoramaSplitter() {
+        const img = state.panoImg;
+        if (!img) return;
+        const count = state.splitCount;
+        const sliceW = 1080;
+        const sliceH = state.splitRatio === '1:1' ? 1080 : 1350;
+        const fullW = sliceW * count;
+        const fullH = sliceH;
+
+        const fullCanvas = document.createElement('canvas');
+        fullCanvas.width = fullW; fullCanvas.height = fullH;
+        const fctx = fullCanvas.getContext('2d');
+        fctx.fillStyle = '#0F172A';
+        fctx.fillRect(0, 0, fullW, fullH);
+
+        const baseScale = Math.max(fullW / img.width, fullH / img.height);
+        const sc = baseScale * state.splitZoom;
+        const dw = img.width * sc, dh = img.height * sc;
+        const dx = (fullW - dw) / 2;
+        const dy = (fullH - dh) / 2 + (state.splitY / 100) * fullH;
+        fctx.drawImage(img, dx, dy, dw, dh);
+
+        const pCanvas = document.getElementById('panoPreviewCanvas');
+        pCanvas.width = 1080;
+        pCanvas.height = Math.round((fullH / fullW) * 1080);
+        const pctx = pCanvas.getContext('2d');
+        pctx.drawImage(fullCanvas, 0, 0, pCanvas.width, pCanvas.height);
+
+        const segW = pCanvas.width / count;
+        pctx.strokeStyle = '#FFFFFF';
+        pctx.lineWidth = 3;
+        pctx.setLineDash([10, 8]);
+        for (let i = 1; i < count; i++) {
+          const lx = i * segW;
+          pctx.beginPath(); pctx.moveTo(lx, 0); pctx.lineTo(lx, pCanvas.height); pctx.stroke();
+        }
+        pctx.setLineDash([]);
+
+        for (let i = 0; i < count; i++) {
+          pctx.fillStyle = 'rgba(15,23,42,0.78)';
+          roundRect(pctx, i * segW + 10, 10, 84, 28, 8); pctx.fill();
+          pctx.fillStyle = '#FFFFFF';
+          pctx.font = '800 13px "JetBrains Mono", monospace';
+          pctx.textAlign = 'center';
+          pctx.fillText(`SLIDE ${i + 1}`, i * segW + 52, 29);
+        }
+
+        state.sliceCanvases = [];
+        const grid = document.getElementById('sliceGrid');
+        grid.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const scv = document.createElement('canvas');
+          scv.width = sliceW; scv.height = sliceH;
+          scv.getContext('2d').drawImage(fullCanvas, i * sliceW, 0, sliceW, sliceH, 0, 0, sliceW, sliceH);
+          state.sliceCanvases.push(scv);
+
+          const card = document.createElement('div');
+          card.className = 'slice-card';
+          const imEl = document.createElement('img');
+          imEl.src = scv.toDataURL('image/jpeg', 0.88);
+          imEl.alt = `Slice ${i + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-outline';
+          btn.style.cssText = 'width:100%;font-size:12px;padding:6px 8px;';
+          btn.textContent = `⬇️ Slide ${i + 1} PNG`;
+          btn.addEventListener('click', () => downloadUrl(scv.toDataURL('image/png'), `auracarousel-pano-${i + 1}.png`));
+          card.appendChild(imEl);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        }
+        document.getElementById('splitStatusLbl').textContent = `${count} × (${sliceW}×${sliceH} px) seamless slices ready`;
+      }
+
+      document.getElementById('tabMakerBtn').addEventListener('click', () => {
+        document.getElementById('tabMakerBtn').classList.add('active');
+        document.getElementById('tabSplitBtn').classList.remove('active');
+        document.getElementById('makerWrap').classList.remove('hidden');
+        document.getElementById('splitterWrap').classList.add('hidden');
+      });
+      document.getElementById('tabSplitBtn').addEventListener('click', () => {
+        document.getElementById('tabSplitBtn').classList.add('active');
+        document.getElementById('tabMakerBtn').classList.remove('active');
+        document.getElementById('splitterWrap').classList.remove('hidden');
+        document.getElementById('makerWrap').classList.add('hidden');
+        renderPanoramaSplitter();
+      });
+
+      const loadDeck = (key) => {
+        const dk = DECKS[key];
+        state.theme = dk.theme;
+        state.slides = dk.slides.map((s) => ({ ...s }));
+        state.currentSlide = 0;
+        renderThemes();
+        syncEditorFromCurrentSlide();
+        renderCarouselStage();
+      };
+      document.getElementById('deckTechBtn').addEventListener('click', () => loadDeck('tech'));
+      document.getElementById('deckFinBtn').addEventListener('click', () => loadDeck('finance'));
+      document.getElementById('deckHindiBtn').addEventListener('click', () => loadDeck('hindi'));
+
+      document.getElementById('inAuthorName').addEventListener('input', (e) => { state.authorName = e.target.value; renderCarouselStage(); });
+      document.getElementById('inAuthorHandle').addEventListener('input', (e) => { state.authorHandle = e.target.value; renderCarouselStage(); });
+      document.getElementById('inSwipeCue').addEventListener('change', (e) => { state.showSwipe = e.target.checked; renderCarouselStage(); });
+      document.getElementById('avatarInput').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { const im = new Image(); im.onload = () => { state.avatarImg = im; renderCarouselStage(); }; im.src = r.result; };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('inSlideType').addEventListener('change', (e) => { state.slides[state.currentSlide].type = e.target.value; renderCarouselStage(); });
+      document.getElementById('inSlideTag').addEventListener('input', (e) => { state.slides[state.currentSlide].tag = e.target.value; renderCarouselStage(); });
+      document.getElementById('inSlideHeadline').addEventListener('input', (e) => { state.slides[state.currentSlide].headline = e.target.value; renderCarouselStage(); });
+      document.getElementById('inSlideBody').addEventListener('input', (e) => { state.slides[state.currentSlide].body = e.target.value; renderCarouselStage(); });
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        state.currentSlide = (state.currentSlide - 1 + state.slides.length) % state.slides.length;
+        syncEditorFromCurrentSlide(); renderCarouselStage();
+      });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        state.currentSlide = (state.currentSlide + 1) % state.slides.length;
+        syncEditorFromCurrentSlide(); renderCarouselStage();
+      });
+      document.getElementById('moveLeftBtn').addEventListener('click', () => {
+        const i = state.currentSlide; if (i <= 0) return;
+        [state.slides[i - 1], state.slides[i]] = [state.slides[i], state.slides[i - 1]];
+        state.currentSlide = i - 1; syncEditorFromCurrentSlide(); renderCarouselStage();
+      });
+      document.getElementById('moveRightBtn').addEventListener('click', () => {
+        const i = state.currentSlide; if (i >= state.slides.length - 1) return;
+        [state.slides[i + 1], state.slides[i]] = [state.slides[i], state.slides[i + 1]];
+        state.currentSlide = i + 1; syncEditorFromCurrentSlide(); renderCarouselStage();
+      });
+      document.getElementById('delSlideBtn').addEventListener('click', () => {
+        if (state.slides.length <= 2) return;
+        state.slides.splice(state.currentSlide, 1);
+        state.currentSlide = Math.max(0, state.currentSlide - 1);
+        syncEditorFromCurrentSlide(); renderCarouselStage();
+      });
+
+      document.getElementById('dlLinkedinPdfBtn').addEventListener('click', () => {
+        downloadBlob(buildJpegPdfBlob(renderAllSlideCanvases()), 'auracarousel-linkedin-swipe.pdf');
+      });
+      document.getElementById('dlOnePngBtn').addEventListener('click', () => {
+        downloadUrl(document.getElementById('slideCanvas').toDataURL('image/png'), `auracarousel-slide-${state.currentSlide + 1}.png`);
+      });
+      document.getElementById('dlAllPngBtn').addEventListener('click', () => {
+        const all = renderAllSlideCanvases();
+        all.forEach((cv, idx) => setTimeout(() => downloadUrl(cv.toDataURL('image/png'), `auracarousel-slide-${idx + 1}.png`), idx * 240));
+      });
+
+      document.getElementById('panoInput').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { const im = new Image(); im.onload = () => { state.panoImg = im; renderPanoramaSplitter(); }; im.src = r.result; };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('loadSamplePanoBtn').addEventListener('click', () => { state.panoImg = makeSamplePanorama(); renderPanoramaSplitter(); });
+      document.getElementById('splitCountSel').addEventListener('change', (e) => { state.splitCount = Number(e.target.value); renderPanoramaSplitter(); });
+      document.getElementById('splitRatioSel').addEventListener('change', (e) => { state.splitRatio = e.target.value; renderPanoramaSplitter(); });
+      document.getElementById('splitZoomIn').addEventListener('input', (e) => {
+        state.splitZoom = Number(e.target.value);
+        document.getElementById('splitZoomVal').textContent = state.splitZoom.toFixed(2) + '×';
+        renderPanoramaSplitter();
+      });
+      document.getElementById('splitYIn').addEventListener('input', (e) => {
+        state.splitY = Number(e.target.value);
+        document.getElementById('splitYVal').textContent = state.splitY + '%';
+        renderPanoramaSplitter();
+      });
+      document.getElementById('dlAllSlicesBtn').addEventListener('click', () => {
+        state.sliceCanvases.forEach((cv, idx) => setTimeout(() => downloadUrl(cv.toDataURL('image/png'), `auracarousel-pano-${idx + 1}.png`), idx * 240));
+      });
+      document.getElementById('dlSlicesPdfBtn').addEventListener('click', () => {
+        if (!state.sliceCanvases.length) return;
+        downloadBlob(buildJpegPdfBlob(state.sliceCanvases), 'auracarousel-panorama-swipe.pdf');
+      });
+
+      state.panoImg = makeSamplePanorama();
+      renderThemes();
+      syncEditorFromCurrentSlide();
+      renderCarouselStage();
+      document.fonts?.ready?.then(renderCarouselStage);
+    })();
+  </script>
+</body>
+</html>
