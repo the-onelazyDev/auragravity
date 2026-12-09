@@ -512,20 +512,20 @@
     /* ================= FLAGSHIP STUDIO CARDS ================= */
     .flagship-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
     .studio-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
       position: relative;
       overflow: hidden;
       min-width: 0;
@@ -542,9 +542,26 @@
       border-color: #E7DEC8;
     }
 
+    .studio-card.invite-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+      border-color: #FDE68A;
+    }
+
     .studio-card.resume-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
       border-color: #DBEAFE;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #FDE68A;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B45309, #92400E);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(180, 83, 9, 0.35);
     }
 
     .studio-badge {
@@ -1140,7 +1157,10 @@
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
+      .flagship-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -1252,10 +1272,11 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="/biodata">💍 Biodata</a>
+        <a href="/invite">💌 E-Invite</a>
         <a href="/resume">📄 Resume</a>
-        <a href="/letter">💌 2027 Letter</a>
+        <a href="/letter">✉️ 2027 Letter</a>
         <a href="/ask">👀 Anon Ask</a>
-        <a href="/cosmos">🪐 Brand Cosmos</a>
+        <a href="/cosmos">🪐 Cosmos</a>
       </nav>
 
       <div class="nav-ctas">
@@ -1268,12 +1289,13 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="/biodata" class="m-link"><span>💍 Marriage Biodata Studio</span><span>19 Designs →</span></a>
+      <a href="/invite" class="m-link"><span>💌 Wedding &amp; Event E-Invite</span><span>13 Designs →</span></a>
       <a href="/resume" class="m-link"><span>📄 1-Page ATS Resume Studio</span><span>13 Designs →</span></a>
-      <a href="/letter" class="m-link"><span>💌 Secret 2027 Wax Letter</span><span>Free →</span></a>
+      <a href="/letter" class="m-link"><span>✉️ Secret 2027 Wax Letter</span><span>Free →</span></a>
       <a href="/ask" class="m-link"><span>👀 Anonymous 2026 Confessions</span><span>Free →</span></a>
       <a href="/cosmos" class="m-link"><span>🪐 Live Brand Cosmos</span><span>Live →</span></a>
       <div class="m-ctas">
-        <a href="/resume" class="btn btn-sapphire">Build Resume</a>
+        <a href="/invite" class="btn btn-gold">Create E-Invite</a>
         <a href="/biodata" class="btn btn-maroon">Create Biodata</a>
       </div>
     </div>
@@ -1294,7 +1316,8 @@
       </div>
 
       <div class="hero-quick-row">
-        <a href="/letter" class="quick-chip">💌 Seal 2027 Letter</a>
+        <a href="/invite" class="quick-chip">💌 Wedding &amp; Event E-Invite</a>
+        <a href="/letter" class="quick-chip">✉️ Seal 2027 Letter</a>
         <a href="/ask" class="quick-chip">👀 Anon Confession Link</a>
         <a href="/cosmos" class="quick-chip">🪐 Live Brand Cosmos</a>
         <a href="#gallery" class="quick-chip">🖼️ Preview All Templates ↓</a>
@@ -1302,8 +1325,8 @@
 
       <div class="trust-bar">
         <div class="trust-stat">
-          <strong>32+ Curated</strong>
-          <span>Biodata &amp; Resume Designs</span>
+          <strong>45+ Curated</strong>
+          <span>Biodata, Invite &amp; Resume Designs</span>
         </div>
         <div class="trust-stat">
           <strong>₹0 Forever</strong>
@@ -1357,6 +1380,33 @@
           <div class="studio-footer">
             <span class="price-note">₹0 Free • ₹199 One-Time Royal Pro</span>
             <a href="/biodata" class="btn btn-maroon">Open Biodata Studio →</a>
+          </div>
+        </article>
+
+        <!-- AuraInvite Card -->
+        <article class="studio-card invite-card">
+          <div>
+            <span class="studio-badge badge-gold">NEW STUDIO • 13 TEMPLATES</span>
+            <div class="studio-copy">
+              <h3>AuraInvite Studio</h3>
+              <p>Luxury Wedding, Haldi, Engagement &amp; Griha Pravesh e-invites with scannable Venue Map QR and 9:16 WhatsApp HD export.</p>
+              <ul class="feature-list">
+                <li><span class="tick">✦</span><span>3 Free Forever + 10 Royal Palace &amp; Floral Designs (₹199)</span></li>
+                <li><span class="tick">✦</span><span>Dual Export: 9:16 WhatsApp HD PNG + Print Vector PDF</span></li>
+                <li><span class="tick">✦</span><span>Auto Google Maps Venue QR + Multi-Function Itinerary</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fan-stage" aria-hidden="true">
+            <div class="fan-card left"><img src="/assets/invite_previews/pastel-peony.jpg" alt="Pastel Peony Invite Preview" /></div>
+            <div class="fan-card center"><img src="/assets/invite_previews/royal-barat.jpg" alt="Royal Baraat Invite Preview" /></div>
+            <div class="fan-card right"><img src="/assets/invite_previews/emerald-nikah.jpg" alt="Emerald Nikah Invite Preview" /></div>
+          </div>
+
+          <div class="studio-footer">
+            <span class="price-note">₹0 Free • ₹199 One-Time Royal Pro</span>
+            <a href="/invite" class="btn btn-gold">Open E-Invite Studio →</a>
           </div>
         </article>
 
@@ -1463,6 +1513,7 @@
 
         <div class="gallery-tabs" role="tablist" aria-label="Template Categories">
           <button type="button" class="tab-btn active" id="tabBiodataBtn" role="tab" aria-selected="true">💍 Marriage Biodata Templates</button>
+          <button type="button" class="tab-btn" id="tabInviteBtn" role="tab" aria-selected="false">💌 Wedding &amp; Event Invites</button>
           <button type="button" class="tab-btn" id="tabResumeBtn" role="tab" aria-selected="false">📄 ATS Resume Templates</button>
         </div>
       </div>
@@ -1492,6 +1543,34 @@
         <a href="/biodata" class="tpl-card">
           <div class="tpl-thumb"><img src="/assets/biodata_previews/lotus-blush.jpg" alt="Lotus Blush Biodata Template" /></div>
           <div class="tpl-meta"><span class="tpl-name">Lotus Blush</span><span class="tpl-tag">PRO</span></div>
+        </a>
+      </div>
+
+      <!-- Invite Gallery Panel -->
+      <div class="gallery-grid" id="galleryInvitePanel" role="tabpanel" hidden>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/royal-barat.jpg" alt="Royal Baraat Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Royal Baraat</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/jaipur-jharokha.jpg" alt="Jaipur Jharokha Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Jaipur Jharokha</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/emerald-nikah.jpg" alt="Emerald Nikah Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Emerald Nikah</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/pastel-peony.jpg" alt="Pastel Peony Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Pastel Peony</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/midnight-gala.jpg" alt="Midnight Gala Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Midnight Gala</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invite" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invite_previews/griha-pravesh-gold.jpg" alt="Griha Pravesh Invite Template" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Griha Pravesh</span><span class="tpl-tag">PRO</span></div>
         </a>
       </div>
 
@@ -1584,6 +1663,7 @@
           <h4>Document Studios</h4>
           <ul>
             <li><a href="/biodata">💍 AuraBiodata (19 Templates)</a></li>
+            <li><a href="/invite">💌 AuraInvite (13 Templates)</a></li>
             <li><a href="/resume">📄 AuraResume (13 Templates)</a></li>
           </ul>
         </div>
@@ -1628,24 +1708,35 @@
 
       // Template Gallery Peek tab switcher
       const tabBio = document.getElementById('tabBiodataBtn');
+      const tabInv = document.getElementById('tabInviteBtn');
       const tabRes = document.getElementById('tabResumeBtn');
       const panelBio = document.getElementById('galleryBiodataPanel');
+      const panelInv = document.getElementById('galleryInvitePanel');
       const panelRes = document.getElementById('galleryResumePanel');
       const galleryCta = document.getElementById('galleryActiveCta');
 
       function switchGallery(mode) {
         const isBio = mode === 'biodata';
+        const isInv = mode === 'invite';
+        const isRes = mode === 'resume';
         tabBio.classList.toggle('active', isBio);
-        tabRes.classList.toggle('active', !isBio);
+        tabInv.classList.toggle('active', isInv);
+        tabRes.classList.toggle('active', isRes);
         tabBio.setAttribute('aria-selected', isBio ? 'true' : 'false');
-        tabRes.setAttribute('aria-selected', !isBio ? 'true' : 'false');
+        tabInv.setAttribute('aria-selected', isInv ? 'true' : 'false');
+        tabRes.setAttribute('aria-selected', isRes ? 'true' : 'false');
         panelBio.hidden = !isBio;
-        panelRes.hidden = isBio;
+        panelInv.hidden = !isInv;
+        panelRes.hidden = !isRes;
         if (galleryCta) {
           if (isBio) {
             galleryCta.href = '/biodata';
             galleryCta.className = 'btn btn-maroon';
             galleryCta.textContent = 'Explore All 19 Biodata Templates →';
+          } else if (isInv) {
+            galleryCta.href = '/invite';
+            galleryCta.className = 'btn btn-gold';
+            galleryCta.textContent = 'Explore All 13 E-Invite Templates →';
           } else {
             galleryCta.href = '/resume';
             galleryCta.className = 'btn btn-sapphire';
@@ -1654,8 +1745,9 @@
         }
       }
 
-      if (tabBio && tabRes) {
+      if (tabBio && tabInv && tabRes) {
         tabBio.addEventListener('click', () => switchGallery('biodata'));
+        tabInv.addEventListener('click', () => switchGallery('invite'));
         tabRes.addEventListener('click', () => switchGallery('resume'));
       }
     })();

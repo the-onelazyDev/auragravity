@@ -1172,3 +1172,268 @@ GRANT EXECUTE ON FUNCTION public.redeem_biodata_pro_code(TEXT, TEXT) TO anon, au
 --    UPDATE public.biodata_pro_codes SET is_active = FALSE WHERE code = 'AGBIO-7417-01';
 -- 3) Disable a template globally:
 --    UPDATE public.biodata_pro_templates SET is_active = FALSE WHERE id = 'pastel-floral';
+
+-- =========================================================================
+-- AURAINVITE PRO (DB-Gated E-Invite Templates & Unlock Codes for /invite)
+-- Run this snippet in Supabase Dashboard -> SQL Editor
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS public.invite_pro_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    layout TEXT NOT NULL,
+    accent TEXT NOT NULL,
+    role_hint TEXT NOT NULL,
+    css TEXT NOT NULL,
+    theme_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+    sort_order INT NOT NULL DEFAULT 10,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS public.invite_pro_codes (
+    code TEXT PRIMARY KEY,
+    buyer_name TEXT NOT NULL DEFAULT '',
+    buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+    max_uses INT NOT NULL DEFAULT 2,
+    used_count INT NOT NULL DEFAULT 0,
+    device_fingerprints TEXT[] NOT NULL DEFAULT '{}',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMPTZ NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ NULL
+);
+
+ALTER TABLE public.invite_pro_templates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.invite_pro_codes ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.invite_pro_templates FROM anon, authenticated;
+REVOKE ALL ON public.invite_pro_codes FROM anon, authenticated;
+
+INSERT INTO public.invite_pro_templates (id, name, short_name, layout, accent, role_hint, css, theme_json, sort_order, is_active) VALUES
+('royal-barat', 'Royal Baraat Gold', 'Baraat Gold', 'arch-royal', '#7C1D2E', 'Double gold palace frame with crimson filigree & mandala header',
+$$.invite-sheet.tpl-royal-barat { background: linear-gradient(170deg, #FFFDF7 0%, #FEF6E4 100%); color: #1C1917; }
+.invite-sheet.tpl-royal-barat .inv-outer { border: 6px solid #B45309; border-radius: 18px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-royal-barat .inv-inner { border: 1.5px solid rgba(124,29,46,0.45); border-radius: 12px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-royal-barat .inv-corner { color: #B45309; }
+.invite-sheet.tpl-royal-barat .inv-sacred { font-size: 13.5px; font-weight: 800; color: #B45309; letter-spacing: 0.08em; }
+.invite-sheet.tpl-royal-barat .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #7C1D2E; }
+.invite-sheet.tpl-royal-barat .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #7C1D2E; line-height: 1.12; }
+.invite-sheet.tpl-royal-barat .inv-card-box { background: rgba(255,255,255,0.85); border: 1px solid #E7D5B0; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-royal-barat .inv-itin-row { background: #FDF2F4; border: 1px solid #F3D1D8; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFFDF7","bg2":"#FEF6E4","border":"#B45309","innerBorder":"#7C1D2E","accent":"#7C1D2E","text":"#1C1917","muted":"#57534E","sacred":"#B45309","pillBg":"#FDF2F4","dark":false,"style":"arch-royal"}'::jsonb, 1, TRUE),
+
+('jaipur-jharokha', 'Jaipur Palace Jharokha', 'Jaipur Jharokha', 'palace-frame', '#881337', 'Regal Rajputana rose-crimson arch crown + antique gold crest',
+$$.invite-sheet.tpl-jaipur-jharokha { background: #FFFBF8; color: #1C1917; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-jaipur-jharokha .inv-palace-top { background: linear-gradient(135deg, #6B0F26 0%, #881337 58%, #4C0519 100%); color: #FFFFFF; padding: 26px 26px 22px; text-align: center; border-bottom: 5px solid #D97706; }
+.invite-sheet.tpl-jaipur-jharokha .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FDE68A; letter-spacing: 0.08em; margin-bottom: 6px; }
+.invite-sheet.tpl-jaipur-jharokha .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FECDD3; }
+.invite-sheet.tpl-jaipur-jharokha .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-jaipur-jharokha .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-jaipur-jharokha .inv-card-box { background: #FFFFFF; border: 1px solid #F3D1D8; border-top: 3px solid #881337; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-jaipur-jharokha .inv-itin-row { background: #FFF1F2; border: 1px solid #FECDD3; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFFBF8","bg2":"#FCE7F3","headerBg":"#881337","headerText":"#FFFFFF","border":"#D97706","innerBorder":"#881337","accent":"#881337","text":"#1C1917","muted":"#6B7280","sacred":"#FDE68A","pillBg":"#FFF1F2","dark":false,"style":"palace-frame"}'::jsonb, 2, TRUE),
+
+('banarasi-crimson', 'Banarasi Brocade Silk', 'Banarasi Silk', 'brocade-double', '#991B1B', 'Heritage warm silk weave bordered in sindoor red & 24k brass',
+$$.invite-sheet.tpl-banarasi-crimson { background: linear-gradient(160deg, #FFFBF0 0%, #FEF3C7 100%); color: #451A03; }
+.invite-sheet.tpl-banarasi-crimson .inv-outer { border: 8px solid #991B1B; border-radius: 14px; padding: 7px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-banarasi-crimson .inv-inner { border: 2px solid #D97706; border-radius: 8px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-banarasi-crimson .inv-corner { color: #991B1B; }
+.invite-sheet.tpl-banarasi-crimson .inv-sacred { font-size: 13.5px; font-weight: 800; color: #B45309; }
+.invite-sheet.tpl-banarasi-crimson .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #991B1B; }
+.invite-sheet.tpl-banarasi-crimson .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #7F1D1D; line-height: 1.12; }
+.invite-sheet.tpl-banarasi-crimson .inv-card-box { background: rgba(255,255,255,0.86); border: 1.5px solid #FCD34D; border-radius: 10px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-banarasi-crimson .inv-itin-row { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFFBF0","bg2":"#FEF3C7","border":"#991B1B","innerBorder":"#D97706","accent":"#991B1B","text":"#451A03","muted":"#78350F","sacred":"#B45309","pillBg":"#FEF3C7","dark":false,"style":"brocade-double"}'::jsonb, 3, TRUE),
+
+('emerald-nikah', 'Emerald Nizam Nikah', 'Emerald Nikah', 'arch-royal', '#064E3B', 'Jewel-emerald sanctuary with warm champagne gold calligraphy accents',
+$$.invite-sheet.tpl-emerald-nikah { background: linear-gradient(175deg, #F7FCF9 0%, #ECFDF5 100%); color: #064E3B; }
+.invite-sheet.tpl-emerald-nikah .inv-outer { border: 6px solid #064E3B; border-radius: 20px; padding: 7px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-emerald-nikah .inv-inner { border: 1.5px solid #D97706; border-radius: 14px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-emerald-nikah .inv-corner { color: #D97706; }
+.invite-sheet.tpl-emerald-nikah .inv-sacred { font-size: 14px; font-weight: 800; color: #B45309; }
+.invite-sheet.tpl-emerald-nikah .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #065F46; }
+.invite-sheet.tpl-emerald-nikah .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #064E3B; line-height: 1.12; }
+.invite-sheet.tpl-emerald-nikah .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #A7F3D0; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-emerald-nikah .inv-itin-row { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#F7FCF9","bg2":"#ECFDF5","headerBg":"#064E3B","headerText":"#FFFFFF","border":"#064E3B","innerBorder":"#D97706","accent":"#064E3B","text":"#064E3B","muted":"#374151","sacred":"#B45309","pillBg":"#ECFDF5","dark":false,"style":"arch-royal"}'::jsonb, 4, TRUE),
+
+('pastel-peony', 'Pastel Peony Blush', 'Pastel Peony', 'floral-editorial', '#9D174D', 'Romantic rose-blush botanical suite for modern engagements & weddings',
+$$.invite-sheet.tpl-pastel-peony { background: linear-gradient(160deg, #FFF5F8 0%, #FFFFFF 55%, #FDF2F8 100%); color: #500724; }
+.invite-sheet.tpl-pastel-peony .inv-outer { border: 3px solid #F472B6; border-radius: 24px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-pastel-peony .inv-inner { border: 1.5px dashed #DB2777; border-radius: 18px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-pastel-peony .inv-corner { color: #DB2777; }
+.invite-sheet.tpl-pastel-peony .inv-sacred { font-size: 13px; font-weight: 800; color: #BE185D; }
+.invite-sheet.tpl-pastel-peony .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #9D174D; }
+.invite-sheet.tpl-pastel-peony .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-style: italic; font-weight: 700; color: #831843; line-height: 1.12; }
+.invite-sheet.tpl-pastel-peony .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #FBCFE8; border-radius: 14px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-pastel-peony .inv-itin-row { background: #FCE7F3; border: 1px solid #F9A8D4; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFF5F8","bg2":"#FDF2F8","border":"#DB2777","innerBorder":"#F472B6","accent":"#9D174D","text":"#500724","muted":"#831843","sacred":"#BE185D","pillBg":"#FCE7F3","dark":false,"style":"floral-editorial"}'::jsonb, 5, TRUE),
+
+('midnight-gala', 'Midnight Starlight Gala', 'Midnight Gala', 'dark-luxury', '#0F172A', 'Evening cocktail & reception card in deep midnight navy & gold foil',
+$$.invite-sheet.tpl-midnight-gala { background: radial-gradient(circle at 50% 18%, #1E293B 0%, #090D16 100%); color: #F8FAFC; }
+.invite-sheet.tpl-midnight-gala .inv-outer { border: 3px solid #F59E0B; border-radius: 20px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-midnight-gala .inv-inner { border: 1px solid rgba(251,191,36,0.45); border-radius: 14px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-midnight-gala .inv-corner { color: #FBBF24; }
+.invite-sheet.tpl-midnight-gala .inv-sacred { font-size: 13px; font-weight: 800; color: #FCD34D; }
+.invite-sheet.tpl-midnight-gala .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #93C5FD; }
+.invite-sheet.tpl-midnight-gala .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FDE68A; line-height: 1.12; }
+.invite-sheet.tpl-midnight-gala .inv-muted { color: #CBD5E1 !important; }
+.invite-sheet.tpl-midnight-gala .inv-card-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(251,191,36,0.35); border-radius: 12px; padding: 12px 16px; width: 100%; color: #F8FAFC; }
+.invite-sheet.tpl-midnight-gala .inv-itin-row { background: rgba(255,255,255,0.07); border: 1px solid rgba(251,191,36,0.28); border-radius: 9px; padding: 7px 11px; color: #F8FAFC; }$$,
+'{"bg1":"#0B1120","bg2":"#1E293B","border":"#F59E0B","innerBorder":"#FCD34D","accent":"#FBBF24","text":"#F8FAFC","muted":"#CBD5E1","sacred":"#FCD34D","pillBg":"rgba(255,255,255,0.08)","dark":true,"style":"dark-luxury"}'::jsonb, 6, TRUE),
+
+('haldi-sunburst', 'Marigold Haldi Sunburst', 'Haldi Sunburst', 'festive-arch', '#B45309', 'Vibrant turmeric marigold canopy card for Haldi & Sangeet mornings',
+$$.invite-sheet.tpl-haldi-sunburst { background: linear-gradient(170deg, #FFFBEB 0%, #FEF3C7 100%); color: #451A03; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-haldi-sunburst .inv-palace-top { background: linear-gradient(135deg, #D97706 0%, #F59E0B 60%, #B45309 100%); color: #FFFFFF; padding: 24px 26px 20px; text-align: center; border-bottom: 5px solid #7C2D12; }
+.invite-sheet.tpl-haldi-sunburst .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FEF08A; margin-bottom: 5px; }
+.invite-sheet.tpl-haldi-sunburst .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFBEB; }
+.invite-sheet.tpl-haldi-sunburst .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-haldi-sunburst .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-haldi-sunburst .inv-card-box { background: rgba(255,255,255,0.9); border: 1.5px solid #FBBF24; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-haldi-sunburst .inv-itin-row { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFFBEB","bg2":"#FEF3C7","headerBg":"#D97706","headerText":"#FFFFFF","border":"#B45309","innerBorder":"#F59E0B","accent":"#B45309","text":"#451A03","muted":"#78350F","sacred":"#FEF08A","pillBg":"#FEF3C7","dark":false,"style":"festive-arch"}'::jsonb, 7, TRUE),
+
+('mehendi-botanical', 'Mehendi Botanical Grove', 'Mehendi Grove', 'floral-editorial', '#166534', 'Leafy garden sage & henna green motif tailored for Mehendi celebrations',
+$$.invite-sheet.tpl-mehendi-botanical { background: linear-gradient(170deg, #F4FBF6 0%, #DCFCE7 100%); color: #14532D; }
+.invite-sheet.tpl-mehendi-botanical .inv-outer { border: 4px solid #166534; border-radius: 22px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-mehendi-botanical .inv-inner { border: 1.5px dashed #15803D; border-radius: 16px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-mehendi-botanical .inv-corner { color: #15803D; }
+.invite-sheet.tpl-mehendi-botanical .inv-sacred { font-size: 13px; font-weight: 800; color: #15803D; }
+.invite-sheet.tpl-mehendi-botanical .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #166534; }
+.invite-sheet.tpl-mehendi-botanical .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #14532D; line-height: 1.12; }
+.invite-sheet.tpl-mehendi-botanical .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #86EFAC; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-mehendi-botanical .inv-itin-row { background: #DCFCE7; border: 1px solid #4ADE80; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#F4FBF6","bg2":"#DCFCE7","border":"#166534","innerBorder":"#15803D","accent":"#166534","text":"#14532D","muted":"#3F6212","sacred":"#15803D","pillBg":"#DCFCE7","dark":false,"style":"floral-editorial"}'::jsonb, 8, TRUE),
+
+('griha-pravesh-gold', 'Griha Pravesh Kalash', 'Griha Pravesh', 'palace-frame', '#C2410C', 'Auspicious vermilion & brass Kalash palette for housewarmings & pujas',
+$$.invite-sheet.tpl-griha-pravesh-gold { background: #FFF9F2; color: #431407; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-palace-top { background: linear-gradient(135deg, #9A3412 0%, #C2410C 58%, #7C2D12 100%); color: #FFFFFF; padding: 24px 26px 20px; text-align: center; border-bottom: 5px solid #F59E0B; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FDE68A; margin-bottom: 5px; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FED7AA; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-card-box { background: #FFFFFF; border: 1px solid #FDBA74; border-top: 3px solid #C2410C; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-itin-row { background: #FFEDD5; border: 1px solid #FDBA74; border-radius: 9px; padding: 7px 11px; }$$,
+'{"bg1":"#FFF9F2","bg2":"#FFEDD5","headerBg":"#C2410C","headerText":"#FFFFFF","border":"#D97706","innerBorder":"#C2410C","accent":"#C2410C","text":"#431407","muted":"#7C2D12","sacred":"#FDE68A","pillBg":"#FFEDD5","dark":false,"style":"palace-frame"}'::jsonb, 9, TRUE),
+
+('velvet-reception', 'Velvet Burgundy Gala', 'Velvet Gala', 'dark-luxury', '#4C0519', 'Opulent wine-velvet backdrop with luminous rose-gold reception typography',
+$$.invite-sheet.tpl-velvet-reception { background: radial-gradient(circle at 50% 20%, #6B0F26 0%, #2D0614 100%); color: #FFF8F1; }
+.invite-sheet.tpl-velvet-reception .inv-outer { border: 4px solid #F59E0B; border-radius: 18px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-velvet-reception .inv-inner { border: 1px solid rgba(253,230,138,0.45); border-radius: 12px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-velvet-reception .inv-corner { color: #FBBF24; }
+.invite-sheet.tpl-velvet-reception .inv-sacred { font-size: 13px; font-weight: 800; color: #FDE68A; }
+.invite-sheet.tpl-velvet-reception .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FBCFE8; }
+.invite-sheet.tpl-velvet-reception .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FDE68A; line-height: 1.12; }
+.invite-sheet.tpl-velvet-reception .inv-muted { color: #FCE7F3 !important; }
+.invite-sheet.tpl-velvet-reception .inv-card-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(253,230,138,0.34); border-radius: 12px; padding: 12px 16px; width: 100%; color: #FFF8F1; }
+.invite-sheet.tpl-velvet-reception .inv-itin-row { background: rgba(255,255,255,0.08); border: 1px solid rgba(253,230,138,0.28); border-radius: 9px; padding: 7px 11px; color: #FFF8F1; }$$,
+'{"bg1":"#2D0614","bg2":"#4C0519","border":"#F59E0B","innerBorder":"#FDE68A","accent":"#FBBF24","text":"#FFF8F1","muted":"#FBCFE8","sacred":"#FDE68A","pillBg":"rgba(255,255,255,0.08)","dark":true,"style":"dark-luxury"}'::jsonb, 10, TRUE)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    short_name = EXCLUDED.short_name,
+    layout = EXCLUDED.layout,
+    accent = EXCLUDED.accent,
+    role_hint = EXCLUDED.role_hint,
+    css = EXCLUDED.css,
+    theme_json = EXCLUDED.theme_json,
+    sort_order = EXCLUDED.sort_order,
+    is_active = EXCLUDED.is_active;
+
+INSERT INTO public.invite_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES
+('AGINV-7417-01', 'Invite Slot 1', '7417174025', 2, TRUE),
+('AGINV-7417-02', 'Invite Slot 2', '7417174025', 2, TRUE),
+('AGINV-7417-03', 'Invite Slot 3', '7417174025', 2, TRUE),
+('AGINV-7417-04', 'Invite Slot 4', '7417174025', 2, TRUE),
+('AGINV-7417-05', 'Invite Slot 5', '7417174025', 2, TRUE),
+('AGINV-7417-06', 'Invite Slot 6', '7417174025', 2, TRUE),
+('AGINV-7417-07', 'Invite Slot 7', '7417174025', 2, TRUE),
+('AGINV-7417-08', 'Invite Slot 8', '7417174025', 2, TRUE),
+('AGINV-7417-09', 'Invite Slot 9', '7417174025', 2, TRUE),
+('AGINV-7417-10', 'Invite Slot 10', '7417174025', 2, TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION public.redeem_invite_pro_code(
+    input_code TEXT,
+    device_id TEXT
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+    v_code TEXT := UPPER(TRIM(COALESCE(input_code, '')));
+    v_dev  TEXT := LEFT(TRIM(COALESCE(device_id, '')), 80);
+    v_rec  public.invite_pro_codes%ROWTYPE;
+    v_new_used INT;
+    v_tpls JSONB;
+BEGIN
+    IF char_length(v_code) < 6 OR char_length(v_dev) < 6 THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Enter a valid Unlock Code');
+    END IF;
+
+    SELECT * INTO v_rec
+    FROM public.invite_pro_codes
+    WHERE code = v_code
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Invalid Unlock Code. Check your WhatsApp reply from 7417174025.');
+    END IF;
+
+    IF NOT v_rec.is_active THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has been revoked.');
+    END IF;
+
+    IF v_rec.expires_at IS NOT NULL AND v_rec.expires_at < NOW() THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has expired.');
+    END IF;
+
+    IF v_dev = ANY(v_rec.device_fingerprints) THEN
+        v_new_used := v_rec.used_count;
+        UPDATE public.invite_pro_codes
+        SET last_used_at = NOW()
+        WHERE code = v_code;
+    ELSE
+        IF v_rec.used_count >= v_rec.max_uses THEN
+            RETURN jsonb_build_object('ok', FALSE, 'error', 'Device limit reached for this code. WhatsApp 7417174025 for help.');
+        END IF;
+        v_new_used := v_rec.used_count + 1;
+        UPDATE public.invite_pro_codes
+        SET used_count = v_new_used,
+            device_fingerprints = array_append(device_fingerprints, v_dev),
+            last_used_at = NOW()
+        WHERE code = v_code;
+    END IF;
+
+    SELECT COALESCE(
+        jsonb_agg(
+            jsonb_build_object(
+                'id', id,
+                'name', name,
+                'short', short_name,
+                'layout', layout,
+                'accent', accent,
+                'role', role_hint,
+                'css', css,
+                'theme', theme_json
+            ) ORDER BY sort_order
+        ),
+        '[]'::jsonb
+    )
+    INTO v_tpls
+    FROM public.invite_pro_templates
+    WHERE is_active = TRUE;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'uses_left', GREATEST(0, v_rec.max_uses - v_new_used),
+        'max_uses', v_rec.max_uses,
+        'templates', v_tpls
+    );
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.redeem_invite_pro_code(TEXT, TEXT) TO anon, authenticated;
+

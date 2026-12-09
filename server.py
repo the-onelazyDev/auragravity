@@ -11,6 +11,7 @@ import os
 import re
 import sqlite3
 import urllib.request
+import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -186,6 +187,210 @@ SEED_BIODATA_PRO_TEMPLATES = [
 
 SEED_BIODATA_PRO_CODES = [f"AGBIO-7417-{i:02d}" for i in range(1, 11)]
 
+SEED_INVITE_PRO_TEMPLATES = [
+    (
+        "royal-barat",
+        "Royal Baraat Gold",
+        "Baraat Gold",
+        "arch-royal",
+        "#7C1D2E",
+        "Double gold palace frame with crimson filigree & mandala header",
+        """.invite-sheet.tpl-royal-barat { background: linear-gradient(170deg, #FFFDF7 0%, #FEF6E4 100%); color: #1C1917; }
+.invite-sheet.tpl-royal-barat .inv-outer { border: 6px solid #B45309; border-radius: 18px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-royal-barat .inv-inner { border: 1.5px solid rgba(124,29,46,0.45); border-radius: 12px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-royal-barat .inv-corner { color: #B45309; }
+.invite-sheet.tpl-royal-barat .inv-sacred { font-size: 13.5px; font-weight: 800; color: #B45309; letter-spacing: 0.08em; }
+.invite-sheet.tpl-royal-barat .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #7C1D2E; }
+.invite-sheet.tpl-royal-barat .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #7C1D2E; line-height: 1.12; }
+.invite-sheet.tpl-royal-barat .inv-card-box { background: rgba(255,255,255,0.85); border: 1px solid #E7D5B0; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-royal-barat .inv-itin-row { background: #FDF2F4; border: 1px solid #F3D1D8; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFFDF7","bg2":"#FEF6E4","border":"#B45309","innerBorder":"#7C1D2E","accent":"#7C1D2E","text":"#1C1917","muted":"#57534E","sacred":"#B45309","pillBg":"#FDF2F4","dark":False,"style":"arch-royal"}),
+        1,
+        1,
+    ),
+    (
+        "jaipur-jharokha",
+        "Jaipur Palace Jharokha",
+        "Jaipur Jharokha",
+        "palace-frame",
+        "#881337",
+        "Regal Rajputana rose-crimson arch crown + antique gold crest",
+        """.invite-sheet.tpl-jaipur-jharokha { background: #FFFBF8; color: #1C1917; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-jaipur-jharokha .inv-palace-top { background: linear-gradient(135deg, #6B0F26 0%, #881337 58%, #4C0519 100%); color: #FFFFFF; padding: 26px 26px 22px; text-align: center; border-bottom: 5px solid #D97706; }
+.invite-sheet.tpl-jaipur-jharokha .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FDE68A; letter-spacing: 0.08em; margin-bottom: 6px; }
+.invite-sheet.tpl-jaipur-jharokha .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FECDD3; }
+.invite-sheet.tpl-jaipur-jharokha .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-jaipur-jharokha .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-jaipur-jharokha .inv-card-box { background: #FFFFFF; border: 1px solid #F3D1D8; border-top: 3px solid #881337; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-jaipur-jharokha .inv-itin-row { background: #FFF1F2; border: 1px solid #FECDD3; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFFBF8","bg2":"#FCE7F3","headerBg":"#881337","headerText":"#FFFFFF","border":"#D97706","innerBorder":"#881337","accent":"#881337","text":"#1C1917","muted":"#6B7280","sacred":"#FDE68A","pillBg":"#FFF1F2","dark":False,"style":"palace-frame"}),
+        1,
+        2,
+    ),
+    (
+        "banarasi-crimson",
+        "Banarasi Brocade Silk",
+        "Banarasi Silk",
+        "brocade-double",
+        "#991B1B",
+        "Heritage warm silk weave bordered in sindoor red & 24k brass",
+        """.invite-sheet.tpl-banarasi-crimson { background: linear-gradient(160deg, #FFFBF0 0%, #FEF3C7 100%); color: #451A03; }
+.invite-sheet.tpl-banarasi-crimson .inv-outer { border: 8px solid #991B1B; border-radius: 14px; padding: 7px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-banarasi-crimson .inv-inner { border: 2px solid #D97706; border-radius: 8px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-banarasi-crimson .inv-corner { color: #991B1B; }
+.invite-sheet.tpl-banarasi-crimson .inv-sacred { font-size: 13.5px; font-weight: 800; color: #B45309; }
+.invite-sheet.tpl-banarasi-crimson .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #991B1B; }
+.invite-sheet.tpl-banarasi-crimson .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #7F1D1D; line-height: 1.12; }
+.invite-sheet.tpl-banarasi-crimson .inv-card-box { background: rgba(255,255,255,0.86); border: 1.5px solid #FCD34D; border-radius: 10px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-banarasi-crimson .inv-itin-row { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFFBF0","bg2":"#FEF3C7","border":"#991B1B","innerBorder":"#D97706","accent":"#991B1B","text":"#451A03","muted":"#78350F","sacred":"#B45309","pillBg":"#FEF3C7","dark":False,"style":"brocade-double"}),
+        1,
+        3,
+    ),
+    (
+        "emerald-nikah",
+        "Emerald Nizam Nikah",
+        "Emerald Nikah",
+        "arch-royal",
+        "#064E3B",
+        "Jewel-emerald sanctuary with warm champagne gold calligraphy accents",
+        """.invite-sheet.tpl-emerald-nikah { background: linear-gradient(175deg, #F7FCF9 0%, #ECFDF5 100%); color: #064E3B; }
+.invite-sheet.tpl-emerald-nikah .inv-outer { border: 6px solid #064E3B; border-radius: 20px; padding: 7px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-emerald-nikah .inv-inner { border: 1.5px solid #D97706; border-radius: 14px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-emerald-nikah .inv-corner { color: #D97706; }
+.invite-sheet.tpl-emerald-nikah .inv-sacred { font-size: 14px; font-weight: 800; color: #B45309; }
+.invite-sheet.tpl-emerald-nikah .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #065F46; }
+.invite-sheet.tpl-emerald-nikah .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #064E3B; line-height: 1.12; }
+.invite-sheet.tpl-emerald-nikah .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #A7F3D0; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-emerald-nikah .inv-itin-row { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#F7FCF9","bg2":"#ECFDF5","headerBg":"#064E3B","headerText":"#FFFFFF","border":"#064E3B","innerBorder":"#D97706","accent":"#064E3B","text":"#064E3B","muted":"#374151","sacred":"#B45309","pillBg":"#ECFDF5","dark":False,"style":"arch-royal"}),
+        1,
+        4,
+    ),
+    (
+        "pastel-peony",
+        "Pastel Peony Blush",
+        "Pastel Peony",
+        "floral-editorial",
+        "#9D174D",
+        "Romantic rose-blush botanical suite for modern engagements & weddings",
+        """.invite-sheet.tpl-pastel-peony { background: linear-gradient(160deg, #FFF5F8 0%, #FFFFFF 55%, #FDF2F8 100%); color: #500724; }
+.invite-sheet.tpl-pastel-peony .inv-outer { border: 3px solid #F472B6; border-radius: 24px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-pastel-peony .inv-inner { border: 1.5px dashed #DB2777; border-radius: 18px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-pastel-peony .inv-corner { color: #DB2777; }
+.invite-sheet.tpl-pastel-peony .inv-sacred { font-size: 13px; font-weight: 800; color: #BE185D; }
+.invite-sheet.tpl-pastel-peony .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #9D174D; }
+.invite-sheet.tpl-pastel-peony .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-style: italic; font-weight: 700; color: #831843; line-height: 1.12; }
+.invite-sheet.tpl-pastel-peony .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #FBCFE8; border-radius: 14px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-pastel-peony .inv-itin-row { background: #FCE7F3; border: 1px solid #F9A8D4; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFF5F8","bg2":"#FDF2F8","border":"#DB2777","innerBorder":"#F472B6","accent":"#9D174D","text":"#500724","muted":"#831843","sacred":"#BE185D","pillBg":"#FCE7F3","dark":False,"style":"floral-editorial"}),
+        1,
+        5,
+    ),
+    (
+        "midnight-gala",
+        "Midnight Starlight Gala",
+        "Midnight Gala",
+        "dark-luxury",
+        "#0F172A",
+        "Evening cocktail & reception card in deep midnight navy & gold foil",
+        """.invite-sheet.tpl-midnight-gala { background: radial-gradient(circle at 50% 18%, #1E293B 0%, #090D16 100%); color: #F8FAFC; }
+.invite-sheet.tpl-midnight-gala .inv-outer { border: 3px solid #F59E0B; border-radius: 20px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-midnight-gala .inv-inner { border: 1px solid rgba(251,191,36,0.45); border-radius: 14px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-midnight-gala .inv-corner { color: #FBBF24; }
+.invite-sheet.tpl-midnight-gala .inv-sacred { font-size: 13px; font-weight: 800; color: #FCD34D; }
+.invite-sheet.tpl-midnight-gala .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #93C5FD; }
+.invite-sheet.tpl-midnight-gala .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FDE68A; line-height: 1.12; }
+.invite-sheet.tpl-midnight-gala .inv-muted { color: #CBD5E1 !important; }
+.invite-sheet.tpl-midnight-gala .inv-card-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(251,191,36,0.35); border-radius: 12px; padding: 12px 16px; width: 100%; color: #F8FAFC; }
+.invite-sheet.tpl-midnight-gala .inv-itin-row { background: rgba(255,255,255,0.07); border: 1px solid rgba(251,191,36,0.28); border-radius: 9px; padding: 7px 11px; color: #F8FAFC; }""",
+        json.dumps({"bg1":"#0B1120","bg2":"#1E293B","border":"#F59E0B","innerBorder":"#FCD34D","accent":"#FBBF24","text":"#F8FAFC","muted":"#CBD5E1","sacred":"#FCD34D","pillBg":"rgba(255,255,255,0.08)","dark":True,"style":"dark-luxury"}),
+        1,
+        6,
+    ),
+    (
+        "haldi-sunburst",
+        "Marigold Haldi Sunburst",
+        "Haldi Sunburst",
+        "festive-arch",
+        "#B45309",
+        "Vibrant turmeric marigold canopy card for Haldi & Sangeet mornings",
+        """.invite-sheet.tpl-haldi-sunburst { background: linear-gradient(170deg, #FFFBEB 0%, #FEF3C7 100%); color: #451A03; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-haldi-sunburst .inv-palace-top { background: linear-gradient(135deg, #D97706 0%, #F59E0B 60%, #B45309 100%); color: #FFFFFF; padding: 24px 26px 20px; text-align: center; border-bottom: 5px solid #7C2D12; }
+.invite-sheet.tpl-haldi-sunburst .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FEF08A; margin-bottom: 5px; }
+.invite-sheet.tpl-haldi-sunburst .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFBEB; }
+.invite-sheet.tpl-haldi-sunburst .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-haldi-sunburst .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-haldi-sunburst .inv-card-box { background: rgba(255,255,255,0.9); border: 1.5px solid #FBBF24; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-haldi-sunburst .inv-itin-row { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFFBEB","bg2":"#FEF3C7","headerBg":"#D97706","headerText":"#FFFFFF","border":"#B45309","innerBorder":"#F59E0B","accent":"#B45309","text":"#451A03","muted":"#78350F","sacred":"#FEF08A","pillBg":"#FEF3C7","dark":False,"style":"festive-arch"}),
+        1,
+        7,
+    ),
+    (
+        "mehendi-botanical",
+        "Mehendi Botanical Grove",
+        "Mehendi Grove",
+        "floral-editorial",
+        "#166534",
+        "Leafy garden sage & henna green motif tailored for Mehendi celebrations",
+        """.invite-sheet.tpl-mehendi-botanical { background: linear-gradient(170deg, #F4FBF6 0%, #DCFCE7 100%); color: #14532D; }
+.invite-sheet.tpl-mehendi-botanical .inv-outer { border: 4px solid #166534; border-radius: 22px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-mehendi-botanical .inv-inner { border: 1.5px dashed #15803D; border-radius: 16px; padding: 24px 22px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-mehendi-botanical .inv-corner { color: #15803D; }
+.invite-sheet.tpl-mehendi-botanical .inv-sacred { font-size: 13px; font-weight: 800; color: #15803D; }
+.invite-sheet.tpl-mehendi-botanical .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #166534; }
+.invite-sheet.tpl-mehendi-botanical .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 35px; font-weight: 800; color: #14532D; line-height: 1.12; }
+.invite-sheet.tpl-mehendi-botanical .inv-card-box { background: rgba(255,255,255,0.92); border: 1px solid #86EFAC; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-mehendi-botanical .inv-itin-row { background: #DCFCE7; border: 1px solid #4ADE80; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#F4FBF6","bg2":"#DCFCE7","border":"#166534","innerBorder":"#15803D","accent":"#166534","text":"#14532D","muted":"#3F6212","sacred":"#15803D","pillBg":"#DCFCE7","dark":False,"style":"floral-editorial"}),
+        1,
+        8,
+    ),
+    (
+        "griha-pravesh-gold",
+        "Griha Pravesh Kalash",
+        "Griha Pravesh",
+        "palace-frame",
+        "#C2410C",
+        "Auspicious vermilion & brass Kalash palette for housewarmings & pujas",
+        """.invite-sheet.tpl-griha-pravesh-gold { background: #FFF9F2; color: #431407; padding: 0 !important; overflow: hidden; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-palace-top { background: linear-gradient(135deg, #9A3412 0%, #C2410C 58%, #7C2D12 100%); color: #FFFFFF; padding: 24px 26px 20px; text-align: center; border-bottom: 5px solid #F59E0B; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-sacred { font-size: 13.5px; font-weight: 800; color: #FDE68A; margin-bottom: 5px; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FED7AA; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 800; color: #FFFFFF; line-height: 1.12; margin-top: 4px; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-palace-body { padding: 20px 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; flex: 1; justify-content: space-between; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-card-box { background: #FFFFFF; border: 1px solid #FDBA74; border-top: 3px solid #C2410C; border-radius: 12px; padding: 12px 16px; width: 100%; }
+.invite-sheet.tpl-griha-pravesh-gold .inv-itin-row { background: #FFEDD5; border: 1px solid #FDBA74; border-radius: 9px; padding: 7px 11px; }""",
+        json.dumps({"bg1":"#FFF9F2","bg2":"#FFEDD5","headerBg":"#C2410C","headerText":"#FFFFFF","border":"#D97706","innerBorder":"#C2410C","accent":"#C2410C","text":"#431407","muted":"#7C2D12","sacred":"#FDE68A","pillBg":"#FFEDD5","dark":False,"style":"palace-frame"}),
+        1,
+        9,
+    ),
+    (
+        "velvet-reception",
+        "Velvet Burgundy Gala",
+        "Velvet Gala",
+        "dark-luxury",
+        "#4C0519",
+        "Opulent wine-velvet backdrop with luminous rose-gold reception typography",
+        """.invite-sheet.tpl-velvet-reception { background: radial-gradient(circle at 50% 20%, #6B0F26 0%, #2D0614 100%); color: #FFF8F1; }
+.invite-sheet.tpl-velvet-reception .inv-outer { border: 4px solid #F59E0B; border-radius: 18px; padding: 8px; min-height: 760px; display: flex; flex-direction: column; position: relative; }
+.invite-sheet.tpl-velvet-reception .inv-inner { border: 1px solid rgba(253,230,138,0.45); border-radius: 12px; padding: 26px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; position: relative; }
+.invite-sheet.tpl-velvet-reception .inv-corner { color: #FBBF24; }
+.invite-sheet.tpl-velvet-reception .inv-sacred { font-size: 13px; font-weight: 800; color: #FDE68A; }
+.invite-sheet.tpl-velvet-reception .inv-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FBCFE8; }
+.invite-sheet.tpl-velvet-reception .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 800; color: #FDE68A; line-height: 1.12; }
+.invite-sheet.tpl-velvet-reception .inv-muted { color: #FCE7F3 !important; }
+.invite-sheet.tpl-velvet-reception .inv-card-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(253,230,138,0.34); border-radius: 12px; padding: 12px 16px; width: 100%; color: #FFF8F1; }
+.invite-sheet.tpl-velvet-reception .inv-itin-row { background: rgba(255,255,255,0.08); border: 1px solid rgba(253,230,138,0.28); border-radius: 9px; padding: 7px 11px; color: #FFF8F1; }""",
+        json.dumps({"bg1":"#2D0614","bg2":"#4C0519","border":"#F59E0B","innerBorder":"#FDE68A","accent":"#FBBF24","text":"#FFF8F1","muted":"#FBCFE8","sacred":"#FDE68A","pillBg":"rgba(255,255,255,0.08)","dark":True,"style":"dark-luxury"}),
+        1,
+        10,
+    ),
+]
+
+SEED_INVITE_PRO_CODES = [f"AGINV-7417-{i:02d}" for i in range(1, 11)]
+
 
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(str(DB_PATH), timeout=10)
@@ -313,6 +518,31 @@ def init_db() -> None:
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             last_used_at DATETIME
         );
+
+        CREATE TABLE IF NOT EXISTS invite_pro_templates (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            short_name TEXT NOT NULL,
+            layout TEXT NOT NULL,
+            accent TEXT NOT NULL,
+            role_hint TEXT NOT NULL,
+            css TEXT NOT NULL,
+            theme_json TEXT NOT NULL DEFAULT '{}',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            sort_order INTEGER NOT NULL DEFAULT 10
+        );
+
+        CREATE TABLE IF NOT EXISTS invite_pro_codes (
+            code TEXT PRIMARY KEY,
+            buyer_name TEXT NOT NULL DEFAULT '',
+            buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+            max_uses INTEGER NOT NULL DEFAULT 2,
+            used_count INTEGER NOT NULL DEFAULT 0,
+            device_fingerprints TEXT NOT NULL DEFAULT '[]',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            last_used_at DATETIME
+        );
         """
     )
 
@@ -362,6 +592,31 @@ def init_db() -> None:
         cur.execute(
             "INSERT OR IGNORE INTO biodata_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
             (c, f"Biodata Slot {idx}"),
+        )
+
+    for row in SEED_INVITE_PRO_TEMPLATES:
+        cur.execute(
+            """
+            INSERT INTO invite_pro_templates (id, name, short_name, layout, accent, role_hint, css, theme_json, is_active, sort_order)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                name=excluded.name,
+                short_name=excluded.short_name,
+                layout=excluded.layout,
+                accent=excluded.accent,
+                role_hint=excluded.role_hint,
+                css=excluded.css,
+                theme_json=excluded.theme_json,
+                is_active=excluded.is_active,
+                sort_order=excluded.sort_order
+            """,
+            row,
+        )
+
+    for idx, c in enumerate(SEED_INVITE_PRO_CODES, start=1):
+        cur.execute(
+            "INSERT OR IGNORE INTO invite_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
+            (c, f"Invite Slot {idx}"),
         )
 
     if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
@@ -834,7 +1089,118 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
     )
 
 
-def _redeem_pro_unified(code: str, device_id: str, rpc_name: str, codes_table: str, tpl_table: str) -> dict:
+def build_pro_invite_html(tpl_id: str, layout: str, raw_data: dict) -> str:
+    d = raw_data if isinstance(raw_data, dict) else {}
+    sacred_headers = {
+        "ganesh": "॥ श्री गणेशाय नमः ॥",
+        "om": "ॐ श्री परमात्मने नमः",
+        "bismillah": "﷽ Bismillah-ir-Rahman-ir-Rahim",
+        "ikonkar": "ੴ ਸਤਿ ਨਾਮੁ ॥",
+        "cross": "✝ With God’s Grace & Family Blessings",
+        "neutral": "✦ CORDIAL INVITATION ✦",
+    }
+    sacred_key = d.get("sacred") if d.get("sacred") in sacred_headers else "ganesh"
+    sacred_line = sacred_headers[sacred_key]
+    shape = d.get("photoShape") if d.get("photoShape") in ("circle", "arch", "rounded") else "arch"
+
+    raw_names = str(d.get("names") or "Aarav & Ananya").strip()
+    parts = [p for p in raw_names.replace("&", " ").split() if p]
+    initials = (((parts[0][0] if parts else "A") + (parts[1][0] if len(parts) > 1 else (parts[0][1] if parts and len(parts[0]) > 1 else "A"))).upper())
+
+    raw_photo = str(d.get("photo") or "").strip()
+    if re.fullmatch(r"data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,280000}", raw_photo, re.I):
+        portrait_html = f'<img class="inv-photo shape-{shape}" src="{raw_photo}" alt="{html.escape(raw_names, True)}" />'
+    else:
+        portrait_html = f'<div class="inv-monogram shape-{shape}">{html.escape(initials)}</div>'
+
+    kicker = html.escape(str(d.get("eventType") or "Wedding Invitation"))
+    host_line = html.escape(str(d.get("hostLine") or "Together with their families, joyfully invite you"))
+    names = html.escape(raw_names or "Aarav & Ananya")
+    sub_note = html.escape(str(d.get("subNote") or "Request the honour of your gracious presence & blessings"))
+    date_text = html.escape(str(d.get("dateText") or "Sunday, 14th December 2026"))
+    time_text = html.escape(str(d.get("timeText") or "7:00 PM Onwards"))
+    venue_name = html.escape(str(d.get("venueName") or "The Grand Taj Courtyard"))
+    venue_addr = html.escape(str(d.get("venueAddr") or "Civil Lines, Jaipur, Rajasthan"))
+    rsvp_text = html.escape(str(d.get("rsvp") or ""))
+    family_sign = html.escape(str(d.get("familySign") or ""))
+
+    events = d.get("events") if isinstance(d.get("events"), list) else []
+    itin_rows = []
+    for ev in events[:3]:
+        if isinstance(ev, dict) and (str(ev.get("name") or "").strip() or str(ev.get("when") or "").strip()):
+            itin_rows.append(
+                f'<div class="inv-itin-row"><strong>{html.escape(str(ev.get("name") or ""))}</strong>'
+                f'<span>{html.escape(str(ev.get("when") or ""))}</span></div>'
+            )
+    itin_html = f'<div class="inv-itin-list">{"".join(itin_rows)}</div>' if itin_rows else ""
+
+    show_qr = d.get("showQr") is not False
+    raw_map_url = str(d.get("mapUrl") or "").strip()
+    if re.match(r"^https?://", raw_map_url, re.I):
+        map_url = raw_map_url[:320]
+    else:
+        q = ", ".join([x for x in (str(d.get("venueName") or "").strip(), str(d.get("venueAddr") or "").strip()) if x])
+        map_url = f"https://maps.google.com/?q={urllib.parse.quote(q)}" if q else ""
+
+    qr_block = (
+        f'<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="{html.escape(map_url, True)}"></div>'
+        '<div class="inv-qr-cap"><strong>📍 SCAN FOR VENUE MAP</strong><span>Google Maps Directions</span></div></div>'
+        if (show_qr and map_url)
+        else ""
+    )
+
+    body_block = f"""
+      {portrait_html}
+      <p class="inv-host inv-muted">{host_line}</p>
+      <p class="inv-sub inv-muted">{sub_note}</p>
+      <div class="inv-card-box">
+        <div class="inv-date-line">{date_text} • {time_text}</div>
+        <div class="inv-venue-name">{venue_name}</div>
+        <div class="inv-venue-addr inv-muted">{venue_addr}</div>
+      </div>
+      {itin_html}
+      <div class="inv-footer-row">
+        <div class="inv-rsvp-col">
+          {f'<div class="inv-rsvp">RSVP: <strong>{rsvp_text}</strong></div>' if rsvp_text else ''}
+          {f'<div class="inv-sign inv-muted">{family_sign}</div>' if family_sign else ''}
+        </div>
+        {qr_block}
+      </div>
+    """
+
+    if layout in ("palace-frame", "festive-arch"):
+        return f"""
+          <div class="inv-palace-top">
+            <div class="inv-sacred">{html.escape(sacred_line)}</div>
+            <div class="inv-kicker">{kicker}</div>
+            <h1 class="inv-names">{names}</h1>
+          </div>
+          <div class="inv-palace-body">{body_block}</div>
+        """
+
+    corner_svg = (
+        '<svg class="inv-corner __POS__" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M4 4H46M4 4V46M4 4C18 4 22 18 14 26C9 31 4 26 4 20M12 12H32M12 12V32M22 4C22 14 14 22 4 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+        '<circle cx="14" cy="14" r="2.6" fill="currentColor"/><circle cx="38" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="38" r="1.8" fill="currentColor"/>'
+        '</svg>'
+    )
+    corners = "".join(corner_svg.replace("__POS__", pos) for pos in ("tl", "tr", "bl", "br"))
+    return f"""
+      <div class="inv-outer">
+        <div class="inv-inner">
+          {corners}
+          <div class="inv-head-stack">
+            <div class="inv-sacred">{html.escape(sacred_line)}</div>
+            <div class="inv-kicker">{kicker}</div>
+            <h1 class="inv-names">{names}</h1>
+          </div>
+          {body_block}
+        </div>
+      </div>
+    """
+
+
+def _redeem_pro_unified(code: str, device_id: str, rpc_name: str, codes_table: str, tpl_table: str, has_theme: bool = False) -> dict:
     v_code = str(code or "").strip().upper()
     v_dev = str(device_id or "").strip()[:80]
     if len(v_code) < 6 or len(v_dev) < 6:
@@ -866,15 +1232,18 @@ def _redeem_pro_unified(code: str, device_id: str, rpc_name: str, codes_table: s
         )
     conn.commit()
 
+    cols = "id, name, short_name, layout, accent, role_hint, css" + (", theme_json" if has_theme else "")
     rows = cur.execute(
-        f"SELECT id, name, short_name, layout, accent, role_hint, css FROM {tpl_table} WHERE is_active = 1 ORDER BY sort_order"
+        f"SELECT {cols} FROM {tpl_table} WHERE is_active = 1 ORDER BY sort_order"
     ).fetchall()
     conn.close()
 
-    tpls = [
-        {"id": r["id"], "name": r["name"], "short": r["short_name"], "layout": r["layout"], "accent": r["accent"], "role": r["role_hint"], "css": r["css"]}
-        for r in rows
-    ]
+    tpls = []
+    for r in rows:
+        item = {"id": r["id"], "name": r["name"], "short": r["short_name"], "layout": r["layout"], "accent": r["accent"], "role": r["role_hint"], "css": r["css"]}
+        if has_theme:
+            item["theme"] = json.loads(r["theme_json"] or "{}")
+        tpls.append(item)
     return {"ok": True, "uses_left": max(0, int(rec["max_uses"]) - new_used), "max_uses": int(rec["max_uses"]), "templates": tpls}
 
 
@@ -884,6 +1253,10 @@ def redeem_resume_pro(code: str, device_id: str) -> dict:
 
 def redeem_biodata_pro(code: str, device_id: str) -> dict:
     return _redeem_pro_unified(code, device_id, "redeem_biodata_pro_code", "biodata_pro_codes", "biodata_pro_templates")
+
+
+def redeem_invite_pro(code: str, device_id: str) -> dict:
+    return _redeem_pro_unified(code, device_id, "redeem_invite_pro_code", "invite_pro_codes", "invite_pro_templates", has_theme=True)
 
 
 class AuraGravityHandler(SimpleHTTPRequestHandler):
@@ -1092,7 +1465,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
-        if clean_path in ("/cosmos", "/resume", "/biodata", "/ask", "/letter"):
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/ask", "/letter"):
             target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
         elif parsed.path.startswith(("/vs/", "/galaxy/", "/brand/")):
             target_html = BASE_DIR / "cosmos.html"
@@ -1299,12 +1672,13 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self._send_json({"ok": True})
             return
 
-        if parsed.path in ("/api/resume-pro", "/api/biodata-pro"):
+        if parsed.path in ("/api/resume-pro", "/api/biodata-pro", "/api/invite-pro"):
             is_bio = parsed.path == "/api/biodata-pro"
+            is_inv = parsed.path == "/api/invite-pro"
             action = str(body.get("action", "verify")).strip().lower()
             code = str(body.get("code", "")).strip().upper()
             device_id = str(body.get("device_id", "")).strip()[:80]
-            res = redeem_biodata_pro(code, device_id) if is_bio else redeem_resume_pro(code, device_id)
+            res = redeem_invite_pro(code, device_id) if is_inv else (redeem_biodata_pro(code, device_id) if is_bio else redeem_resume_pro(code, device_id))
             if not res.get("ok"):
                 self._send_json({"ok": False, "error": res.get("error", "Invalid Unlock Code")}, 403)
                 return
@@ -1316,19 +1690,20 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
                 if not tpl_meta:
                     self._send_json({"ok": False, "error": "Selected Pro template is not active."}, 404)
                     return
-                builder = build_pro_biodata_html if is_bio else build_pro_resume_html
+                builder = build_pro_invite_html if is_inv else (build_pro_biodata_html if is_bio else build_pro_resume_html)
                 rendered_html = builder(tpl_meta["id"], tpl_meta["layout"], body.get("data"))
-                self._send_json(
-                    {
-                        "ok": True,
-                        "tpl": tpl_meta["id"],
-                        "layout": tpl_meta["layout"],
-                        "html": rendered_html,
-                        "css": tpl_meta.get("css", ""),
-                        "uses_left": res.get("uses_left"),
-                        "max_uses": res.get("max_uses"),
-                    }
-                )
+                payload = {
+                    "ok": True,
+                    "tpl": tpl_meta["id"],
+                    "layout": tpl_meta["layout"],
+                    "html": rendered_html,
+                    "css": tpl_meta.get("css", ""),
+                    "uses_left": res.get("uses_left"),
+                    "max_uses": res.get("max_uses"),
+                }
+                if is_inv:
+                    payload["theme"] = tpl_meta.get("theme", {})
+                self._send_json(payload)
                 return
 
             combined_css = "\n".join(t.get("css", "") for t in templates)
