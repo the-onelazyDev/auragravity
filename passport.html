@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AuraPassport — Free Passport Photo Maker, 4×6 Sheet &amp; SSC/UPSC Photo Resizer (20KB/50KB) | AuraGravity</title>
+  <meta name="description" content="100% private on-device Indian Passport (35×45mm), US Visa, SSC, UPSC, NEET &amp; PAN photo maker and signature resizer. Compress accurately to 20KB/50KB/10KB, add Name &amp; DOP strip, or download 4×6 (8-photo) &amp; A4 (30-photo) print sheets for ₹0." />
+  <meta name="keywords" content="passport size photo maker india, ssc photo resizer 50kb, neet photo name date generator, signature resizer 10kb 20kb, 4x6 8 passport photo sheet maker" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://auragravity.in/passport" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/auragravity_insta_dp.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuraGravity" />
+  <meta property="og:url" content="https://auragravity.in/passport" />
+  <meta property="og:title" content="AuraPassport — Instant Passport, Visa &amp; SSC/UPSC Photo Studio" />
+  <meta property="og:description" content="Resize to 20KB/50KB, add Exam Name + DOP strip, clean signatures onto pure white paper, and print 8-photo 4×6 sheets at home — 100% private." />
+  <meta property="og:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AuraPassport — Free Passport Photo &amp; Exam Resizer" />
+  <meta name="twitter:description" content="35×45mm Passport, SSC/UPSC/NEET DOP strip, Signature Cleaner &amp; 4×6 Print Sheet — 100% on-device free." />
+  <meta name="twitter:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AuraPassport Studio",
+    "url": "https://auragravity.in/passport",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free on-device Passport, Visa, SSC, UPSC, NEET & PAN photo resizer, exact-KB JPEG compressor, white-paper signature cleaner, and 4x6 / A4 print sheet generator."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --sapphire: #2563EB;
+      --sapphire-dark: #1D4ED8;
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+    input, select, button { font-family: inherit; }
+    input, select { font-size: 16px; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* Navbar */
+    .g-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .g-nav-inner {
+      max-width: 1220px; margin: 0 auto; padding: 11px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--ink); }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #1E3A8A); color: #FFFFFF;
+      display: grid; place-items: center; font-size: 16px; box-shadow: 0 4px 10px rgba(37,99,235,0.22);
+    }
+    .brand span { color: var(--sapphire); }
+    .g-nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .g-nav-links a:hover { color: var(--ink); }
+    .btn-outline {
+      background: #fff; color: var(--ink); border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 8px 13px; font-weight: 700; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sapphire), var(--sapphire-dark)); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.25); transition: transform 0.14s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #047857, #065F46); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 6px 16px rgba(4,120,87,0.24);
+    }
+
+    /* Compact Hero + Mode Switcher */
+    .hero { max-width: 960px; margin: 0 auto; padding: 28px 18px 20px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald); border: 1px solid #A7F3D0;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { font-family: var(--display); font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .hero h1 em { font-style: normal; color: var(--sapphire); }
+    .hero-sub { font-size: 15px; color: var(--muted); max-width: 650px; margin: 0 auto 18px; }
+
+    .mode-switch {
+      display: inline-flex; padding: 4px; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); gap: 4px; flex-wrap: wrap; justify-content: center;
+    }
+    .mode-btn {
+      border: none; background: transparent; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 13.5px; color: var(--muted); cursor: pointer; transition: all 0.16s ease;
+    }
+    .mode-btn.active { background: var(--ink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(15,23,42,0.16); }
+
+    /* Workspace Shell */
+    .studio-wrap {
+      max-width: 1220px; margin: 12px auto 34px; padding: 0 18px;
+      display: grid; grid-template-columns: 440px 1fr; gap: 22px; align-items: start;
+    }
+
+    .panel {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.05); display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    }
+
+    .sec-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-h { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sapphire); display: flex; justify-content: space-between; align-items: center; }
+
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .preset-btn {
+      text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid #CBD5E1; background: #FFFFFF;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .preset-btn strong { display: block; font-size: 12px; color: var(--ink); }
+    .preset-btn span { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .preset-btn.active { background: #EFF6FF; border-color: var(--sapphire); box-shadow: 0 0 0 2px rgba(37,99,235,0.14); }
+    .preset-btn.active strong { color: var(--sapphire-dark); }
+
+    .dropzone {
+      border: 2px dashed #93C5FD; border-radius: 14px; background: #EFF6FF; padding: 14px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .drop-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+    .slider-top span.val { font-family: var(--mono); color: var(--sapphire); }
+    input[type="range"] { width: 100%; accent-color: var(--sapphire); cursor: pointer; }
+
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .f-full { grid-column: 1 / -1; }
+    .f-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .f-in, .f-sel {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF;
+      color: var(--ink); font-size: 13.5px; outline: none;
+    }
+    .f-in:focus, .f-sel:focus { border-color: var(--sapphire); }
+
+    /* Live Stage */
+    .stage-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .kb-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
+      background: var(--emerald-soft); border: 1px solid #A7F3D0; color: #065F46;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; width: fit-content;
+    }
+    .kb-pill.warn { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+
+    .crop-stage-box {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      background: #EEF2F7; border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .crop-frame {
+      position: relative; box-shadow: 0 18px 40px rgba(15,23,42,0.18); border-radius: 6px; overflow: hidden;
+      background: #FFFFFF; max-width: 100%;
+    }
+    #cropCanvas {
+      display: block; max-width: 300px; max-height: 360px; width: auto; height: auto;
+      cursor: grab; touch-action: none;
+    }
+    #cropCanvas:active { cursor: grabbing; }
+    #guideOverlay {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .drag-hint { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+    .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+
+    /* Print Sheet Preview */
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .sheet-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 9px; gap: 3px; }
+    .sheet-tabs button { border: none; background: transparent; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .sheet-tabs button.active { background: #FFFFFF; color: var(--ink); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .sheet-preview-box {
+      background: #DCE3EC; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; justify-content: center; overflow: hidden;
+    }
+    #sheetPreviewCanvas {
+      max-width: 100%; height: auto; border-radius: 6px; background: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.16);
+    }
+
+    /* Signature Cleaner */
+    #sigCanvas {
+      display: block; max-width: 100%; height: auto; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+    }
+
+    /* Cross-Sell Ecosystem Strip */
+    .eco-sec { max-width: 1220px; margin: 0 auto 38px; padding: 0 18px; }
+    .eco-box {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #F8FAFC; border-radius: 20px; padding: 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .eco-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .eco-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF;
+      padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+    }
+    .eco-pill:hover { background: rgba(255,255,255,0.22); }
+
+    .g-footer { max-width: 1220px; margin: 0 auto; padding: 22px 18px 34px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+    .g-footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; color: var(--ink); }
+
+    @media (max-width: 940px) {
+      .g-nav-links { display: none; }
+      .studio-wrap { grid-template-columns: 1fr; padding: 0 14px; }
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 6mm; }
+      body * { visibility: hidden !important; }
+      #sheetPreviewCanvas, #sheetPreviewCanvas * { visibility: visible !important; }
+      #sheetPreviewCanvas { position: fixed !important; inset: 0 !important; margin: auto !important; max-width: 100% !important; max-height: 100% !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="g-nav">
+    <div class="g-nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">📸</div>
+        <div>Aura<span>Passport</span></div>
+      </a>
+      <div class="g-nav-links">
+        <a href="#photoModeBtn" id="navPhotoLink">Photo Studio</a>
+        <a href="#sigModeBtn" id="navSigLink">Signature Cleaner</a>
+        <a href="/resume">📄 Resume</a>
+        <a href="/biodata">💍 Biodata</a>
+        <a href="/invoice">🧾 Invoice</a>
+      </div>
+      <div>
+        <a href="/" class="btn-outline">← auragravity.in</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-pill">🔒 100% On-Device Private • Photos Never Leave Your Phone • ₹0 Free Forever</div>
+    <h1>Instant Passport, Visa &amp; <em>Exam Photo Studio.</em></h1>
+    <p class="hero-sub">Crop to 35×45mm or UPSC/SSC/NEET specs, auto-compress under 20KB/50KB, add Name &amp; DOP date strips, clean paper backgrounds off signatures, or download an 8-photo 4×6 print sheet in seconds.</p>
+
+    <div class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="photoModeBtn">📸 Passport / Exam Photo</button>
+      <button type="button" class="mode-btn" id="sigModeBtn">✍️ Signature Cleaner (10KB–20KB)</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1: PASSPORT & EXAM PHOTO STUDIO ================= -->
+  <section class="studio-wrap" id="photoStudioWrap">
+    <div class="panel">
+      <div class="dropzone">
+        <strong style="font-size:13.5px">Step 1: Select Photo (Processed Locally)</strong>
+        <div class="drop-btns">
+          <label class="btn-primary" style="cursor:pointer">
+            📤 Upload Selfie / Photo
+            <input type="file" id="photoInput" accept="image/*" class="hidden" />
+          </label>
+          <button type="button" class="btn-outline" id="samplePortraitBtn">✨ Try Sample Portrait</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>Step 2: Exam / Visa Preset</span></div>
+        <div class="preset-grid" id="presetGrid"></div>
+        <div class="f-grid hidden" id="customDimsRow">
+          <div>
+            <label class="f-lbl" for="inCustW">Width (px)</label>
+            <input class="f-in" id="inCustW" type="number" min="100" max="1500" value="413" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inCustH">Height (px)</label>
+            <input class="f-in" id="inCustH" type="number" min="100" max="1500" value="531" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h">
+          <span>Step 3: Align, Zoom &amp; Light</span>
+          <button type="button" class="btn-outline" id="rot90Btn" style="padding:4px 8px;font-size:11px">↻ Rotate 90°</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Zoom</span><span class="val" id="zoomVal">1.00×</span></div>
+          <input type="range" id="inZoom" min="0.8" max="3.0" step="0.02" value="1.05" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Straighten</span><span class="val" id="rotVal">0°</span></div>
+          <input type="range" id="inRot" min="-15" max="15" step="0.5" value="0" />
+        </div>
+        <div class="f-grid">
+          <div class="slider-row">
+            <div class="slider-top"><span>Brightness</span><span class="val" id="brightVal">102%</span></div>
+            <input type="range" id="inBright" min="75" max="135" step="1" value="102" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Contrast</span><span class="val" id="contrastVal">104%</span></div>
+            <input type="range" id="inContrast" min="80" max="135" step="1" value="104" />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:2px">
+          <input type="checkbox" id="inGuides" checked style="width:17px;height:17px;accent-color:var(--sapphire)" />
+          <label for="inGuides" style="font-size:12px;font-weight:700;cursor:pointer">Show Biometric Head &amp; Eye Alignment Guide</label>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>Step 4: Exam Name/Date &amp; Max KB Limit</span></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="inDopOn" style="width:17px;height:17px;accent-color:var(--sapphire)" />
+          <label for="inDopOn" style="font-size:12px;font-weight:700;cursor:pointer">Add Name &amp; Date of Photo Strip (NEET / SSC / UPPSC)</label>
+        </div>
+        <div class="f-grid" id="dopFields">
+          <div>
+            <label class="f-lbl" for="inDopName">Candidate Name</label>
+            <input class="f-in" id="inDopName" value="RAHUL SHARMA" maxlength="26" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inDopDate">Date of Photo (DOP)</label>
+            <input class="f-in" id="inDopDate" value="09-12-2026" maxlength="16" />
+          </div>
+        </div>
+        <div>
+          <label class="f-lbl" for="inMaxKb">Target Portal Max File Size (Auto Binary-Search Compression)</label>
+          <select class="f-sel" id="inMaxKb">
+            <option value="20">≤ 20 KB (Tight Portal Limit)</option>
+            <option value="30">≤ 30 KB (PAN / State Exams)</option>
+            <option value="50">≤ 50 KB (SSC CGL / CHSL / GD)</option>
+            <option value="100">≤ 100 KB (NEET / JEE / CUET)</option>
+            <option value="200" selected>≤ 200 KB (Indian Passport / UPSC)</option>
+            <option value="500">High Quality (≤ 500 KB)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-col">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div class="kb-pill" id="kbStatusPill">Calculating exact KB...</div>
+          <span style="font-size:12px;color:var(--muted);font-weight:600" id="dimLabel">413 × 531 px (35×45 mm @ 300 DPI)</span>
+        </div>
+
+        <div class="crop-stage-box">
+          <div class="crop-frame">
+            <canvas id="cropCanvas" width="413" height="531"></canvas>
+            <svg id="guideOverlay" viewBox="0 0 100 128" preserveAspectRatio="none">
+              <ellipse cx="50" cy="48" rx="29" ry="37" fill="none" stroke="#2563EB" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7" />
+              <line x1="12" y1="45" x2="88" y2="45" stroke="#10B981" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.8" />
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#2563EB" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.45" />
+            </svg>
+          </div>
+          <div class="drag-hint">👆 Drag photo inside box to center face inside oval</div>
+        </div>
+
+        <div class="dl-grid">
+          <button type="button" class="btn-primary" id="dlSingleJpgBtn">⬇️ Download Digital Photo (JPG • Exact KB)</button>
+          <button type="button" class="btn-emerald" id="dlSheet4x6Btn">🖼️ Download 4×6 Print Sheet (8 Photos)</button>
+          <button type="button" class="btn-outline" id="dlSheetA4Btn">📄 Download A4 Print Sheet (30 Photos)</button>
+          <button type="button" class="btn-outline" id="printSheetBtn">🖨️ Print Sheet Directly (PDF)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sheet-head">
+          <div>
+            <strong style="font-size:15px">Ready-to-Print Multi-Photo Sheet</strong>
+            <div style="font-size:12px;color:var(--muted)">Print at any local photo shop for ₹10 instead of paying ₹100+</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" id="inCutLines" checked style="accent-color:var(--sapphire)" /> Cut Guides
+            </label>
+            <div class="sheet-tabs">
+              <button type="button" class="active" id="sheetTab4x6">4×6 (8 Photos)</button>
+              <button type="button" id="sheetTabA4">A4 (30 Photos)</button>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-preview-box">
+          <canvas id="sheetPreviewCanvas" width="900" height="600"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: SIGNATURE CLEANER & RESIZER ================= -->
+  <section class="studio-wrap hidden" id="sigStudioWrap">
+    <div class="panel">
+      <div class="dropzone">
+        <strong style="font-size:13.5px">Upload Signature on White Paper</strong>
+        <div class="drop-btns">
+          <label class="btn-primary" style="cursor:pointer">
+            📤 Upload Signature Photo
+            <input type="file" id="sigInput" accept="image/*" class="hidden" />
+          </label>
+          <button type="button" class="btn-outline" id="sampleSigBtn">✍️ Load Sample Signature</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>Exam Signature Size Presets</span></div>
+        <div class="preset-grid" id="sigPresetGrid"></div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-h"><span>Pure White Paper Background Cleaner</span></div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Paper Whiteness Threshold</span><span class="val" id="sigThreshVal">175</span></div>
+          <input type="range" id="inSigThresh" min="110" max="235" step="1" value="175" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Ink Contrast Boost</span><span class="val" id="sigInkVal">1.35×</span></div>
+          <input type="range" id="inSigInk" min="1.0" max="2.4" step="0.05" value="1.35" />
+        </div>
+        <div>
+          <label class="f-lbl" for="inSigTint">Ink Color Output</label>
+          <select class="f-sel" id="inSigTint">
+            <option value="black">Deep Black Ink (SSC / UPSC Preferred)</option>
+            <option value="blue">Ballpoint Navy Blue Ink</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-col">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div class="kb-pill" id="sigKbPill">Calculating exact KB...</div>
+          <span style="font-size:12px;color:var(--muted);font-weight:600" id="sigDimLabel">280 × 120 px</span>
+        </div>
+
+        <div class="crop-stage-box" style="padding:30px 20px">
+          <canvas id="sigCanvas" width="280" height="120"></canvas>
+          <div class="drag-hint">Shadowed phone photo backgrounds are cleaned to pure #FFFFFF paper</div>
+        </div>
+
+        <button type="button" class="btn-primary" id="dlSigJpgBtn" style="width:100%">⬇️ Download Clean Signature (JPG • Exact KB)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Sell Strip -->
+  <section class="eco-sec">
+    <div class="eco-box">
+      <div>
+        <strong style="font-size:17px;display:block;margin-bottom:4px">Done preparing your Exam / Visa Photo?</strong>
+        <span style="font-size:13.5px;color:#CBD5E1">Try our other 100% private everyday studios on auragravity.in:</span>
+      </div>
+      <div class="eco-links">
+        <a href="/resume" class="eco-pill">📄 1-Page ATS Resume</a>
+        <a href="/biodata" class="eco-pill">💍 Marriage Biodata</a>
+        <a href="/invoice" class="eco-pill">🧾 UPI-QR Invoice &amp; HRA</a>
+        <a href="/invite" class="eco-pill">💌 Wedding E-Invite</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="g-footer">
+    <span>Built on <a href="/" style="font-weight:800;color:var(--sapphire)">auragravity.in</a> • 100% On-Device Zero-Upload Processing</span>
+    <div class="g-footer-links">
+      <a href="/resume">📄 Resume Studio</a>
+      <a href="/biodata">💍 Biodata Studio</a>
+      <a href="/invite">💌 E-Invite Studio</a>
+      <a href="/invoice">🧾 Invoice &amp; HRA</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = [
+        { id: 'passport-in', label: '🇮🇳 Indian Passport', sub: '35×45 mm • ≤ 200 KB', w: 413, h: 531, maxKb: 200, dop: false },
+        { id: 'ssc', label: '📝 SSC (CGL/CHSL)', sub: '350×450 px • ≤ 50 KB', w: 350, h: 450, maxKb: 50, dop: false },
+        { id: 'upsc', label: '🏛️ UPSC Civil Serv.', sub: '550×550 px • ≤ 150 KB', w: 550, h: 550, maxKb: 150, dop: false },
+        { id: 'neet', label: '🩺 NEET / JEE / CUET', sub: '413×531 • Name+DOP', w: 413, h: 531, maxKb: 100, dop: true },
+        { id: 'pan', label: '💳 PAN (NSDL/UTI)', sub: '213×213 px • ≤ 30 KB', w: 213, h: 213, maxKb: 30, dop: false },
+        { id: 'us-visa', label: '🇺🇸 US Visa / OCI', sub: '2×2 inch • 600×600', w: 600, h: 600, maxKb: 240, dop: false },
+        { id: 'schengen', label: '🇪🇺 Schengen / UK', sub: '35×45 mm • ≤ 200 KB', w: 413, h: 531, maxKb: 200, dop: false },
+        { id: 'custom', label: '⚙️ Custom Size', sub: 'Any px & KB target', w: 413, h: 531, maxKb: 100, dop: false }
+      ];
+
+      const SIG_PRESETS = [
+        { id: 'ssc-sig', label: '📝 SSC Signature', sub: '280×120 px • ≤ 20 KB', w: 280, h: 120, maxKb: 20 },
+        { id: 'pan-sig', label: '💳 PAN Card Sign', sub: '400×180 px • ≤ 10 KB', w: 400, h: 180, maxKb: 10 },
+        { id: 'upsc-sig', label: '🏛️ UPSC Signature', sub: '350×350 px • ≤ 50 KB', w: 350, h: 350, maxKb: 50 },
+        { id: 'neet-sig', label: '🩺 NEET / JEE Sign', sub: '300×120 px • ≤ 30 KB', w: 300, h: 120, maxKb: 30 }
+      ];
+
+      const state = {
+        mode: 'photo',
+        preset: 'passport-in',
+        w: 413, h: 531, maxKb: 200,
+        zoom: 1.05, rot: 0, rot90: 0, bright: 102, contrast: 104, panX: 0, panY: 0,
+        guides: true, dopOn: false, dopName: 'RAHUL SHARMA', dopDate: '09-12-2026',
+        sheetType: '4x6', cutLines: true,
+        img: null, singleJpgUrl: '', singleBytes: 0,
+        sigPreset: 'ssc-sig', sigW: 280, sigH: 120, sigMaxKb: 20,
+        sigThresh: 175, sigInk: 1.35, sigTint: 'black',
+        sigImg: null, sigJpgUrl: '', sigBytes: 0
+      };
+
+      // ================= BINARY-SEARCH EXACT-KB JPEG COMPRESSOR =================
+      function compressToMaxKb(canvas, maxKb) {
+        const limit = Math.max(5, Number(maxKb) || 200) * 1024;
+        const sizeBytes = (url) => Math.ceil((url.length - 'data:image/jpeg;base64,'.length) * 3 / 4);
+        let bestUrl = canvas.toDataURL('image/jpeg', 0.94);
+        let bestBytes = sizeBytes(bestUrl);
+        if (bestBytes <= limit) return { url: bestUrl, bytes: bestBytes };
+
+        let lo = 0.08, hi = 0.94;
+        bestUrl = canvas.toDataURL('image/jpeg', lo);
+        bestBytes = sizeBytes(bestUrl);
+        for (let iter = 0; iter < 8; iter++) {
+          const mid = (lo + hi) / 2;
+          const u = canvas.toDataURL('image/jpeg', mid);
+          const b = sizeBytes(u);
+          if (b <= limit) {
+            bestUrl = u; bestBytes = b; lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        return { url: bestUrl, bytes: bestBytes };
+      }
+
+      // ================= SAMPLE PORTRAIT & SAMPLE SIGNATURE GENERATORS =================
+      function makeSamplePortrait() {
+        const c = document.createElement('canvas');
+        c.width = 600; c.height = 760;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createRadialGradient(300, 260, 40, 300, 380, 480);
+        bg.addColorStop(0, '#FFFFFF');
+        bg.addColorStop(1, '#F1F5F9');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 600, 760);
+
+        // Suit & Collar Shoulders
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.moveTo(75, 760);
+        ctx.quadraticCurveTo(105, 555, 225, 520);
+        ctx.lineTo(375, 520);
+        ctx.quadraticCurveTo(495, 555, 525, 760);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crisp Shirt Collar & Tie
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(240, 520); ctx.lineTo(300, 650); ctx.lineTo(360, 520); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#2563EB';
+        ctx.beginPath(); ctx.moveTo(286, 540); ctx.lineTo(314, 540); ctx.lineTo(308, 655); ctx.lineTo(292, 655); ctx.closePath(); ctx.fill();
+
+        // Neck
+        ctx.fillStyle = '#E5B293';
+        ctx.fillRect(256, 435, 88, 105);
+
+        // Ears
+        ctx.beginPath(); ctx.ellipse(196, 325, 16, 30, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(404, 325, 16, 30, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Head
+        ctx.fillStyle = '#F2C5A7';
+        ctx.beginPath(); ctx.ellipse(300, 308, 102, 134, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Hair
+        ctx.fillStyle = '#1C1917';
+        ctx.beginPath();
+        ctx.ellipse(300, 212, 108, 72, 0, Math.PI, Math.PI * 2);
+        ctx.quadraticCurveTo(410, 240, 396, 286);
+        ctx.quadraticCurveTo(372, 228, 300, 226);
+        ctx.quadraticCurveTo(226, 228, 204, 286);
+        ctx.quadraticCurveTo(190, 240, 192, 212);
+        ctx.fill();
+
+        // Eyes & Brows
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath(); ctx.ellipse(256, 302, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(344, 302, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(234, 282); ctx.quadraticCurveTo(256, 274, 276, 282); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(324, 282); ctx.quadraticCurveTo(344, 274, 366, 282); ctx.stroke();
+
+        // Nose & Subtle Smile
+        ctx.strokeStyle = '#C98A6B'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(300, 306); ctx.lineTo(294, 352); ctx.lineTo(306, 356); ctx.stroke();
+        ctx.strokeStyle = '#A85C45'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(300, 368, 28, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+
+        return c;
+      }
+
+      function makeSampleSignature() {
+        const c = document.createElement('canvas');
+        c.width = 560; c.height = 240;
+        const ctx = c.getContext('2d');
+        // Slightly uneven cream paper tone to showcase threshold cleanup
+        const g = ctx.createLinearGradient(0, 0, 560, 240);
+        g.addColorStop(0, '#E7E2D8');
+        g.addColorStop(1, '#D6D0C4');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 560, 240);
+
+        ctx.strokeStyle = '#1E3A8A';
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(85, 165);
+        ctx.bezierCurveTo(105, 55, 160, 42, 130, 145);
+        ctx.bezierCurveTo(145, 105, 175, 100, 175, 145);
+        ctx.bezierCurveTo(188, 95, 220, 82, 212, 146);
+        ctx.bezierCurveTo(225, 115, 255, 108, 265, 144);
+        ctx.bezierCurveTo(285, 92, 315, 58, 298, 148);
+        ctx.bezierCurveTo(325, 118, 355, 104, 365, 142);
+        ctx.bezierCurveTo(385, 115, 420, 102, 468, 134);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(100, 182);
+        ctx.quadraticCurveTo(280, 166, 460, 178);
+        ctx.stroke();
+        return c;
+      }
+
+      // ================= RENDER PASSPORT PHOTO & SHEETS =================
+      function renderPresets() {
+        document.getElementById('presetGrid').innerHTML = PRESETS.map((p) => `
+          <button type="button" class="preset-btn${state.preset === p.id ? ' active' : ''}" data-p="${p.id}">
+            <strong>${p.label}</strong><span>${p.sub}</span>
+          </button>`).join('');
+        document.getElementById('presetGrid').querySelectorAll('[data-p]').forEach((btn) => {
+          btn.addEventListener('click', () => applyPreset(btn.dataset.p));
+        });
+
+        document.getElementById('sigPresetGrid').innerHTML = SIG_PRESETS.map((p) => `
+          <button type="button" class="preset-btn${state.sigPreset === p.id ? ' active' : ''}" data-sp="${p.id}">
+            <strong>${p.label}</strong><span>${p.sub}</span>
+          </button>`).join('');
+        document.getElementById('sigPresetGrid').querySelectorAll('[data-sp]').forEach((btn) => {
+          btn.addEventListener('click', () => applySigPreset(btn.dataset.sp));
+        });
+      }
+
+      function applyPreset(id) {
+        const p = PRESETS.find((x) => x.id === id) || PRESETS[0];
+        state.preset = p.id;
+        if (p.id !== 'custom') {
+          state.w = p.w; state.h = p.h;
+          document.getElementById('inCustW').value = p.w;
+          document.getElementById('inCustH').value = p.h;
+        }
+        state.maxKb = p.maxKb;
+        document.getElementById('inMaxKb').value = String(p.maxKb);
+        state.dopOn = !!p.dop;
+        document.getElementById('inDopOn').checked = state.dopOn;
+        document.getElementById('customDimsRow').classList.toggle('hidden', p.id !== 'custom');
+        renderPresets();
+        renderCropAndCompress();
+      }
+
+      function applySigPreset(id) {
+        const p = SIG_PRESETS.find((x) => x.id === id) || SIG_PRESETS[0];
+        state.sigPreset = p.id;
+        state.sigW = p.w; state.sigH = p.h; state.sigMaxKb = p.maxKb;
+        renderPresets();
+        renderSignature();
+      }
+
+      function renderCropAndCompress() {
+        const canvas = document.getElementById('cropCanvas');
+        canvas.width = state.w; canvas.height = state.h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, state.w, state.h);
+
+        const img = state.img;
+        if (img) {
+          const iw = img.width, ih = img.height;
+          const dopH = state.dopOn ? Math.max(46, Math.round(state.h * 0.145)) : 0;
+          const photoH = state.h - dopH;
+          const baseScale = Math.max(state.w / iw, photoH / ih);
+          const sc = baseScale * state.zoom;
+
+          ctx.save();
+          ctx.beginPath(); ctx.rect(0, 0, state.w, photoH); ctx.clip();
+          ctx.translate(state.w / 2 + state.panX, photoH / 2 + state.panY);
+          ctx.rotate(((state.rot + state.rot90) * Math.PI) / 180);
+          ctx.filter = `brightness(${state.bright}%) contrast(${state.contrast}%)`;
+          ctx.drawImage(img, (-iw * sc) / 2, (-ih * sc) / 2, iw * sc, ih * sc);
+          ctx.restore();
+
+          if (state.dopOn) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, photoH, state.w, dopH);
+            ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, photoH); ctx.lineTo(state.w, photoH); ctx.stroke();
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'center';
+            const fSz = Math.max(12, Math.round(dopH * 0.34));
+            ctx.font = `800 ${fSz}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(String(state.dopName || '').toUpperCase(), state.w / 2, photoH + Math.round(dopH * 0.44));
+            ctx.font = `700 ${Math.max(11, fSz - 2)}px "JetBrains Mono", monospace`;
+            ctx.fillText('DOP: ' + String(state.dopDate || ''), state.w / 2, photoH + Math.round(dopH * 0.84));
+          }
+        }
+
+        const { url, bytes } = compressToMaxKb(canvas, state.maxKb);
+        state.singleJpgUrl = url;
+        state.singleBytes = bytes;
+
+        const kb = (bytes / 1024).toFixed(1);
+        const pass = bytes <= state.maxKb * 1024;
+        const pill = document.getElementById('kbStatusPill');
+        pill.className = 'kb-pill' + (pass ? '' : ' warn');
+        pill.textContent = `${pass ? '✅' : '⚠️'} ${kb} KB • ${state.w}×${state.h} px • Limit ${state.maxKb} KB`;
+        document.getElementById('dimLabel').textContent = `${state.w} × ${state.h} px`;
+
+        renderPrintSheetPreview(canvas);
+      }
+
+      function drawPrintSheetToCanvas(targetCanvas, photoCanvas, mode) {
+        const isA4 = mode === 'a4';
+        targetCanvas.width = isA4 ? 2480 : 1800;
+        targetCanvas.height = isA4 ? 3508 : 1200;
+        const cols = isA4 ? 5 : 4;
+        const rows = isA4 ? 6 : 2;
+        const ctx = targetCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
+
+        const gap = isA4 ? 42 : 28;
+        const cellW = Math.min(413, Math.floor((targetCanvas.width - gap * (cols + 1)) / cols));
+        const cellH = Math.round(cellW * (state.h / state.w));
+        const totalW = cols * cellW + (cols - 1) * gap;
+        const totalH = rows * cellH + (rows - 1) * gap;
+        const startX = Math.floor((targetCanvas.width - totalW) / 2);
+        const startY = Math.floor((targetCanvas.height - totalH) / 2);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = startX + c * (cellW + gap);
+            const y = startY + r * (cellH + gap);
+            ctx.drawImage(photoCanvas, x, y, cellW, cellH);
+            if (state.cutLines) {
+              ctx.strokeStyle = '#94A3B8';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(x, y, cellW, cellH);
+            }
+          }
+        }
+      }
+
+      function renderPrintSheetPreview(photoCanvas) {
+        const preview = document.getElementById('sheetPreviewCanvas');
+        drawPrintSheetToCanvas(preview, photoCanvas, state.sheetType);
+      }
+
+      // ================= SIGNATURE CLEANER ENGINE =================
+      function renderSignature() {
+        const canvas = document.getElementById('sigCanvas');
+        canvas.width = state.sigW; canvas.height = state.sigH;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, state.sigW, state.sigH);
+
+        const img = state.sigImg;
+        if (img) {
+          const pad = 10;
+          const sc = Math.min((state.sigW - pad * 2) / img.width, (state.sigH - pad * 2) / img.height);
+          const dw = img.width * sc, dh = img.height * sc;
+          ctx.drawImage(img, (state.sigW - dw) / 2, (state.sigH - dh) / 2, dw, dh);
+
+          const imgData = ctx.getImageData(0, 0, state.sigW, state.sigH);
+          const d = imgData.data;
+          const thresh = state.sigThresh;
+          const boost = state.sigInk;
+          const blueInk = state.sigTint === 'blue';
+          for (let i = 0; i < d.length; i += 4) {
+            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (lum >= thresh) {
+              d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+            } else {
+              const darkness = Math.min(255, Math.max(0, (thresh - lum) * boost));
+              const v = Math.round(255 - darkness);
+              if (blueInk) {
+                d[i] = Math.round(v * 0.25); d[i + 1] = Math.round(v * 0.45); d[i + 2] = Math.max(v, 110);
+              } else {
+                d[i] = v; d[i + 1] = v; d[i + 2] = v;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        const { url, bytes } = compressToMaxKb(canvas, state.sigMaxKb);
+        state.sigJpgUrl = url;
+        state.sigBytes = bytes;
+        const kb = (bytes / 1024).toFixed(1);
+        const pass = bytes <= state.sigMaxKb * 1024;
+        const pill = document.getElementById('sigKbPill');
+        pill.className = 'kb-pill' + (pass ? '' : ' warn');
+        pill.textContent = `${pass ? '✅' : '⚠️'} ${kb} KB • ${state.sigW}×${state.sigH} px • Limit ${state.sigMaxKb} KB`;
+        document.getElementById('sigDimLabel').textContent = `${state.sigW} × ${state.sigH} px`;
+      }
+
+      // ================= MODE SWITCH & EVENTS =================
+      function setMode(m) {
+        state.mode = m;
+        const isPhoto = m === 'photo';
+        document.getElementById('photoModeBtn').classList.toggle('active', isPhoto);
+        document.getElementById('sigModeBtn').classList.toggle('active', !isPhoto);
+        document.getElementById('photoStudioWrap').classList.toggle('hidden', !isPhoto);
+        document.getElementById('sigStudioWrap').classList.toggle('hidden', isPhoto);
+        if (!isPhoto) renderSignature();
+      }
+
+      document.getElementById('photoModeBtn').addEventListener('click', () => setMode('photo'));
+      document.getElementById('sigModeBtn').addEventListener('click', () => setMode('sig'));
+      document.getElementById('navPhotoLink').addEventListener('click', (e) => { e.preventDefault(); setMode('photo'); });
+      document.getElementById('navSigLink').addEventListener('click', (e) => { e.preventDefault(); setMode('sig'); });
+
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => { state.img = im; state.panX = 0; state.panY = 0; renderCropAndCompress(); };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('sigInput').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => { state.sigImg = im; renderSignature(); };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('samplePortraitBtn').addEventListener('click', () => {
+        state.img = makeSamplePortrait(); state.panX = 0; state.panY = 0; state.zoom = 1.05;
+        document.getElementById('inZoom').value = '1.05'; document.getElementById('zoomVal').textContent = '1.05×';
+        renderCropAndCompress();
+      });
+      document.getElementById('sampleSigBtn').addEventListener('click', () => {
+        state.sigImg = makeSampleSignature(); renderSignature();
+      });
+
+      // Drag-to-pan on cropCanvas
+      const cropCanvas = document.getElementById('cropCanvas');
+      let drag = null;
+      cropCanvas.addEventListener('pointerdown', (e) => {
+        cropCanvas.setPointerCapture(e.pointerId);
+        drag = { x: e.clientX, y: e.clientY, px: state.panX, py: state.panY };
+      });
+      cropCanvas.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const scaleRatio = state.w / Math.max(1, cropCanvas.clientWidth);
+        state.panX = drag.px + (e.clientX - drag.x) * scaleRatio;
+        state.panY = drag.py + (e.clientY - drag.y) * scaleRatio;
+        renderCropAndCompress();
+      });
+      cropCanvas.addEventListener('pointerup', () => { drag = null; });
+      cropCanvas.addEventListener('pointercancel', () => { drag = null; });
+
+      document.getElementById('rot90Btn').addEventListener('click', () => { state.rot90 = (state.rot90 + 90) % 360; renderCropAndCompress(); });
+      document.getElementById('inZoom').addEventListener('input', (e) => { state.zoom = Number(e.target.value); document.getElementById('zoomVal').textContent = state.zoom.toFixed(2) + '×'; renderCropAndCompress(); });
+      document.getElementById('inRot').addEventListener('input', (e) => { state.rot = Number(e.target.value); document.getElementById('rotVal').textContent = state.rot + '°'; renderCropAndCompress(); });
+      document.getElementById('inBright').addEventListener('input', (e) => { state.bright = Number(e.target.value); document.getElementById('brightVal').textContent = state.bright + '%'; renderCropAndCompress(); });
+      document.getElementById('inContrast').addEventListener('input', (e) => { state.contrast = Number(e.target.value); document.getElementById('contrastVal').textContent = state.contrast + '%'; renderCropAndCompress(); });
+      document.getElementById('inGuides').addEventListener('change', (e) => { document.getElementById('guideOverlay').classList.toggle('hidden', !e.target.checked); });
+      document.getElementById('inDopOn').addEventListener('change', (e) => { state.dopOn = e.target.checked; renderCropAndCompress(); });
+      document.getElementById('inDopName').addEventListener('input', (e) => { state.dopName = e.target.value; renderCropAndCompress(); });
+      document.getElementById('inDopDate').addEventListener('input', (e) => { state.dopDate = e.target.value; renderCropAndCompress(); });
+      document.getElementById('inMaxKb').addEventListener('change', (e) => { state.maxKb = Number(e.target.value); renderCropAndCompress(); });
+      document.getElementById('inCustW').addEventListener('input', (e) => { state.w = Math.min(1500, Math.max(100, Number(e.target.value) || 413)); renderCropAndCompress(); });
+      document.getElementById('inCustH').addEventListener('input', (e) => { state.h = Math.min(1500, Math.max(100, Number(e.target.value) || 531)); renderCropAndCompress(); });
+
+      document.getElementById('inCutLines').addEventListener('change', (e) => { state.cutLines = e.target.checked; renderPrintSheetPreview(cropCanvas); });
+      document.getElementById('sheetTab4x6').addEventListener('click', () => {
+        state.sheetType = '4x6';
+        document.getElementById('sheetTab4x6').classList.add('active'); document.getElementById('sheetTabA4').classList.remove('active');
+        renderPrintSheetPreview(cropCanvas);
+      });
+      document.getElementById('sheetTabA4').addEventListener('click', () => {
+        state.sheetType = 'a4';
+        document.getElementById('sheetTabA4').classList.add('active'); document.getElementById('sheetTab4x6').classList.remove('active');
+        renderPrintSheetPreview(cropCanvas);
+      });
+
+      document.getElementById('inSigThresh').addEventListener('input', (e) => { state.sigThresh = Number(e.target.value); document.getElementById('sigThreshVal').textContent = state.sigThresh; renderSignature(); });
+      document.getElementById('inSigInk').addEventListener('input', (e) => { state.sigInk = Number(e.target.value); document.getElementById('sigInkVal').textContent = state.sigInk.toFixed(2) + '×'; renderSignature(); });
+      document.getElementById('inSigTint').addEventListener('change', (e) => { state.sigTint = e.target.value; renderSignature(); });
+
+      function triggerDownload(url, filename) {
+        const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+      }
+      document.getElementById('dlSingleJpgBtn').addEventListener('click', () => triggerDownload(state.singleJpgUrl, `aurapassport-${state.preset}-${state.w}x${state.h}.jpg`));
+      document.getElementById('dlSheet4x6Btn').addEventListener('click', () => {
+        const c = document.createElement('canvas'); drawPrintSheetToCanvas(c, cropCanvas, '4x6');
+        triggerDownload(c.toDataURL('image/png'), `aurapassport-4x6-8photos.png`);
+      });
+      document.getElementById('dlSheetA4Btn').addEventListener('click', () => {
+        const c = document.createElement('canvas'); drawPrintSheetToCanvas(c, cropCanvas, 'a4');
+        triggerDownload(c.toDataURL('image/png'), `aurapassport-a4-30photos.png`);
+      });
+      document.getElementById('printSheetBtn').addEventListener('click', () => window.print());
+      document.getElementById('dlSigJpgBtn').addEventListener('click', () => triggerDownload(state.sigJpgUrl, `aurapassport-${state.sigPreset}.jpg`));
+
+      // Initial Boot
+      state.img = makeSamplePortrait();
+      state.sigImg = makeSampleSignature();
+      renderPresets();
+      renderCropAndCompress();
+    })();
+  </script>
+</body>
+</html>

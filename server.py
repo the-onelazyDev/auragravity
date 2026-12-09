@@ -1911,7 +1911,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
-        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/ask", "/letter"):
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/passport", "/ask", "/letter"):
             target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
         elif parsed.path.startswith(("/vs/", "/galaxy/", "/brand/")):
             target_html = BASE_DIR / "cosmos.html"

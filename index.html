@@ -733,11 +733,73 @@
       color: var(--muted);
     }
 
-    /* ================= 3-COLUMN VIRAL & COSMOS BENTO ================= */
+    /* ================= 2x2 UTILITIES, SOCIAL & COSMOS BENTO ================= */
     .bento-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+    }
+
+    .visual-passport {
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+      border: 1px solid #BFDBFE;
+      padding: 14px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-sheet-4x6 {
+      display: grid;
+      grid-template-columns: repeat(4, 24px);
+      gap: 5px;
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #93C5FD;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.14);
+    }
+
+    .mini-sheet-slot {
+      width: 24px;
+      height: 30px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%);
+      border: 1px solid #94A3B8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-sheet-slot::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #475569;
+    }
+
+    .mini-sheet-slot::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 4px;
+      width: 14px;
+      height: 11px;
+      border-radius: 7px 7px 0 0;
+      background: #1E3A8A;
+    }
+
+    .passport-badge-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
     }
 
     .bento-card {
@@ -1308,6 +1370,7 @@
       <a href="/biodata" class="m-link"><span>💍 Marriage Biodata Studio</span><span>19 Designs →</span></a>
       <a href="/invite" class="m-link"><span>💌 Wedding &amp; Event E-Invite</span><span>13 Designs →</span></a>
       <a href="/invoice" class="m-link"><span>🧾 UPI-QR Invoice &amp; HRA Receipts</span><span>13 Designs →</span></a>
+      <a href="/passport" class="m-link"><span>📸 Passport &amp; Exam Photo Maker</span><span>Free →</span></a>
       <a href="/resume" class="m-link"><span>📄 1-Page ATS Resume Studio</span><span>13 Designs →</span></a>
       <a href="/letter" class="m-link"><span>✉️ Secret 2027 Wax Letter</span><span>Free →</span></a>
       <a href="/ask" class="m-link"><span>👀 Anonymous 2026 Confessions</span><span>Free →</span></a>
@@ -1336,6 +1399,7 @@
       <div class="hero-quick-row">
         <a href="/invite" class="quick-chip">💌 Wedding &amp; Event E-Invite</a>
         <a href="/invoice" class="quick-chip">🧾 UPI-QR Invoice &amp; HRA</a>
+        <a href="/passport" class="quick-chip">📸 Passport Photo</a>
         <a href="/letter" class="quick-chip">✉️ Seal 2027 Letter</a>
         <a href="/ask" class="quick-chip">👀 Anon Confession Link</a>
         <a href="/cosmos" class="quick-chip">🪐 Live Brand Cosmos</a>
@@ -1498,6 +1562,22 @@
       </div>
 
       <div class="bento-grid">
+        <!-- AuraPassport Utility Card -->
+        <article class="bento-card">
+          <div class="bento-visual visual-passport" aria-hidden="true">
+            <div class="mini-sheet-4x6">
+              <div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div>
+              <div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div><div class="mini-sheet-slot"></div>
+            </div>
+            <div class="passport-badge-chip">✅ 18.4 KB SSC / UPSC READY</div>
+          </div>
+          <div class="bento-body">
+            <h3>Passport &amp; Exam Photo Studio</h3>
+            <p>Crop selfies to 35×45mm Passport, SSC/UPSC/NEET (with Name + DOP strip), clean paper off signatures &amp; download 8-photo 4×6 print sheets — ₹0 free.</p>
+          </div>
+          <a href="/passport" class="bento-link">Open Passport Studio →</a>
+        </article>
+
         <!-- Secret 2027 Letter -->
         <article class="bento-card">
           <div class="bento-visual visual-letter" aria-hidden="true">
@@ -1745,8 +1825,9 @@
         </div>
 
         <div class="footer-col">
-          <h4>Interactive &amp; Social</h4>
+          <h4>Interactive &amp; Utilities</h4>
           <ul>
+            <li><a href="/passport">📸 Passport &amp; Exam Photo</a></li>
             <li><a href="/letter">💌 Secret 2027 Letter</a></li>
             <li><a href="/ask">👀 Anonymous 2026 Ask</a></li>
             <li><a href="/cosmos">🪐 Live Brand Cosmos</a></li>
