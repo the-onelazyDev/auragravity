@@ -20,6 +20,13 @@ AuraGravity solves everyday Indian document and utility workflows without forcin
 - [Anon Ask — Anonymous 2026 Confessions](https://auragravity.in/ask): Generate an anonymous confession link for Instagram Stories and export clean reply cards (`₹0`).
 - [Live Brand Cosmos](https://auragravity.in/cosmos): Zero-scroll interactive brand attention arena comparing Apple vs Samsung, Mahindra vs Tata, Porsche vs Ferrari, and generating 9:16 Brand Taste Aura receipts.
 
+## Custom Business Software, CRM, ERP & Websites
+
+- [AuraGravity Software Studio](https://auragravity.in/software): Custom web software engineering in India for **startups, companies, factories, retail outlets, and showrooms** — zero recurring per-user SaaS rent:
+  - **Business Websites & Storefronts (`₹7,999+`):** Mobile-first custom design, WhatsApp/UPI order capture, SEO + JSON-LD + `llms.txt` AI discovery (`5–10` days).
+  - **Custom Sales CRM, Showroom POS & Startup HR (`₹19,999+`):** GST billing + Exact-Amount UPI QR, barcode SKU stock, customer Udhaar/Khata reminders, lead pipeline, staff attendance & payroll (`2–3` weeks).
+  - **Full Factory & Multi-Branch ERP (`₹49,999+`):** Raw material BOM, production batches, dispatch challans, worker overtime/advances, and multi-outlet sync (`3–6` weeks).
+
 ## Pricing, Privacy & Support Facts
 
 - **Pricing Model:** Every core studio offers a full-featured **₹0 Free Forever** tier with clean exports and zero watermarks. Optional Pro design packs cost a flat **₹199 one-time** (valid across 2 devices, zero auto-renewals).
