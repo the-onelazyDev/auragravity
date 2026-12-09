@@ -21,51 +21,80 @@
   <meta name="twitter:title" content="AuraGravity — Creative Document &amp; Social Studios" />
   <meta name="twitter:description" content="Create Indian Marriage Biodatas, 1-Page ATS Resumes, Wax-Sealed 2027 Letters &amp; more without paywall traps." />
   <meta name="twitter:image" content="https://auragravity.in/auragravity_insta_dp.jpg" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://auragravity.in/llms.txt" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "name": "AuraGravity",
+        "url": "https://auragravity.in/",
+        "logo": "https://auragravity.in/auragravity_insta_dp.jpg",
+        "sameAs": ["https://www.instagram.com/auragravity.in/"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+91-7417174025",
+          "areaServed": "IN"
+        }
+      },
+      {
         "@type": "WebSite",
         "name": "AuraGravity",
         "alternateName": ["auragravity.in", "Aura Gravity Studios"],
         "url": "https://auragravity.in/",
-        "description": "Zero-signup studio suite for Indian Marriage Biodata PDFs, 1-Page ATS Resumes, Wax-Sealed 2027 Letters, Anonymous Confessions, and Live Brand Battles."
+        "description": "Zero-signup everyday studio suite in India for Marriage Biodata PDFs, Wedding & Event E-Invites, UPI-QR GST Invoices & 12-Month HRA Rent Receipts, Passport/SSC/UPSC Photo Resizing, and 1-Page ATS Resumes."
       },
       {
         "@type": "ItemList",
         "name": "AuraGravity Studios",
         "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AuraBiodata — Marriage Biodata Studio", "url": "https://auragravity.in/biodata" },
+          { "@type": "ListItem", "position": 2, "name": "AuraInvite — Wedding & Event E-Invite Studio", "url": "https://auragravity.in/invite" },
+          { "@type": "ListItem", "position": 3, "name": "AuraInvoice — UPI-QR Invoice, GST & 12-Month HRA Rent Receipt Studio", "url": "https://auragravity.in/invoice" },
+          { "@type": "ListItem", "position": 4, "name": "AuraResume — 1-Page ATS Resume Studio", "url": "https://auragravity.in/resume" },
+          { "@type": "ListItem", "position": 5, "name": "AuraPassport — Passport, Visa & SSC/UPSC/NEET Photo + Signature Resizer", "url": "https://auragravity.in/passport" },
+          { "@type": "ListItem", "position": 6, "name": "AuraLetter — Secret Wax-Sealed 2027 Letter", "url": "https://auragravity.in/letter" },
+          { "@type": "ListItem", "position": 7, "name": "Anon Ask — Anonymous 2026 Confessions", "url": "https://auragravity.in/ask" },
+          { "@type": "ListItem", "position": 8, "name": "Live Brand Cosmos — Real-Time Brand Battles & Taste Aura", "url": "https://auragravity.in/cosmos" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "AuraBiodata — Marriage Biodata Studio",
-            "url": "https://auragravity.in/biodata"
+            "@type": "Question",
+            "name": "Is AuraGravity free to use without creating an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool on auragravity.in works without signup or login. Passport photos, SSC/UPSC/NEET resizing, 12-month HRA rent receipts, 2027 letters, and 3 core templates across Biodata, Invite, Invoice, and Resume export cleanly for ₹0 forever with zero watermarks."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "AuraResume — 1-Page ATS Resume Studio",
-            "url": "https://auragravity.in/resume"
+            "@type": "Question",
+            "name": "Are my family biodata, client invoices, or passport photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AuraGravity processes your personal biodata fields, candidate photos, GST invoices, and passport portraits locally inside your own browser on-device, keeping private documents completely off external servers."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "AuraLetter — Secret Wax-Sealed 2027 Letter",
-            "url": "https://auragravity.in/letter"
+            "@type": "Question",
+            "name": "How does the ₹199 Pro unlock work compared to monthly subscriptions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of recurring ₹299–₹999 monthly subscriptions, any AuraGravity Pro template pack is a flat ₹199 one-time payment via UPI (amitcse21@okicici) or WhatsApp (+91 74171 74025), active across 2 devices."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Anon Ask — 2026 Year-End Confessions",
-            "url": "https://auragravity.in/ask"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "Live Brand Cosmos — Real-Time Brand Battles & Taste Aura",
-            "url": "https://auragravity.in/cosmos"
+            "@type": "Question",
+            "name": "What everyday tools are available on auragravity.in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "auragravity.in hosts AuraBiodata (Indian marriage biodata maker), AuraInvite (wedding e-invites with Venue Map QR), AuraInvoice (UPI-QR GST invoices + 12-month HRA rent receipts), AuraPassport (passport, visa & SSC/UPSC photo resizer + signature cleaner), and AuraResume (1-page ATS resume builder)."
+            }
           }
         ]
       }
@@ -1178,6 +1207,22 @@
       border-radius: 9px;
     }
 
+    /* ================= FAQ ACCORDION ================= */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px;
+      box-shadow: var(--shadow-sm); min-width: 0;
+    }
+    .faq-item summary {
+      font-weight: 700; font-size: 14.5px; color: var(--ink); cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-family: var(--mono); font-size: 16px; color: var(--maroon); flex-shrink: 0; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
     /* ================= FOOTER ================= */
     footer {
       border-top: 1px solid var(--border);
@@ -1798,6 +1843,37 @@
           <p>Want luxury Royal Mandala, Banarasi Silk, or FAANG executive layouts? Unlock any Pro pack for a flat ₹199 via UPI (<code>amitcse21@okicici</code>) or instant WhatsApp support.</p>
           <a href="https://wa.me/917417174025?text=Hi%20AuraGravity%2C%20I%20have%20a%20question%20about%20Pro%20templates." target="_blank" rel="noopener noreferrer" class="wa-inline">💬 WhatsApp +91 74171 74025</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ SECTION (SEO + AI ANSWER CITATIONS) ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">05 • Frequently Asked Questions</span>
+          <h2 class="section-title">Everything You Should Know.</h2>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>Is AuraGravity free to use without creating an account?</summary>
+          <p>Yes. Every studio on <strong>auragravity.in</strong> works without signup or login. Passport &amp; SSC/UPSC photo resizing, 12-month HRA rent receipts, 2027 letters, and 3 core templates across Biodata, Invite, Invoice, and Resume export cleanly for ₹0 forever with zero watermarks.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Are my personal photos, family biodata, or client invoices uploaded to a server?</summary>
+          <p>No. AuraGravity processes your marriage biodata details, passport selfies, GST invoices, and signatures locally inside your own browser on-device, keeping private documents off external servers.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the ₹199 Pro unlock work compared to monthly subscriptions?</summary>
+          <p>Instead of recurring ₹299–₹999 monthly fees, any AuraGravity Pro design pack is a flat ₹199 one-time payment via UPI (<code>amitcse21@okicici</code>) or WhatsApp (+91 74171 74025), valid across 2 devices forever.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which Indian everyday tools are included in AuraGravity?</summary>
+          <p>You get <strong>AuraBiodata</strong> (Marriage Biodata PDF + Page 2 Album), <strong>AuraInvite</strong> (9:16 WhatsApp Wedding Invites + Venue Map QR), <strong>AuraInvoice</strong> (UPI-QR GST Invoices + 12-Month HRA Rent Receipts), <strong>AuraPassport</strong> (Passport/SSC/UPSC/NEET resizer + signature cleaner), and <strong>AuraResume</strong> (1-Page ATS Resume Builder).</p>
+        </details>
       </div>
     </div>
   </section>

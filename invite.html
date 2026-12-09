@@ -387,15 +387,72 @@
       body[data-mobile-tab="edit"] .preview-pane { display: none; }
     }
 
+    .faq-sec { max-width: 960px; margin: 0 auto; padding: 38px 18px 26px; }
+    .faq-sec h2 { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 16px; text-align: center; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .faq-q summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--brand); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 780px) { .faq-list { grid-template-columns: 1fr; } }
+
     @media print {
       @page { size: A5 portrait; margin: 0; }
       body, body.in-studio { height: auto !important; overflow: visible !important; background: #fff !important; }
-      .g-nav, .studio-bar, .mobile-mode-tabs, .editor-pane, .export-toolbar, .print-locked-banner, .modal-bg, .toast { display: none !important; }
+      .g-nav, .studio-bar, .mobile-mode-tabs, .editor-pane, .export-toolbar, .print-locked-banner, .modal-bg, .toast, .faq-sec { display: none !important; }
       .studio-shell { display: block !important; height: auto !important; }
       .preview-pane { background: #fff !important; padding: 0 !important; overflow: visible !important; display: block !important; }
       .invite-sheet { width: 100% !important; min-height: 100vh !important; box-shadow: none !important; border-radius: 0 !important; transform: none !important; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraInvite — Indian Wedding & Event E-Invite Studio",
+        "url": "https://auragravity.in/invite",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "9:16 WhatsApp HD PNG (1080x1920) and Print Vector PDF dual export",
+          "Auto-generated scannable Google Maps Venue QR Code right on the invite",
+          "1-Tap Indian presets for Wedding, Engagement, Haldi & Mehendi, Reception & Griha Pravesh",
+          "All-Faiths icons: Ganesh Ji, Om, Bismillah, Ik Onkar & Christian Cross"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I export both a WhatsApp 9:16 status invite and a printable PDF?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. AuraInvite exports both a crisp 1080x1920 (9:16) WhatsApp HD PNG image and a vector PDF for printing — with zero watermarks." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Google Maps Venue QR code on the wedding card work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Paste your Google Maps link (or leave it blank to auto-search your venue name), and AuraInvite embeds a crisp, scannable QR code on the card so guests get one-scan directions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AuraInvite have templates for Haldi, Mehendi, Nikah, and Griha Pravesh?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You get 1-tap occasion presets and All-Faiths icons (Ganesh Ji, Om, Bismillah, Ik Onkar, Cross) across 3 Free templates and 10 Royal Pro cards." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does unlocking all 10 Royal Pro invitation cards cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Unlocking all 10 Royal Pro cards (Royal Baraat, Jaipur Jharokha, Banarasi Silk, Emerald Nikah, Midnight Gala) costs a flat ₹199 one-time via UPI." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-mobile-tab="edit">
 
@@ -485,6 +542,28 @@
             <button class="btn-primary" id="priceProBtn">🔓 Unlock All 10 Royal Pro (₹199)</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="faq-sec">
+      <h2>Wedding &amp; Event E-Invite — Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-q" open>
+          <summary>Can I export both a 9:16 WhatsApp HD image and a print PDF?</summary>
+          <p>Yes. AuraInvite exports both a crisp 1080×1920 (9:16) WhatsApp HD PNG and a vector print PDF without watermarks or login.</p>
+        </details>
+        <details class="faq-q" open>
+          <summary>How does the Venue Map QR code work on the invitation?</summary>
+          <p>Paste any Google Maps link (or leave it blank to use your venue name), and AuraInvite prints a crisp scannable QR code directly on the card for guest navigation.</p>
+        </details>
+        <details class="faq-q">
+          <summary>Which occasions &amp; faiths are supported?</summary>
+          <p>Includes 1-tap presets for Wedding, Engagement, Haldi &amp; Mehendi, Reception, Griha Pravesh, and Birthday, with Ganesh Ji, Om, Bismillah, Ik Onkar, and Cross headers.</p>
+        </details>
+        <details class="faq-q">
+          <summary>How much does Royal Pro cost?</summary>
+          <p>Pay ₹199 once via UPI (<code>amitcse21@okicici</code>) or WhatsApp (+91 74171 74025) to unlock all 10 Royal Pro cards forever.</p>
+        </details>
       </div>
     </section>
 

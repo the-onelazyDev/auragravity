@@ -664,6 +664,7 @@
       #resumeSheet.is-fullbleed { padding: 0 !important; }
       #resumeSheet.fits-1p { height: 297mm !important; overflow: hidden !important; }
       #resumeSheet.is-locked-pro { display: none !important; }
+      .faq-sec { display: none !important; }
       .print-locked-banner.is-visible-print {
         display: block !important;
         padding: 40mm 20mm;
@@ -676,6 +677,64 @@
     }
   </style>
   <style id="proTplCss"></style>
+  <style>
+    .faq-sec { max-width: 960px; margin: 0 auto; padding: 38px 18px 26px; }
+    .faq-sec h2 { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 16px; text-align: center; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .faq-q summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--brand); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 780px) { .faq-list { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraResume — 1-Page ATS Resume Studio",
+        "url": "https://auragravity.in/resume",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "3 Free Forever clean 1-page ATS resume layouts with zero paywalls",
+          "10 Executive Pro templates including FAANG, McKinsey, Silicon & Oxford designs",
+          "Real-time ATS recruiter readiness score and automatic 1-page fitting",
+          "100% on-device privacy with selectable vector text PDF export"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is AuraResume free to download without a subscription paywall?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. AuraResume offers 3 clean, recruiter-tested ATS templates for ₹0 forever with selectable text PDF export and zero watermarks." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are resumes built on AuraResume ATS-friendly for Indian & global hiring?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. All exported resumes use genuine selectable vector PDF text, clean single-page hierarchy, and pass standard ATS parsers used by tech startups and MNCs." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AuraResume store my personal resume data on any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. All personal details, experience bullets, and contact information stay locally in your browser without forced account creation." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much do the 10 Pro executive resume templates cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Unlocking all 10 Pro designs (FAANG, McKinsey, Silicon Sidebar, Wall Street, Oxford, Swiss Grid) costs ₹199 one-time via UPI with zero auto-renewals." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- ================= VIEW 1: LANDING + LIVE MINIATURE GALLERY ================= -->
@@ -757,6 +816,28 @@
           </ul>
           <button class="btn-primary" style="margin-top:auto;background:linear-gradient(135deg,#F59E0B,#D97706);border:none" id="pricingProBtn">👑 Preview Pro &amp; Unlock ₹199 →</button>
         </div>
+      </div>
+    </section>
+
+    <section class="faq-sec">
+      <h2>ATS Resume Builder — Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-q" open>
+          <summary>Can I download a 1-page ATS resume PDF without paying?</summary>
+          <p>Yes. 3 clean ATS-friendly templates are completely free forever with zero watermarks, zero login required, and crisp selectable text PDF output.</p>
+        </details>
+        <details class="faq-q" open>
+          <summary>Will recruiters and ATS software parse my AuraResume PDF accurately?</summary>
+          <p>Yes. Unlike image-based resume tools, AuraResume exports vector-text A4 PDFs formatted cleanly with standard headings and a live ATS audit checklist.</p>
+        </details>
+        <details class="faq-q">
+          <summary>Are my phone number and career details saved on external servers?</summary>
+          <p>No. Editing and PDF generation run 100% inside your own browser — zero accounts or spam emails.</p>
+        </details>
+        <details class="faq-q">
+          <summary>How do I unlock the 10 Executive Pro resume templates?</summary>
+          <p>Pay ₹199 one-time via UPI (<code>amitcse21@okicici</code>) or WhatsApp (+91 74171 74025) to receive an instant Pro unlock code valid across 2 devices.</p>
+        </details>
       </div>
     </section>
 

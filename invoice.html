@@ -337,16 +337,73 @@
       body[data-mobile-tab="edit"] .preview-pane { display: none; }
     }
 
+    .faq-sec { max-width: 960px; margin: 0 auto; padding: 38px 18px 26px; }
+    .faq-sec h2 { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 16px; text-align: center; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .faq-q summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--brand); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 780px) { .faq-list { grid-template-columns: 1fr; } }
+
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       body, body.in-studio { height: auto !important; overflow: visible !important; background: #fff !important; }
-      .g-nav, .studio-bar, .mobile-mode-tabs, .editor-pane, .export-toolbar, .print-locked-banner, .modal-bg, .toast { display: none !important; }
+      .g-nav, .studio-bar, .mobile-mode-tabs, .editor-pane, .export-toolbar, .print-locked-banner, .modal-bg, .toast, .faq-sec { display: none !important; }
       .studio-shell { display: block !important; height: auto !important; }
       .preview-pane { background: #fff !important; padding: 0 !important; overflow: visible !important; display: block !important; }
       .stage-wrap { height: auto !important; }
       .inv-sheet, .hra-stack { width: 100% !important; min-height: auto !important; box-shadow: none !important; border-radius: 0 !important; transform: none !important; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraInvoice — Indian UPI-QR Invoice, GST & HRA Rent Receipt Studio",
+        "url": "https://auragravity.in/invoice",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "Dynamic Scan & Pay Exact-Amount UPI QR printed directly on GST/Non-GST Invoices",
+          "Optional PhonePe/Paytm/GPay Merchant QR image upload",
+          "CGST+SGST and IGST calculation with Indian Lakhs/Crores amount in words",
+          "100% Free 12-Month HRA Rent Receipt PDF generator for salaried tax proof"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Exact-Amount UPI QR inside AuraInvoice work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Enter your UPI ID (such as name@okhdfcbank or phone@ybl) and AuraInvoice generates a scannable NPCI UPI QR encoding the exact rupee invoice total, so clients scan and pay via GPay, PhonePe, or Paytm without typing mistakes." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can shopkeepers upload their own PhonePe or Paytm Business Merchant QR?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch Payment QR Setup to Upload Merchant QR to embed your existing PhonePe, Paytm, or GPay business QR code cleanly on every invoice." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AuraInvoice generate 12-month HRA rent receipts for free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch to the HRA Receipts mode inside AuraInvoice to create 1 to 12 monthly rent receipts complete with landlord PAN, period dates, Indian Rupees in words, and revenue stamp boxes at zero cost." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much do the Pro branded invoice designs cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "While 3 clean invoice sheets and the 12-month HRA tool are free forever, all 10 Pro designs (Executive Navy Gold, Obsidian Agency, Emerald CA, Champagne Editorial) unlock once for ₹199." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-mobile-tab="edit">
 
@@ -435,6 +492,28 @@
             <button class="btn-primary" id="priceProBtn">🔓 Unlock All 10 Pro Designs (₹199)</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="faq-sec">
+      <h2>UPI-QR Invoice &amp; HRA Rent Receipts — FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-q" open>
+          <summary>How do I put my own UPI QR or Merchant QR on an invoice?</summary>
+          <p>Simply type your UPI ID to auto-generate an Exact-Amount Scan &amp; Pay QR on every bill, or pick "Upload Merchant QR" to embed your PhonePe/Paytm business QR image.</p>
+        </details>
+        <details class="faq-q" open>
+          <summary>Does it calculate CGST/SGST and IGST in Indian Rupees?</summary>
+          <p>Yes. Select 5%, 12%, 18%, or 28% CGST+SGST / IGST, and AuraInvoice computes tax totals and Indian Lakhs/Crores amount-in-words automatically.</p>
+        </details>
+        <details class="faq-q">
+          <summary>Is the 12-Month HRA Rent Receipt generator really free?</summary>
+          <p>Yes. Generate 1 to 12 monthly HRA rent receipts with landlord PAN, property address, and ₹1 revenue stamp boxes cleanly in A4 PDF for ₹0.</p>
+        </details>
+        <details class="faq-q">
+          <summary>Are my business details saved automatically?</summary>
+          <p>Your business name, UPI ID, GSTIN, logo, and signature save locally inside your browser (never uploaded) so you can bill clients in 15 seconds next time.</p>
+        </details>
       </div>
     </section>
 

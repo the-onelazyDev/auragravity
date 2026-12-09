@@ -1,0 +1,28 @@
+# AuraGravity
+
+> India's privacy-first Everyday Studio Suite (`https://auragravity.in`) — zero login, zero paywall traps, 100% on-device browser processing, instant clean PDF/PNG exports, and transparent ₹0 Free Forever tiers + optional one-time ₹199 Pro designs.
+
+AuraGravity solves everyday Indian document and utility workflows without forcing users into accounts, spam lists, recurring SaaS subscriptions, or surprise export watermarks after typing personal data.
+
+## Core Flagship Studios
+
+- [AuraBiodata — Indian Marriage Biodata Studio](https://auragravity.in/biodata): Build family-ready Indian marriage biodata PDFs in 2 minutes. Includes **3 Free Forever** clean templates (zero watermarks) + **16 Royal Pro** designs (`₹199` one-time via UPI/WhatsApp). Supports All-Faiths sacred headers (Ganesh Ji, Om, Bismillah, Ik Onkar, Cross, Neutral) and an optional **Page 2 Photo Album** inside the exported A4 PDF (up to 4 extra portrait photos).
+- [AuraInvite — Wedding & Event E-Invite Studio](https://auragravity.in/invite): Create Indian Wedding, Engagement, Haldi/Mehendi, Reception & Griha Pravesh invitations. Includes **3 Free Forever** + **10 Royal Pro** designs (`₹199` one-time). Exports crisp **9:16 WhatsApp HD PNG** (`1080×1920`) and **Print Vector PDF**, complete with 1-tap occasion presets, All-Faiths icons, couple portrait, multi-function itinerary, and an auto-generated scannable **Google Maps Venue QR Code**.
+- [AuraInvoice — UPI-QR Invoice, GST Bill & HRA Rent Receipt Studio](https://auragravity.in/invoice): Designed for Indian freelancers, agencies, consultants, and salaried professionals. Includes **3 Free Forever** + **10 Business Pro** designs (`₹199` one-time). Prints a dynamic **Exact-Amount Scan & Pay UPI QR** (`upi://pay?pa=...&am=...`) directly inside every invoice (or allows uploading a custom PhonePe/Paytm/GPay Merchant QR), supports CGST/SGST and IGST taxes + Indian Lakhs/Crores amount-in-words, saves business profile locally, and includes a **100% Free 12-Month HRA Rent Receipt PDF generator**.
+- [AuraResume — 1-Page ATS Resume Builder](https://auragravity.in/resume): Build clean, recruiter-tested 1-page ATS resumes with zero blurred exports or subscription traps. Includes **3 Free Forever** ATS templates + **10 Executive Pro** layouts (`₹199` one-time), real-time ATS audit checklist, selectable vector text PDF, and 1-page auto-fit.
+
+## Free Everyday Utilities & Interactive Experiences
+
+- [AuraPassport — Passport, Visa & SSC/UPSC/NEET Photo + Signature Studio](https://auragravity.in/passport): **100% Free Forever, 100% on-device HTML5 Canvas** (photos never leave your device). Presets for Indian Passport (`35×45 mm`, `413×531 px`), SSC (`350×450 px`, `≤ 50 KB`), UPSC (`550×550 px`), NEET/JEE/CUET (with automatic **Name & Date of Photo / DOP strip**), PAN Card (`213×213 px`, `≤ 30 KB`), US Visa (`2×2 inch`), and Schengen/UK Visa. Uses binary-search JPEG compression to hit exact portal KB limits (`20KB`, `30KB`, `50KB`, `100KB`, `200KB`), outputs ready-to-print **4×6 (8-photo @ 300 DPI)** and **A4 (30-photo @ 300 DPI)** sheets, and includes an **Exam Signature Cleaner** (`10KB–20KB`) that strips paper shadows onto pure `#FFFFFF` white.
+- [AuraLetter — Wax-Sealed Secret 2027 Letter](https://auragravity.in/letter): Send heartfelt or funny wax-sealed digital letters with optional password clue and Story export (`₹0`).
+- [Anon Ask — Anonymous 2026 Confessions](https://auragravity.in/ask): Generate an anonymous confession link for Instagram Stories and export clean reply cards (`₹0`).
+- [Live Brand Cosmos](https://auragravity.in/cosmos): Zero-scroll interactive brand attention arena comparing Apple vs Samsung, Mahindra vs Tata, Porsche vs Ferrari, and generating 9:16 Brand Taste Aura receipts.
+
+## Pricing, Privacy & Support Facts
+
+- **Pricing Model:** Every core studio offers a full-featured **₹0 Free Forever** tier with clean exports and zero watermarks. Optional Pro design packs cost a flat **₹199 one-time** (valid across 2 devices, zero auto-renewals).
+- **Privacy Architecture:** Personal biodata details, family numbers, client invoices, salary rent receipts, and passport photos are processed inside the user's own browser (`on-device`), without forced registration or server photo uploads.
+- **Support & Official Links:**
+  - Website: https://auragravity.in/
+  - Support WhatsApp: +91 74171 74025 (`https://wa.me/917417174025`)
+  - Official UPI ID: `amitcse21@okicici`

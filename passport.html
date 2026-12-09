@@ -25,17 +25,53 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AuraPassport Studio",
-    "url": "https://auragravity.in/passport",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "description": "Free on-device Passport, Visa, SSC, UPSC, NEET & PAN photo resizer, exact-KB JPEG compressor, white-paper signature cleaner, and 4x6 / A4 print sheet generator."
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraPassport Studio",
+        "url": "https://auragravity.in/passport",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Indian Passport 35x45mm (413x531 px) photo cropper with Biometric Head & Eye Guide",
+          "SSC CGL/CHSL 50KB photo and 20KB signature resizer with white-paper background cleaner",
+          "NEET, JEE & UPPSC Name and Date of Photo (DOP) strip generator",
+          "US Visa (2x2 inch), Schengen/UK Visa, UPSC (550x550) & PAN Card presets",
+          "300 DPI 4x6 (8-photo) and A4 (30-photo) multi-photo print sheets"
+        ],
+        "description": "Free on-device Passport, Visa, SSC, UPSC, NEET & PAN photo resizer, exact-KB JPEG compressor, white-paper signature cleaner, and 4x6 / A4 print sheet generator."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I resize an SSC or UPSC exam photo under 50KB or 20KB accurately?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Select the SSC or UPSC preset on AuraPassport, align your face inside the biometric oval guide, and AuraPassport automatically binary-searches JPEG quality in your browser to keep file size cleanly under 50KB or 20KB without guesswork." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add my Name and Date of Photo (DOP) strip for NEET or JEE forms?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Picking the NEET / JEE / CUET preset or enabling the Name & DOP checkbox adds a crisp white bottom placard printing your full name and DOP date right on the exported JPEG and 4x6 sheet." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Signature Cleaner turn phone photos onto pure white paper?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Switch to the Signature Cleaner tab, upload a photo of your signature on paper, and adjust the Paper Whiteness Threshold slider to remove grey shadows while darkening black or blue ink — compressed accurately under 10KB or 20KB." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AuraPassport upload my selfie or passport photo to any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Never. All cropping, brightness/contrast adjustments, signature cleaning, and 4x6 print-sheet generation run 100% locally inside your browser using HTML5 Canvas." }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -234,6 +270,17 @@
 
     .g-footer { max-width: 1220px; margin: 0 auto; padding: 22px 18px 34px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
     .g-footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; color: var(--ink); }
+
+    .faq-sec { max-width: 1220px; margin: 0 auto 28px; padding: 0 18px; }
+    .faq-sec h2 { font-family: var(--display); font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .faq-q summary { font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--sapphire); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 780px) { .faq-list { grid-template-columns: 1fr; } }
 
     @media (max-width: 940px) {
       .g-nav-links { display: none; }
@@ -487,6 +534,28 @@
         <a href="/invoice" class="eco-pill">🧾 UPI-QR Invoice &amp; HRA</a>
         <a href="/invite" class="eco-pill">💌 Wedding E-Invite</a>
       </div>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <h2>Passport &amp; Exam Photo Studio — Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-q" open>
+        <summary>How do I compress an SSC/UPSC photo under 50KB or signature under 20KB?</summary>
+        <p>Choose the SSC, UPSC, or PAN preset — AuraPassport automatically runs binary-search JPEG compression inside your browser so your exported file strictly stays under the exam KB limit.</p>
+      </details>
+      <details class="faq-q" open>
+        <summary>Can I add Name &amp; Date of Photo (DOP) for NEET or UPPSC?</summary>
+        <p>Yes. Enable "Add Name &amp; Date of Photo Strip" (automatically active on NEET/JEE) to print your uppercase name and DOP cleanly onto both digital JPGs and 4×6 sheets.</p>
+      </details>
+      <details class="faq-q">
+        <summary>How does the 8-photo 4×6 and 30-photo A4 sheet work?</summary>
+        <p>AuraPassport tiles exact 300 DPI photos with optional cut lines onto standard 4×6 or A4 sheets so you can print copies for ₹10 at any local shop.</p>
+      </details>
+      <details class="faq-q">
+        <summary>Do you upload my selfies or signatures to a server?</summary>
+        <p>Never. All cropping, brightness adjustments, signature white-paper cleanup, and sheet generation run 100% locally inside your browser.</p>
+      </details>
     </div>
   </section>
 

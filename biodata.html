@@ -669,6 +669,7 @@
         print-color-adjust: exact; -webkit-print-color-adjust: exact;
       }
       #biodataPhotoPage.hidden, #biodataPhotoPage.is-locked-pro { display: none !important; }
+      .faq-sec { display: none !important; }
       .print-locked-banner.is-visible-print {
         display: block !important;
         padding: 40mm 20mm;
@@ -681,6 +682,64 @@
     }
   </style>
   <style id="proBioCss"></style>
+  <style>
+    .faq-sec { max-width: 960px; margin: 0 auto; padding: 38px 18px 26px; }
+    .faq-sec h2 { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 16px; text-align: center; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-q { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .faq-q summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    .faq-q summary::-webkit-details-marker { display: none; }
+    .faq-q summary::after { content: '+'; color: var(--brand); font-weight: 800; }
+    .faq-q[open] summary::after { content: '−'; }
+    .faq-q p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 780px) { .faq-list { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraBiodata — Indian Marriage Biodata Studio",
+        "url": "https://auragravity.in/biodata",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "3 Free Forever clean Indian Marriage Biodata PDF templates with zero watermarks",
+          "16 Royal Gold Mandala, Mughal Arch, Jaipur Indigo & Banarasi Silk Pro templates",
+          "All-Faiths icons: Ganesh Ji, Om, Bismillah, Ik Onkar, Cross & Modern Neutral",
+          "Optional Page 2 Photo Album inside exported A4 PDF (up to 4 extra portrait photos)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I download an Indian marriage biodata PDF without watermarks or signup?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. AuraBiodata provides 3 classic marriage biodata templates completely free forever with zero watermarks, zero login required, and instant crisp A4 PDF export." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add multiple photos or a second photo gallery page to my biodata PDF?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Along with your main portrait photo (circle, arch, or square frame), you can enable the built-in Page 2 Photo Album to attach up to 4 additional family or lifestyle photos cleanly formatted inside your PDF." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AuraBiodata support Hindu, Muslim, Sikh, and Christian marriage biodata headers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. One-tap All-Faiths headers include Ganesh Ji, Om, Bismillah-ir-Rahman-ir-Rahim, Ik Onkar, Christian Cross, or a clean modern neutral title." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much do the 16 Royal Pro marriage biodata templates cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "All 16 Royal Pro templates (including Royal Mandala, Banarasi Silk, Jaipur Arch, and Emerald Nizam) are unlocked via a flat one-time ₹199 UPI payment with zero recurring fees." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- ================= VIEW 1: LANDING + BIODATA GALLERY ================= -->
@@ -762,6 +821,28 @@
           </ul>
           <button class="btn-primary" style="margin-top:auto;background:linear-gradient(135deg,#F59E0B,#D97706);border:none" id="pricingProBtn">👑 Preview Royal Pro &amp; Unlock ₹199 →</button>
         </div>
+      </div>
+    </section>
+
+    <section class="faq-sec">
+      <h2>Marriage Biodata Maker — Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-q" open>
+          <summary>Can I download a marriage biodata PDF free without watermarks?</summary>
+          <p>Yes. AuraBiodata includes 3 classic templates free forever with zero watermarks and zero signup — customize on your phone and download a crisp A4 PDF immediately.</p>
+        </details>
+        <details class="faq-q" open>
+          <summary>Can I add extra photos as a Page 2 photo album inside the PDF?</summary>
+          <p>Yes. Enable the built-in Page 2 Photo Album in the studio to include up to 4 extra portrait or family photos cleanly formatted inside your exported PDF.</p>
+        </details>
+        <details class="faq-q">
+          <summary>Which religions and communities are supported?</summary>
+          <p>One-tap sacred headers support Ganesh Ji, Om, Bismillah, Ik Onkar, Christian Cross, or a neutral title, plus optional Gotra, Manglik, Rashi, and family fields.</p>
+        </details>
+        <details class="faq-q">
+          <summary>How much do the 16 Royal Pro biodata designs cost?</summary>
+          <p>Unlock all 16 Royal Heritage, Mandala, and Banarasi Silk templates once for ₹199 via UPI (<code>amitcse21@okicici</code>) or WhatsApp (+91 74171 74025).</p>
+        </details>
       </div>
     </section>
 
