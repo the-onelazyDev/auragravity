@@ -10,9 +10,9 @@
     }
   },
   "rewrites": [
-    { "source": "/vs/(.*)", "destination": "/" },
-    { "source": "/galaxy/(.*)", "destination": "/" },
-    { "source": "/brand/(.*)", "destination": "/" },
+    { "source": "/vs/(.*)", "destination": "/cosmos" },
+    { "source": "/galaxy/(.*)", "destination": "/cosmos" },
+    { "source": "/brand/(.*)", "destination": "/cosmos" },
     { "source": "/l/:id", "destination": "/api/l?id=:id" },
     { "source": "/a/:slug", "destination": "/api/a?slug=:slug" }
   ],

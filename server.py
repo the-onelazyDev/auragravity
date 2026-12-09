@@ -1090,6 +1090,21 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
             return
+        clean_path = parsed.path.rstrip("/") or "/"
+        target_html = None
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/ask", "/letter"):
+            target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
+        elif parsed.path.startswith(("/vs/", "/galaxy/", "/brand/")):
+            target_html = BASE_DIR / "cosmos.html"
+        if target_html and target_html.exists():
+            raw = target_html.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         super().do_GET()
 
     def do_POST(self):
