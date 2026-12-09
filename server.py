@@ -391,6 +391,174 @@ SEED_INVITE_PRO_TEMPLATES = [
 
 SEED_INVITE_PRO_CODES = [f"AGINV-7417-{i:02d}" for i in range(1, 11)]
 
+SEED_INVOICE_PRO_TEMPLATES = [
+    (
+        "exec-navy-gold",
+        "Executive Navy & Gold",
+        "Navy Gold",
+        "banner-pro",
+        "#1E3A8A",
+        "Commanding navy corporate masthead with 24k gold trim & stamp seal",
+        """.inv-sheet.tpl-exec-navy-gold { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-exec-navy-gold .inv-ban-head { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFFFFF; border-bottom: 5px solid #D97706; }
+.inv-sheet.tpl-exec-navy-gold .inv-doc-type { color: #FDE68A; }
+.inv-sheet.tpl-exec-navy-gold .inv-table th { background: #EFF6FF; color: #1E3A8A; border-bottom-color: #93C5FD; }
+.inv-sheet.tpl-exec-navy-gold .inv-grand-row { border-top-color: #1E3A8A; color: #1E3A8A; }
+.inv-sheet.tpl-exec-navy-gold .inv-stamp { border-color: #1E3A8A; color: #1E3A8A; }""",
+        1,
+        1,
+    ),
+    (
+        "obsidian-agency",
+        "Obsidian Studio Pro",
+        "Obsidian Agency",
+        "banner-pro",
+        "#0F172A",
+        "Sleek agency charcoal banner built for UI studios, developers & SaaS",
+        """.inv-sheet.tpl-obsidian-agency { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-obsidian-agency .inv-ban-head { background: linear-gradient(135deg, #090D16 0%, #1E293B 100%); color: #F8FAFC; border-bottom: 4px solid #38BDF8; }
+.inv-sheet.tpl-obsidian-agency .inv-doc-type { color: #38BDF8; }
+.inv-sheet.tpl-obsidian-agency .inv-table th { background: #F1F5F9; color: #0F172A; border-bottom-color: #0F172A; }
+.inv-sheet.tpl-obsidian-agency .inv-grand-row { border-top-color: #0F172A; color: #0F172A; }
+.inv-sheet.tpl-obsidian-agency .inv-stamp { border-color: #0284C7; color: #0284C7; }""",
+        1,
+        2,
+    ),
+    (
+        "royal-emerald-ca",
+        "Emerald Advisory CA",
+        "Emerald CA",
+        "sidebar-pro",
+        "#064E3B",
+        "Refined deep-emerald sidebar layout trusted by CAs & consultants",
+        """.inv-sheet.tpl-royal-emerald-ca { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-royal-emerald-ca .inv-sb-aside { background: linear-gradient(180deg, #064E3B 0%, #022C22 100%); color: #ECFDF5; border-right: 4px solid #D97706; }
+.inv-sheet.tpl-royal-emerald-ca .inv-sb-kicker { color: #A7F3D0; }
+.inv-sheet.tpl-royal-emerald-ca .inv-doc-type { color: #064E3B; }
+.inv-sheet.tpl-royal-emerald-ca .inv-table th { background: #ECFDF5; color: #064E3B; border-bottom-color: #6EE7B7; }
+.inv-sheet.tpl-royal-emerald-ca .inv-grand-row { border-top-color: #064E3B; color: #064E3B; }
+.inv-sheet.tpl-royal-emerald-ca .inv-stamp { border-color: #065F46; color: #065F46; }""",
+        1,
+        3,
+    ),
+    (
+        "terracotta-craft",
+        "Terracotta Boutique",
+        "Terracotta",
+        "editorial-pro",
+        "#9A3412",
+        "Warm sandstone & terracotta editorial sheet for photographers & studios",
+        """.inv-sheet.tpl-terracotta-craft { background: #FFFDF9; border-top: 10px solid #9A3412; border-bottom: 8px solid #D97706; }
+.inv-sheet.tpl-terracotta-craft .inv-doc-type { color: #9A3412; }
+.inv-sheet.tpl-terracotta-craft .inv-parties { background: #FFF7ED; border-color: #FDBA74; }
+.inv-sheet.tpl-terracotta-craft .inv-table th { background: #FFEDD5; color: #9A3412; border-bottom-color: #FB923C; }
+.inv-sheet.tpl-terracotta-craft .inv-grand-row { border-top-color: #9A3412; color: #9A3412; }
+.inv-sheet.tpl-terracotta-craft .inv-stamp { border-color: #9A3412; color: #9A3412; }""",
+        1,
+        4,
+    ),
+    (
+        "swiss-architect",
+        "Swiss Architectural Grid",
+        "Swiss Grid",
+        "editorial-pro",
+        "#18181B",
+        "Monochrome architectural typography with crisp double borders & tabular totals",
+        """.inv-sheet.tpl-swiss-architect { background: #FFFFFF; border-top: 12px solid #18181B; border-bottom: 4px solid #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-doc-type { color: #18181B; letter-spacing: 0.14em; }
+.inv-sheet.tpl-swiss-architect .inv-parties { background: #FAFAFA; border: 1.5px solid #D4D4D8; border-radius: 4px; }
+.inv-sheet.tpl-swiss-architect .inv-table th { background: #18181B; color: #FFFFFF; border-bottom-color: #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-grand-row { border-top-color: #18181B; color: #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-stamp { border-color: #18181B; color: #18181B; }""",
+        1,
+        5,
+    ),
+    (
+        "sapphire-gst",
+        "Sapphire GST Corporate",
+        "Sapphire GST",
+        "banner-pro",
+        "#1D4ED8",
+        "Clean B2B royal blue masthead engineered for GST Tax Invoices",
+        """.inv-sheet.tpl-sapphire-gst { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-sapphire-gst .inv-ban-head { background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%); color: #FFFFFF; border-bottom: 4px solid #93C5FD; }
+.inv-sheet.tpl-sapphire-gst .inv-doc-type { color: #FFFFFF; }
+.inv-sheet.tpl-sapphire-gst .inv-table th { background: #EFF6FF; color: #1D4ED8; border-bottom-color: #60A5FA; }
+.inv-sheet.tpl-sapphire-gst .inv-grand-row { border-top-color: #1D4ED8; color: #1D4ED8; }
+.inv-sheet.tpl-sapphire-gst .inv-stamp { border-color: #1D4ED8; color: #1D4ED8; }""",
+        1,
+        6,
+    ),
+    (
+        "burgundy-prestige",
+        "Burgundy Prestige",
+        "Burgundy",
+        "sidebar-pro",
+        "#7C1D2E",
+        "Velvet wine left column + champagne gold totals for luxury vendors",
+        """.inv-sheet.tpl-burgundy-prestige { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-burgundy-prestige .inv-sb-aside { background: linear-gradient(180deg, #7C1D2E 0%, #4C0519 100%); color: #FFF1F2; border-right: 4px solid #F59E0B; }
+.inv-sheet.tpl-burgundy-prestige .inv-sb-kicker { color: #FDE68A; }
+.inv-sheet.tpl-burgundy-prestige .inv-doc-type { color: #7C1D2E; }
+.inv-sheet.tpl-burgundy-prestige .inv-table th { background: #FDF2F4; color: #7C1D2E; border-bottom-color: #F3D1D8; }
+.inv-sheet.tpl-burgundy-prestige .inv-grand-row { border-top-color: #7C1D2E; color: #7C1D2E; }
+.inv-sheet.tpl-burgundy-prestige .inv-stamp { border-color: #7C1D2E; color: #7C1D2E; }""",
+        1,
+        7,
+    ),
+    (
+        "teal-tech",
+        "Teal SaaS & Dev",
+        "Teal Dev",
+        "banner-pro",
+        "#0F766E",
+        "Modern oceanic teal header tailored for software agencies & freelancers",
+        """.inv-sheet.tpl-teal-tech { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-teal-tech .inv-ban-head { background: linear-gradient(135deg, #115E59 0%, #0D9488 100%); color: #FFFFFF; border-bottom: 4px solid #5EEAD4; }
+.inv-sheet.tpl-teal-tech .inv-doc-type { color: #CCFBF1; }
+.inv-sheet.tpl-teal-tech .inv-table th { background: #F0FDFA; color: #0F766E; border-bottom-color: #5EEAD4; }
+.inv-sheet.tpl-teal-tech .inv-grand-row { border-top-color: #0F766E; color: #0F766E; }
+.inv-sheet.tpl-teal-tech .inv-stamp { border-color: #0F766E; color: #0F766E; }""",
+        1,
+        8,
+    ),
+    (
+        "champagne-studio",
+        "Champagne Editorial",
+        "Champagne",
+        "editorial-pro",
+        "#92400E",
+        "Warm ivory magazine bill framed with bronze rules for wedding & event pros",
+        """.inv-sheet.tpl-champagne-studio { background: #FBF8F1; border-top: 10px solid #92400E; border-bottom: 10px solid #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-doc-type { color: #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-parties { background: #FFFFFF; border-color: #E7D5B0; }
+.inv-sheet.tpl-champagne-studio .inv-table th { background: #FEF3C7; color: #92400E; border-bottom-color: #D97706; }
+.inv-sheet.tpl-champagne-studio .inv-grand-row { border-top-color: #92400E; color: #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-stamp { border-color: #B45309; color: #B45309; }""",
+        1,
+        9,
+    ),
+    (
+        "carbon-gold-vip",
+        "Carbon & 24K Gold",
+        "Carbon Gold",
+        "sidebar-pro",
+        "#A16207",
+        "Matte black sidebar with crisp 24K gold accents for premium retainers",
+        """.inv-sheet.tpl-carbon-gold-vip { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-carbon-gold-vip .inv-sb-aside { background: linear-gradient(180deg, #111827 0%, #030712 100%); color: #F9FAFB; border-right: 4px solid #F59E0B; }
+.inv-sheet.tpl-carbon-gold-vip .inv-sb-kicker { color: #FBBF24; }
+.inv-sheet.tpl-carbon-gold-vip .inv-doc-type { color: #A16207; }
+.inv-sheet.tpl-carbon-gold-vip .inv-table th { background: #FEFCE8; color: #854D0E; border-bottom-color: #FDE047; }
+.inv-sheet.tpl-carbon-gold-vip .inv-grand-row { border-top-color: #A16207; color: #854D0E; }
+.inv-sheet.tpl-carbon-gold-vip .inv-stamp { border-color: #A16207; color: #A16207; }""",
+        1,
+        10,
+    ),
+]
+
+SEED_INVOICE_PRO_CODES = [f"AGBILL-7417-{i:02d}" for i in range(1, 11)]
+
 
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(str(DB_PATH), timeout=10)
@@ -543,6 +711,30 @@ def init_db() -> None:
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             last_used_at DATETIME
         );
+
+        CREATE TABLE IF NOT EXISTS invoice_pro_templates (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            short_name TEXT NOT NULL,
+            layout TEXT NOT NULL,
+            accent TEXT NOT NULL,
+            role_hint TEXT NOT NULL,
+            css TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            sort_order INTEGER NOT NULL DEFAULT 10
+        );
+
+        CREATE TABLE IF NOT EXISTS invoice_pro_codes (
+            code TEXT PRIMARY KEY,
+            buyer_name TEXT NOT NULL DEFAULT '',
+            buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+            max_uses INTEGER NOT NULL DEFAULT 2,
+            used_count INTEGER NOT NULL DEFAULT 0,
+            device_fingerprints TEXT NOT NULL DEFAULT '[]',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            last_used_at DATETIME
+        );
         """
     )
 
@@ -617,6 +809,30 @@ def init_db() -> None:
         cur.execute(
             "INSERT OR IGNORE INTO invite_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
             (c, f"Invite Slot {idx}"),
+        )
+
+    for row in SEED_INVOICE_PRO_TEMPLATES:
+        cur.execute(
+            """
+            INSERT INTO invoice_pro_templates (id, name, short_name, layout, accent, role_hint, css, is_active, sort_order)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                name=excluded.name,
+                short_name=excluded.short_name,
+                layout=excluded.layout,
+                accent=excluded.accent,
+                role_hint=excluded.role_hint,
+                css=excluded.css,
+                is_active=excluded.is_active,
+                sort_order=excluded.sort_order
+            """,
+            row,
+        )
+
+    for idx, c in enumerate(SEED_INVOICE_PRO_CODES, start=1):
+        cur.execute(
+            "INSERT OR IGNORE INTO invoice_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
+            (c, f"Invoice Slot {idx}"),
         )
 
     if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
@@ -1255,8 +1471,238 @@ def redeem_biodata_pro(code: str, device_id: str) -> dict:
     return _redeem_pro_unified(code, device_id, "redeem_biodata_pro_code", "biodata_pro_codes", "biodata_pro_templates")
 
 
+def _fmt_inr(n: float) -> str:
+    val = round(float(n or 0), 2)
+    whole, dec = f"{val:.2f}".split(".")
+    if len(whole) > 3:
+        last3 = whole[-3:]
+        rest = whole[:-3]
+        groups = []
+        while len(rest) > 2:
+            groups.append(rest[-2:])
+            rest = rest[:-2]
+        if rest:
+            groups.append(rest)
+        whole = ",".join(reversed(groups)) + "," + last3
+    return f"₹{whole}.{dec}"
+
+
+def _num_to_indian_words(amount: float) -> str:
+    num = int(round(max(0.0, float(amount or 0))))
+    if num == 0:
+        return "Rupees Zero Only"
+    ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+    tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+    def two(n: int) -> str:
+        if n == 0:
+            return ""
+        if n < 20:
+            return ones[n]
+        return tens[n // 10] + (f" {ones[n % 10]}" if n % 10 else "")
+    def three(n: int) -> str:
+        if n == 0:
+            return ""
+        h, rem = n // 100, n % 100
+        return ((ones[h] + " Hundred" + (" " if rem else "")) if h else "") + two(rem)
+    crore = num // 10000000
+    lakh = (num % 10000000) // 100000
+    thousand = (num % 100000) // 1000
+    rest = num % 1000
+    parts = []
+    if crore:
+        parts.append(three(crore) + " Crore")
+    if lakh:
+        parts.append(two(lakh) + " Lakh")
+    if thousand:
+        parts.append(two(thousand) + " Thousand")
+    if rest:
+        parts.append(three(rest))
+    return "Rupees " + " ".join(parts) + " Only"
+
+
+def build_pro_invoice_html(tpl_id: str, layout: str, raw_data: dict) -> str:
+    d = raw_data if isinstance(raw_data, dict) else {}
+    doc_type = html.escape(str(d.get("docType") or "INVOICE"))
+    inv_num = html.escape(str(d.get("invNum") or "INV-2026-042"))
+    inv_date = html.escape(str(d.get("invDate") or "09 Dec 2026"))
+    due_date = html.escape(str(d.get("dueDate") or "Upon Receipt"))
+    biz_name = html.escape(str(d.get("bizName") or "Your Business Studio"))
+    biz_gstin = html.escape(str(d.get("bizGstin") or ""))
+    biz_addr = html.escape(str(d.get("bizAddr") or ""))
+    biz_phone = html.escape(str(d.get("bizPhone") or ""))
+    upi_id = str(d.get("upiId") or "").strip()
+    bank_details = html.escape(str(d.get("bankDetails") or ""))
+    client_name = html.escape(str(d.get("clientName") or "Client Name"))
+    client_gstin = html.escape(str(d.get("clientGstin") or ""))
+    client_addr = html.escape(str(d.get("clientAddr") or ""))
+    notes = html.escape(str(d.get("notes") or "Thank you for your business!"))
+    stamp_text = html.escape(str(d.get("stampText") or "VERIFIED\nAUTHORIZED"))
+
+    def safe_img(raw: str) -> str:
+        s = str(raw or "").strip()
+        return s if re.fullmatch(r"data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,280000}", s, re.I) else ""
+
+    logo_src = safe_img(d.get("logo") or "")
+    sig_src = safe_img(d.get("signature") or "")
+    custom_qr_src = safe_img(d.get("customQr") or "")
+
+    raw_items = d.get("items") if isinstance(d.get("items"), list) else []
+    subtotal = 0.0
+    rows_html = []
+    for it in raw_items[:8]:
+        if isinstance(it, dict) and str(it.get("desc") or "").strip():
+            qty = max(0.0, float(it.get("qty") or 0))
+            rate = max(0.0, float(it.get("rate") or 0))
+            amt = qty * rate
+            subtotal += amt
+            q_disp = str(int(qty)) if qty == int(qty) else f"{qty:g}"
+            rows_html.append(
+                f'<tr><td><strong>{html.escape(str(it.get("desc")))}</strong></td>'
+                f'<td class="num">{html.escape(str(it.get("hsn") or "—"))}</td>'
+                f'<td class="num">{q_disp}</td>'
+                f'<td class="num">{_fmt_inr(rate)}</td>'
+                f'<td class="num"><strong>{_fmt_inr(amt)}</strong></td></tr>'
+            )
+
+    disc_val = max(0.0, float(d.get("discountVal") or 0))
+    disc_amt = (subtotal * min(100.0, disc_val) / 100.0) if d.get("discountType") == "pct" else min(subtotal, disc_val)
+    taxable = max(0.0, subtotal - disc_amt)
+
+    tm = str(d.get("taxMode") or "0").lower()
+    tax_map = {"cgst_5": ("cgst", 5), "cgst_12": ("cgst", 12), "cgst_18": ("cgst", 18), "18": ("cgst", 18), "cgst_28": ("cgst", 28), "igst_5": ("igst", 5), "igst_12": ("igst", 12), "igst_18": ("igst", 18), "igst18": ("igst", 18), "igst_28": ("igst", 28)}
+    tax_type, tax_rate = tax_map.get(tm, ("none", 0))
+    tax_amt = taxable * (tax_rate / 100.0)
+    grand_total = taxable + tax_amt
+    words = _num_to_indian_words(grand_total)
+
+    qr_mode = d.get("qrMode") if d.get("qrMode") in ("auto", "upload", "none") else "auto"
+    qr_block = ""
+    if qr_mode == "upload" and custom_qr_src:
+        qr_block = (
+            f'<div class="inv-upi-box"><div class="inv-qr-frame"><img src="{custom_qr_src}" alt="Merchant QR" /></div>'
+            f'<div class="inv-upi-copy"><h4>⚡ Scan &amp; Pay {_fmt_inr(grand_total)}</h4>'
+            '<p>Scan Merchant QR via GPay, PhonePe, Paytm or BHIM.</p>'
+            f'{f"<span class=\"inv-upi-pill\">{html.escape(upi_id)}</span>" if upi_id else ""}</div></div>'
+        )
+    elif qr_mode == "auto" and upi_id:
+        upi_uri = (
+            f"upi://pay?pa={urllib.parse.quote(upi_id)}"
+            f"&pn={urllib.parse.quote(str(d.get('bizName') or 'Business'))}"
+            f"&am={grand_total:.2f}&cu=INR"
+            f"&tn={urllib.parse.quote(str(d.get('invNum') or 'Invoice'))}"
+        )
+        qr_block = (
+            f'<div class="inv-upi-box"><div class="inv-qr-mount" data-qr-url="{html.escape(upi_uri, True)}"></div>'
+            f'<div class="inv-upi-copy"><h4>⚡ Scan &amp; Pay Exact {_fmt_inr(grand_total)}</h4>'
+            '<p>Pre-fills exact rupee amount cleanly via GPay, PhonePe, Paytm or BHIM.</p>'
+            f'<span class="inv-upi-pill">{html.escape(upi_id)}</span></div></div>'
+        )
+
+    tax_rows = ""
+    if tax_type == "cgst":
+        half = tax_rate / 2
+        h_lbl = int(half) if half == int(half) else half
+        tax_rows = (
+            f'<div class="inv-sum-line"><span>CGST ({h_lbl}%)</span><span>{_fmt_inr(tax_amt/2)}</span></div>'
+            f'<div class="inv-sum-line"><span>SGST ({h_lbl}%)</span><span>{_fmt_inr(tax_amt/2)}</span></div>'
+        )
+    elif tax_type == "igst":
+        tax_rows = f'<div class="inv-sum-line"><span>IGST ({tax_rate}%)</span><span>{_fmt_inr(tax_amt)}</span></div>'
+
+    disc_line = f'<div class="inv-sum-line"><span>Discount</span><span>− {_fmt_inr(disc_amt)}</span></div>' if disc_amt > 0 else ""
+    summary_html = (
+        f'<div class="inv-sum-box"><div class="inv-sum-line"><span>Subtotal</span><span>{_fmt_inr(subtotal)}</span></div>'
+        f'{disc_line}{tax_rows}'
+        f'<div class="inv-grand-row"><span>Total Due</span><span>{_fmt_inr(grand_total)}</span></div>'
+        f'<div class="inv-words">{html.escape(words)}</div></div>'
+    )
+
+    logo_html = f'<img class="inv-logo" src="{logo_src}" alt="{biz_name}" />' if logo_src else ""
+    sig_img_html = f'<img class="inv-sig-img" src="{sig_src}" alt="Signature" />' if sig_src else ""
+    stamp_html = f'<div class="inv-stamp">{stamp_text.replace(chr(10), "<br/>")}</div>' if stamp_text else ""
+
+    core_body = f"""
+      <div class="inv-parties">
+        <div>
+          <div class="inv-p-lbl">Billed To</div>
+          <div class="inv-p-title">{client_name}</div>
+          {f'<div class="inv-p-sub">GSTIN: <strong>{client_gstin}</strong></div>' if client_gstin else ''}
+          {f'<div class="inv-p-sub">{client_addr}</div>' if client_addr else ''}
+        </div>
+        <div>
+          <div class="inv-p-lbl">Invoice Summary</div>
+          <div class="inv-p-sub"><strong>No:</strong> {inv_num}</div>
+          <div class="inv-p-sub"><strong>Issued:</strong> {inv_date}</div>
+          <div class="inv-p-sub"><strong>Due:</strong> {due_date}</div>
+        </div>
+      </div>
+      <table class="inv-table">
+        <thead><tr><th>Description</th><th class="num">HSN/SAC</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead>
+        <tbody>{''.join(rows_html) if rows_html else '<tr><td colspan="5">Add line items to populate invoice</td></tr>'}</tbody>
+      </table>
+      <div class="inv-totals-grid">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          {qr_block}
+          {f'<div class="inv-bank-note"><strong>Bank / Settlement:</strong> {bank_details}</div>' if bank_details else ''}
+        </div>
+        {summary_html}
+      </div>
+      <div class="inv-foot">
+        <div class="inv-notes"><strong>Notes &amp; Terms:</strong><br/>{notes}</div>
+        <div class="inv-sign-wrap">{stamp_html}<div class="inv-sig-box">{sig_img_html}<div class="inv-sig-line">Authorized Signatory</div></div></div>
+      </div>
+    """
+
+    meta_line = " • ".join([x for x in (f"GSTIN: {biz_gstin}" if biz_gstin else "", biz_phone, biz_addr) if x])
+
+    if layout == "sidebar-pro":
+        return f"""
+          <div class="inv-sb-shell">
+            <aside class="inv-sb-aside">
+              <div>{logo_html}<div class="inv-sb-kicker">{doc_type}</div><h1 class="inv-biz-name">{biz_name}</h1></div>
+              <div class="inv-sb-meta">
+                {f'<div><strong>GSTIN</strong><span>{biz_gstin}</span></div>' if biz_gstin else ''}
+                {f'<div><strong>Phone</strong><span>{biz_phone}</span></div>' if biz_phone else ''}
+                {f'<div><strong>Address</strong><span>{biz_addr}</span></div>' if biz_addr else ''}
+                {f'<div><strong>UPI ID</strong><span>{html.escape(upi_id)}</span></div>' if upi_id else ''}
+              </div>
+              <div class="inv-sb-total-card"><span>AMOUNT DUE</span><strong>{_fmt_inr(grand_total)}</strong></div>
+            </aside>
+            <div class="inv-sb-main">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #E2E8F0;padding-bottom:10px">
+                <div class="inv-doc-type">{doc_type}</div>
+                <div class="inv-doc-num">#{inv_num} • {inv_date}</div>
+              </div>
+              {core_body}
+            </div>
+          </div>"""
+
+    if layout == "editorial-pro":
+        return f"""
+          <div class="inv-ed-shell">
+            <header class="inv-ed-head">
+              <div style="display:flex;align-items:center;gap:14px">{logo_html}<div><h1 class="inv-biz-name">{biz_name}</h1><div class="inv-biz-meta">{meta_line}</div></div></div>
+              <div style="text-align:right"><div class="inv-doc-type">{doc_type}</div><div class="inv-doc-num">#{inv_num} • {inv_date}</div></div>
+            </header>
+            {core_body}
+          </div>"""
+
+    return f"""
+      <div class="inv-ban-shell">
+        <header class="inv-ban-head">
+          <div style="display:flex;align-items:center;gap:14px">{logo_html}<div><h1 class="inv-biz-name">{biz_name}</h1><div class="inv-biz-meta">{meta_line}</div></div></div>
+          <div style="text-align:right"><div class="inv-doc-type">{doc_type}</div><div class="inv-doc-num">#{inv_num} • {inv_date}</div></div>
+        </header>
+        <div class="inv-ban-body">{core_body}</div>
+      </div>"""
+
+
 def redeem_invite_pro(code: str, device_id: str) -> dict:
     return _redeem_pro_unified(code, device_id, "redeem_invite_pro_code", "invite_pro_codes", "invite_pro_templates", has_theme=True)
+
+
+def redeem_invoice_pro(code: str, device_id: str) -> dict:
+    return _redeem_pro_unified(code, device_id, "redeem_invoice_pro_code", "invoice_pro_codes", "invoice_pro_templates")
 
 
 class AuraGravityHandler(SimpleHTTPRequestHandler):
@@ -1465,7 +1911,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
-        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/ask", "/letter"):
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/ask", "/letter"):
             target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
         elif parsed.path.startswith(("/vs/", "/galaxy/", "/brand/")):
             target_html = BASE_DIR / "cosmos.html"
@@ -1672,13 +2118,14 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self._send_json({"ok": True})
             return
 
-        if parsed.path in ("/api/resume-pro", "/api/biodata-pro", "/api/invite-pro"):
+        if parsed.path in ("/api/resume-pro", "/api/biodata-pro", "/api/invite-pro", "/api/invoice-pro"):
             is_bio = parsed.path == "/api/biodata-pro"
             is_inv = parsed.path == "/api/invite-pro"
+            is_bill = parsed.path == "/api/invoice-pro"
             action = str(body.get("action", "verify")).strip().lower()
             code = str(body.get("code", "")).strip().upper()
             device_id = str(body.get("device_id", "")).strip()[:80]
-            res = redeem_invite_pro(code, device_id) if is_inv else (redeem_biodata_pro(code, device_id) if is_bio else redeem_resume_pro(code, device_id))
+            res = redeem_invoice_pro(code, device_id) if is_bill else (redeem_invite_pro(code, device_id) if is_inv else (redeem_biodata_pro(code, device_id) if is_bio else redeem_resume_pro(code, device_id)))
             if not res.get("ok"):
                 self._send_json({"ok": False, "error": res.get("error", "Invalid Unlock Code")}, 403)
                 return
@@ -1690,7 +2137,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
                 if not tpl_meta:
                     self._send_json({"ok": False, "error": "Selected Pro template is not active."}, 404)
                     return
-                builder = build_pro_invite_html if is_inv else (build_pro_biodata_html if is_bio else build_pro_resume_html)
+                builder = build_pro_invoice_html if is_bill else (build_pro_invite_html if is_inv else (build_pro_biodata_html if is_bio else build_pro_resume_html))
                 rendered_html = builder(tpl_meta["id"], tpl_meta["layout"], body.get("data"))
                 payload = {
                     "ok": True,

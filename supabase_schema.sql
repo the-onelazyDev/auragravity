@@ -1437,3 +1437,229 @@ $$;
 
 GRANT EXECUTE ON FUNCTION public.redeem_invite_pro_code(TEXT, TEXT) TO anon, authenticated;
 
+
+-- =========================================================================
+-- AURAINVOICE PRO (DB-Gated Invoice/GST Templates & Unlock Codes for /invoice)
+-- Run this snippet in Supabase Dashboard -> SQL Editor
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS public.invoice_pro_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    layout TEXT NOT NULL,
+    accent TEXT NOT NULL,
+    role_hint TEXT NOT NULL,
+    css TEXT NOT NULL,
+    sort_order INT NOT NULL DEFAULT 10,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS public.invoice_pro_codes (
+    code TEXT PRIMARY KEY,
+    buyer_name TEXT NOT NULL DEFAULT '',
+    buyer_phone TEXT NOT NULL DEFAULT '7417174025',
+    max_uses INT NOT NULL DEFAULT 2,
+    used_count INT NOT NULL DEFAULT 0,
+    device_fingerprints TEXT[] NOT NULL DEFAULT '{}',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMPTZ NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ NULL
+);
+
+ALTER TABLE public.invoice_pro_templates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.invoice_pro_codes ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.invoice_pro_templates FROM anon, authenticated;
+REVOKE ALL ON public.invoice_pro_codes FROM anon, authenticated;
+
+INSERT INTO public.invoice_pro_templates (id, name, short_name, layout, accent, role_hint, css, sort_order, is_active) VALUES
+('exec-navy-gold', 'Executive Navy & Gold', 'Navy Gold', 'banner-pro', '#1E3A8A', 'Commanding navy corporate masthead with 24k gold trim & stamp seal',
+$$.inv-sheet.tpl-exec-navy-gold { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-exec-navy-gold .inv-ban-head { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFFFFF; border-bottom: 5px solid #D97706; }
+.inv-sheet.tpl-exec-navy-gold .inv-doc-type { color: #FDE68A; }
+.inv-sheet.tpl-exec-navy-gold .inv-table th { background: #EFF6FF; color: #1E3A8A; border-bottom-color: #93C5FD; }
+.inv-sheet.tpl-exec-navy-gold .inv-grand-row { border-top-color: #1E3A8A; color: #1E3A8A; }
+.inv-sheet.tpl-exec-navy-gold .inv-stamp { border-color: #1E3A8A; color: #1E3A8A; }$$, 1, TRUE),
+
+('obsidian-agency', 'Obsidian Studio Pro', 'Obsidian Agency', 'banner-pro', '#0F172A', 'Sleek agency charcoal banner built for UI studios, developers & SaaS',
+$$.inv-sheet.tpl-obsidian-agency { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-obsidian-agency .inv-ban-head { background: linear-gradient(135deg, #090D16 0%, #1E293B 100%); color: #F8FAFC; border-bottom: 4px solid #38BDF8; }
+.inv-sheet.tpl-obsidian-agency .inv-doc-type { color: #38BDF8; }
+.inv-sheet.tpl-obsidian-agency .inv-table th { background: #F1F5F9; color: #0F172A; border-bottom-color: #0F172A; }
+.inv-sheet.tpl-obsidian-agency .inv-grand-row { border-top-color: #0F172A; color: #0F172A; }
+.inv-sheet.tpl-obsidian-agency .inv-stamp { border-color: #0284C7; color: #0284C7; }$$, 2, TRUE),
+
+('royal-emerald-ca', 'Emerald Advisory CA', 'Emerald CA', 'sidebar-pro', '#064E3B', 'Refined deep-emerald sidebar layout trusted by CAs & consultants',
+$$.inv-sheet.tpl-royal-emerald-ca { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-royal-emerald-ca .inv-sb-aside { background: linear-gradient(180deg, #064E3B 0%, #022C22 100%); color: #ECFDF5; border-right: 4px solid #D97706; }
+.inv-sheet.tpl-royal-emerald-ca .inv-sb-kicker { color: #A7F3D0; }
+.inv-sheet.tpl-royal-emerald-ca .inv-doc-type { color: #064E3B; }
+.inv-sheet.tpl-royal-emerald-ca .inv-table th { background: #ECFDF5; color: #064E3B; border-bottom-color: #6EE7B7; }
+.inv-sheet.tpl-royal-emerald-ca .inv-grand-row { border-top-color: #064E3B; color: #064E3B; }
+.inv-sheet.tpl-royal-emerald-ca .inv-stamp { border-color: #065F46; color: #065F46; }$$, 3, TRUE),
+
+('terracotta-craft', 'Terracotta Boutique', 'Terracotta', 'editorial-pro', '#9A3412', 'Warm sandstone & terracotta editorial sheet for photographers & studios',
+$$.inv-sheet.tpl-terracotta-craft { background: #FFFDF9; border-top: 10px solid #9A3412; border-bottom: 8px solid #D97706; }
+.inv-sheet.tpl-terracotta-craft .inv-doc-type { color: #9A3412; }
+.inv-sheet.tpl-terracotta-craft .inv-parties { background: #FFF7ED; border-color: #FDBA74; }
+.inv-sheet.tpl-terracotta-craft .inv-table th { background: #FFEDD5; color: #9A3412; border-bottom-color: #FB923C; }
+.inv-sheet.tpl-terracotta-craft .inv-grand-row { border-top-color: #9A3412; color: #9A3412; }
+.inv-sheet.tpl-terracotta-craft .inv-stamp { border-color: #9A3412; color: #9A3412; }$$, 4, TRUE),
+
+('swiss-architect', 'Swiss Architectural Grid', 'Swiss Grid', 'editorial-pro', '#18181B', 'Monochrome architectural typography with crisp double borders & tabular totals',
+$$.inv-sheet.tpl-swiss-architect { background: #FFFFFF; border-top: 12px solid #18181B; border-bottom: 4px solid #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-doc-type { color: #18181B; letter-spacing: 0.14em; }
+.inv-sheet.tpl-swiss-architect .inv-parties { background: #FAFAFA; border: 1.5px solid #D4D4D8; border-radius: 4px; }
+.inv-sheet.tpl-swiss-architect .inv-table th { background: #18181B; color: #FFFFFF; border-bottom-color: #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-grand-row { border-top-color: #18181B; color: #18181B; }
+.inv-sheet.tpl-swiss-architect .inv-stamp { border-color: #18181B; color: #18181B; }$$, 5, TRUE),
+
+('sapphire-gst', 'Sapphire GST Corporate', 'Sapphire GST', 'banner-pro', '#1D4ED8', 'Clean B2B royal blue masthead engineered for GST Tax Invoices',
+$$.inv-sheet.tpl-sapphire-gst { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-sapphire-gst .inv-ban-head { background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%); color: #FFFFFF; border-bottom: 4px solid #93C5FD; }
+.inv-sheet.tpl-sapphire-gst .inv-doc-type { color: #FFFFFF; }
+.inv-sheet.tpl-sapphire-gst .inv-table th { background: #EFF6FF; color: #1D4ED8; border-bottom-color: #60A5FA; }
+.inv-sheet.tpl-sapphire-gst .inv-grand-row { border-top-color: #1D4ED8; color: #1D4ED8; }
+.inv-sheet.tpl-sapphire-gst .inv-stamp { border-color: #1D4ED8; color: #1D4ED8; }$$, 6, TRUE),
+
+('burgundy-prestige', 'Burgundy Prestige', 'Burgundy', 'sidebar-pro', '#7C1D2E', 'Velvet wine left column + champagne gold totals for luxury vendors',
+$$.inv-sheet.tpl-burgundy-prestige { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-burgundy-prestige .inv-sb-aside { background: linear-gradient(180deg, #7C1D2E 0%, #4C0519 100%); color: #FFF1F2; border-right: 4px solid #F59E0B; }
+.inv-sheet.tpl-burgundy-prestige .inv-sb-kicker { color: #FDE68A; }
+.inv-sheet.tpl-burgundy-prestige .inv-doc-type { color: #7C1D2E; }
+.inv-sheet.tpl-burgundy-prestige .inv-table th { background: #FDF2F4; color: #7C1D2E; border-bottom-color: #F3D1D8; }
+.inv-sheet.tpl-burgundy-prestige .inv-grand-row { border-top-color: #7C1D2E; color: #7C1D2E; }
+.inv-sheet.tpl-burgundy-prestige .inv-stamp { border-color: #7C1D2E; color: #7C1D2E; }$$, 7, TRUE),
+
+('teal-tech', 'Teal SaaS & Dev', 'Teal Dev', 'banner-pro', '#0F766E', 'Modern oceanic teal header tailored for software agencies & freelancers',
+$$.inv-sheet.tpl-teal-tech { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-teal-tech .inv-ban-head { background: linear-gradient(135deg, #115E59 0%, #0D9488 100%); color: #FFFFFF; border-bottom: 4px solid #5EEAD4; }
+.inv-sheet.tpl-teal-tech .inv-doc-type { color: #CCFBF1; }
+.inv-sheet.tpl-teal-tech .inv-table th { background: #F0FDFA; color: #0F766E; border-bottom-color: #5EEAD4; }
+.inv-sheet.tpl-teal-tech .inv-grand-row { border-top-color: #0F766E; color: #0F766E; }
+.inv-sheet.tpl-teal-tech .inv-stamp { border-color: #0F766E; color: #0F766E; }$$, 8, TRUE),
+
+('champagne-studio', 'Champagne Editorial', 'Champagne', 'editorial-pro', '#92400E', 'Warm ivory magazine bill framed with bronze rules for wedding & event pros',
+$$.inv-sheet.tpl-champagne-studio { background: #FBF8F1; border-top: 10px solid #92400E; border-bottom: 10px solid #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-doc-type { color: #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-parties { background: #FFFFFF; border-color: #E7D5B0; }
+.inv-sheet.tpl-champagne-studio .inv-table th { background: #FEF3C7; color: #92400E; border-bottom-color: #D97706; }
+.inv-sheet.tpl-champagne-studio .inv-grand-row { border-top-color: #92400E; color: #92400E; }
+.inv-sheet.tpl-champagne-studio .inv-stamp { border-color: #B45309; color: #B45309; }$$, 9, TRUE),
+
+('carbon-gold-vip', 'Carbon & 24K Gold', 'Carbon Gold', 'sidebar-pro', '#A16207', 'Matte black sidebar with crisp 24K gold accents for premium retainers',
+$$.inv-sheet.tpl-carbon-gold-vip { padding: 0 !important; background: #FFFFFF; }
+.inv-sheet.tpl-carbon-gold-vip .inv-sb-aside { background: linear-gradient(180deg, #111827 0%, #030712 100%); color: #F9FAFB; border-right: 4px solid #F59E0B; }
+.inv-sheet.tpl-carbon-gold-vip .inv-sb-kicker { color: #FBBF24; }
+.inv-sheet.tpl-carbon-gold-vip .inv-doc-type { color: #A16207; }
+.inv-sheet.tpl-carbon-gold-vip .inv-table th { background: #FEFCE8; color: #854D0E; border-bottom-color: #FDE047; }
+.inv-sheet.tpl-carbon-gold-vip .inv-grand-row { border-top-color: #A16207; color: #854D0E; }
+.inv-sheet.tpl-carbon-gold-vip .inv-stamp { border-color: #A16207; color: #A16207; }$$, 10, TRUE)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    short_name = EXCLUDED.short_name,
+    layout = EXCLUDED.layout,
+    accent = EXCLUDED.accent,
+    role_hint = EXCLUDED.role_hint,
+    css = EXCLUDED.css,
+    sort_order = EXCLUDED.sort_order,
+    is_active = EXCLUDED.is_active;
+
+INSERT INTO public.invoice_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES
+('AGBILL-7417-01', 'Invoice Slot 1', '7417174025', 2, TRUE),
+('AGBILL-7417-02', 'Invoice Slot 2', '7417174025', 2, TRUE),
+('AGBILL-7417-03', 'Invoice Slot 3', '7417174025', 2, TRUE),
+('AGBILL-7417-04', 'Invoice Slot 4', '7417174025', 2, TRUE),
+('AGBILL-7417-05', 'Invoice Slot 5', '7417174025', 2, TRUE),
+('AGBILL-7417-06', 'Invoice Slot 6', '7417174025', 2, TRUE),
+('AGBILL-7417-07', 'Invoice Slot 7', '7417174025', 2, TRUE),
+('AGBILL-7417-08', 'Invoice Slot 8', '7417174025', 2, TRUE),
+('AGBILL-7417-09', 'Invoice Slot 9', '7417174025', 2, TRUE),
+('AGBILL-7417-10', 'Invoice Slot 10', '7417174025', 2, TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION public.redeem_invoice_pro_code(
+    input_code TEXT,
+    device_id TEXT
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+    v_code TEXT := UPPER(TRIM(COALESCE(input_code, '')));
+    v_dev  TEXT := LEFT(TRIM(COALESCE(device_id, '')), 80);
+    v_rec  public.invoice_pro_codes%ROWTYPE;
+    v_new_used INT;
+    v_tpls JSONB;
+BEGIN
+    IF char_length(v_code) < 6 OR char_length(v_dev) < 6 THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Enter a valid Unlock Code');
+    END IF;
+
+    SELECT * INTO v_rec
+    FROM public.invoice_pro_codes
+    WHERE code = v_code
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Invalid Unlock Code. Check your WhatsApp reply from 7417174025.');
+    END IF;
+
+    IF NOT v_rec.is_active THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has been revoked.');
+    END IF;
+
+    IF v_rec.expires_at IS NOT NULL AND v_rec.expires_at < NOW() THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'This Unlock Code has expired.');
+    END IF;
+
+    IF v_dev = ANY(v_rec.device_fingerprints) THEN
+        v_new_used := v_rec.used_count;
+        UPDATE public.invoice_pro_codes
+        SET last_used_at = NOW()
+        WHERE code = v_code;
+    ELSE
+        IF v_rec.used_count >= v_rec.max_uses THEN
+            RETURN jsonb_build_object('ok', FALSE, 'error', 'Device limit reached for this code. WhatsApp 7417174025 for help.');
+        END IF;
+        v_new_used := v_rec.used_count + 1;
+        UPDATE public.invoice_pro_codes
+        SET used_count = v_new_used,
+            device_fingerprints = array_append(device_fingerprints, v_dev),
+            last_used_at = NOW()
+        WHERE code = v_code;
+    END IF;
+
+    SELECT COALESCE(
+        jsonb_agg(
+            jsonb_build_object(
+                'id', id,
+                'name', name,
+                'short', short_name,
+                'layout', layout,
+                'accent', accent,
+                'role', role_hint,
+                'css', css
+            ) ORDER BY sort_order
+        ),
+        '[]'::jsonb
+    )
+    INTO v_tpls
+    FROM public.invoice_pro_templates
+    WHERE is_active = TRUE;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'uses_left', GREATEST(0, v_rec.max_uses - v_new_used),
+        'max_uses', v_rec.max_uses,
+        'templates', v_tpls
+    );
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.redeem_invoice_pro_code(TEXT, TEXT) TO anon, authenticated;
+

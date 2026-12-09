@@ -512,15 +512,15 @@
     /* ================= FLAGSHIP STUDIO CARDS ================= */
     .flagship-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .studio-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
@@ -547,9 +547,26 @@
       border-color: #FDE68A;
     }
 
+    .studio-card.invoice-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+      border-color: #A7F3D0;
+    }
+
     .studio-card.resume-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
       border-color: #DBEAFE;
+    }
+
+    .badge-emerald {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #047857, #065F46);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(4, 120, 87, 0.35);
     }
 
     .badge-gold {
@@ -1273,14 +1290,14 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/biodata">💍 Biodata</a>
         <a href="/invite">💌 E-Invite</a>
+        <a href="/invoice">🧾 Invoice</a>
         <a href="/resume">📄 Resume</a>
         <a href="/letter">✉️ 2027 Letter</a>
-        <a href="/ask">👀 Anon Ask</a>
         <a href="/cosmos">🪐 Cosmos</a>
       </nav>
 
       <div class="nav-ctas">
-        <a href="/resume" class="btn btn-ghost">Build Resume</a>
+        <a href="/invoice" class="btn btn-ghost">UPI Invoice</a>
         <a href="/biodata" class="btn btn-maroon">Create Biodata →</a>
       </div>
 
@@ -1290,12 +1307,13 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="/biodata" class="m-link"><span>💍 Marriage Biodata Studio</span><span>19 Designs →</span></a>
       <a href="/invite" class="m-link"><span>💌 Wedding &amp; Event E-Invite</span><span>13 Designs →</span></a>
+      <a href="/invoice" class="m-link"><span>🧾 UPI-QR Invoice &amp; HRA Receipts</span><span>13 Designs →</span></a>
       <a href="/resume" class="m-link"><span>📄 1-Page ATS Resume Studio</span><span>13 Designs →</span></a>
       <a href="/letter" class="m-link"><span>✉️ Secret 2027 Wax Letter</span><span>Free →</span></a>
       <a href="/ask" class="m-link"><span>👀 Anonymous 2026 Confessions</span><span>Free →</span></a>
       <a href="/cosmos" class="m-link"><span>🪐 Live Brand Cosmos</span><span>Live →</span></a>
       <div class="m-ctas">
-        <a href="/invite" class="btn btn-gold">Create E-Invite</a>
+        <a href="/invoice" class="btn btn-emerald">Create Invoice</a>
         <a href="/biodata" class="btn btn-maroon">Create Biodata</a>
       </div>
     </div>
@@ -1317,6 +1335,7 @@
 
       <div class="hero-quick-row">
         <a href="/invite" class="quick-chip">💌 Wedding &amp; Event E-Invite</a>
+        <a href="/invoice" class="quick-chip">🧾 UPI-QR Invoice &amp; HRA</a>
         <a href="/letter" class="quick-chip">✉️ Seal 2027 Letter</a>
         <a href="/ask" class="quick-chip">👀 Anon Confession Link</a>
         <a href="/cosmos" class="quick-chip">🪐 Live Brand Cosmos</a>
@@ -1325,8 +1344,8 @@
 
       <div class="trust-bar">
         <div class="trust-stat">
-          <strong>45+ Curated</strong>
-          <span>Biodata, Invite &amp; Resume Designs</span>
+          <strong>58+ Curated</strong>
+          <span>Biodata, Invite, Invoice &amp; Resume</span>
         </div>
         <div class="trust-stat">
           <strong>₹0 Forever</strong>
@@ -1407,6 +1426,33 @@
           <div class="studio-footer">
             <span class="price-note">₹0 Free • ₹199 One-Time Royal Pro</span>
             <a href="/invite" class="btn btn-gold">Open E-Invite Studio →</a>
+          </div>
+        </article>
+
+        <!-- AuraInvoice Card -->
+        <article class="studio-card invoice-card">
+          <div>
+            <span class="studio-badge badge-emerald">NEW STUDIO • 13 TEMPLATES + HRA</span>
+            <div class="studio-copy">
+              <h3>AuraInvoice &amp; HRA</h3>
+              <p>Send GST or Non-GST Invoices with a scannable Exact-Amount UPI QR inside every bill, or export 12-Month HRA Rent Receipts in 1 click.</p>
+              <ul class="feature-list">
+                <li><span class="tick" style="color:#047857">✓</span><span>3 Free Classic Forever + 10 Business Pro Designs (₹199)</span></li>
+                <li><span class="tick" style="color:#047857">✓</span><span>Auto Exact-Amount UPI QR + Custom Merchant QR Upload</span></li>
+                <li><span class="tick" style="color:#047857">✓</span><span>Free 12-Month HRA Rent Receipt PDF Tool Included</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fan-stage" aria-hidden="true" style="background:radial-gradient(circle at 50% 60%, #ECFDF5, #E2E8F0);border-color:#A7F3D0">
+            <div class="fan-card left"><img src="/assets/invoice_previews/obsidian-agency.jpg" alt="Obsidian Agency Invoice Preview" /></div>
+            <div class="fan-card center"><img src="/assets/invoice_previews/exec-navy-gold.jpg" alt="Executive Navy Gold Invoice Preview" /></div>
+            <div class="fan-card right"><img src="/assets/invoice_previews/champagne-studio.jpg" alt="Champagne Editorial Invoice Preview" /></div>
+          </div>
+
+          <div class="studio-footer">
+            <span class="price-note">₹0 Free • ₹199 One-Time Pro</span>
+            <a href="/invoice" class="btn btn-emerald">Open Invoice Studio →</a>
           </div>
         </article>
 
@@ -1514,6 +1560,7 @@
         <div class="gallery-tabs" role="tablist" aria-label="Template Categories">
           <button type="button" class="tab-btn active" id="tabBiodataBtn" role="tab" aria-selected="true">💍 Marriage Biodata Templates</button>
           <button type="button" class="tab-btn" id="tabInviteBtn" role="tab" aria-selected="false">💌 Wedding &amp; Event Invites</button>
+          <button type="button" class="tab-btn" id="tabInvoiceBtn" role="tab" aria-selected="false">🧾 Invoices &amp; GST Bills</button>
           <button type="button" class="tab-btn" id="tabResumeBtn" role="tab" aria-selected="false">📄 ATS Resume Templates</button>
         </div>
       </div>
@@ -1571,6 +1618,34 @@
         <a href="/invite" class="tpl-card">
           <div class="tpl-thumb"><img src="/assets/invite_previews/griha-pravesh-gold.jpg" alt="Griha Pravesh Invite Template" /></div>
           <div class="tpl-meta"><span class="tpl-name">Griha Pravesh</span><span class="tpl-tag">PRO</span></div>
+        </a>
+      </div>
+
+      <!-- Invoice Gallery Panel -->
+      <div class="gallery-grid" id="galleryInvoicePanel" role="tabpanel" hidden>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/exec-navy-gold.jpg" alt="Executive Navy & Gold Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Navy Gold</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/obsidian-agency.jpg" alt="Obsidian Studio Pro Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Obsidian Agency</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/royal-emerald-ca.jpg" alt="Emerald Advisory CA Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Emerald CA</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/champagne-studio.jpg" alt="Champagne Editorial Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Champagne</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/teal-tech.jpg" alt="Teal SaaS & Dev Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Teal Dev</span><span class="tpl-tag">PRO</span></div>
+        </a>
+        <a href="/invoice" class="tpl-card">
+          <div class="tpl-thumb"><img src="/assets/invoice_previews/burgundy-prestige.jpg" alt="Burgundy Prestige Invoice" /></div>
+          <div class="tpl-meta"><span class="tpl-name">Burgundy</span><span class="tpl-tag">PRO</span></div>
         </a>
       </div>
 
@@ -1664,6 +1739,7 @@
           <ul>
             <li><a href="/biodata">💍 AuraBiodata (19 Templates)</a></li>
             <li><a href="/invite">💌 AuraInvite (13 Templates)</a></li>
+            <li><a href="/invoice">🧾 AuraInvoice (13 Templates)</a></li>
             <li><a href="/resume">📄 AuraResume (13 Templates)</a></li>
           </ul>
         </div>
@@ -1709,24 +1785,30 @@
       // Template Gallery Peek tab switcher
       const tabBio = document.getElementById('tabBiodataBtn');
       const tabInv = document.getElementById('tabInviteBtn');
+      const tabBill = document.getElementById('tabInvoiceBtn');
       const tabRes = document.getElementById('tabResumeBtn');
       const panelBio = document.getElementById('galleryBiodataPanel');
       const panelInv = document.getElementById('galleryInvitePanel');
+      const panelBill = document.getElementById('galleryInvoicePanel');
       const panelRes = document.getElementById('galleryResumePanel');
       const galleryCta = document.getElementById('galleryActiveCta');
 
       function switchGallery(mode) {
         const isBio = mode === 'biodata';
         const isInv = mode === 'invite';
+        const isBill = mode === 'invoice';
         const isRes = mode === 'resume';
         tabBio.classList.toggle('active', isBio);
         tabInv.classList.toggle('active', isInv);
+        tabBill.classList.toggle('active', isBill);
         tabRes.classList.toggle('active', isRes);
         tabBio.setAttribute('aria-selected', isBio ? 'true' : 'false');
         tabInv.setAttribute('aria-selected', isInv ? 'true' : 'false');
+        tabBill.setAttribute('aria-selected', isBill ? 'true' : 'false');
         tabRes.setAttribute('aria-selected', isRes ? 'true' : 'false');
         panelBio.hidden = !isBio;
         panelInv.hidden = !isInv;
+        panelBill.hidden = !isBill;
         panelRes.hidden = !isRes;
         if (galleryCta) {
           if (isBio) {
@@ -1737,6 +1819,10 @@
             galleryCta.href = '/invite';
             galleryCta.className = 'btn btn-gold';
             galleryCta.textContent = 'Explore All 13 E-Invite Templates →';
+          } else if (isBill) {
+            galleryCta.href = '/invoice';
+            galleryCta.className = 'btn btn-emerald';
+            galleryCta.textContent = 'Explore All 13 Invoice Templates →';
           } else {
             galleryCta.href = '/resume';
             galleryCta.className = 'btn btn-sapphire';
@@ -1745,9 +1831,10 @@
         }
       }
 
-      if (tabBio && tabInv && tabRes) {
+      if (tabBio && tabInv && tabBill && tabRes) {
         tabBio.addEventListener('click', () => switchGallery('biodata'));
         tabInv.addEventListener('click', () => switchGallery('invite'));
+        tabBill.addEventListener('click', () => switchGallery('invoice'));
         tabRes.addEventListener('click', () => switchGallery('resume'));
       }
     })();
