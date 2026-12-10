@@ -1823,9 +1823,9 @@ SITE_FREE_THEMES = {
         "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
     },
     "minimal": {
-        "bg": "#FFFFFF", "surface": "#FAFAFA", "surface2": "#F4F4F5", "fg": "#09090B", "muted": "#52525B",
-        "accent": "#18181B", "soft": "#E4E4E7", "border": "#E4E4E7", "navBg": "rgba(255, 255, 255, 0.95)",
-        "heroBg": "linear-gradient(135deg, #09090B 0%, #27272A 100%)", "heroFg": "#FFFFFF",
+        "bg": "#F5F5F7", "surface": "#FFFFFF", "surface2": "#F5F5F7", "fg": "#111113", "muted": "#6E6E73",
+        "accent": "#111113", "soft": "#ECECEE", "border": "rgba(17, 17, 19, 0.09)", "navBg": "rgba(255, 255, 255, 0.92)",
+        "heroBg": "linear-gradient(135deg, #09090B 0%, #1F1F23 100%)", "heroFg": "#FFFFFF",
         "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
     },
 }
@@ -2224,7 +2224,7 @@ def build_live_site_html(site: dict) -> str:
             "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
             "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "payQr": "स्कैन व भुगतान (UPI)",
             "payAppBtn": "UPI ऐप से भुगतान", "copyUpi": "UPI कॉपी करें",
-            "callNow": "📞 कॉल करें", "waNow": "💬 व्हाट्सऐप",
+            "callNow": "कॉल करें", "waNow": "व्हाट्सऐप",
             "leadHead": "फ्री कॉल-बैक / पूछताछ फॉर्म",
             "leadName": "आपका नाम", "leadPhone": "मोबाइल / व्हाट्सऐप नंबर",
             "leadMsg": "आपको क्या जानकारी चाहिए?", "leadBtn": "रिक्वेस्ट भेजें →",
@@ -2237,7 +2237,7 @@ def build_live_site_html(site: dict) -> str:
         }
     else:
         t = {
-            "verified": "✓ Verified Business Website", "navAbout": "About", "navSrv": "Services", "navPay": "UPI Pay", "navContact": "Contact",
+            "verified": "Verified Business Website", "navAbout": "About", "navSrv": "Services", "navPay": "UPI Pay", "navContact": "Contact",
             "call": "Call", "wa": "WhatsApp",
             "map": "Directions", "vcf": "Save Contact", "copyLink": "Copy Link",
             "visitLbl": "Visit Us", "openMaps": "Open Google Maps →",
@@ -2249,7 +2249,7 @@ def build_live_site_html(site: dict) -> str:
             "srvHead": "Products & Services",
             "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "payQr": "Scan & Pay (UPI)",
             "payAppBtn": "Pay via UPI App", "copyUpi": "Copy UPI ID",
-            "callNow": "📞 Call Now", "waNow": "💬 WhatsApp",
+            "callNow": "Call Now", "waNow": "WhatsApp",
             "leadHead": "Request a Callback / Inquiry",
             "leadName": "Your Name", "leadPhone": "Phone / WhatsApp Number",
             "leadMsg": "How can we help you?", "leadBtn": "Send Inquiry →",
@@ -2271,6 +2271,20 @@ def build_live_site_html(site: dict) -> str:
     banner_data = _sanitize_site_img(p.get("bannerData") or "", 360000)
     avatar_html = f'<img src="{photo}" alt="{html.escape(biz, quote=True)}" />' if photo else html.escape(initials_txt)
 
+    ico = {
+        "phone": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        "wa": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        "map": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        "clock": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        "user": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>',
+        "copy": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        "lock": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        "check": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        "mail": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        "insta": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+        "zap": '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    }
+
     services = p.get("services") if isinstance(p.get("services"), list) else []
     catalog_html = ""
     if has_catalog and services:
@@ -2283,16 +2297,16 @@ def build_live_site_html(site: dict) -> str:
                 continue
             price_s = str(s_item.get("price") or "").strip()
             s_photo = _sanitize_site_img(s_item.get("photo") or "", 120000)
-            s_photo_html = f'<img class="srv-thumb" src="{s_photo}" alt="{html.escape(title_s, quote=True)}" />' if s_photo else ""
+            s_media_html = f'<div class="srv-media"><img src="{s_photo}" alt="{html.escape(title_s, quote=True)}" loading="lazy" /></div>' if s_photo else ""
             wa_msg = f'Hi, I am interested in "{title_s}"' + (f" ({price_s})" if price_s else "") + f" via {live_url}"
             wa_href = f"https://wa.me/{wa_num}?text={urllib.parse.quote(wa_msg)}" if wa_num else "#"
             items_html.append(
-                f'<div class="srv-item"><div class="srv-left">{s_photo_html}<div>'
+                f'<div class="srv-item">{s_media_html}<div class="srv-body"><div>'
                 f'<div class="srv-title">{html.escape(title_s)}</div>'
                 + (f'<div class="srv-price">{html.escape(price_s)}</div>' if price_s else "")
-                + '</div></div>'
-                + (f'<a class="srv-btn" target="_blank" rel="noopener" href="{html.escape(wa_href, quote=True)}">{html.escape(t["enqBtn"])}</a>' if wa_num else "")
                 + '</div>'
+                + (f'<a class="srv-btn" target="_blank" rel="noopener" href="{html.escape(wa_href, quote=True)}">{html.escape(t["enqBtn"])}</a>' if wa_num else "")
+                + '</div></div>'
             )
         if items_html:
             catalog_html = (
@@ -2340,13 +2354,15 @@ def build_live_site_html(site: dict) -> str:
     custom_quote_href = "https://wa.me/917417174025?text=" + urllib.parse.quote(custom_quote_msg)
     days_left_val = max(0, int(site.get("days_left") if site.get("days_left") is not None else 7))
     if is_trial:
-        t_head = "7-दिन का फ्री डेमो / ट्रायल चालू है" if is_hi else "7-Day Full-Feature Free Demo"
+        t_pill = "लाइव डेमो" if is_hi else "LIVE DEMO"
+        t_head = "7-दिन का फ्री ट्रायल चालू है" if is_hi else "7-Day Full-Feature Free Trial"
         t_days_lbl = "दिन शेष" if is_hi else "days left"
-        t_desc = "सभी चुने हुए फीचर्स लाइव दिख रहे हैं।" if is_hi else "All selected add-ons & themes unlocked for live preview."
+        t_desc = "सभी फीचर्स लाइव दिख रहे हैं।" if is_hi else "All selected add-ons & themes unlocked."
         t_cta = "प्लान एक्टिवेट / कस्टमाइज़ करें →" if is_hi else "Activate Plan / Custom Design →"
         trial_banner_html = (
             f'<div class="trial-demo-bar" id="trialDemoBanner">'
-            f'<span>🚀 <strong>{t_head}</strong> ({days_left_val} {t_days_lbl}) — {t_desc}</span>'
+            f'<span class="trial-tag">{t_pill}</span>'
+            f'<span><strong>{t_head}</strong> ({days_left_val} {t_days_lbl}) — {t_desc}</span>'
             f'<a class="trial-cta" href="/sites?manage={urllib.parse.quote(slug)}">{t_cta}</a></div>'
         )
     else:
@@ -2354,7 +2370,7 @@ def build_live_site_html(site: dict) -> str:
 
     hero_class = "hero hero-has-banner" if banner_data else "hero"
     hero_style = (
-        f' style="background: linear-gradient(135deg, rgba(10,10,14,0.74), rgba(10,10,14,0.52)), url(\'{banner_data}\') center/cover no-repeat; color: #FFFFFF;"'
+        f' style="background: linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%), url(\'{banner_data}\') center/cover no-repeat; color: #FFFFFF;"'
         if banner_data
         else ""
     )
@@ -2417,8 +2433,9 @@ def build_live_site_html(site: dict) -> str:
     .dnav-links {{ display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
     .dnav-links a:hover {{ color: var(--accent); }}
     .dnav-ctas {{ display: flex; align-items: center; gap: 8px; }}
-    .dnav-btn {{ padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
-    .dnav-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
+    .ico-s {{ width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }}
+    .dnav-btn {{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
+    .dnav-btn.wa {{ background: #15803D; color: #fff; border-color: #15803D; }}
     .hero {{ position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-fg); padding: 32px 18px 34px; }}
     .hero::before {{ content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 80% 18%, rgba(255,255,255,0.16) 0%, transparent 52%), radial-gradient(circle at 12% 85%, rgba(255,255,255,0.08) 0%, transparent 45%); }}
     .hero-inner {{ position: relative; max-width: 1140px; margin: 0 auto; text-align: center; }}
@@ -2430,11 +2447,12 @@ def build_live_site_html(site: dict) -> str:
     .person {{ margin-top: 8px; font-size: 14.5px; font-weight: 700; opacity: 0.94; overflow-wrap: anywhere; }}
     .tagline {{ margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }}
     .chips {{ margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }}
-    .chips span {{ background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
+    .chips span {{ display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
     .hero-has-banner .hero-side-card {{ background: rgba(10,10,14,0.48); border-color: rgba(255,255,255,0.28); }}
     .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.34); background: rgba(10,10,14,0.42); }}
-    .trial-demo-bar {{ background: linear-gradient(90deg, #9A3412, #C2410C); color: #FFFBEB; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }}
-    .trial-cta {{ background: #FFFFFF; color: #9A3412; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
+    .trial-demo-bar {{ background: #111113; color: #F4F4F5; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }}
+    .trial-tag {{ padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; }}
+    .trial-cta {{ background: #FFFFFF; color: #111113; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
     .custom-pill {{ display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent); background: var(--surface); color: var(--accent); font-size: 11.5px; font-weight: 800; }}
     .highlights-wrap {{ max-width: 1140px; margin: -18px auto 0; padding: 0 16px; position: relative; z-index: 10; }}
     .highlights-strip {{ display: grid; grid-template-columns: 1fr; gap: 10px; }}
@@ -2460,20 +2478,21 @@ def build_live_site_html(site: dict) -> str:
     .spec-card {{ background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }}
     .spec-num {{ width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }}
     .spec-txt {{ font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
-    .srv-list {{ display: flex; flex-direction: column; gap: 10px; }}
-    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }}
-    .srv-left {{ display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }}
-    .srv-thumb {{ width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); background: #fff; }}
-    .srv-title {{ font-size: 14px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
-    .srv-price {{ font-size: 12.5px; font-weight: 800; color: var(--accent); margin-top: 3px; }}
-    .srv-btn {{ flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 10px; background: #16A34A; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }}
+    .srv-list {{ display: grid; grid-template-columns: 1fr; gap: 12px; }}
+    .srv-item {{ display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--border); }}
+    .srv-media {{ width: 100%; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; background: #0B0D12; border: 1px solid var(--border); }}
+    .srv-media img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    .srv-body {{ display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }}
+    .srv-title {{ font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
+    .srv-price {{ font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 4px; }}
+    .srv-btn {{ width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; white-space: nowrap; }}
     .addon-grid {{ display: grid; grid-template-columns: 1fr; gap: 16px; }}
     .qr-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px; box-shadow: 0 8px 26px rgba(0,0,0,{card_shadow}); }}
     .qr-title {{ font-size: 13px; font-weight: 800; color: var(--fg); }}
     .qr-svg svg {{ width: 118px; height: 118px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 5px; background: #fff; display: block; }}
     .qr-meta {{ font-size: 11.5px; color: var(--muted); font-weight: 700; word-break: break-all; }}
     .qr-actions {{ display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 260px; }}
-    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }}
+    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }}
     .qr-btn.primary {{ background: var(--accent); color: #fff; border-color: transparent; }}
     .lead-form {{ display: flex; flex-direction: column; gap: 10px; }}
     .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px; padding: 11px 13px; font-family: inherit; font-size: 14px; font-weight: 600; }}
@@ -2498,13 +2517,12 @@ def build_live_site_html(site: dict) -> str:
       .site-container {{ padding: 26px 24px 52px; gap: 24px; }}
       .card-sec {{ padding: 24px; }}
       .about-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }}
-      .srv-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }}
-      .srv-item {{ flex-direction: column; align-items: stretch; justify-content: space-between; padding: 16px; }}
-      .srv-btn {{ width: 100%; }}
+      .srv-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }}
+      .srv-item {{ padding: 15px; }}
       .contact-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }}
       .desktop-hero-ctas {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }}
       .dh-btn {{ min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: var(--hero-fg); cursor: pointer; }}
-      .dh-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
+      .dh-btn.wa {{ background: #15803D; color: #fff; border-color: #15803D; }}
     }}
     @media (min-width: 900px) {{
       .hero-inner {{ display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 38px; align-items: center; text-align: left; }}
@@ -2512,8 +2530,8 @@ def build_live_site_html(site: dict) -> str:
       .chips, .desktop-hero-ctas {{ justify-content: flex-start; }}
       .hero-side-card {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 11px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24); border-radius: 24px; padding: 22px; backdrop-filter: blur(10px); box-shadow: 0 22px 48px rgba(0,0,0,0.25); }}
       .hero-side-qr svg {{ width: 114px; height: 114px; border-radius: 12px; padding: 5px; background: #fff; display: block; }}
-      .hero-side-domain {{ font-size: 12px; font-weight: 800; letter-spacing: .02em; background: rgba(0,0,0,0.28); padding: 6px 13px; border-radius: 999px; }}
-      .hero-copy-btn {{ border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: var(--hero-fg); border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 800; cursor: pointer; }}
+      .hero-side-domain {{ display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .02em; background: rgba(0,0,0,0.34); padding: 6px 13px; border-radius: 999px; }}
+      .hero-copy-btn {{ display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: var(--hero-fg); border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 800; cursor: pointer; }}
       .addon-grid {{ grid-template-columns: {addon_cols}; justify-content: {addon_justify}; }}
       .site-footer-meta {{ flex-direction: row; justify-content: space-between; text-align: left; }}
     }}
@@ -2524,12 +2542,10 @@ def build_live_site_html(site: dict) -> str:
       .mobile-sticky-bar {{ position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--nav-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,{dark_shadow}); }}
       .sticky-btn {{ min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }}
       .sticky-btn.call {{ background: var(--surface2); color: var(--fg); border: 1px solid var(--border); }}
-      .sticky-btn.wa {{ background: #16A34A; color: #fff; }}
+      .sticky-btn.wa {{ background: #15803D; color: #fff; }}
     }}
     @media (max-width: 360px) {{
       .dock {{ grid-template-columns: repeat(2, 1fr); }}
-      .srv-item {{ flex-wrap: wrap; }}
-      .srv-btn {{ width: 100%; }}
     }}
   </style>
 </head>
@@ -2548,53 +2564,53 @@ def build_live_site_html(site: dict) -> str:
         <a href="{'#secLeadForm' if has_lead else '#secContact'}">{html.escape(t["navContact"])}</a>
       </nav>
       <div class="dnav-ctas">
-        <a class="dnav-btn" href="{html.escape(tel_href, quote=True)}">📞 {html.escape(t['call'])}</a>
-        <a class="dnav-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">💬 {html.escape(t['wa'])}</a>
-        <button type="button" class="dnav-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
+        <a class="dnav-btn" href="{html.escape(tel_href, quote=True)}">{ico['phone']} {html.escape(t['call'])}</a>
+        <a class="dnav-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">{ico['wa']} {html.escape(t['wa'])}</a>
+        <button type="button" class="dnav-btn save-vcf-trigger">{ico['user']} {html.escape(t['vcf'])}</button>
       </div>
     </div>
   </header>
   <section class="{hero_class}" id="top"{hero_style}>
     <div class="hero-inner">
       <div class="hero-main">
-        <div class="verified">{html.escape(t['verified'])}</div>
+        <div class="verified">{ico['check']} {html.escape(t['verified'])}</div>
         <div class="avatar">{avatar_html}</div>
         <h1>{html.escape(biz)}</h1>
         {f'<div class="person">{html.escape(person_line)}</div>' if person_line else ''}
         {f'<div class="tagline">{html.escape(tag)}</div>' if tag else ''}
         <div class="chips">
-          {f'<span>📍 {html.escape(city)}</span>' if city else ''}
-          {f'<span>🕒 {html.escape(hours)}</span>' if hours else ''}
-          {f'<span>📸 {html.escape(insta)}</span>' if insta else ''}
+          {f'<span>{ico["map"]} {html.escape(city)}</span>' if city else ''}
+          {f'<span>{ico["clock"]} {html.escape(hours)}</span>' if hours else ''}
+          {f'<span>{ico["insta"]} {html.escape(insta)}</span>' if insta else ''}
         </div>
         <div class="desktop-hero-ctas">
-          <a class="dh-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">💬 {html.escape(t['wa'])}</a>
-          <a class="dh-btn" href="{html.escape(tel_href, quote=True)}">📞 {html.escape(t['call'])}</a>
-          <a class="dh-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">📍 {html.escape(t['map'])}</a>
-          <button type="button" class="dh-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
+          <a class="dh-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">{ico['wa']} {html.escape(t['wa'])}</a>
+          <a class="dh-btn" href="{html.escape(tel_href, quote=True)}">{ico['phone']} {html.escape(t['call'])}</a>
+          <a class="dh-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{ico['map']} {html.escape(t['map'])}</a>
+          <button type="button" class="dh-btn save-vcf-trigger">{ico['user']} {html.escape(t['vcf'])}</button>
         </div>
       </div>
       <aside class="hero-side-card">
         <div class="avatar" style="margin-bottom:4px">{avatar_html}</div>
-        <div class="hero-side-domain">🔒 {html.escape(display_host)}</div>
+        <div class="hero-side-domain">{ico['lock']} {html.escape(display_host)}</div>
         <div class="hero-side-qr" data-qr="{html.escape(live_url, quote=True)}"></div>
-        <button type="button" class="hero-copy-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
+        <button type="button" class="hero-copy-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">{ico['copy']} {html.escape(t['copyLink'])}</button>
       </aside>
     </div>
   </section>
   <div class="highlights-wrap">
     <section class="highlights-strip" aria-label="Business Quick Highlights">
-      <div class="hl-card"><div class="hl-ico">📍</div><div><div class="hl-lbl">{html.escape(t['visitLbl'])}</div><div class="hl-val">{html.escape(city)}</div><a class="hl-sub" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{html.escape(t['openMaps'])}</a></div></div>
-      <div class="hl-card"><div class="hl-ico">🕒</div><div><div class="hl-lbl">{html.escape(t['hoursLbl'])}</div><div class="hl-val">{html.escape(hours)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(t['hoursSub'])}</div></div></div>
-      <div class="hl-card"><div class="hl-ico">⚡</div><div><div class="hl-lbl">{html.escape(t['deskLbl'])}</div><div class="hl-val">{html.escape(phone or wa_raw or live_url)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(email or insta or display_host)}</div></div></div>
+      <div class="hl-card"><div class="hl-ico">{ico['map']}</div><div><div class="hl-lbl">{html.escape(t['visitLbl'])}</div><div class="hl-val">{html.escape(city)}</div><a class="hl-sub" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{html.escape(t['openMaps'])}</a></div></div>
+      <div class="hl-card"><div class="hl-ico">{ico['clock']}</div><div><div class="hl-lbl">{html.escape(t['hoursLbl'])}</div><div class="hl-val">{html.escape(hours)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(t['hoursSub'])}</div></div></div>
+      <div class="hl-card"><div class="hl-ico">{ico['zap']}</div><div><div class="hl-lbl">{html.escape(t['deskLbl'])}</div><div class="hl-val">{html.escape(phone or wa_raw or live_url)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(email or insta or display_host)}</div></div></div>
     </section>
   </div>
   <main class="site-container" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
     <nav class="dock" aria-label="Quick Actions">
-      <a class="dock-btn" href="{html.escape(tel_href, quote=True)}"><span class="ico">📞</span><span>{html.escape(t['call'])}</span></a>
-      <a class="dock-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span class="ico">💬</span><span>{html.escape(t['wa'])}</span></a>
-      <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">📍</span><span>{html.escape(t['map'])}</span></a>
-      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">📇</span><span>{html.escape(t['vcf'])}</span></button>
+      <a class="dock-btn" href="{html.escape(tel_href, quote=True)}"><span class="ico">{ico['phone']}</span><span>{html.escape(t['call'])}</span></a>
+      <a class="dock-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span class="ico">{ico['wa']}</span><span>{html.escape(t['wa'])}</span></a>
+      <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">{ico['map']}</span><span>{html.escape(t['map'])}</span></a>
+      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">{ico['user']}</span><span>{html.escape(t['vcf'])}</span></button>
     </nav>
     <section class="card-sec" id="secAbout">
       <div class="about-grid">
@@ -2616,23 +2632,23 @@ def build_live_site_html(site: dict) -> str:
       <div class="card-sec">
         <div class="sec-h"><span>{html.escape(t['contactHead'])}</span></div>
         <div class="contact-rows">
-          {f'<a class="c-row" href="{html.escape(tel_href, quote=True)}"><span>📞 Phone</span><span>{html.escape(phone)}</span></a>' if phone else ''}
-          {f'<a class="c-row" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span>💬 WhatsApp</span><span>+{html.escape(wa_num)}</span></a>' if wa_num else ''}
-          {f'<a class="c-row" href="mailto:{html.escape(email, quote=True)}"><span>✉️ Email</span><span>{html.escape(email)}</span></a>' if email else ''}
-          {f'<div class="c-row"><span>📸 Instagram</span><span>{html.escape(insta)}</span></div>' if insta else ''}
-          <div class="c-row"><span>📍 Location</span><span>{html.escape(city)}</span></div>
-          <div class="c-row"><span>🕒 Hours</span><span>{html.escape(hours)}</span></div>
+          {f'<a class="c-row" href="{html.escape(tel_href, quote=True)}"><span style="display:inline-flex;align-items:center;gap:6px">{ico["phone"]} Phone</span><span>{html.escape(phone)}</span></a>' if phone else ''}
+          {f'<a class="c-row" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span style="display:inline-flex;align-items:center;gap:6px">{ico["wa"]} WhatsApp</span><span>+{html.escape(wa_num)}</span></a>' if wa_num else ''}
+          {f'<a class="c-row" href="mailto:{html.escape(email, quote=True)}"><span style="display:inline-flex;align-items:center;gap:6px">{ico["mail"]} Email</span><span>{html.escape(email)}</span></a>' if email else ''}
+          {f'<div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">{ico["insta"]} Instagram</span><span>{html.escape(insta)}</span></div>' if insta else ''}
+          <div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">{ico['map']} Location</span><span>{html.escape(city)}</span></div>
+          <div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">{ico['clock']} Hours</span><span>{html.escape(hours)}</span></div>
         </div>
-        <a class="qr-btn primary" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">📍 {html.escape(t['openMaps'])}</a>
+        <a class="qr-btn primary" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{ico['map']} {html.escape(t['openMaps'])}</a>
       </div>
       <div class="qr-card" id="secShareQr">
         <div class="qr-title">{html.escape(t['shareHead'])}</div>
         <div class="qr-svg" data-qr="{html.escape(live_url, quote=True)}"></div>
         <div class="qr-meta">{html.escape(display_host)}</div>
         <div class="qr-actions">
-          <button type="button" class="qr-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
-          <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + ' — ' + live_url)}">💬 {html.escape(t['waShare'])}</a>
-          <button type="button" class="qr-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
+          <button type="button" class="qr-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">{ico['copy']} {html.escape(t['copyLink'])}</button>
+          <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + ' — ' + live_url)}">{ico['wa']} {html.escape(t['waShare'])}</a>
+          <button type="button" class="qr-btn save-vcf-trigger">{ico['user']} {html.escape(t['vcf'])}</button>
         </div>
       </div>
     </section>
@@ -2643,8 +2659,8 @@ def build_live_site_html(site: dict) -> str:
     </footer>
   </main>
   <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <a class="sticky-btn call" href="{html.escape(tel_href, quote=True)}">{html.escape(t['callNow'])}</a>
-    <a class="sticky-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">{html.escape(t['waNow'])}</a>
+    <a class="sticky-btn call" href="{html.escape(tel_href, quote=True)}">{ico['phone']} {html.escape(t['callNow'])}</a>
+    <a class="sticky-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">{ico['wa']} {html.escape(t['waNow'])}</a>
   </div>
   <script>
     (function () {{

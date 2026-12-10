@@ -240,9 +240,9 @@ const FREE_THEMES = {
     font: "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", isDark: false
   },
   minimal: {
-    bg: '#FFFFFF', surface: '#FAFAFA', surface2: '#F4F4F5', fg: '#09090B', muted: '#52525B', accent: '#18181B',
-    soft: '#E4E4E7', border: '#E4E4E7', navBg: 'rgba(255, 255, 255, 0.95)',
-    heroBg: 'linear-gradient(135deg, #09090B 0%, #27272A 100%)', heroFg: '#FFFFFF',
+    bg: '#F5F5F7', surface: '#FFFFFF', surface2: '#F5F5F7', fg: '#111113', muted: '#6E6E73', accent: '#111113',
+    soft: '#ECECEE', border: 'rgba(17, 17, 19, 0.09)', navBg: 'rgba(255, 255, 255, 0.92)',
+    heroBg: 'linear-gradient(135deg, #09090B 0%, #1F1F23 100%)', heroFg: '#FFFFFF',
     font: "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", isDark: false
   }
 };
@@ -406,14 +406,14 @@ function renderLiveSiteHtml(site, hostHint = '') {
         shareHead: 'डिजिटल वेबसाइट कार्ड शेयर करें',
         shareQr: 'स्कैन करके वेबसाइट खोलें',
         waShare: 'व्हाट्सऐप पर भेजें',
-        callNow: '📞 कॉल करें',
-        waNow: '💬 व्हाट्सऐप',
+        callNow: 'कॉल करें',
+        waNow: 'व्हाट्सऐप',
         viral: '<strong>AuraGravity.in</strong> द्वारा संचालित • ₹99/माह से अपनी वेबसाइट बनाएं →',
         swLead: 'बड़ा बिजनेस सॉफ्टवेयर या CRM/ERP चाहिए? → AuraGravity Software देखें',
         customSite: '✨ अपनी पसंद के अनुसार कस्टम वेबसाइट डिज़ाइन कराएं (अतिरिक्त शुल्क लागू) → व्हाट्सऐप करें',
       }
     : {
-        verified: '✓ Verified Business Website',
+        verified: 'Verified Business Website',
         navAbout: 'About',
         navSrv: 'Services',
         navPay: 'UPI Pay',
@@ -449,8 +449,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
         shareHead: 'Share & Save Digital Card',
         shareQr: 'Scan to open on phone',
         waShare: 'Share on WhatsApp',
-        callNow: '📞 Call Now',
-        waNow: '💬 WhatsApp',
+        callNow: 'Call Now',
+        waNow: 'WhatsApp',
         viral: 'Built on <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →',
         swLead: 'Need Showroom POS, CRM or ERP? → Explore AuraGravity Software',
         customSite: '✨ Want custom design, layout or extra pages? Custom Tailoring Available (Extra Charges Apply) → WhatsApp Team',
@@ -474,6 +474,20 @@ function renderLiveSiteHtml(site, hostHint = '') {
     ? `<img src="${photo}" alt="${esc(biz)}" />`
     : esc(initials(biz || name));
 
+  const ICO = {
+    phone: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    wa: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    map: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    clock: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    user: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>',
+    copy: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    lock: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    check: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    mail: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+    insta: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+    zap: '<svg class="ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  };
+
   const services = Array.isArray(p.services) ? p.services.slice(0, 8) : [];
   const catalogSection = hasCatalog && services.length
     ? `
@@ -485,21 +499,21 @@ function renderLiveSiteHtml(site, hostHint = '') {
               const title = cleanText(s && s.title, '');
               if (!title) return '';
               const price = cleanText(s && s.price, '');
-              const sPhoto = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,120000}$/i.test(String((s && s.photo) || ''))
-                ? `<img class="srv-thumb" src="${s.photo}" alt="${esc(title)}" />`
+              const sMedia = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,120000}$/i.test(String((s && s.photo) || ''))
+                ? `<div class="srv-media"><img src="${s.photo}" alt="${esc(title)}" loading="lazy" /></div>`
                 : '';
               const waMsg = `Hi, I am interested in "${title}"${price ? ` (${price})` : ''} via ${liveUrl}`;
               const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}` : '#';
               return `
                 <div class="srv-item">
-                  <div class="srv-left">
-                    ${sPhoto}
+                  ${sMedia}
+                  <div class="srv-body">
                     <div>
                       <div class="srv-title">${esc(title)}</div>
                       ${price ? `<div class="srv-price">${esc(price)}</div>` : ''}
                     </div>
+                    ${waNum ? `<a class="srv-btn" target="_blank" rel="noopener" href="${esc(waHref)}">${esc(t.enqBtn)}</a>` : ''}
                   </div>
-                  ${waNum ? `<a class="srv-btn" target="_blank" rel="noopener" href="${esc(waHref)}">${esc(t.enqBtn)}</a>` : ''}
                 </div>`;
             })
             .join('')}
@@ -545,13 +559,14 @@ function renderLiveSiteHtml(site, hostHint = '') {
 
   const trialBanner = isTrial
     ? `<div class="trial-demo-bar" id="trialDemoBanner">
-        <span>🚀 <strong>${isHi ? '7-दिन का फ्री डेमो / ट्रायल चालू है' : '7-Day Full-Feature Free Demo'}</strong> (${daysLeft} ${isHi ? 'दिन शेष' : 'days left'}) — ${isHi ? 'सभी चुने हुए फीचर्स लाइव दिख रहे हैं।' : 'All selected add-ons & themes unlocked for live preview.'}</span>
+        <span class="trial-tag">${isHi ? 'लाइव डेमो' : 'LIVE DEMO'}</span>
+        <span><strong>${isHi ? '7-दिन का फ्री ट्रायल चालू है' : '7-Day Full-Feature Free Trial'}</strong> (${daysLeft} ${isHi ? 'दिन शेष' : 'days left'}) — ${isHi ? 'सभी फीचर्स लाइव दिख रहे हैं।' : 'All selected add-ons & themes unlocked.'}</span>
         <a class="trial-cta" href="https://auragravity.in/sites?manage=${encodeURIComponent(slug)}">${isHi ? 'प्लान एक्टिवेट / कस्टमाइज़ करें →' : 'Activate Plan / Custom Design →'}</a>
       </div>`
     : '';
 
   const heroBannerStyle = bannerData
-    ? ` style="background: linear-gradient(135deg, rgba(10,10,14,0.74), rgba(10,10,14,0.52)), url('${bannerData}') center/cover no-repeat; color: #FFFFFF;"`
+    ? ` style="background: linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%), url('${bannerData}') center/cover no-repeat; color: #FFFFFF;"`
     : '';
 
   const brandingFooter = hideBranding
@@ -635,11 +650,13 @@ function renderLiveSiteHtml(site, hostHint = '') {
     .dnav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
     .dnav-links a:hover { color: var(--accent); }
     .dnav-ctas { display: flex; align-items: center; gap: 8px; }
+    .ico-s { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .dnav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
       font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap;
     }
-    .dnav-btn.wa { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    .dnav-btn.wa { background: #15803D; color: #FFFFFF; border-color: #15803D; }
 
     /* EDITORIAL HERO WITH MESH ACCENT */
     .hero {
@@ -672,17 +689,21 @@ function renderLiveSiteHtml(site, hostHint = '') {
     .person { margin-top: 8px; font-size: 14.5px; font-weight: 700; opacity: 0.94; overflow-wrap: anywhere; }
     .tagline { margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }
     .chips { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }
-    .chips span { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
+    .chips span { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
 
     .hero-has-banner .hero-side-card { background: rgba(10,10,14,0.48); border-color: rgba(255,255,255,0.28); }
     .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.34); background: rgba(10,10,14,0.42); }
     .trial-demo-bar {
-      background: linear-gradient(90deg, #9A3412, #C2410C); color: #FFFBEB;
+      background: #111113; color: #F4F4F5;
       padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
-      font-size: 12px; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .trial-tag {
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF;
     }
     .trial-cta {
-      background: #FFFFFF; color: #9A3412; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+      background: #FFFFFF; color: #111113; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
     }
     .custom-pill {
       display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent);
@@ -748,16 +769,24 @@ function renderLiveSiteHtml(site, hostHint = '') {
     .spec-txt { font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
 
     /* SERVICES GRID */
-    .srv-list { display: flex; flex-direction: column; gap: 10px; }
-    .srv-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }
-    .srv-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .srv-thumb { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); background: #fff; }
-    .srv-title { font-size: 14px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
-    .srv-price { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-top: 3px; }
+    .srv-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .srv-item {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px;
+      border-radius: 16px; background: var(--surface2); border: 1px solid var(--border);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .srv-media {
+      width: 100%; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden;
+      background: #0B0D12; border: 1px solid var(--border);
+    }
+    .srv-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .srv-body { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }
+    .srv-title { font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
+    .srv-price { font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 4px; }
     .srv-btn {
-      flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
-      padding: 8px 14px; border-radius: 10px; background: #16A34A; color: #FFFFFF;
-      font-size: 12px; font-weight: 800; white-space: nowrap;
+      width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; background: var(--accent); color: #FFFFFF;
+      font-size: 12.5px; font-weight: 800; white-space: nowrap;
     }
 
     /* ADD-ON ROW (UPI + LEAD FORM) */
@@ -772,7 +801,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
     .qr-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; word-break: break-all; }
     .qr-actions { display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 260px; }
     .qr-btn {
-      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
       border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px;
       padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
@@ -822,9 +851,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
       .site-container { padding: 26px 24px 52px; gap: 24px; }
       .card-sec { padding: 24px; }
       .about-grid { grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
-      .srv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-      .srv-item { flex-direction: column; align-items: stretch; justify-content: space-between; padding: 16px; }
-      .srv-btn { width: 100%; }
+      .srv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+      .srv-item { padding: 15px; }
       .contact-grid { grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
       .desktop-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }
       .dh-btn {
@@ -832,7 +860,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
         display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28);
         background: rgba(255,255,255,0.12); color: var(--hero-fg); cursor: pointer;
       }
-      .dh-btn.wa { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+      .dh-btn.wa { background: #15803D; color: #FFFFFF; border-color: #15803D; }
     }
     @media (min-width: 900px) {
       .hero-inner {
@@ -847,8 +875,9 @@ function renderLiveSiteHtml(site, hostHint = '') {
         box-shadow: 0 22px 48px rgba(0,0,0,0.25);
       }
       .hero-side-qr svg { width: 114px; height: 114px; border-radius: 12px; padding: 5px; background: #FFFFFF; display: block; }
-      .hero-side-domain { font-size: 12px; font-weight: 800; letter-spacing: 0.02em; background: rgba(0,0,0,0.28); padding: 6px 13px; border-radius: 999px; }
+      .hero-side-domain { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; background: rgba(0,0,0,0.34); padding: 6px 13px; border-radius: 999px; }
       .hero-copy-btn {
+        display: inline-flex; align-items: center; gap: 6px;
         border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: var(--hero-fg);
         border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 800; cursor: pointer;
       }
@@ -875,12 +904,10 @@ function renderLiveSiteHtml(site, hostHint = '') {
         border-radius: 12px; font-size: 13.5px; font-weight: 800;
       }
       .sticky-btn.call { background: var(--surface2); color: var(--fg); border: 1px solid var(--border); }
-      .sticky-btn.wa { background: #16A34A; color: #FFFFFF; }
+      .sticky-btn.wa { background: #15803D; color: #FFFFFF; }
     }
     @media (max-width: 360px) {
       .dock { grid-template-columns: repeat(2, 1fr); }
-      .srv-item { flex-wrap: wrap; }
-      .srv-btn { width: 100%; }
     }
   </style>
 </head>
@@ -899,9 +926,9 @@ function renderLiveSiteHtml(site, hostHint = '') {
         <a href="${hasLead ? '#secLeadForm' : '#secContact'}">${esc(t.navContact)}</a>
       </nav>
       <div class="dnav-ctas">
-        <a class="dnav-btn" href="${esc(telHref)}">📞 ${esc(t.call)}</a>
-        <a class="dnav-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">💬 ${esc(t.wa)}</a>
-        <button type="button" class="dnav-btn save-vcf-trigger">📇 ${esc(t.vcf)}</button>
+        <a class="dnav-btn" href="${esc(telHref)}">${ICO.phone} ${esc(t.call)}</a>
+        <a class="dnav-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">${ICO.wa} ${esc(t.wa)}</a>
+        <button type="button" class="dnav-btn save-vcf-trigger">${ICO.user} ${esc(t.vcf)}</button>
       </div>
     </div>
   </header>
@@ -909,29 +936,29 @@ function renderLiveSiteHtml(site, hostHint = '') {
   <section class="hero${bannerData ? ' hero-has-banner' : ''}" id="top"${heroBannerStyle}>
     <div class="hero-inner">
       <div class="hero-main">
-        <div class="verified">${esc(t.verified)}</div>
+        <div class="verified">${ICO.check} ${esc(t.verified)}</div>
         <div class="avatar">${avatarHtml}</div>
         <h1>${esc(biz)}</h1>
         ${(name || role) ? `<div class="person">${esc([name, role].filter(Boolean).join(' • '))}</div>` : ''}
         ${tag ? `<div class="tagline">${esc(tag)}</div>` : ''}
         <div class="chips">
-          ${city ? `<span>📍 ${esc(city)}</span>` : ''}
-          ${hours ? `<span>🕒 ${esc(hours)}</span>` : ''}
-          ${insta ? `<span>📸 ${esc(insta)}</span>` : ''}
+          ${city ? `<span>${ICO.map} ${esc(city)}</span>` : ''}
+          ${hours ? `<span>${ICO.clock} ${esc(hours)}</span>` : ''}
+          ${insta ? `<span>${ICO.insta} ${esc(insta)}</span>` : ''}
         </div>
         <div class="desktop-hero-ctas">
-          <a class="dh-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">💬 ${esc(t.wa)}</a>
-          <a class="dh-btn" href="${esc(telHref)}">📞 ${esc(t.call)}</a>
-          <a class="dh-btn" target="_blank" rel="noopener" href="${esc(mapDest)}">📍 ${esc(t.map)}</a>
-          <button type="button" class="dh-btn save-vcf-trigger">📇 ${esc(t.vcf)}</button>
+          <a class="dh-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">${ICO.wa} ${esc(t.wa)}</a>
+          <a class="dh-btn" href="${esc(telHref)}">${ICO.phone} ${esc(t.call)}</a>
+          <a class="dh-btn" target="_blank" rel="noopener" href="${esc(mapDest)}">${ICO.map} ${esc(t.map)}</a>
+          <button type="button" class="dh-btn save-vcf-trigger">${ICO.user} ${esc(t.vcf)}</button>
         </div>
       </div>
 
       <aside class="hero-side-card">
         <div class="avatar" style="margin-bottom:4px">${avatarHtml}</div>
-        <div class="hero-side-domain">🔒 ${esc(displayHost)}</div>
+        <div class="hero-side-domain">${ICO.lock} ${esc(displayHost)}</div>
         <div class="hero-side-qr">${shareQrSvg}</div>
-        <button type="button" class="hero-copy-btn copy-site-link" data-url="${esc(liveUrl)}">🔗 ${esc(t.copyLink)}</button>
+        <button type="button" class="hero-copy-btn copy-site-link" data-url="${esc(liveUrl)}">${ICO.copy} ${esc(t.copyLink)}</button>
       </aside>
     </div>
   </section>
@@ -939,7 +966,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
   <div class="highlights-wrap">
     <section class="highlights-strip" aria-label="Business Quick Highlights">
       <div class="hl-card">
-        <div class="hl-ico">📍</div>
+        <div class="hl-ico">${ICO.map}</div>
         <div>
           <div class="hl-lbl">${esc(t.visitLbl)}</div>
           <div class="hl-val">${esc(city)}</div>
@@ -947,7 +974,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
         </div>
       </div>
       <div class="hl-card">
-        <div class="hl-ico">🕒</div>
+        <div class="hl-ico">${ICO.clock}</div>
         <div>
           <div class="hl-lbl">${esc(t.hoursLbl)}</div>
           <div class="hl-val">${esc(hours)}</div>
@@ -955,7 +982,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
         </div>
       </div>
       <div class="hl-card">
-        <div class="hl-ico">⚡</div>
+        <div class="hl-ico">${ICO.zap}</div>
         <div>
           <div class="hl-lbl">${esc(t.deskLbl)}</div>
           <div class="hl-val">${esc(phone || waRaw || liveUrl)}</div>
@@ -967,10 +994,10 @@ function renderLiveSiteHtml(site, hostHint = '') {
 
   <main class="site-container" data-slug="${esc(slug)}" data-plan="${esc(site.plan_status || 'trial')}">
     <nav class="dock" aria-label="Quick Actions">
-      <a class="dock-btn" href="${esc(telHref)}"><span class="ico">📞</span><span>${esc(t.call)}</span></a>
-      <a class="dock-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}"><span class="ico">💬</span><span>${esc(t.wa)}</span></a>
-      <a class="dock-btn" target="_blank" rel="noopener" href="${esc(mapDest)}"><span class="ico">📍</span><span>${esc(t.map)}</span></a>
-      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">📇</span><span>${esc(t.vcf)}</span></button>
+      <a class="dock-btn" href="${esc(telHref)}"><span class="ico">${ICO.phone}</span><span>${esc(t.call)}</span></a>
+      <a class="dock-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}"><span class="ico">${ICO.wa}</span><span>${esc(t.wa)}</span></a>
+      <a class="dock-btn" target="_blank" rel="noopener" href="${esc(mapDest)}"><span class="ico">${ICO.map}</span><span>${esc(t.map)}</span></a>
+      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">${ICO.user}</span><span>${esc(t.vcf)}</span></button>
     </nav>
 
     <section class="card-sec" id="secAbout">
@@ -1009,14 +1036,14 @@ function renderLiveSiteHtml(site, hostHint = '') {
       <div class="card-sec">
         <div class="sec-h"><span>${esc(t.contactHead)}</span></div>
         <div class="contact-rows">
-          ${phone ? `<a class="c-row" href="${esc(telHref)}"><span>📞 Phone</span><span>${esc(phone)}</span></a>` : ''}
-          ${waNum ? `<a class="c-row" target="_blank" rel="noopener" href="${esc(waDirectHref)}"><span>💬 WhatsApp</span><span>+${esc(waNum)}</span></a>` : ''}
-          ${email ? `<a class="c-row" href="mailto:${esc(email)}"><span>✉️ Email</span><span>${esc(email)}</span></a>` : ''}
-          ${insta ? `<div class="c-row"><span>📸 Instagram</span><span>${esc(insta)}</span></div>` : ''}
-          <div class="c-row"><span>📍 Location</span><span>${esc(city)}</span></div>
-          <div class="c-row"><span>🕒 Hours</span><span>${esc(hours)}</span></div>
+          ${phone ? `<a class="c-row" href="${esc(telHref)}"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.phone} Phone</span><span>${esc(phone)}</span></a>` : ''}
+          ${waNum ? `<a class="c-row" target="_blank" rel="noopener" href="${esc(waDirectHref)}"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.wa} WhatsApp</span><span>+${esc(waNum)}</span></a>` : ''}
+          ${email ? `<a class="c-row" href="mailto:${esc(email)}"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.mail} Email</span><span>${esc(email)}</span></a>` : ''}
+          ${insta ? `<div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.insta} Instagram</span><span>${esc(insta)}</span></div>` : ''}
+          <div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.map} Location</span><span>${esc(city)}</span></div>
+          <div class="c-row"><span style="display:inline-flex;align-items:center;gap:6px">${ICO.clock} Hours</span><span>${esc(hours)}</span></div>
         </div>
-        <a class="qr-btn primary" target="_blank" rel="noopener" href="${esc(mapDest)}">📍 ${esc(t.openMaps)}</a>
+        <a class="qr-btn primary" target="_blank" rel="noopener" href="${esc(mapDest)}">${ICO.map} ${esc(t.openMaps)}</a>
       </div>
 
       <div class="qr-card" id="secShareQr">
@@ -1024,9 +1051,9 @@ function renderLiveSiteHtml(site, hostHint = '') {
         <div class="qr-svg">${shareQrSvg}</div>
         <div class="qr-meta">${esc(displayHost)}</div>
         <div class="qr-actions">
-          <button type="button" class="qr-btn copy-site-link" data-url="${esc(liveUrl)}">🔗 ${esc(t.copyLink)}</button>
-          <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${biz} — ${liveUrl}`)}">💬 ${esc(t.waShare)}</a>
-          <button type="button" class="qr-btn save-vcf-trigger">📇 ${esc(t.vcf)}</button>
+          <button type="button" class="qr-btn copy-site-link" data-url="${esc(liveUrl)}">${ICO.copy} ${esc(t.copyLink)}</button>
+          <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${biz} — ${liveUrl}`)}">${ICO.wa} ${esc(t.waShare)}</a>
+          <button type="button" class="qr-btn save-vcf-trigger">${ICO.user} ${esc(t.vcf)}</button>
         </div>
       </div>
     </section>
@@ -1039,8 +1066,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
   </main>
 
   <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <a class="sticky-btn call" href="${esc(telHref)}">${esc(t.callNow)}</a>
-    <a class="sticky-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">${esc(t.waNow)}</a>
+    <a class="sticky-btn call" href="${esc(telHref)}">${ICO.phone} ${esc(t.callNow)}</a>
+    <a class="sticky-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">${ICO.wa} ${esc(t.waNow)}</a>
   </div>
 
   <script>
