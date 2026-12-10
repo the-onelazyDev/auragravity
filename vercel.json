@@ -22,7 +22,11 @@
     { "source": "/galaxy/(.*)", "destination": "/cosmos" },
     { "source": "/brand/(.*)", "destination": "/cosmos" },
     { "source": "/l/:id", "destination": "/api/l?id=:id" },
-    { "source": "/a/:slug", "destination": "/api/a?slug=:slug" }
+    { "source": "/a/:slug", "destination": "/api/a?slug=:slug" },
+    {
+      "source": "/:slug((?!api$|s$|l$|a$|vs$|galaxy$|brand$|assets$|resume$|biodata$|invoice$|passport$|carousel$|software$|sites$|card$|cosmos$|invite$|pdf$|letter$|ask$|demo-aura$|demo-letter$|card-demo$|www$|admin$|app$|mail$|blog$|shop$|cdn$|static$|support$|help$|status$|billing$|auragravity$)[a-z0-9][a-z0-9-]{2,31})",
+      "destination": "/api/site-render?slug=:slug"
+    }
   ],
   "headers": [
     {

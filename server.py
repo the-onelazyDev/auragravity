@@ -2199,7 +2199,8 @@ def build_live_site_html(site: dict) -> str:
     hours = str(p.get("hours") or "").strip() or ("सोम–शनि • 10–8 बजे" if is_hi else "Mon–Sat • 10 AM – 8 PM")
     upi = str(p.get("upi") or "").strip()
     insta = str(p.get("insta") or "").strip()
-    live_url = f"https://{slug}.auragravity.in"
+    live_url = f"https://auragravity.in/{slug}"
+    display_host = f"auragravity.in/{slug}"
     map_dest = str(p.get("mapUrl") or "").strip() or (
         "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in (biz, city) if x))
     )
@@ -2332,9 +2333,9 @@ def build_live_site_html(site: dict) -> str:
         )
 
     custom_quote_msg = (
-        f"नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट ({slug}.auragravity.in) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।"
+        f"नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट ({display_host}) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।"
         if is_hi
-        else f"Hi AuraGravity team, I want to customize my website ({slug}.auragravity.in) with custom design/features. Please share extra charge details."
+        else f"Hi AuraGravity team, I want to customize my website ({display_host}) with custom design/features. Please share extra charge details."
     )
     custom_quote_href = "https://wa.me/917417174025?text=" + urllib.parse.quote(custom_quote_msg)
     days_left_val = max(0, int(site.get("days_left") if site.get("days_left") is not None else 7))
@@ -2399,7 +2400,7 @@ def build_live_site_html(site: dict) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="{theme['accent']}" />
-  <title>{html.escape(biz)} — {html.escape(city)} | {html.escape(slug)}.auragravity.in</title>
+  <title>{html.escape(biz)} — {html.escape(city)} | {html.escape(display_host)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {{ --bg:{theme['bg']}; --surface:{theme['surface']}; --surface2:{theme['surface2']}; --fg:{theme['fg']}; --muted:{theme['muted']}; --accent:{theme['accent']}; --soft:{theme['soft']}; --border:{theme['border']}; --nav-bg:{theme['navBg']}; --hero-bg:{theme['heroBg']}; --hero-fg:{theme['heroFg']}; --head-font:{theme['font']}; }}
@@ -2575,7 +2576,7 @@ def build_live_site_html(site: dict) -> str:
       </div>
       <aside class="hero-side-card">
         <div class="avatar" style="margin-bottom:4px">{avatar_html}</div>
-        <div class="hero-side-domain">🔒 {html.escape(slug)}.auragravity.in</div>
+        <div class="hero-side-domain">🔒 {html.escape(display_host)}</div>
         <div class="hero-side-qr" data-qr="{html.escape(live_url, quote=True)}"></div>
         <button type="button" class="hero-copy-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
       </aside>
@@ -2585,7 +2586,7 @@ def build_live_site_html(site: dict) -> str:
     <section class="highlights-strip" aria-label="Business Quick Highlights">
       <div class="hl-card"><div class="hl-ico">📍</div><div><div class="hl-lbl">{html.escape(t['visitLbl'])}</div><div class="hl-val">{html.escape(city)}</div><a class="hl-sub" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{html.escape(t['openMaps'])}</a></div></div>
       <div class="hl-card"><div class="hl-ico">🕒</div><div><div class="hl-lbl">{html.escape(t['hoursLbl'])}</div><div class="hl-val">{html.escape(hours)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(t['hoursSub'])}</div></div></div>
-      <div class="hl-card"><div class="hl-ico">⚡</div><div><div class="hl-lbl">{html.escape(t['deskLbl'])}</div><div class="hl-val">{html.escape(phone or wa_raw or live_url)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(email or insta or (slug + '.auragravity.in'))}</div></div></div>
+      <div class="hl-card"><div class="hl-ico">⚡</div><div><div class="hl-lbl">{html.escape(t['deskLbl'])}</div><div class="hl-val">{html.escape(phone or wa_raw or live_url)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(email or insta or display_host)}</div></div></div>
     </section>
   </div>
   <main class="site-container" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
@@ -2627,7 +2628,7 @@ def build_live_site_html(site: dict) -> str:
       <div class="qr-card" id="secShareQr">
         <div class="qr-title">{html.escape(t['shareHead'])}</div>
         <div class="qr-svg" data-qr="{html.escape(live_url, quote=True)}"></div>
-        <div class="qr-meta">{html.escape(slug)}.auragravity.in</div>
+        <div class="qr-meta">{html.escape(display_host)}</div>
         <div class="qr-actions">
           <button type="button" class="qr-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
           <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + ' — ' + live_url)}">💬 {html.escape(t['waShare'])}</a>
@@ -2992,45 +2993,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self.wfile.write(raw)
             return
         if parsed.path.startswith("/s/") and len(parsed.path) > 3:
-            slug = _sanitize_site_slug(parsed.path[len("/s/"):].strip("/"))
-            if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", slug):
-                page_html = build_site_status_html(
-                    "Launch Your Website | AuraGravity", "AuraSites • ₹99/mo",
-                    "Claim Your Custom Website Link",
-                    "Launch your own {name}.auragravity.in website in 2 minutes with a 7-day free trial.",
-                    "Create Your Website Free →", "/sites",
-                )
-                status_code = 404
-            else:
-                site = site_get_public(slug)
-                if not site.get("found"):
-                    page_html = build_site_status_html(
-                        f"Claim {slug}.auragravity.in | AuraSites", "Available Subdomain",
-                        f"https://{slug}.auragravity.in is Available!",
-                        "Claim this custom link right now — includes 7-day free trial and starts at ₹99/mo.",
-                        f"Claim {slug}.auragravity.in Free →", f"/sites?slug={urllib.parse.quote(slug)}",
-                        "Explore AuraGravity.in", "/",
-                    )
-                    status_code = 404
-                elif site.get("is_expired"):
-                    page_html = build_site_status_html(
-                        f"{slug}.auragravity.in — Subscription Paused", "Monthly Plan Expired",
-                        "This Website Subscription Is Paused",
-                        f"If you own {slug}.auragravity.in, enter your Owner PIN and renew your monthly plan (starting ₹99/mo).",
-                        "Owner? Renew Plan Now →", f"/sites?manage={urllib.parse.quote(slug)}",
-                        "Back to AuraGravity.in", "/",
-                    )
-                    status_code = 402
-                else:
-                    page_html = build_live_site_html(site)
-                    status_code = 200
-            raw = page_html.encode("utf-8")
-            self.send_response(status_code)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(raw)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(raw)
+            self._serve_live_site_slug(parsed.path[len("/s/"):].strip("/"))
             return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
@@ -3049,7 +3012,58 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
             return
+        root_slug = clean_path.lstrip("/")
+        if (
+            "/" not in root_slug
+            and re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", root_slug)
+            and root_slug not in RESERVED_SITE_SLUGS
+            and not (BASE_DIR / root_slug).exists()
+            and not (BASE_DIR / f"{root_slug}.html").exists()
+        ):
+            self._serve_live_site_slug(root_slug)
+            return
         super().do_GET()
+
+    def _serve_live_site_slug(self, raw_slug: str):
+        slug = _sanitize_site_slug(raw_slug)
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", slug):
+            page_html = build_site_status_html(
+                "Launch Your Website | AuraGravity", "AuraSites • ₹99/mo",
+                "Claim Your Custom Website Link",
+                "Launch your own auragravity.in/yourname website in 2 minutes with a 7-day free trial.",
+                "Create Your Website Free →", "/sites",
+            )
+            status_code = 404
+        else:
+            site = site_get_public(slug)
+            if not site.get("found"):
+                page_html = build_site_status_html(
+                    f"Claim auragravity.in/{slug} | AuraSites", "Available Link",
+                    f"https://auragravity.in/{slug} is Available!",
+                    "Claim this custom link right now — includes 7-day free trial and starts at ₹99/mo.",
+                    f"Claim auragravity.in/{slug} Free →", f"/sites?slug={urllib.parse.quote(slug)}",
+                    "Explore AuraGravity.in", "/",
+                )
+                status_code = 404
+            elif site.get("is_expired"):
+                page_html = build_site_status_html(
+                    f"auragravity.in/{slug} — Subscription Paused", "Monthly Plan Expired",
+                    "This Website Subscription Is Paused",
+                    f"If you own auragravity.in/{slug}, enter your Owner PIN and renew your monthly plan (starting ₹99/mo).",
+                    "Owner? Renew Plan Now →", f"/sites?manage={urllib.parse.quote(slug)}",
+                    "Back to AuraGravity.in", "/",
+                )
+                status_code = 402
+            else:
+                page_html = build_live_site_html(site)
+                status_code = 200
+        raw = page_html.encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
 
     def do_POST(self):
         parsed = urlparse(self.path)

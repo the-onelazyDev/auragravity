@@ -323,7 +323,7 @@ function renderStatusShell({ title, eyebrow, heading, desc, ctaText, ctaHref, se
 </html>`;
 }
 
-function renderLiveSiteHtml(site) {
+function renderLiveSiteHtml(site, hostHint = '') {
   const slug = sanitizeSlug(site.slug) || 'aurasite';
   const p = site.payload && typeof site.payload === 'object' ? site.payload : {};
   const feats = new Set(Array.isArray(site.active_features) ? site.active_features : []);
@@ -361,7 +361,11 @@ function renderLiveSiteHtml(site) {
   const hours = cleanText(p.hours, isHi ? 'सोम–शनि • 10–8 बजे' : 'Mon–Sat • 10 AM – 8 PM');
   const upi = cleanText(p.upi, '');
   const insta = cleanText(p.insta, '');
-  const liveUrl = `https://${slug}.auragravity.in`;
+  const hostStr = String(hostHint || '').split(':')[0].toLowerCase();
+  const subHostMatch = hostStr.match(/^([a-z0-9][a-z0-9-]{2,31})\.auragravity\.in$/);
+  const isSubdomainReq = Boolean(subHostMatch && subHostMatch[1] !== 'www');
+  const liveUrl = isSubdomainReq ? `https://${slug}.auragravity.in` : `https://auragravity.in/${slug}`;
+  const displayHost = isSubdomainReq ? `${slug}.auragravity.in` : `auragravity.in/${slug}`;
   const mapDest = String(p.mapUrl || '').trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([biz, city].filter(Boolean).join(', '))}`;
 
   const t = isHi
@@ -534,8 +538,8 @@ function renderLiveSiteHtml(site) {
     : '';
 
   const customQuoteMsg = isHi
-    ? `नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट (${slug}.auragravity.in) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।`
-    : `Hi AuraGravity team, I want to customize my website (${slug}.auragravity.in) with custom design/features. Please share extra charge details.`;
+    ? `नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट (${displayHost}) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।`
+    : `Hi AuraGravity team, I want to customize my website (${displayHost}) with custom design/features. Please share extra charge details.`;
   const customQuoteHref = `https://wa.me/917417174025?text=${encodeURIComponent(customQuoteMsg)}`;
   const daysLeft = Math.max(0, Number(site.days_left ?? 7));
 
@@ -582,7 +586,7 @@ function renderLiveSiteHtml(site) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="${theme.accent}" />
-  <title>${esc(biz)} — ${esc(city)} | ${esc(slug)}.auragravity.in</title>
+  <title>${esc(biz)} — ${esc(city)} | ${esc(displayHost)}</title>
   <meta name="description" content="${esc(ogDesc)}" />
   <meta property="og:title" content="${esc(biz)}" />
   <meta property="og:description" content="${esc(ogDesc)}" />
@@ -925,7 +929,7 @@ function renderLiveSiteHtml(site) {
 
       <aside class="hero-side-card">
         <div class="avatar" style="margin-bottom:4px">${avatarHtml}</div>
-        <div class="hero-side-domain">🔒 ${esc(slug)}.auragravity.in</div>
+        <div class="hero-side-domain">🔒 ${esc(displayHost)}</div>
         <div class="hero-side-qr">${shareQrSvg}</div>
         <button type="button" class="hero-copy-btn copy-site-link" data-url="${esc(liveUrl)}">🔗 ${esc(t.copyLink)}</button>
       </aside>
@@ -955,7 +959,7 @@ function renderLiveSiteHtml(site) {
         <div>
           <div class="hl-lbl">${esc(t.deskLbl)}</div>
           <div class="hl-val">${esc(phone || waRaw || liveUrl)}</div>
-          <div class="hl-sub" style="color:var(--muted)">${esc(email || insta || `${slug}.auragravity.in`)}</div>
+          <div class="hl-sub" style="color:var(--muted)">${esc(email || insta || displayHost)}</div>
         </div>
       </div>
     </section>
@@ -1018,7 +1022,7 @@ function renderLiveSiteHtml(site) {
       <div class="qr-card" id="secShareQr">
         <div class="qr-title">${esc(t.shareHead)}</div>
         <div class="qr-svg">${shareQrSvg}</div>
-        <div class="qr-meta">${esc(slug)}.auragravity.in</div>
+        <div class="qr-meta">${esc(displayHost)}</div>
         <div class="qr-actions">
           <button type="button" class="qr-btn copy-site-link" data-url="${esc(liveUrl)}">🔗 ${esc(t.copyLink)}</button>
           <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${biz} — ${liveUrl}`)}">💬 ${esc(t.waShare)}</a>
@@ -1166,7 +1170,7 @@ module.exports = async (req, res) => {
     if (m && m[1].toLowerCase() !== 'www') slug = sanitizeSlug(m[1]);
   }
   if (!slug && req.url) {
-    const m = req.url.match(/\/s\/([a-z0-9-]{3,32})/i);
+    const m = req.url.match(/\/s\/([a-z0-9-]{3,32})/i) || req.url.match(/^\/([a-z0-9][a-z0-9-]{2,31})(?:\?|$)/i);
     if (m) slug = sanitizeSlug(m[1]);
   }
 
@@ -1218,5 +1222,5 @@ module.exports = async (req, res) => {
     );
   }
 
-  return res.status(200).send(renderLiveSiteHtml(site));
+  return res.status(200).send(renderLiveSiteHtml(site, req.headers && req.headers.host));
 };
