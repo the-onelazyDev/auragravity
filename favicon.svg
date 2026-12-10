@@ -1,17 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="core" cx="38%" cy="34%" r="60%">
-      <stop offset="0%" stop-color="#fff4c4"/>
-      <stop offset="45%" stop-color="#ffb800"/>
-      <stop offset="100%" stop-color="#ff5e3a"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f0ff"/>
-      <stop offset="50%" stop-color="#ff2e93"/>
-      <stop offset="100%" stop-color="#ffb800"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="ivoryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDE6D8"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#05060b"/>
-  <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-28 32 32)" fill="none" stroke="url(#ring)" stroke-width="3.5"/>
-  <circle cx="32" cy="32" r="11" fill="url(#core)"/>
+  <rect width="64" height="64" rx="15" fill="url(#bgGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" stroke-opacity="0.72"/>
+  <!-- Architectural A Monogram: Ivory Left Wing + Gold Right Wing -->
+  <path d="M16 49 L29.5 14 H34.5 L22.5 49 Z" fill="url(#ivoryGrad)"/>
+  <path d="M34.5 14 L48 49 H41.5 L31.2 21.5 Z" fill="url(#goldGrad)"/>
+  <!-- Sculpted Crossbar Bridge -->
+  <path d="M23.5 36.5 H40.5 L39 40.8 H22 Z" fill="url(#ivoryGrad)" opacity="0.95"/>
+  <!-- Precision 4-Point Studio Spark at Apex Right -->
+  <path d="M47 13.5 C47.3 16.5 48.5 17.7 51.5 18 C48.5 18.3 47.3 19.5 47 22.5 C46.7 19.5 45.5 18.3 42.5 18 C45.5 17.7 46.7 16.5 47 13.5 Z" fill="url(#goldGrad)"/>
 </svg>
