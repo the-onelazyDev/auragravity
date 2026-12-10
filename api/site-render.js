@@ -652,9 +652,13 @@ function renderLiveSiteHtml(site, hostHint = '') {
   <meta name="theme-color" content="${theme.accent}" />
   <title>${esc(biz)} — ${esc(city)} | ${esc(displayHost)}</title>
   <meta name="description" content="${esc(ogDesc)}" />
+  <meta property="og:type" content="website" />
   <meta property="og:title" content="${esc(biz)}" />
   <meta property="og:description" content="${esc(ogDesc)}" />
   <meta property="og:url" content="${esc(liveUrl)}" />
+  <meta property="og:image" content="https://auragravity.in/api/site-og?slug=${encodeURIComponent(slug)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://auragravity.in/api/site-og?slug=${encodeURIComponent(slug)}" />
   <link rel="icon" type="image/svg+xml" href="https://auragravity.in/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
