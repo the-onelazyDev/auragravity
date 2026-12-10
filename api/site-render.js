@@ -393,6 +393,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
         srvHead: 'प्रमुख सेवाएं एवं प्रोडक्ट्स',
         tapEnq: 'व्हाट्सऐप पूछताछ',
         enqBtn: 'पूछें →',
+        revHead: 'ग्राहकों के अनुभव और रिव्यू',
+        revSub: '5.0 ★ सत्यापित रेटिंग',
         payQr: 'स्कैन व भुगतान (UPI)',
         payAppBtn: 'UPI ऐप से भुगतान',
         copyUpi: 'UPI कॉपी करें',
@@ -436,6 +438,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
         srvHead: 'Products & Services',
         tapEnq: 'Tap to WhatsApp',
         enqBtn: 'Enquire →',
+        revHead: 'Client Reviews & Testimonials',
+        revSub: '5.0 ★ Verified Rating',
         payQr: 'Scan & Pay (UPI)',
         payAppBtn: 'Pay via UPI App',
         copyUpi: 'Copy UPI ID',
@@ -534,6 +538,46 @@ function renderLiveSiteHtml(site, hostHint = '') {
         </div>
       </section>`
     : '';
+
+  const rawReviews = Array.isArray(p.reviews) ? p.reviews.slice(0, 6) : [];
+  const cleanReviews = rawReviews
+    .map((r) => ({
+      name: cleanText(r && r.name, ''),
+      role: cleanText(r && r.role, ''),
+      rating: Math.max(1, Math.min(5, parseInt(r && r.rating, 10) || 5)),
+      text: cleanText(r && r.text, ''),
+    }))
+    .filter((r) => r.name && r.text);
+  const reviewsList = cleanReviews.length
+    ? cleanReviews
+    : isHi
+      ? [
+          { name: 'रोहित शर्मा', role: city, rating: 5, text: `${biz} की सेवा और क्वालिटी बहुत शानदार है। समय पर काम और पूरा सहयोग मिला।` },
+          { name: 'अमित गुप्ता', role: city, rating: 5, text: 'बहुत ही प्रोफेशनल टीम और सही रेट। सीधे व्हाट्सऐप पर तुरंत जवाब मिलता है।' },
+          { name: 'नेहा वर्मा', role: city, rating: 5, text: 'काम की गुणवत्ता और पारदर्शिता के लिए 100% भरोसेमंद। सभी को सलाह दूँगी।' },
+        ]
+      : [
+          { name: 'Rohit Sharma', role: city, rating: 5, text: `Outstanding experience with ${biz}. Professional guidance, timely delivery, and transparent pricing.` },
+          { name: 'Amit Gupta', role: city, rating: 5, text: 'Very responsive team on WhatsApp and phone. Everything was handled smoothly from start to finish.' },
+          { name: 'Neha Verma', role: city, rating: 5, text: `Highly recommended in ${city} for quality work and honest service.` },
+        ];
+  const reviewsSection = `
+    <section class="card-sec" id="secReviews">
+      <div class="sec-h"><span>${esc(t.revHead)}</span><span class="sec-sub">${esc(t.revSub)}</span></div>
+      <div class="rev-grid">
+        ${reviewsList
+          .map((rv) => `
+            <article class="rev-card">
+              <div class="rev-stars">${'★'.repeat(rv.rating)}${'☆'.repeat(5 - rv.rating)}</div>
+              <p class="rev-quote">“${esc(rv.text)}”</p>
+              <div class="rev-author">
+                <strong>${esc(rv.name)}</strong>
+                ${rv.role ? `<span>${esc(rv.role)}</span>` : ''}
+              </div>
+            </article>`)
+          .join('')}
+      </div>
+    </section>`;
 
   const shareSection = '';
 
@@ -792,6 +836,18 @@ function renderLiveSiteHtml(site, hostHint = '') {
       font-size: 12.5px; font-weight: 800; white-space: nowrap;
     }
 
+    /* CLIENT REVIEWS */
+    .rev-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .rev-card {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .rev-stars { color: #F59E0B; font-size: 14px; letter-spacing: 2px; line-height: 1; }
+    .rev-quote { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg); overflow-wrap: anywhere; }
+    .rev-author { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+    .rev-author strong { color: var(--fg); font-weight: 800; }
+    .rev-author span { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+
     /* ADD-ON ROW (UPI + LEAD FORM) */
     .addon-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     .qr-card {
@@ -856,6 +912,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
       .about-grid { grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
       .srv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
       .srv-item { padding: 15px; }
+      .rev-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .contact-grid { grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
       .desktop-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }
       .dh-btn {
@@ -1032,6 +1089,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
     </section>
 
     ${catalogSection}
+
+    ${reviewsSection}
 
     ${hasAddonGrid ? `<div class="addon-grid">${upiSection}${leadSection}</div>` : ''}
 

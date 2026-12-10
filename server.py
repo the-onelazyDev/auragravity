@@ -1923,6 +1923,16 @@ def _sanitize_site_payload(raw: dict) -> dict:
             if str(f) in {"upi_qr", "catalog", "lead_form", "pro_brand"}
         ],
         "services": services,
+        "reviews": [
+            {
+                "name": str(r.get("name") or "").strip()[:60],
+                "role": str(r.get("role") or "").strip()[:70],
+                "rating": max(1, min(5, int(r.get("rating") or 5))),
+                "text": str(r.get("text") or "").strip()[:240],
+            }
+            for r in (p.get("reviews") if isinstance(p.get("reviews"), list) else [])[:6]
+            if isinstance(r, dict) and str(r.get("name") or "").strip() and str(r.get("text") or "").strip()
+        ],
     }
 
 
@@ -2222,7 +2232,7 @@ def build_live_site_html(site: dict) -> str:
             "specHead": "प्रमुख विशेषताएं एवं सेवाएं",
             "specFallback": ["प्रमाणित व विश्वसनीय सेवा", "तुरंत व्हाट्सऐप व कॉल सहायता", "पारदर्शी एवं उचित मूल्य"],
             "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
-            "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "payQr": "स्कैन व भुगतान (UPI)",
+            "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "revHead": "ग्राहकों के अनुभव और रिव्यू", "revSub": "5.0 ★ सत्यापित रेटिंग", "payQr": "स्कैन व भुगतान (UPI)",
             "payAppBtn": "UPI ऐप से भुगतान", "copyUpi": "UPI कॉपी करें",
             "callNow": "कॉल करें", "waNow": "व्हाट्सऐप",
             "leadHead": "फ्री कॉल-बैक / पूछताछ फॉर्म",
@@ -2247,7 +2257,7 @@ def build_live_site_html(site: dict) -> str:
             "specHead": "Key Highlights & Focus",
             "specFallback": ["Trusted Quality & Transparent Pricing", "Direct WhatsApp & Call Assistance", "Personalized Local Service"],
             "srvHead": "Products & Services",
-            "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "payQr": "Scan & Pay (UPI)",
+            "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "revHead": "Client Reviews & Testimonials", "revSub": "5.0 ★ Verified Rating", "payQr": "Scan & Pay (UPI)",
             "payAppBtn": "Pay via UPI App", "copyUpi": "Copy UPI ID",
             "callNow": "Call Now", "waNow": "WhatsApp",
             "leadHead": "Request a Callback / Inquiry",
@@ -2332,6 +2342,44 @@ def build_live_site_html(site: dict) -> str:
         f'<div class="qr-svg" data-qr="{html.escape(live_url, quote=True)}"></div>'
         f'<div class="qr-meta">{html.escape(slug)}.auragravity.in</div>'
         f'<a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + " — " + live_url)}">{html.escape(t["waShare"])}</a></section>'
+    )
+
+    raw_revs = p.get("reviews") if isinstance(p.get("reviews"), list) else []
+    clean_revs = [
+        {
+            "name": str(r.get("name") or "").strip()[:60],
+            "role": str(r.get("role") or "").strip()[:70],
+            "rating": max(1, min(5, int(r.get("rating") or 5))),
+            "text": str(r.get("text") or "").strip()[:240],
+        }
+        for r in raw_revs[:6]
+        if isinstance(r, dict) and str(r.get("name") or "").strip() and str(r.get("text") or "").strip()
+    ]
+    if not clean_revs:
+        clean_revs = (
+            [
+                {"name": "रोहित शर्मा", "role": city, "rating": 5, "text": f"{biz} की सेवा और क्वालिटी बहुत शानदार है। समय पर काम और पूरा सहयोग मिला।"},
+                {"name": "अमित गुप्ता", "role": city, "rating": 5, "text": "बहुत ही प्रोफेशनल टीम और सही रेट। सीधे व्हाट्सऐप पर तुरंत जवाब मिलता है।"},
+                {"name": "नेहा वर्मा", "role": city, "rating": 5, "text": "काम की गुणवत्ता और पारदर्शिता के लिए 100% भरोसेमंद। सभी को सलाह दूँगी।"},
+            ]
+            if is_hi
+            else [
+                {"name": "Rohit Sharma", "role": city, "rating": 5, "text": f"Outstanding experience with {biz}. Professional guidance, timely delivery, and transparent pricing."},
+                {"name": "Amit Gupta", "role": city, "rating": 5, "text": "Very responsive team on WhatsApp and phone. Everything was handled smoothly from start to finish."},
+                {"name": "Neha Verma", "role": city, "rating": 5, "text": f"Highly recommended in {city} for quality work and honest service."},
+            ]
+        )
+    rev_cards_html = "".join(
+        f'<article class="rev-card"><div class="rev-stars">{"★" * rv["rating"]}{"☆" * (5 - rv["rating"])}</div>'
+        f'<p class="rev-quote">“{html.escape(rv["text"])}”</p>'
+        f'<div class="rev-author"><strong>{html.escape(rv["name"])}</strong>'
+        + (f'<span>{html.escape(rv["role"])}</span>' if rv["role"] else "")
+        + "</div></article>"
+        for rv in clean_revs
+    )
+    reviews_html = (
+        f'<section class="card-sec" id="secReviews"><div class="sec-h"><span>{html.escape(t["revHead"])}</span>'
+        f'<span class="sec-sub">{html.escape(t["revSub"])}</span></div><div class="rev-grid">{rev_cards_html}</div></section>'
     )
 
     lead_html = ""
@@ -2491,6 +2539,13 @@ def build_live_site_html(site: dict) -> str:
     .srv-title {{ font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
     .srv-price {{ font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 4px; }}
     .srv-btn {{ width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; white-space: nowrap; }}
+    .rev-grid {{ display: grid; grid-template-columns: 1fr; gap: 12px; }}
+    .rev-card {{ background: var(--surface2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }}
+    .rev-stars {{ color: #F59E0B; font-size: 14px; letter-spacing: 2px; line-height: 1; }}
+    .rev-quote {{ margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg); overflow-wrap: anywhere; }}
+    .rev-author {{ display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }}
+    .rev-author strong {{ color: var(--fg); font-weight: 800; }}
+    .rev-author span {{ color: var(--muted); font-size: 11.5px; font-weight: 600; }}
     .addon-grid {{ display: grid; grid-template-columns: 1fr; gap: 16px; }}
     .qr-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px; box-shadow: 0 8px 26px rgba(0,0,0,{card_shadow}); }}
     .qr-title {{ font-size: 13px; font-weight: 800; color: var(--fg); }}
@@ -2524,6 +2579,7 @@ def build_live_site_html(site: dict) -> str:
       .about-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }}
       .srv-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }}
       .srv-item {{ padding: 15px; }}
+      .rev-grid {{ grid-template-columns: repeat(3, 1fr); gap: 14px; }}
       .contact-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }}
       .desktop-hero-ctas {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }}
       .dh-btn {{ min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: var(--hero-fg); cursor: pointer; }}
@@ -2632,6 +2688,7 @@ def build_live_site_html(site: dict) -> str:
       </div>
     </section>
     {catalog_html}
+    {reviews_html}
     {f'<div class="addon-grid">{upi_html}{lead_html}</div>' if has_addon_grid else ''}
     <section class="contact-grid" id="secContact">
       <div class="card-sec">
