@@ -469,6 +469,17 @@ function renderLiveSiteHtml(site) {
   const waDirectHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent('Hi, visiting ' + liveUrl)}` : '#';
   const shareQrSvg = QR.toSvg(liveUrl);
   const bottomPairCount = (hasUpi && upi ? 1 : 0) + (hasLead ? 1 : 0);
+  const ogDesc = [role, city, tag].filter(Boolean).join(' • ') || `${biz} official digital card & mini-website.`;
+  const vcfData = {
+    fn: name || biz,
+    org: biz,
+    title: role,
+    tel: phone,
+    email,
+    url: liveUrl,
+    adr: city,
+    slug,
+  };
 
   return `<!doctype html>
 <html lang="${isHi ? 'hi' : 'en'}">
