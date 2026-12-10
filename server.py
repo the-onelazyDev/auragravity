@@ -1805,9 +1805,9 @@ SITE_FREE_THEMES = {
         "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif", "isDark": False,
     },
     "slate": {
-        "bg": "#F8FAFC", "surface": "#FFFFFF", "surface2": "#F1F5F9", "fg": "#0F172A", "muted": "#475569",
-        "accent": "#2563EB", "soft": "#DBEAFE", "border": "#E2E8F0", "navBg": "rgba(255, 255, 255, 0.94)",
-        "heroBg": "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)", "heroFg": "#FFFFFF",
+        "bg": "#F4F8FF", "surface": "#FFFFFF", "surface2": "#EFF6FF", "fg": "#0F172A", "muted": "#475569",
+        "accent": "#2563EB", "soft": "#DBEAFE", "border": "#DCE7FA", "navBg": "rgba(255, 255, 255, 0.94)",
+        "heroBg": "linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #0EA5E9 100%)", "heroFg": "#FFFFFF",
         "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
     },
     "emerald": {
@@ -2368,9 +2368,14 @@ def build_live_site_html(site: dict) -> str:
     else:
         trial_banner_html = ""
 
+    banner_overlay = (
+        "linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%)"
+        if theme.get("isDark")
+        else "linear-gradient(95deg, rgba(29,78,216,0.78) 0%, rgba(37,99,235,0.48) 55%, rgba(14,165,233,0.68) 100%)"
+    )
     hero_class = "hero hero-has-banner" if banner_data else "hero"
     hero_style = (
-        f' style="background: linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%), url(\'{banner_data}\') center/cover no-repeat; color: #FFFFFF;"'
+        f' style="background: {banner_overlay}, url(\'{banner_data}\') center/cover no-repeat; color: #FFFFFF;"'
         if banner_data
         else ""
     )
@@ -2448,11 +2453,11 @@ def build_live_site_html(site: dict) -> str:
     .tagline {{ margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }}
     .chips {{ margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }}
     .chips span {{ display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
-    .hero-has-banner .hero-side-card {{ background: rgba(10,10,14,0.48); border-color: rgba(255,255,255,0.28); }}
-    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.34); background: rgba(10,10,14,0.42); }}
-    .trial-demo-bar {{ background: #111113; color: #F4F4F5; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }}
-    .trial-tag {{ padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; }}
-    .trial-cta {{ background: #FFFFFF; color: #111113; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
+    .hero-has-banner .hero-side-card {{ background: rgba(15,23,42,0.28); border-color: rgba(255,255,255,0.34); }}
+    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.36); background: rgba(15,23,42,0.24); }}
+    .trial-demo-bar {{ background: var(--accent); color: #FFFFFF; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }}
+    .trial-tag {{ padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; }}
+    .trial-cta {{ background: #FFFFFF; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
     .custom-pill {{ display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent); background: var(--surface); color: var(--accent); font-size: 11.5px; font-weight: 800; }}
     .highlights-wrap {{ max-width: 1140px; margin: -18px auto 0; padding: 0 16px; position: relative; z-index: 10; }}
     .highlights-strip {{ display: grid; grid-template-columns: 1fr; gap: 10px; }}
@@ -2480,7 +2485,7 @@ def build_live_site_html(site: dict) -> str:
     .spec-txt {{ font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
     .srv-list {{ display: grid; grid-template-columns: 1fr; gap: 12px; }}
     .srv-item {{ display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--border); }}
-    .srv-media {{ width: 100%; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; background: #0B0D12; border: 1px solid var(--border); }}
+    .srv-media {{ width: 100%; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; background: var(--surface2); border: 1px solid var(--border); }}
     .srv-media img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
     .srv-body {{ display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }}
     .srv-title {{ font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
