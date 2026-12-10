@@ -105,17 +105,7 @@ async function callRpc(fnName, params) {
     } catch (_) {
       data = { ok: false, error: 'Invalid response from database.' };
     }
-    const rawReviews = Array.isArray(p.reviews) ? p.reviews.slice(0, 6) : [];
-  const reviews = rawReviews
-    .map((r) => ({
-      name: cleanStr(r && r.name, 60),
-      role: cleanStr(r && r.role, 70),
-      rating: Math.max(1, Math.min(5, parseInt(r && r.rating, 10) || 5)),
-      text: cleanStr(r && r.text, 240),
-    }))
-    .filter((r) => r.name && r.text);
-
-  return { status: res.status, data };
+      return { status: res.status, data };
   } finally {
     clearTimeout(timer);
   }
