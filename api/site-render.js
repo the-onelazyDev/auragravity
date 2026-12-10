@@ -610,8 +610,10 @@ function renderLiveSiteHtml(site, hostHint = '') {
     : '';
 
   const bannerOverlay = theme.isDark
-    ? 'linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%)'
-    : 'linear-gradient(95deg, rgba(29,78,216,0.78) 0%, rgba(37,99,235,0.48) 55%, rgba(14,165,233,0.68) 100%)';
+    ? 'linear-gradient(95deg, rgba(9,9,11,0.86) 0%, rgba(9,9,11,0.48) 56%, rgba(9,9,11,0.28) 100%)'
+    : requestedTheme === 'slate'
+      ? 'linear-gradient(95deg, rgba(29,78,216,0.78) 0%, rgba(37,99,235,0.48) 55%, rgba(14,165,233,0.68) 100%)'
+      : 'linear-gradient(95deg, rgba(28,25,23,0.72) 0%, rgba(28,25,23,0.32) 55%, rgba(28,25,23,0.12) 100%)';
   const heroBannerStyle = bannerData
     ? ` style="background: ${bannerOverlay}, url('${bannerData}') center/cover no-repeat; color: #FFFFFF;"`
     : '';
@@ -738,8 +740,8 @@ function renderLiveSiteHtml(site, hostHint = '') {
     .chips { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }
     .chips span { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
 
-    .hero-has-banner .hero-side-card { background: rgba(15,23,42,0.28); border-color: rgba(255,255,255,0.34); }
-    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.36); background: rgba(15,23,42,0.24); }
+    .hero-has-banner .hero-side-card { display: none !important; }
+    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.36); background: rgba(15,23,42,0.28); }
     .trial-demo-bar {
       background: var(--accent); color: #FFFFFF;
       padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;

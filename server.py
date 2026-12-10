@@ -2417,9 +2417,13 @@ def build_live_site_html(site: dict) -> str:
         trial_banner_html = ""
 
     banner_overlay = (
-        "linear-gradient(95deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.52) 56%, rgba(9,9,11,0.74) 100%)"
+        "linear-gradient(95deg, rgba(9,9,11,0.86) 0%, rgba(9,9,11,0.48) 56%, rgba(9,9,11,0.28) 100%)"
         if theme.get("isDark")
-        else "linear-gradient(95deg, rgba(29,78,216,0.78) 0%, rgba(37,99,235,0.48) 55%, rgba(14,165,233,0.68) 100%)"
+        else (
+            "linear-gradient(95deg, rgba(29,78,216,0.78) 0%, rgba(37,99,235,0.48) 55%, rgba(14,165,233,0.68) 100%)"
+            if req_theme == "slate"
+            else "linear-gradient(95deg, rgba(28,25,23,0.72) 0%, rgba(28,25,23,0.32) 55%, rgba(28,25,23,0.12) 100%)"
+        )
     )
     hero_class = "hero hero-has-banner" if banner_data else "hero"
     hero_style = (
@@ -2501,8 +2505,8 @@ def build_live_site_html(site: dict) -> str:
     .tagline {{ margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }}
     .chips {{ margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }}
     .chips span {{ display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
-    .hero-has-banner .hero-side-card {{ background: rgba(15,23,42,0.28); border-color: rgba(255,255,255,0.34); }}
-    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.36); background: rgba(15,23,42,0.24); }}
+    .hero-has-banner .hero-side-card {{ display: none !important; }}
+    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.36); background: rgba(15,23,42,0.28); }}
     .trial-demo-bar {{ background: var(--accent); color: #FFFFFF; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }}
     .trial-tag {{ padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; }}
     .trial-cta {{ background: #FFFFFF; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
