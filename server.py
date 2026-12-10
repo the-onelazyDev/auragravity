@@ -2859,8 +2859,7 @@ def build_live_site_html(site: dict) -> str:
           var waUrl = 'https://wa.me/' + waTarget + '?text=' + encodeURIComponent(txt);
           st.classList.remove('hidden'); st.style.color = '#166534'; st.style.background = '#DCFCE7';
           st.textContent = {json.dumps(t['leadOk'])};
-          var w = window.open(waUrl, '_blank', 'noopener');
-          if (!w) window.location.href = waUrl;
+          window.location.href = waUrl;
           leadForm.reset();
         }});
       }}

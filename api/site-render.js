@@ -1203,8 +1203,7 @@ function renderLiveSiteHtml(site, hostHint = '') {
           st.style.color = '#166534';
           st.style.background = '#DCFCE7';
           st.textContent = ${JSON.stringify(t.leadOk)};
-          var w = window.open(waUrl, '_blank', 'noopener');
-          if (!w) window.location.href = waUrl;
+          window.location.href = waUrl;
           leadForm.reset();
         });
       }
