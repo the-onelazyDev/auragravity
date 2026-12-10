@@ -2176,7 +2176,8 @@ def build_live_site_html(site: dict) -> str:
 
     if is_hi:
         t = {
-            "verified": "✓ सत्यापित बिजनेस वेबसाइट", "call": "कॉल करें", "wa": "व्हाट्सऐप",
+            "verified": "✓ सत्यापित बिजनेस वेबसाइट", "navSrv": "सेवाएं", "navPay": "UPI भुगतान", "navLead": "पूछताछ",
+            "call": "कॉल करें", "wa": "व्हाट्सऐप",
             "map": "लोकेशन", "vcf": "सेव (.vcf)", "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
             "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "payQr": "स्कैन व भुगतान (UPI)",
             "payAppBtn": "UPI ऐप से भुगतान", "copyUpi": "UPI कॉपी करें",
@@ -2191,7 +2192,8 @@ def build_live_site_html(site: dict) -> str:
         }
     else:
         t = {
-            "verified": "✓ Verified Business Website", "call": "Call", "wa": "WhatsApp",
+            "verified": "✓ Verified Business Website", "navSrv": "Services", "navPay": "UPI Pay", "navLead": "Enquiry",
+            "call": "Call", "wa": "WhatsApp",
             "map": "Maps", "vcf": "Save .vcf", "srvHead": "Products & Services",
             "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "payQr": "Scan & Pay (UPI)",
             "payAppBtn": "Pay via UPI App", "copyUpi": "Copy UPI ID",
@@ -2284,7 +2286,12 @@ def build_live_site_html(site: dict) -> str:
     person_line = " • ".join(x for x in (name, role) if x)
     qr_cols = "1fr 1fr" if (has_upi and upi) else "1fr"
 
-    has_rich_cols = bool(catalog_html or lead_html)
+    tel_href = ("tel:" + phone.replace(" ", "")) if phone else "#"
+    wa_direct_href = (f"https://wa.me/{wa_num}?text={urllib.parse.quote('Hi, visiting ' + live_url)}") if wa_num else "#"
+    bottom_pair_count = (1 if (has_upi and upi) else 0) + (1 if has_lead else 0)
+    bottom_cols = "0.9fr 1.1fr" if bottom_pair_count == 2 else "minmax(0, 600px)"
+    bottom_justify = "stretch" if bottom_pair_count == 2 else "center"
+
     return f"""<!doctype html>
 <html lang="{'hi' if is_hi else 'en'}">
 <head>
@@ -2296,71 +2303,91 @@ def build_live_site_html(site: dict) -> str:
   <style>
     :root {{ --bg:{theme['bg']}; --fg:{theme['fg']}; --muted:{theme['muted']}; --accent:{theme['accent']}; --soft:{theme['soft']}; --border:{theme['border']}; --hero-bg:{theme['heroBg']}; --hero-fg:{theme['heroFg']}; --head-font:{theme['font']}; }}
     * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
-    html, body {{ margin: 0; padding: 0; background: #EAE6DC; color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }}
+    html {{ scroll-behavior: smooth; }}
+    html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }}
     a {{ color: inherit; text-decoration: none; }}
     a, button, input, textarea {{ touch-action: manipulation; }}
-    .page-shell {{ min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px 40px; }}
-    .site-card {{ width: 100%; max-width: 520px; background: var(--bg); border-radius: 26px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(15,23,42,0.14); align-self: flex-start; display: flex; flex-direction: column; }}
-    .hero-col-wrap, .side-col-wrap {{ display: contents; }}
-    .hero {{ order: 1; background: var(--hero-bg); color: var(--hero-fg); padding: 26px 20px 22px; text-align: center; }}
+    .desktop-nav {{ display: none; position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }}
+    .dnav-inner {{ max-width: 1120px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
+    .dnav-brand {{ display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; min-width: 0; }}
+    .dnav-logo {{ width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--hero-fg); display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0; }}
+    .dnav-logo img {{ width: 100%; height: 100%; object-fit: cover; }}
+    .dnav-links {{ display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
+    .dnav-links a:hover {{ color: var(--accent); }}
+    .dnav-ctas {{ display: flex; align-items: center; gap: 8px; }}
+    .dnav-btn {{ padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
+    .dnav-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
+    .hero {{ background: var(--hero-bg); color: var(--hero-fg); padding: 26px 18px 22px; }}
+    .hero-inner {{ max-width: 1120px; margin: 0 auto; text-align: center; }}
+    .hero-side-card {{ display: none; }}
+    .desktop-hero-ctas {{ display: none; }}
     .verified {{ display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }}
     .avatar {{ width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 12px; border: 3px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.14); display: grid; place-items: center; font-family: var(--head-font); font-size: 28px; font-weight: 800; overflow: hidden; }}
     .avatar img {{ width: 100%; height: 100%; object-fit: cover; }}
-    h1 {{ margin: 0; font-family: var(--head-font); font-size: clamp(20px, 5vw, 28px); font-weight: 800; line-height: 1.18; overflow-wrap: anywhere; }}
-    .person {{ margin-top: 5px; font-size: 13px; font-weight: 700; opacity: 0.92; overflow-wrap: anywhere; }}
-    .tagline {{ margin-top: 6px; font-size: 12.2px; opacity: 0.84; line-height: 1.45; overflow-wrap: anywhere; }}
-    .chips {{ margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 11px; font-weight: 700; }}
-    .chips span {{ background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
-    .dock-wrap {{ order: 2; padding: 16px 16px 0; }}
+    h1 {{ margin: 0; font-family: var(--head-font); font-size: clamp(22px, 4.5vw, 40px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }}
+    .person {{ margin-top: 6px; font-size: 14px; font-weight: 700; opacity: 0.92; overflow-wrap: anywhere; }}
+    .tagline {{ margin-top: 8px; font-size: 13.5px; opacity: 0.86; line-height: 1.5; max-width: 620px; overflow-wrap: anywhere; }}
+    .chips {{ margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; font-size: 11.5px; font-weight: 700; }}
+    .chips span {{ background: rgba(255,255,255,0.15); padding: 5px 11px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
+    .site-container {{ max-width: 1120px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }}
     .dock {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }}
     .dock-btn {{ min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 4px; font-size: 11px; font-weight: 800; color: var(--fg); cursor: pointer; text-align: center; }}
     .dock-btn.wa {{ background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }}
     .dock-btn .ico {{ font-size: 17px; }}
-    #secCatalog {{ order: 3; margin: 14px 16px 0; }}
-    .qr-wrap {{ order: 4; padding: 14px 16px 0; }}
-    #secLeadForm {{ order: 5; margin: 14px 16px 0; }}
-    #siteBrandingFooter {{ order: 6; margin: 14px 16px 0; }}
-    .manage-bar {{ order: 7; text-align: center; padding: 14px 16px 20px; font-size: 11.5px; color: var(--muted); font-weight: 700; }}
-    .manage-bar a {{ text-decoration: underline; }}
-    .card-sec {{ background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }}
-    .sec-h {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }}
-    .sec-sub {{ font-size: 10px; opacity: 0.8; }}
-    .srv-list {{ display: flex; flex-direction: column; gap: 8px; }}
-    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }}
-    .srv-left {{ display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }}
-    .srv-thumb {{ width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }}
-    .srv-title {{ font-size: 13px; font-weight: 700; color: var(--fg); line-height: 1.3; overflow-wrap: anywhere; }}
-    .srv-price {{ font-size: 11.5px; font-weight: 800; color: var(--accent); margin-top: 2px; }}
-    .srv-btn {{ flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 9px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
-    .qr-grid {{ display: grid; grid-template-columns: {qr_cols}; gap: 10px; }}
-    .qr-card {{ background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }}
-    .qr-title {{ font-size: 11px; font-weight: 800; color: var(--fg); }}
-    .qr-svg svg {{ width: 96px; height: 96px; border: 1px solid #E2E8F0; border-radius: 9px; padding: 4px; background: #fff; display: block; }}
-    .qr-meta {{ font-size: 10.2px; color: var(--muted); font-weight: 700; word-break: break-all; }}
-    .qr-actions {{ display: flex; flex-direction: column; gap: 6px; width: 100%; }}
-    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 9px; padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }}
+    .card-sec {{ background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }}
+    .sec-h {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }}
+    .sec-sub {{ font-size: 10.5px; opacity: 0.8; }}
+    .srv-list {{ display: flex; flex-direction: column; gap: 10px; }}
+    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 13px; background: var(--bg); border: 1px solid var(--border); }}
+    .srv-left {{ display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }}
+    .srv-thumb {{ width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }}
+    .srv-title {{ font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
+    .srv-price {{ font-size: 12px; font-weight: 800; color: var(--accent); margin-top: 3px; }}
+    .srv-btn {{ flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 13px; border-radius: 10px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 12px; font-weight: 800; white-space: nowrap; }}
+    .bottom-grid {{ display: flex; flex-direction: column; gap: 14px; }}
+    .qr-pair {{ display: grid; grid-template-columns: {qr_cols}; gap: 12px; }}
+    .qr-card {{ background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }}
+    .qr-title {{ font-size: 12px; font-weight: 800; color: var(--fg); }}
+    .qr-svg svg {{ width: 108px; height: 108px; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px; background: #fff; display: block; }}
+    .qr-meta {{ font-size: 11px; color: var(--muted); font-weight: 700; word-break: break-all; }}
+    .qr-actions {{ display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 240px; }}
+    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }}
     .qr-btn.primary {{ background: var(--hero-bg); color: var(--hero-fg); border-color: transparent; }}
-    .lead-form {{ display: flex; flex-direction: column; gap: 8px; }}
-    .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600; }}
+    .lead-form {{ display: flex; flex-direction: column; gap: 9px; }}
+    .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 11px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600; }}
     .lead-submit {{ min-height: 44px; border: none; border-radius: 11px; padding: 11px; background: var(--hero-bg); color: var(--hero-fg); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }}
     .lead-status {{ font-size: 12.5px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 8px; padding: 8px 10px; }}
     .hidden {{ display: none !important; }}
-    .site-footer {{ border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; text-align: center; }}
-    .viral-cta {{ font-size: 11.5px; font-weight: 700; color: var(--muted); }}
-    .sw-cta {{ display: block; padding: 10px; border-radius: 11px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 11.5px; font-weight: 800; }}
+    .site-footer {{ border-top: 1px dashed var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }}
+    .viral-cta {{ font-size: 12px; font-weight: 700; color: var(--muted); }}
+    .sw-cta {{ display: inline-block; margin: 0 auto; padding: 10px 16px; border-radius: 12px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 12px; font-weight: 800; }}
+    .manage-bar {{ text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; padding-bottom: 12px; }}
+    .manage-bar a {{ text-decoration: underline; }}
     .mobile-sticky-bar {{ display: none; }}
-    @media (min-width: 641px) and (max-width: 899px) {{ .site-card {{ max-width: 560px; }} }}
+    @media (min-width: 768px) {{
+      .desktop-nav {{ display: block; }}
+      .dock {{ display: none; }}
+      .hero {{ padding: 40px 24px; }}
+      .site-container {{ padding: 28px 24px 48px; gap: 22px; }}
+      .srv-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }}
+      .srv-item {{ flex-direction: column; align-items: stretch; justify-content: space-between; padding: 14px; }}
+      .srv-btn {{ width: 100%; }}
+      .desktop-hero-ctas {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: center; }}
+      .dh-btn {{ min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: var(--hero-fg); cursor: pointer; }}
+      .dh-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
+    }}
     @media (min-width: 900px) {{
-      .site-card.has-rich-cols {{ max-width: 940px; display: grid; grid-template-columns: 380px 1fr; align-items: stretch; }}
-      .site-card.has-rich-cols .hero-col-wrap {{ display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--border); padding-bottom: 18px; }}
-      .site-card.has-rich-cols .side-col-wrap {{ display: flex; flex-direction: column; gap: 14px; padding: 18px; }}
-      .site-card.has-rich-cols .dock-wrap, .site-card.has-rich-cols .qr-wrap {{ padding: 0 16px; }}
-      .site-card.has-rich-cols #secCatalog, .site-card.has-rich-cols #secLeadForm, .site-card.has-rich-cols #siteBrandingFooter {{ margin: 0; }}
-      .site-card.has-rich-cols .manage-bar {{ padding: 8px 0 0; }}
+      .hero-inner {{ display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; text-align: left; }}
+      .hero-main .avatar {{ display: none; }}
+      .chips, .desktop-hero-ctas {{ justify-content: flex-start; }}
+      .hero-side-card {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 22px; padding: 20px; backdrop-filter: blur(8px); }}
+      .hero-side-qr svg {{ width: 108px; height: 108px; border-radius: 10px; padding: 4px; background: #fff; display: block; }}
+      .hero-side-domain {{ font-size: 12px; font-weight: 800; letter-spacing: .02em; background: rgba(0,0,0,0.24); padding: 5px 12px; border-radius: 999px; }}
+      .bottom-grid {{ display: grid; grid-template-columns: {bottom_cols}; justify-content: {bottom_justify}; gap: 20px; align-items: start; }}
+      .qr-pair {{ grid-template-columns: 1fr; }}
+      #secShareQr {{ display: none; }}
     }}
     @media (max-width: 640px) {{
-      .page-shell {{ padding: 0; background: var(--bg); }}
-      .site-card {{ max-width: 100%; min-height: 100vh; border-radius: 0; border: none; box-shadow: none; }}
       .lead-form input, .lead-form textarea {{ font-size: 16px; }}
       .manage-bar {{ padding-bottom: 84px; }}
       .mobile-sticky-bar {{ position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }}
@@ -2370,51 +2397,77 @@ def build_live_site_html(site: dict) -> str:
     }}
     @media (max-width: 360px) {{
       .dock {{ grid-template-columns: repeat(2, 1fr); }}
-      .qr-grid {{ grid-template-columns: 1fr; }}
+      .qr-pair {{ grid-template-columns: 1fr; }}
       .srv-item {{ flex-wrap: wrap; }}
       .srv-btn {{ width: 100%; }}
     }}
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <main class="site-card {'has-rich-cols' if has_rich_cols else ''}" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
-      <div class="hero-col-wrap">
-        <header class="hero">
-          <div class="verified">{html.escape(t['verified'])}</div>
-          <div class="avatar">{avatar_html}</div>
-          <h1>{html.escape(biz)}</h1>
-          {f'<div class="person">{html.escape(person_line)}</div>' if person_line else ''}
-          {f'<div class="tagline">{html.escape(tag)}</div>' if tag else ''}
-          <div class="chips">
-            {f'<span>📍 {html.escape(city)}</span>' if city else ''}
-            {f'<span>🕒 {html.escape(hours)}</span>' if hours else ''}
-            {f'<span>📸 {html.escape(insta)}</span>' if insta else ''}
-          </div>
-        </header>
-        <div class="dock-wrap">
-          <nav class="dock" aria-label="Quick Actions">
-            <a class="dock-btn" href="{'tel:' + html.escape(phone.replace(' ', ''), quote=True) if phone else '#'}"><span class="ico">📞</span><span>{html.escape(t['call'])}</span></a>
-            <a class="dock-btn wa" target="_blank" rel="noopener" href="{'https://wa.me/' + html.escape(wa_num, quote=True) + '?text=' + urllib.parse.quote('Hi, visiting ' + live_url) if wa_num else '#'}"><span class="ico">💬</span><span>{html.escape(t['wa'])}</span></a>
-            <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">📍</span><span>{html.escape(t['map'])}</span></a>
-            <button type="button" class="dock-btn" id="saveVcfBtn"><span class="ico">📇</span><span>{html.escape(t['vcf'])}</span></button>
-          </nav>
+  <header class="desktop-nav" id="desktopNav">
+    <div class="dnav-inner">
+      <a href="#top" class="dnav-brand">
+        <span class="dnav-logo">{avatar_html}</span>
+        <span>{html.escape(biz)}</span>
+      </a>
+      <nav class="dnav-links" aria-label="Section Navigation">
+        {f'<a href="#secCatalog">{html.escape(t["navSrv"])}</a>' if (has_catalog and services) else ''}
+        {f'<a href="#secUpiQr">{html.escape(t["navPay"])}</a>' if (has_upi and upi) else ''}
+        {f'<a href="#secLeadForm">{html.escape(t["navLead"])}</a>' if has_lead else ''}
+      </nav>
+      <div class="dnav-ctas">
+        <a class="dnav-btn" href="{html.escape(tel_href, quote=True)}">📞 {html.escape(t['call'])}</a>
+        <a class="dnav-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">💬 {html.escape(t['wa'])}</a>
+        <button type="button" class="dnav-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
+      </div>
+    </div>
+  </header>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-main">
+        <div class="verified">{html.escape(t['verified'])}</div>
+        <div class="avatar">{avatar_html}</div>
+        <h1>{html.escape(biz)}</h1>
+        {f'<div class="person">{html.escape(person_line)}</div>' if person_line else ''}
+        {f'<div class="tagline">{html.escape(tag)}</div>' if tag else ''}
+        <div class="chips">
+          {f'<span>📍 {html.escape(city)}</span>' if city else ''}
+          {f'<span>🕒 {html.escape(hours)}</span>' if hours else ''}
+          {f'<span>📸 {html.escape(insta)}</span>' if insta else ''}
         </div>
-        <div class="qr-wrap">
-          <div class="qr-grid">{upi_html}{share_html}</div>
+        <div class="desktop-hero-ctas">
+          <a class="dh-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">💬 {html.escape(t['wa'])}</a>
+          <a class="dh-btn" href="{html.escape(tel_href, quote=True)}">📞 {html.escape(t['call'])}</a>
+          <a class="dh-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">📍 {html.escape(t['map'])}</a>
+          <button type="button" class="dh-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
         </div>
       </div>
-      <div class="side-col-wrap">
-        {catalog_html}
-        {lead_html}
-        {branding_html}
-        <div class="manage-bar"><a href="/sites?manage={urllib.parse.quote(slug)}">Owner? Edit Site or View Leads →</a></div>
-      </div>
-    </main>
-  </div>
+      <aside class="hero-side-card">
+        <div class="avatar" style="margin-bottom:4px">{avatar_html}</div>
+        <div class="hero-side-domain">🔒 {html.escape(slug)}.auragravity.in</div>
+        <div class="hero-side-qr" data-qr="{html.escape(live_url, quote=True)}"></div>
+        <span style="font-size:11px;opacity:0.86;font-weight:700">{html.escape(t['shareQr'])}</span>
+      </aside>
+    </div>
+  </section>
+  <main class="site-container" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
+    <nav class="dock" aria-label="Quick Actions">
+      <a class="dock-btn" href="{html.escape(tel_href, quote=True)}"><span class="ico">📞</span><span>{html.escape(t['call'])}</span></a>
+      <a class="dock-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span class="ico">💬</span><span>{html.escape(t['wa'])}</span></a>
+      <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">📍</span><span>{html.escape(t['map'])}</span></a>
+      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">📇</span><span>{html.escape(t['vcf'])}</span></button>
+    </nav>
+    {catalog_html}
+    <div class="bottom-grid">
+      <div class="qr-pair">{upi_html}{share_html}</div>
+      {lead_html}
+    </div>
+    {branding_html}
+    <div class="manage-bar"><a href="/sites?manage={urllib.parse.quote(slug)}">Owner? Edit Site or View Leads →</a></div>
+  </main>
   <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <a class="sticky-btn call" href="{'tel:' + html.escape(phone.replace(' ', ''), quote=True) if phone else '#'}">{html.escape(t['callNow'])}</a>
-    <a class="sticky-btn wa" target="_blank" rel="noopener" href="{'https://wa.me/' + html.escape(wa_num, quote=True) + '?text=' + urllib.parse.quote('Hi, visiting ' + live_url) if wa_num else '#'}">{html.escape(t['waNow'])}</a>
+    <a class="sticky-btn call" href="{html.escape(tel_href, quote=True)}">{html.escape(t['callNow'])}</a>
+    <a class="sticky-btn wa" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}">{html.escape(t['waNow'])}</a>
   </div>
   <script>
     (function () {{
@@ -2508,14 +2561,13 @@ def build_live_site_html(site: dict) -> str:
       document.querySelectorAll('[data-qr]').forEach(function (el) {{ el.innerHTML = qrSvg(el.getAttribute('data-qr')); }});
 
       var vcfMeta = {json.dumps(vcf_meta)};
-      var vcfBtn = document.getElementById('saveVcfBtn');
-      if (vcfBtn) {{
+      document.querySelectorAll('.save-vcf-trigger').forEach(function (vcfBtn) {{
         vcfBtn.addEventListener('click', function () {{
           var vcf = ['BEGIN:VCARD','VERSION:3.0','FN:'+(vcfMeta.fn||''),'ORG:'+(vcfMeta.org||''),'TITLE:'+(vcfMeta.title||''),'TEL;TYPE=CELL:'+(vcfMeta.tel||''),'EMAIL:'+(vcfMeta.email||''),'URL:'+(vcfMeta.url||''),'ADR:;;'+(vcfMeta.adr||''),'END:VCARD'].join('\\r\\n');
           var blob = new Blob([vcf], {{ type: 'text/vcard;charset=utf-8' }});
           var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (vcfMeta.slug || 'contact') + '.vcf'; a.click(); URL.revokeObjectURL(a.href);
         }});
-      }}
+      }});
       var copyBtn = document.getElementById('copyUpiBtn');
       if (copyBtn) {{
         copyBtn.addEventListener('click', async function () {{

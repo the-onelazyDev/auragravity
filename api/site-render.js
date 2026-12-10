@@ -326,6 +326,9 @@ function renderLiveSiteHtml(site) {
   const t = isHi
     ? {
         verified: '✓ सत्यापित बिजनेस वेबसाइट',
+        navSrv: 'सेवाएं',
+        navPay: 'UPI भुगतान',
+        navLead: 'पूछताछ',
         call: 'कॉल करें',
         wa: 'व्हाट्सऐप',
         map: 'लोकेशन',
@@ -351,6 +354,9 @@ function renderLiveSiteHtml(site) {
       }
     : {
         verified: '✓ Verified Business Website',
+        navSrv: 'Services',
+        navPay: 'UPI Pay',
+        navLead: 'Enquiry',
         call: 'Call',
         wa: 'WhatsApp',
         map: 'Maps',
@@ -459,18 +465,10 @@ function renderLiveSiteHtml(site) {
         <a class="sw-cta" href="https://auragravity.in/software">${esc(t.swLead)}</a>
       </footer>`;
 
-  const hasRichCols = Boolean((hasCatalog && services.length) || hasLead);
-  const ogDesc = [role, city, tag].filter(Boolean).join(' • ') || `${biz} official digital card & mini-website.`;
-  const vcfData = {
-    fn: name || biz,
-    org: biz,
-    title: role,
-    tel: phone,
-    email,
-    url: liveUrl,
-    adr: city,
-    slug,
-  };
+  const telHref = phone ? `tel:${phone.replace(/\s+/g, '')}` : '#';
+  const waDirectHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent('Hi, visiting ' + liveUrl)}` : '#';
+  const shareQrSvg = QR.toSvg(liveUrl);
+  const bottomPairCount = (hasUpi && upi ? 1 : 0) + (hasLead ? 1 : 0);
 
   return `<!doctype html>
 <html lang="${isHi ? 'hi' : 'en'}">
@@ -500,17 +498,39 @@ function renderLiveSiteHtml(site) {
       --head-font: ${theme.font};
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: #EAE6DC; color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     a, button, input, textarea { touch-action: manipulation; }
-    .page-shell { min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px 40px; }
-    .site-card {
-      width: 100%; max-width: 520px; background: var(--bg); border-radius: 26px; overflow: hidden;
-      border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(15,23,42,0.14);
-      align-self: flex-start; display: flex; flex-direction: column;
+
+    .desktop-nav {
+      display: none; position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .hero-col-wrap, .side-col-wrap { display: contents; }
-    .hero { order: 1; background: var(--hero-bg); color: var(--hero-fg); padding: 26px 20px 22px; text-align: center; }
+    .dnav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .dnav-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; min-width: 0; }
+    .dnav-logo {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--hero-fg);
+      display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0;
+    }
+    .dnav-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .dnav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+    .dnav-links a:hover { color: var(--accent); }
+    .dnav-ctas { display: flex; align-items: center; gap: 8px; }
+    .dnav-btn {
+      padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border); background: #FFFFFF;
+      font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap;
+    }
+    .dnav-btn.wa { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+
+    .hero { background: var(--hero-bg); color: var(--hero-fg); padding: 26px 18px 22px; }
+    .hero-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .hero-side-card { display: none; }
+    .desktop-hero-ctas { display: none; }
     .verified {
       display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
@@ -521,13 +541,13 @@ function renderLiveSiteHtml(site) {
       display: grid; place-items: center; font-family: var(--head-font); font-size: 28px; font-weight: 800; overflow: hidden;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { margin: 0; font-family: var(--head-font); font-size: clamp(20px, 5vw, 28px); font-weight: 800; line-height: 1.18; overflow-wrap: anywhere; }
-    .person { margin-top: 5px; font-size: 13px; font-weight: 700; opacity: 0.92; overflow-wrap: anywhere; }
-    .tagline { margin-top: 6px; font-size: 12.2px; opacity: 0.84; line-height: 1.45; overflow-wrap: anywhere; }
-    .chips { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 11px; font-weight: 700; }
-    .chips span { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-family: var(--head-font); font-size: clamp(22px, 4.5vw, 40px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+    .person { margin-top: 6px; font-size: 14px; font-weight: 700; opacity: 0.92; overflow-wrap: anywhere; }
+    .tagline { margin-top: 8px; font-size: 13.5px; opacity: 0.86; line-height: 1.5; max-width: 620px; overflow-wrap: anywhere; }
+    .chips { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; font-size: 11.5px; font-weight: 700; }
+    .chips span { background: rgba(255,255,255,0.15); padding: 5px 11px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
 
-    .dock-wrap { order: 2; padding: 16px 16px 0; }
+    .site-container { max-width: 1120px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
     .dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .dock-btn {
       min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -537,82 +557,89 @@ function renderLiveSiteHtml(site) {
     .dock-btn.wa { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
     .dock-btn .ico { font-size: 17px; }
 
-    #secCatalog { order: 3; margin: 14px 16px 0; }
-    .qr-wrap { order: 4; padding: 14px 16px 0; }
-    #secLeadForm { order: 5; margin: 14px 16px 0; }
-    #siteBrandingFooter { order: 6; margin: 14px 16px 0; }
-    .manage-bar { order: 7; text-align: center; padding: 14px 16px 20px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .manage-bar a { text-decoration: underline; }
-
-    .card-sec { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
-    .sec-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
-    .sec-sub { font-size: 10px; opacity: 0.8; }
-    .srv-list { display: flex; flex-direction: column; gap: 8px; }
-    .srv-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
-    .srv-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .srv-thumb { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
-    .srv-title { font-size: 13px; font-weight: 700; color: var(--fg); line-height: 1.3; overflow-wrap: anywhere; }
-    .srv-price { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .card-sec { background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }
+    .sec-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
+    .sec-sub { font-size: 10.5px; opacity: 0.8; }
+    .srv-list { display: flex; flex-direction: column; gap: 10px; }
+    .srv-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 13px; background: var(--bg); border: 1px solid var(--border); }
+    .srv-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .srv-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+    .srv-title { font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
+    .srv-price { font-size: 12px; font-weight: 800; color: var(--accent); margin-top: 3px; }
     .srv-btn {
       flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
-      padding: 8px 12px; border-radius: 9px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC;
-      font-size: 11.5px; font-weight: 800; white-space: nowrap;
+      padding: 8px 13px; border-radius: 10px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
     }
 
-    .qr-grid { display: grid; grid-template-columns: ${hasUpi && upi ? '1fr 1fr' : '1fr'}; gap: 10px; }
-    .qr-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
-    .qr-title { font-size: 11px; font-weight: 800; color: var(--fg); }
-    .qr-svg svg { width: 96px; height: 96px; border: 1px solid #E2E8F0; border-radius: 9px; padding: 4px; background: #fff; display: block; }
-    .qr-meta { font-size: 10.2px; color: var(--muted); font-weight: 700; word-break: break-all; }
-    .qr-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .bottom-grid { display: flex; flex-direction: column; gap: 14px; }
+    .qr-pair { display: grid; grid-template-columns: ${hasUpi && upi ? '1fr 1fr' : '1fr'}; gap: 12px; }
+    .qr-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }
+    .qr-title { font-size: 12px; font-weight: 800; color: var(--fg); }
+    .qr-svg svg { width: 108px; height: 108px; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px; background: #fff; display: block; }
+    .qr-meta { font-size: 11px; color: var(--muted); font-weight: 700; word-break: break-all; }
+    .qr-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 240px; }
     .qr-btn {
       min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%;
-      border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 9px;
-      padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .qr-btn.primary { background: var(--hero-bg); color: var(--hero-fg); border-color: transparent; }
 
-    .lead-form { display: flex; flex-direction: column; gap: 8px; }
+    .lead-form { display: flex; flex-direction: column; gap: 9px; }
     .lead-form input, .lead-form textarea {
       width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-      border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600;
+      border-radius: 11px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600;
     }
     .lead-submit { min-height: 44px; border: none; border-radius: 11px; padding: 11px; background: var(--hero-bg); color: var(--hero-fg); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
     .lead-status { font-size: 12.5px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 8px; padding: 8px 10px; }
     .hidden { display: none !important; }
-    .site-footer { border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
-    .viral-cta { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .sw-cta { display: block; padding: 10px; border-radius: 11px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 11.5px; font-weight: 800; }
-
+    .site-footer { border-top: 1px dashed var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+    .viral-cta { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sw-cta { display: inline-block; margin: 0 auto; padding: 10px 16px; border-radius: 12px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 12px; font-weight: 800; }
+    .manage-bar { text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; padding-bottom: 12px; }
+    .manage-bar a { text-decoration: underline; }
     .mobile-sticky-bar { display: none; }
 
-    @media (min-width: 641px) and (max-width: 899px) {
-      .site-card { max-width: 560px; }
+    @media (min-width: 768px) {
+      .desktop-nav { display: block; }
+      .dock { display: none; }
+      .hero { padding: 40px 24px; }
+      .site-container { padding: 28px 24px 48px; gap: 22px; }
+      .srv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+      .srv-item { flex-direction: column; align-items: stretch; justify-content: space-between; padding: 14px; }
+      .srv-btn { width: 100%; }
+      .desktop-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: center; }
+      .dh-btn {
+        min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28);
+        background: rgba(255,255,255,0.14); color: var(--hero-fg); cursor: pointer;
+      }
+      .dh-btn.wa { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
     }
     @media (min-width: 900px) {
-      .site-card.has-rich-cols {
-        max-width: 940px;
+      .hero-inner {
+        display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; text-align: left;
+      }
+      .hero-main .avatar { display: none; }
+      .chips, .desktop-hero-ctas { justify-content: flex-start; }
+      .hero-side-card {
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+        background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 22px; padding: 20px; backdrop-filter: blur(8px);
+      }
+      .hero-side-qr svg { width: 108px; height: 108px; border-radius: 10px; padding: 4px; background: #FFFFFF; display: block; }
+      .hero-side-domain { font-size: 12px; font-weight: 800; letter-spacing: 0.02em; background: rgba(0,0,0,0.24); padding: 5px 12px; border-radius: 999px; }
+      .bottom-grid {
         display: grid;
-        grid-template-columns: 380px 1fr;
-        align-items: stretch;
+        grid-template-columns: ${bottomPairCount === 2 ? '0.9fr 1.1fr' : 'minmax(0, 600px)'};
+        justify-content: ${bottomPairCount === 2 ? 'stretch' : 'center'};
+        gap: 20px; align-items: start;
       }
-      .site-card.has-rich-cols .hero-col-wrap {
-        display: flex; flex-direction: column; gap: 14px;
-        border-right: 1px solid var(--border); padding-bottom: 18px;
-      }
-      .site-card.has-rich-cols .side-col-wrap {
-        display: flex; flex-direction: column; gap: 14px; padding: 18px;
-      }
-      .site-card.has-rich-cols .dock-wrap,
-      .site-card.has-rich-cols .qr-wrap { padding: 0 16px; }
-      .site-card.has-rich-cols #secCatalog,
-      .site-card.has-rich-cols #secLeadForm,
-      .site-card.has-rich-cols #siteBrandingFooter { margin: 0; }
-      .site-card.has-rich-cols .manage-bar { padding: 8px 0 0; }
+      .qr-pair { grid-template-columns: 1fr; }
+      #secShareQr { display: none; }
     }
     @media (max-width: 640px) {
-      .page-shell { padding: 0; background: var(--bg); }
-      .site-card { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; box-shadow: none; }
       .lead-form input, .lead-form textarea { font-size: 16px; }
       .manage-bar { padding-bottom: 84px; }
       .mobile-sticky-bar {
@@ -632,70 +659,96 @@ function renderLiveSiteHtml(site) {
     }
     @media (max-width: 360px) {
       .dock { grid-template-columns: repeat(2, 1fr); }
-      .qr-grid { grid-template-columns: 1fr; }
+      .qr-pair { grid-template-columns: 1fr; }
       .srv-item { flex-wrap: wrap; }
       .srv-btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <main class="site-card ${hasRichCols ? 'has-rich-cols' : ''}" data-slug="${esc(slug)}" data-plan="${esc(site.plan_status || 'trial')}">
-      <div class="hero-col-wrap">
-        <header class="hero">
-          <div class="verified">${esc(t.verified)}</div>
-          <div class="avatar">${avatarHtml}</div>
-          <h1>${esc(biz)}</h1>
-          ${(name || role) ? `<div class="person">${esc([name, role].filter(Boolean).join(' • '))}</div>` : ''}
-          ${tag ? `<div class="tagline">${esc(tag)}</div>` : ''}
-          <div class="chips">
-            ${city ? `<span>📍 ${esc(city)}</span>` : ''}
-            ${hours ? `<span>🕒 ${esc(hours)}</span>` : ''}
-            ${insta ? `<span>📸 ${esc(insta)}</span>` : ''}
-          </div>
-        </header>
+  <header class="desktop-nav" id="desktopNav">
+    <div class="dnav-inner">
+      <a href="#top" class="dnav-brand">
+        <span class="dnav-logo">${avatarHtml}</span>
+        <span>${esc(biz)}</span>
+      </a>
+      <nav class="dnav-links" aria-label="Section Navigation">
+        ${hasCatalog && services.length ? `<a href="#secCatalog">${esc(t.navSrv)}</a>` : ''}
+        ${hasUpi && upi ? `<a href="#secUpiQr">${esc(t.navPay)}</a>` : ''}
+        ${hasLead ? `<a href="#secLeadForm">${esc(t.navLead)}</a>` : ''}
+      </nav>
+      <div class="dnav-ctas">
+        <a class="dnav-btn" href="${esc(telHref)}">📞 ${esc(t.call)}</a>
+        <a class="dnav-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">💬 ${esc(t.wa)}</a>
+        <button type="button" class="dnav-btn save-vcf-trigger">📇 ${esc(t.vcf)}</button>
+      </div>
+    </div>
+  </header>
 
-        <div class="dock-wrap">
-          <nav class="dock" aria-label="Quick Actions">
-            <a class="dock-btn" href="${phone ? 'tel:' + esc(phone.replace(/\s+/g, '')) : '#'}"><span class="ico">📞</span><span>${esc(t.call)}</span></a>
-            <a class="dock-btn wa" target="_blank" rel="noopener" href="${waNum ? 'https://wa.me/' + esc(waNum) + '?text=' + encodeURIComponent('Hi, visiting ' + liveUrl) : '#'}"><span class="ico">💬</span><span>${esc(t.wa)}</span></a>
-            <a class="dock-btn" target="_blank" rel="noopener" href="${esc(mapDest)}"><span class="ico">📍</span><span>${esc(t.map)}</span></a>
-            <button type="button" class="dock-btn" id="saveVcfBtn"><span class="ico">📇</span><span>${esc(t.vcf)}</span></button>
-          </nav>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-main">
+        <div class="verified">${esc(t.verified)}</div>
+        <div class="avatar">${avatarHtml}</div>
+        <h1>${esc(biz)}</h1>
+        ${(name || role) ? `<div class="person">${esc([name, role].filter(Boolean).join(' • '))}</div>` : ''}
+        ${tag ? `<div class="tagline">${esc(tag)}</div>` : ''}
+        <div class="chips">
+          ${city ? `<span>📍 ${esc(city)}</span>` : ''}
+          ${hours ? `<span>🕒 ${esc(hours)}</span>` : ''}
+          ${insta ? `<span>📸 ${esc(insta)}</span>` : ''}
         </div>
-
-        <div class="qr-wrap">
-          <div class="qr-grid">
-            ${upiSection}
-            ${shareSection}
-          </div>
+        <div class="desktop-hero-ctas">
+          <a class="dh-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">💬 ${esc(t.wa)}</a>
+          <a class="dh-btn" href="${esc(telHref)}">📞 ${esc(t.call)}</a>
+          <a class="dh-btn" target="_blank" rel="noopener" href="${esc(mapDest)}">📍 ${esc(t.map)}</a>
+          <button type="button" class="dh-btn save-vcf-trigger">📇 ${esc(t.vcf)}</button>
         </div>
       </div>
 
-      <div class="side-col-wrap">
-        ${catalogSection}
+      <aside class="hero-side-card">
+        <div class="avatar" style="margin-bottom:4px">${avatarHtml}</div>
+        <div class="hero-side-domain">🔒 ${esc(slug)}.auragravity.in</div>
+        <div class="hero-side-qr">${shareQrSvg}</div>
+        <span style="font-size:11px;opacity:0.86;font-weight:700">${esc(t.shareQr)}</span>
+      </aside>
+    </div>
+  </section>
 
-        ${leadSection}
+  <main class="site-container" data-slug="${esc(slug)}" data-plan="${esc(site.plan_status || 'trial')}">
+    <nav class="dock" aria-label="Quick Actions">
+      <a class="dock-btn" href="${esc(telHref)}"><span class="ico">📞</span><span>${esc(t.call)}</span></a>
+      <a class="dock-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}"><span class="ico">💬</span><span>${esc(t.wa)}</span></a>
+      <a class="dock-btn" target="_blank" rel="noopener" href="${esc(mapDest)}"><span class="ico">📍</span><span>${esc(t.map)}</span></a>
+      <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">📇</span><span>${esc(t.vcf)}</span></button>
+    </nav>
 
-        ${brandingFooter}
+    ${catalogSection}
 
-        <div class="manage-bar">
-          <a href="https://auragravity.in/sites?manage=${encodeURIComponent(slug)}">Owner? Edit Site or View Leads →</a>
-        </div>
+    <div class="bottom-grid">
+      <div class="qr-pair">
+        ${upiSection}
+        ${shareSection}
       </div>
-    </main>
-  </div>
+      ${leadSection}
+    </div>
+
+    ${brandingFooter}
+
+    <div class="manage-bar">
+      <a href="https://auragravity.in/sites?manage=${encodeURIComponent(slug)}">Owner? Edit Site or View Leads →</a>
+    </div>
+  </main>
 
   <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <a class="sticky-btn call" href="${phone ? 'tel:' + esc(phone.replace(/\s+/g, '')) : '#'}">${esc(t.callNow)}</a>
-    <a class="sticky-btn wa" target="_blank" rel="noopener" href="${waNum ? 'https://wa.me/' + esc(waNum) + '?text=' + encodeURIComponent('Hi, visiting ' + liveUrl) : '#'}">${esc(t.waNow)}</a>
+    <a class="sticky-btn call" href="${esc(telHref)}">${esc(t.callNow)}</a>
+    <a class="sticky-btn wa" target="_blank" rel="noopener" href="${esc(waDirectHref)}">${esc(t.waNow)}</a>
   </div>
 
   <script>
     (function () {
       var vcfMeta = ${JSON.stringify(vcfData)};
-      var vcfBtn = document.getElementById('saveVcfBtn');
-      if (vcfBtn) {
+      document.querySelectorAll('.save-vcf-trigger').forEach(function (vcfBtn) {
         vcfBtn.addEventListener('click', function () {
           var vcf = [
             'BEGIN:VCARD',
@@ -716,7 +769,7 @@ function renderLiveSiteHtml(site) {
           a.click();
           URL.revokeObjectURL(a.href);
         });
-      }
+      });
 
       var copyUpiBtn = document.getElementById('copyUpiBtn');
       if (copyUpiBtn) {

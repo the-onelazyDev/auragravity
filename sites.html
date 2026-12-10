@@ -315,6 +315,44 @@
     .viral-link { font-size: 11px; font-weight: 700; color: var(--card-muted); }
     .sw-lead-btn { display: block; padding: 8px 10px; border-radius: 10px; background: var(--card-accent-soft); font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
 
+    /* DESKTOP BROWSER PREVIEW FRAME */
+    .desktop-frame {
+      width: 100%; max-width: 820px; background: #FFFFFF; border-radius: 18px; overflow: hidden;
+      border: 1px solid #CBD5E1; box-shadow: 0 24px 60px rgba(17, 24, 39, 0.16);
+    }
+    .dprev-chrome {
+      background: #F1F5F9; padding: 8px 14px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid #E2E8F0; font-size: 12px; font-weight: 700; color: #334155;
+    }
+    .dprev-dots { display: flex; gap: 5px; }
+    .dprev-dots span { width: 9px; height: 9px; border-radius: 50%; background: #CBD5E1; }
+    .dprev-url { flex: 1; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; color: #0F172A; }
+    .dprev-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px;
+      background: #FFFFFF; border-bottom: 1px solid var(--card-border);
+    }
+    .dprev-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--card-fg); }
+    .dprev-logo { width: 28px; height: 28px; border-radius: 50%; background: var(--card-hero-bg); color: var(--card-hero-fg); display: grid; place-items: center; font-size: 11px; overflow: hidden; }
+    .dprev-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .dprev-nav-right { display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; color: var(--card-muted); }
+    .dprev-hero {
+      background: var(--card-hero-bg); color: var(--card-hero-fg); padding: 26px 22px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; align-items: center;
+    }
+    .dprev-hero h2 { margin: 6px 0 4px; font-family: var(--card-font-head); font-size: 26px; font-weight: 800; line-height: 1.15; }
+    .dprev-ctas { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .dprev-ctas span { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); }
+    .dprev-ctas span.wa { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+    .dprev-side {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px;
+    }
+    .dprev-side .qr-mount svg { width: 76px; height: 76px; }
+    .dprev-body { background: var(--card-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .dprev-srv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .dprev-bottom { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 14px; align-items: start; }
+    .dprev-bottom.single { grid-template-columns: minmax(0, 440px); justify-content: center; }
+
     /* PRINTABLE VISITING CARD */
     .print-sheet { width: 100%; max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .vc-wrap { width: 100%; max-width: 490px; display: flex; flex-direction: column; gap: 6px; }
@@ -393,7 +431,7 @@
       .topbar, .mob-tabs, .editor-pane, .stage-status, .toast, .modal-backdrop { display: none !important; }
       .studio { display: block !important; padding: 0 !important; }
       .preview-pane { position: static !important; background: #FFFFFF !important; border: none !important; padding: 12mm 0 !important; }
-      #viewMini { display: none !important; }
+      #viewMini, #viewDesktop { display: none !important; }
       #viewPrint { display: flex !important; }
       .vc-card { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -415,7 +453,8 @@
         <button type="button" class="seg-btn" data-lang="hi">🇮🇳 हिन्दी</button>
       </div>
       <div class="seg-group" id="modeToggle" aria-label="Preview view toggle">
-        <button type="button" class="seg-btn active" data-mode="mini">📱 Mini-Site</button>
+        <button type="button" class="seg-btn active" data-mode="mini">📱 Mobile</button>
+        <button type="button" class="seg-btn" data-mode="desktop">💻 Desktop</button>
         <button type="button" class="seg-btn" data-mode="print">🪪 Print Card</button>
       </div>
       <button type="button" class="nav-btn" id="openManageBtn">🔑 My Site / Leads</button>
@@ -455,7 +494,7 @@
               <input type="checkbox" checked disabled />
               <div>
                 <div class="addon-name">Base Website Hosting &amp; Card</div>
-                <div class="addon-desc">{slug}.auragravity.in • 100% Mobile-Responsive + Sticky Call/WhatsApp Bar, Maps, .vcf &amp; Print PDF</div>
+                <div class="addon-desc">{slug}.auragravity.in • Desktop + Mobile Website, Sticky Call/WA Bar, Maps, .vcf &amp; Print PDF</div>
               </div>
             </div>
             <span class="addon-price" style="color:#065F46">₹99/mo</span>
@@ -706,6 +745,73 @@
               <a href="/" class="viral-link" id="viralLink">Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →</a>
               <a href="/software" class="sw-lead-btn" id="swLeadBtn">Need custom Showroom POS, CRM or ERP? → Explore AuraGravity Software</a>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktop-frame hidden" id="viewDesktop">
+        <div class="dprev-chrome">
+          <div class="dprev-dots"><span></span><span></span><span></span></div>
+          <div class="dprev-url">🔒 https://<span id="deskUrlText">sharmamotors.auragravity.in</span></div>
+        </div>
+        <div class="dprev-nav">
+          <div class="dprev-brand">
+            <span class="dprev-logo" id="deskNavLogo">SM</span>
+            <span id="deskNavBiz">Sharma Motors &amp; Detailing</span>
+          </div>
+          <div class="dprev-nav-right">
+            <span id="deskNavSrvLink">Services</span>
+            <span id="deskNavUpiLink">UPI Pay</span>
+            <span id="deskNavLeadLink">Enquiry</span>
+            <span style="padding:4px 10px;border-radius:999px;background:#16A34A;color:#fff">💬 WhatsApp</span>
+          </div>
+        </div>
+        <div class="dprev-hero">
+          <div>
+            <div class="mini-verified" id="deskVerified">✓ Verified Business Website</div>
+            <h2 id="deskBiz">Sharma Motors &amp; Detailing</h2>
+            <div class="mini-person" id="deskPerson">Rajesh Sharma</div>
+            <div class="mini-tag" id="deskTag"></div>
+            <div class="mini-meta" style="justify-content:flex-start">
+              <span id="deskCity">📍 Dehradun</span>
+              <span id="deskHours">🕒 10 AM – 8 PM</span>
+            </div>
+            <div class="dprev-ctas">
+              <span class="wa">💬 WhatsApp</span>
+              <span>📞 Call</span>
+              <span>📍 Maps</span>
+              <span>📇 Save .vcf</span>
+            </div>
+          </div>
+          <div class="dprev-side">
+            <div style="font-size:10.5px;font-weight:800;opacity:0.9" id="deskDomainPill">sharmamotors.auragravity.in</div>
+            <div class="qr-mount" id="deskShareQrMount"></div>
+            <span style="font-size:10px;opacity:0.85;font-weight:700" id="deskShareCap">Share Website</span>
+          </div>
+        </div>
+        <div class="dprev-body">
+          <div class="mini-sec" id="prevDeskCat">
+            <div class="mini-sec-h"><span id="deskSrvHead">Products &amp; Services</span><span id="deskTapEnq">Tap to WhatsApp</span></div>
+            <div class="dprev-srv-grid" id="deskSrvMount"></div>
+          </div>
+          <div class="dprev-bottom" id="prevDeskBottom">
+            <div class="qr-card" id="prevDeskUpi">
+              <div class="qr-lbl" id="deskPayQr">Scan &amp; Pay (UPI)</div>
+              <div class="qr-mount" id="deskUpiQrMount"></div>
+              <div class="qr-sub" id="deskUpiLabel">amitcse21@okicici</div>
+              <span class="qr-mini-btn" style="background:var(--card-hero-bg);color:var(--card-hero-fg)">Pay via UPI App</span>
+            </div>
+            <div class="mini-sec" id="prevDeskLead">
+              <div class="mini-sec-h"><span id="deskLeadHead">Request a Callback / Inquiry</span></div>
+              <div class="demo-lead-mock">
+                <input type="text" readonly placeholder="Your Name" />
+                <input type="text" readonly placeholder="Phone / WhatsApp Number" />
+                <button type="button" id="deskLeadBtn">Send Inquiry →</button>
+              </div>
+            </div>
+          </div>
+          <div class="mini-footer" id="prevDeskFooter">
+            <span class="viral-link" id="deskViralLink">Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →</span>
           </div>
         </div>
       </div>
@@ -1195,6 +1301,7 @@
         document.querySelectorAll('#modeToggle .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
         document.querySelectorAll('#cycleRow .cycle-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.cycle) === state.cycleMonths));
         $('viewMini').classList.toggle('hidden', state.mode !== 'mini');
+        $('viewDesktop').classList.toggle('hidden', state.mode !== 'desktop');
         $('viewPrint').classList.toggle('hidden', state.mode !== 'print');
 
         const { monthly, desc } = calcPricing();
@@ -1265,7 +1372,7 @@
         $('prevLeadSec').classList.toggle('hidden', !showLead);
         $('prevBrandingFooter').classList.toggle('hidden', hideBrand);
 
-        $('miniSrvMount').innerHTML = state.services.map(s => {
+        const srvCardsHtml = state.services.map(s => {
           const href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi, enquiring about "${s.title}" (${s.price}) on ${liveUrl}`)}`;
           return `
             <div class="srv-card-item">
@@ -1276,13 +1383,47 @@
               <a class="srv-enq" target="_blank" rel="noopener" href="${href}">${t.enqBtn}</a>
             </div>`;
         }).join('');
+        $('miniSrvMount').innerHTML = srvCardsHtml;
 
         const upi = (state.upi || 'amitcse21@okicici').trim();
         $('upiQrLabel').textContent = upi;
-        $('upiQrMount').innerHTML = QR.toSvg(`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(state.biz || 'Business')}&cu=INR`);
+        const upiSvg = QR.toSvg(`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(state.biz || 'Business')}&cu=INR`);
+        $('upiQrMount').innerHTML = upiSvg;
         const siteSvg = QR.toSvg(liveUrl);
         $('siteQrMount').innerHTML = siteSvg;
         $('pBackQrMount').innerHTML = siteSvg;
+
+        // Hydrate Desktop preview (#viewDesktop)
+        $('deskUrlText').textContent = liveHost;
+        $('deskNavLogo').innerHTML = avHtml;
+        $('deskNavBiz').textContent = state.biz || 'Your Business';
+        $('deskNavSrvLink').classList.toggle('hidden', !showCat);
+        $('deskNavUpiLink').classList.toggle('hidden', !showUpi);
+        $('deskNavLeadLink').classList.toggle('hidden', !showLead);
+        $('deskVerified').textContent = t.verified;
+        $('deskBiz').textContent = state.biz || 'Your Business';
+        $('deskPerson').textContent = [state.name, state.role].filter(Boolean).join(' • ');
+        $('deskTag').textContent = state.tag;
+        $('deskCity').textContent = '📍 ' + (state.city || 'India');
+        $('deskHours').textContent = '🕒 ' + (state.hours || 'Open Today');
+        $('deskDomainPill').textContent = liveHost;
+        $('deskShareQrMount').innerHTML = siteSvg;
+        $('deskShareCap').textContent = t.shareQr;
+        $('deskSrvHead').textContent = t.srvHead;
+        $('deskTapEnq').textContent = t.tapEnq;
+        $('deskSrvMount').innerHTML = srvCardsHtml;
+        $('prevDeskCat').classList.toggle('hidden', !showCat);
+        $('prevDeskUpi').classList.toggle('hidden', !showUpi);
+        $('deskPayQr').textContent = t.payQr;
+        $('deskUpiQrMount').innerHTML = upiSvg;
+        $('deskUpiLabel').textContent = upi;
+        $('prevDeskLead').classList.toggle('hidden', !showLead);
+        $('deskLeadHead').textContent = t.leadHead;
+        $('deskLeadBtn').textContent = t.leadBtn;
+        $('prevDeskBottom').classList.toggle('hidden', !showUpi && !showLead);
+        $('prevDeskBottom').classList.toggle('single', !(showUpi && showLead));
+        $('prevDeskFooter').classList.toggle('hidden', hideBrand);
+        $('deskViralLink').innerHTML = t.viral;
 
         $('pFrontBiz').textContent = state.biz; $('pFrontTag').textContent = state.tag;
         $('pFrontName').textContent = state.name; $('pFrontRole').textContent = state.role;
