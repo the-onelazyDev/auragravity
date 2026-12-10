@@ -1713,10 +1713,10 @@
           }
           state.unlockedFeatures = new Set(Array.isArray(data.active_features) ? data.active_features : []);
           state.planStatus = data.plan_status || 'trial';
-          const subUrl = `https://auragravity.in/${slug}`;
+          const subUrl = `https://${slug}.auragravity.in`;
           const pathUrl = `/${slug}`;
           $('pubSubLink').textContent = subUrl;
-          $('pubPathLink').textContent = `https://${slug}.auragravity.in`;
+          $('pubPathLink').textContent = `https://auragravity.in/${slug}`;
           $('pubPathLink').href = pathUrl;
           $('pubVisitBtn').href = pathUrl;
           $('pubTrialNote').textContent = `Plan: ${state.planStatus.toUpperCase()} (${data.days_left ?? 7} days remaining). Full Demo active for your configured features: ${[...state.selectedFeatures].join(', ') || 'Base Hosting'}.`;
