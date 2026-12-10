@@ -10,6 +10,14 @@
     }
   },
   "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(?<sub>[a-z0-9-]+)\\.auragravity\\.in" }],
+      "missing": [{ "type": "host", "value": "www.auragravity.in" }],
+      "destination": "/api/site-render?slug=:sub"
+    },
+    { "source": "/s/:slug", "destination": "/api/site-render?slug=:slug" },
+    { "source": "/card", "destination": "/sites" },
     { "source": "/vs/(.*)", "destination": "/cosmos" },
     { "source": "/galaxy/(.*)", "destination": "/cosmos" },
     { "source": "/brand/(.*)", "destination": "/cosmos" },

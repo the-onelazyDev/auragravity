@@ -5,13 +5,16 @@ Stores all brands, product moons, rivalries, live votes, and Supernova campaigns
 permanently in `auragravity.db` while mirroring the exact Supabase schema.
 """
 
+import hashlib
 import html
 import json
+import math
 import os
 import re
 import sqlite3
 import urllib.request
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -735,6 +738,43 @@ def init_db() -> None:
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             last_used_at DATETIME
         );
+
+        CREATE TABLE IF NOT EXISTS user_sites (
+            slug TEXT PRIMARY KEY,
+            pin_hash TEXT NOT NULL,
+            owner_phone TEXT NOT NULL DEFAULT '',
+            payload_json TEXT NOT NULL DEFAULT '{}',
+            plan_status TEXT NOT NULL DEFAULT 'trial',
+            active_features_json TEXT NOT NULL DEFAULT '[]',
+            monthly_price INTEGER NOT NULL DEFAULT 99,
+            trial_ends_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            view_count INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS site_plan_codes (
+            code TEXT PRIMARY KEY,
+            target_slug TEXT,
+            features_json TEXT NOT NULL DEFAULT '[]',
+            duration_days INTEGER NOT NULL DEFAULT 30,
+            max_uses INTEGER NOT NULL DEFAULT 1,
+            used_count INTEGER NOT NULL DEFAULT 0,
+            redeemed_slug TEXT,
+            redeemed_at TEXT,
+            note TEXT NOT NULL DEFAULT '',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS site_leads (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            site_slug TEXT NOT NULL,
+            visitor_name TEXT NOT NULL,
+            visitor_phone TEXT NOT NULL,
+            message TEXT NOT NULL DEFAULT '',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
         """
     )
 
@@ -834,6 +874,14 @@ def init_db() -> None:
             "INSERT OR IGNORE INTO invoice_pro_codes (code, buyer_name, buyer_phone, max_uses, is_active) VALUES (?, ?, '7417174025', 2, 1)",
             (c, f"Invoice Slot {idx}"),
         )
+
+    cur.execute(
+        """
+        INSERT OR IGNORE INTO site_plan_codes (code, target_slug, features_json, duration_days, max_uses, note)
+        VALUES ('SITE-DEMO-FULL30', NULL, ?, 30, 50, 'Local demo 30-day Full Power Pack')
+        """,
+        (json.dumps(["upi_qr", "catalog", "lead_form", "pro_brand"]),),
+    )
 
     if cur.execute("SELECT COUNT(*) FROM brands").fetchone()[0] == 0:
         for b in SEED_BRANDS:
@@ -1742,6 +1790,716 @@ def redeem_invoice_pro(code: str, device_id: str) -> dict:
     return _redeem_pro_unified(code, device_id, "redeem_invoice_pro_code", "invoice_pro_codes", "invoice_pro_templates")
 
 
+RESERVED_SITE_SLUGS = {
+    "www", "api", "app", "admin", "mail", "blog", "shop", "sites", "card",
+    "biodata", "invite", "invoice", "resume", "passport", "pdf", "carousel",
+    "software", "letter", "ask", "cosmos", "auragravity", "s", "a", "l",
+    "cdn", "assets", "static", "support", "help", "status", "billing",
+}
+
+SITE_FREE_THEMES = {
+    "ivory": {
+        "bg": "#FFFDF8", "fg": "#1C1917", "muted": "#57534E", "accent": "#B45309",
+        "soft": "#FEF3C7", "border": "#E7DEC8",
+        "heroBg": "linear-gradient(135deg, #1C1917 0%, #44403C 100%)", "heroFg": "#FFFFFF",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+    },
+    "slate": {
+        "bg": "#F8FAFC", "fg": "#0F172A", "muted": "#475569", "accent": "#1D4ED8",
+        "soft": "#DBEAFE", "border": "#CBD5E1",
+        "heroBg": "linear-gradient(135deg, #0F172A 0%, #334155 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+    },
+    "emerald": {
+        "bg": "#F4FBF7", "fg": "#064E3B", "muted": "#374151", "accent": "#047857",
+        "soft": "#D1FAE5", "border": "#A7F3D0",
+        "heroBg": "linear-gradient(135deg, #022C22 0%, #065F46 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+    },
+}
+
+SITE_PRO_THEMES = {
+    "obsidian": {
+        "bg": "#FAF9F6", "fg": "#0F172A", "muted": "#475569", "accent": "#D97706",
+        "soft": "#FEF3C7", "border": "#E2E8F0",
+        "heroBg": "linear-gradient(135deg, #09090B 0%, #27272A 100%)", "heroFg": "#FDE68A",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+    },
+    "marble": {
+        "bg": "#FAF7F5", "fg": "#271219", "muted": "#6B4F57", "accent": "#881337",
+        "soft": "#FFE4E6", "border": "#F3D4DA",
+        "heroBg": "linear-gradient(135deg, #4C0519 0%, #881337 100%)", "heroFg": "#FFF1F2",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+    },
+    "sapphire": {
+        "bg": "#F4F7FC", "fg": "#0F172A", "muted": "#475569", "accent": "#1D4ED8",
+        "soft": "#DBEAFE", "border": "#BFDBFE",
+        "heroBg": "linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+    },
+    "saffron": {
+        "bg": "#FFFBF2", "fg": "#291507", "muted": "#6D4C3D", "accent": "#C2410C",
+        "soft": "#FFEDD5", "border": "#FED7AA",
+        "heroBg": "linear-gradient(135deg, #7C2D12 0%, #C2410C 100%)", "heroFg": "#FFFBEB",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+    },
+}
+
+
+def _sanitize_site_slug(raw: str) -> str:
+    s = re.sub(r"[^a-z0-9-]", "", str(raw or "").strip().lower()).strip("-")
+    return s[:32]
+
+
+def _site_pin_hash(slug: str, pin: str) -> str:
+    return hashlib.sha256(f"{slug}:{str(pin or '').strip()}".encode("utf-8")).hexdigest()
+
+
+def _sanitize_site_img(raw: str, max_len: int = 280000) -> str:
+    s = str(raw or "").strip()
+    if len(s) <= max_len and re.match(r"^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$", s, re.I):
+        return s
+    return ""
+
+
+def _sanitize_site_payload(raw: dict) -> dict:
+    p = raw if isinstance(raw, dict) else {}
+    valid_themes = set(SITE_FREE_THEMES) | set(SITE_PRO_THEMES)
+    theme = str(p.get("theme") or "ivory").strip().lower()
+    if theme not in valid_themes:
+        theme = "ivory"
+    lang = "hi" if p.get("lang") == "hi" else "en"
+    raw_svcs = p.get("services") if isinstance(p.get("services"), list) else []
+    services = []
+    for s in raw_svcs[:8]:
+        if not isinstance(s, dict):
+            continue
+        title = str(s.get("title") or "").strip()[:90]
+        if not title:
+            continue
+        services.append({
+            "title": title,
+            "price": str(s.get("price") or "").strip()[:32],
+            "photo": _sanitize_site_img(s.get("photo") or "", 120000),
+        })
+    return {
+        "lang": lang,
+        "theme": theme,
+        "biz": str(p.get("biz") or "").strip()[:90],
+        "name": str(p.get("name") or "").strip()[:70],
+        "role": str(p.get("role") or "").strip()[:90],
+        "city": str(p.get("city") or "").strip()[:80],
+        "tag": str(p.get("tag") or "").strip()[:160],
+        "phone": str(p.get("phone") or "").strip()[:24],
+        "wa": str(p.get("wa") or "").strip()[:24],
+        "email": str(p.get("email") or "").strip()[:90],
+        "hours": str(p.get("hours") or "").strip()[:60],
+        "upi": str(p.get("upi") or "").strip()[:70],
+        "insta": str(p.get("insta") or "").strip()[:60],
+        "mapUrl": str(p.get("mapUrl") or "").strip()[:300],
+        "photoData": _sanitize_site_img(p.get("photoData") or "", 280000),
+        "services": services,
+    }
+
+
+def _iso_days_left(expires_iso: str) -> tuple[bool, int]:
+    try:
+        dt = datetime.fromisoformat(str(expires_iso).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        now = datetime.now(timezone.utc)
+        diff = (dt - now).total_seconds()
+        return (diff <= 0, max(0, math.ceil(diff / 86400.0)))
+    except Exception:
+        return (False, 7)
+
+
+def site_check_slug(slug: str) -> dict:
+    s = _sanitize_site_slug(slug)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", s):
+        return {"ok": True, "available": False, "reserved": False, "reason": "Use 3–32 lowercase letters, numbers, or hyphens."}
+    if s in RESERVED_SITE_SLUGS:
+        return {"ok": True, "available": False, "reserved": True, "reason": "This link name is reserved by AuraGravity."}
+    conn = get_conn()
+    row = conn.execute("SELECT 1 FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    conn.close()
+    if row:
+        return {"ok": True, "available": False, "reserved": False, "reason": "Already claimed — enter Owner PIN to edit."}
+    return {"ok": True, "available": True, "reserved": False, "reason": "Available!"}
+
+
+def site_publish_or_update(slug: str, pin: str, owner_phone: str, payload: dict, monthly_price: int) -> dict:
+    s = _sanitize_site_slug(slug)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", s) or s in RESERVED_SITE_SLUGS:
+        return {"ok": False, "error": "Invalid or reserved website link name."}
+    pin_clean = str(pin or "").strip()
+    if len(pin_clean) < 4 or len(pin_clean) > 16:
+        return {"ok": False, "error": "Choose an Owner PIN (4 to 16 characters) so only you can edit."}
+    ph = _site_pin_hash(s, pin_clean)
+    clean_payload = _sanitize_site_payload(payload)
+    price = max(99, min(int(monthly_price or 99), 9999))
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+    exp_iso = (now + timedelta(days=7)).isoformat()
+
+    conn = get_conn()
+    row = conn.execute("SELECT * FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    if not row:
+        conn.execute(
+            """
+            INSERT INTO user_sites (
+                slug, pin_hash, owner_phone, payload_json, plan_status, active_features_json,
+                monthly_price, trial_ends_at, expires_at, view_count, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, 'trial', '[]', ?, ?, ?, 0, ?, ?)
+            """,
+            (s, ph, str(owner_phone or "")[:24], json.dumps(clean_payload), price, exp_iso, exp_iso, now_iso, now_iso),
+        )
+        conn.commit()
+        conn.close()
+        return {
+            "ok": True, "created": True, "slug": s, "plan_status": "trial",
+            "active_features": [], "expires_at": exp_iso, "days_left": 7,
+        }
+
+    if row["pin_hash"] != ph:
+        conn.close()
+        return {"ok": False, "error": "Link already owned — incorrect Owner PIN."}
+
+    new_phone = str(owner_phone or "").strip()[:24] or row["owner_phone"]
+    conn.execute(
+        "UPDATE user_sites SET owner_phone = ?, payload_json = ?, monthly_price = ?, updated_at = ? WHERE slug = ?",
+        (new_phone, json.dumps(clean_payload), price, now_iso, s),
+    )
+    conn.commit()
+    active_feats = json.loads(row["active_features_json"] or "[]")
+    exp_cur = row["expires_at"]
+    plan_st = row["plan_status"]
+    conn.close()
+    _, days_left = _iso_days_left(exp_cur)
+    return {
+        "ok": True, "created": False, "slug": s, "plan_status": plan_st,
+        "active_features": active_feats, "expires_at": exp_cur, "days_left": days_left,
+    }
+
+
+def site_get_public(slug: str) -> dict:
+    s = _sanitize_site_slug(slug)
+    if not s:
+        return {"ok": True, "found": False, "slug": s}
+    conn = get_conn()
+    row = conn.execute("SELECT * FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    if not row:
+        conn.close()
+        return {"ok": True, "found": False, "slug": s}
+    new_views = int(row["view_count"] or 0) + 1
+    conn.execute("UPDATE user_sites SET view_count = ? WHERE slug = ?", (new_views, s))
+    conn.commit()
+    payload = json.loads(row["payload_json"] or "{}")
+    feats = json.loads(row["active_features_json"] or "[]")
+    exp = row["expires_at"]
+    plan_st = row["plan_status"]
+    conn.close()
+    expired, days_left = _iso_days_left(exp)
+    if plan_st == "paused":
+        expired = True
+    return {
+        "ok": True, "found": True, "slug": s, "payload": payload,
+        "plan_status": plan_st, "active_features": feats,
+        "expires_at": exp, "is_expired": expired, "days_left": days_left,
+        "view_count": new_views,
+    }
+
+
+def site_get_owner(slug: str, pin: str) -> dict:
+    s = _sanitize_site_slug(slug)
+    ph = _site_pin_hash(s, pin)
+    conn = get_conn()
+    row = conn.execute("SELECT * FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    if not row:
+        conn.close()
+        return {"ok": False, "error": "Website link not found."}
+    if row["pin_hash"] != ph:
+        conn.close()
+        return {"ok": False, "error": "Incorrect Owner PIN."}
+    leads_rows = conn.execute(
+        "SELECT id, visitor_name, visitor_phone, message, created_at FROM site_leads WHERE site_slug = ? ORDER BY id DESC LIMIT 50",
+        (s,),
+    ).fetchall()
+    conn.close()
+    exp = row["expires_at"]
+    expired, days_left = _iso_days_left(exp)
+    if row["plan_status"] == "paused":
+        expired = True
+    return {
+        "ok": True,
+        "slug": s,
+        "owner_phone": row["owner_phone"] or "",
+        "payload": json.loads(row["payload_json"] or "{}"),
+        "plan_status": row["plan_status"],
+        "active_features": json.loads(row["active_features_json"] or "[]"),
+        "monthly_price": int(row["monthly_price"] or 99),
+        "expires_at": exp,
+        "is_expired": expired,
+        "days_left": days_left,
+        "view_count": int(row["view_count"] or 0),
+        "leads": [dict(r) for r in leads_rows],
+    }
+
+
+def site_submit_lead(slug: str, name: str, phone: str, message: str) -> dict:
+    s = _sanitize_site_slug(slug)
+    v_name = str(name or "").strip()[:100]
+    v_phone = str(phone or "").strip()[:32]
+    v_msg = str(message or "").strip()[:500]
+    if len(v_name) < 2 or len(v_phone) < 6:
+        return {"ok": False, "error": "Enter your name and phone number."}
+    conn = get_conn()
+    row = conn.execute("SELECT plan_status, active_features_json, expires_at FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    if not row:
+        conn.close()
+        return {"ok": False, "error": "Website not found."}
+    expired, _ = _iso_days_left(row["expires_at"])
+    if expired or row["plan_status"] == "paused":
+        conn.close()
+        return {"ok": False, "error": "Website subscription is currently paused."}
+    feats = set(json.loads(row["active_features_json"] or "[]"))
+    if "lead_form" not in feats:
+        conn.close()
+        return {"ok": False, "error": "Lead Form add-on is not enabled for this website."}
+    conn.execute(
+        "INSERT INTO site_leads (site_slug, visitor_name, visitor_phone, message) VALUES (?, ?, ?, ?)",
+        (s, v_name, v_phone, v_msg),
+    )
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
+
+def site_redeem_code(slug: str, pin: str, code: str) -> dict:
+    s = _sanitize_site_slug(slug)
+    c = str(code or "").strip().upper()
+    ph = _site_pin_hash(s, pin)
+    conn = get_conn()
+    site_row = conn.execute("SELECT * FROM user_sites WHERE slug = ?", (s,)).fetchone()
+    if not site_row:
+        conn.close()
+        return {"ok": False, "error": "Publish your website first before activating a plan."}
+    if site_row["pin_hash"] != ph:
+        conn.close()
+        return {"ok": False, "error": "Incorrect Owner PIN."}
+    plan_row = conn.execute("SELECT * FROM site_plan_codes WHERE code = ?", (c,)).fetchone()
+    if not plan_row:
+        conn.close()
+        return {"ok": False, "error": "Invalid Plan Activation Code."}
+    if int(plan_row["used_count"] or 0) >= int(plan_row["max_uses"] or 1):
+        conn.close()
+        return {"ok": False, "error": "This activation code has already been used."}
+    if plan_row["target_slug"] and _sanitize_site_slug(plan_row["target_slug"]) != s:
+        conn.close()
+        return {"ok": False, "error": "This code is issued for a different website link."}
+
+    cur_feats = json.loads(site_row["active_features_json"] or "[]")
+    new_feats = json.loads(plan_row["features_json"] or "[]")
+    merged = list(dict.fromkeys([f for f in (cur_feats + new_feats) if f]))
+
+    now = datetime.now(timezone.utc)
+    try:
+        cur_exp = datetime.fromisoformat(str(site_row["expires_at"]).replace("Z", "+00:00"))
+        if cur_exp.tzinfo is None:
+            cur_exp = cur_exp.replace(tzinfo=timezone.utc)
+    except Exception:
+        cur_exp = now
+    base_dt = cur_exp if cur_exp > now else now
+    dur_days = max(1, int(plan_row["duration_days"] or 30))
+    next_exp_iso = (base_dt + timedelta(days=dur_days)).isoformat()
+
+    conn.execute(
+        "UPDATE user_sites SET plan_status = 'active', active_features_json = ?, expires_at = ?, updated_at = ? WHERE slug = ?",
+        (json.dumps(merged), next_exp_iso, now.isoformat(), s),
+    )
+    conn.execute(
+        "UPDATE site_plan_codes SET used_count = used_count + 1, redeemed_slug = ?, redeemed_at = ? WHERE code = ?",
+        (s, now.isoformat(), c),
+    )
+    conn.commit()
+    conn.close()
+    _, days_left = _iso_days_left(next_exp_iso)
+    return {
+        "ok": True, "slug": s, "plan_status": "active",
+        "active_features": merged, "expires_at": next_exp_iso, "days_left": days_left,
+    }
+
+
+def build_site_status_html(title: str, eyebrow: str, heading: str, desc: str, cta_text: str, cta_href: str, sec_text: str = "", sec_href: str = "") -> str:
+    sec_html = f'<a class="sub" href="{html.escape(sec_href, quote=True)}">{html.escape(sec_text)}</a>' if sec_text else ""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{html.escape(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<style>*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#F6F4EF;color:#171717;font-family:'Plus Jakarta Sans',system-ui,sans-serif}}.box{{max-width:480px;width:100%;background:#fff;border:1px solid #E5DFD3;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(17,24,39,0.08)}}.pill{{display:inline-block;padding:5px 12px;border-radius:999px;background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}}h1{{font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:14px 0 10px;line-height:1.18}}p{{color:#57534E;font-size:14.5px;line-height:1.55;margin:0 0 20px}}.btn{{display:inline-block;width:100%;padding:13px 18px;border-radius:999px;background:linear-gradient(135deg,#C2410C,#9A3412);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px}}.sub{{display:inline-block;margin-top:12px;color:#57534E;font-size:13px;font-weight:700;text-decoration:underline}}</style>
+</head><body><main class="box"><span class="pill">{html.escape(eyebrow)}</span><h1>{html.escape(heading)}</h1><p>{html.escape(desc)}</p><a class="btn" href="{html.escape(cta_href, quote=True)}">{html.escape(cta_text)}</a>{sec_html}</main></body></html>"""
+
+
+def build_live_site_html(site: dict) -> str:
+    slug = _sanitize_site_slug(site.get("slug") or "") or "aurasite"
+    p = site.get("payload") if isinstance(site.get("payload"), dict) else {}
+    feats = set(site.get("active_features") or [])
+    has_catalog = "catalog" in feats
+    has_upi = "upi_qr" in feats
+    has_lead = "lead_form" in feats
+    has_pro_brand = "pro_brand" in feats
+
+    req_theme = str(p.get("theme") or "ivory").lower()
+    if has_pro_brand:
+        theme = SITE_PRO_THEMES.get(req_theme) or SITE_FREE_THEMES.get(req_theme) or SITE_FREE_THEMES["ivory"]
+    else:
+        theme = SITE_FREE_THEMES.get(req_theme) or SITE_FREE_THEMES["ivory"]
+
+    is_hi = p.get("lang") == "hi"
+    biz = str(p.get("biz") or "").strip() or slug.upper()
+    name = str(p.get("name") or "").strip() or biz
+    role = str(p.get("role") or "").strip()
+    city = str(p.get("city") or "").strip() or "India"
+    tag = str(p.get("tag") or "").strip()
+    phone = str(p.get("phone") or "").strip()
+    wa_raw = str(p.get("wa") or phone).strip()
+    wa_digits = re.sub(r"[^0-9]", "", wa_raw)
+    wa_num = ("91" + wa_digits) if len(wa_digits) == 10 else wa_digits
+    email = str(p.get("email") or "").strip()
+    hours = str(p.get("hours") or "").strip()
+    upi = str(p.get("upi") or "").strip()
+    insta = str(p.get("insta") or "").strip()
+    live_url = f"https://{slug}.auragravity.in"
+    map_dest = str(p.get("mapUrl") or "").strip() or (
+        "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in (biz, city) if x))
+    )
+
+    if is_hi:
+        t = {
+            "verified": "✓ सत्यापित बिजनेस वेबसाइट", "call": "कॉल करें", "wa": "व्हाट्सऐप",
+            "map": "लोकेशन", "vcf": "सेव (.vcf)", "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
+            "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "payQr": "स्कैन व भुगतान (UPI)",
+            "copyUpi": "UPI कॉपी करें", "leadHead": "फ्री कॉल-बैक / पूछताछ फॉर्म",
+            "leadName": "आपका नाम", "leadPhone": "मोबाइल / व्हाट्सऐप नंबर",
+            "leadMsg": "आपको क्या जानकारी चाहिए?", "leadBtn": "रिक्वेस्ट भेजें →",
+            "leadOk": "✅ धन्यवाद! आपकी जानकारी बिजनेस को भेज दी गई है।",
+            "shareQr": "यह वेबसाइट शेयर करें", "waShare": "व्हाट्सऐप पर भेजें",
+            "viral": "<strong>AuraGravity.in</strong> पर बनी वेबसाइट • ₹99/माह से अपनी वेबसाइट बनाएं →",
+            "swLead": "कस्टम सॉफ्टवेयर, बिलिंग POS या CRM चाहिए? → AuraGravity सॉफ्टवेयर देखें",
+        }
+    else:
+        t = {
+            "verified": "✓ Verified Business Website", "call": "Call", "wa": "WhatsApp",
+            "map": "Maps", "vcf": "Save .vcf", "srvHead": "Products & Services",
+            "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "payQr": "Scan & Pay (UPI)",
+            "copyUpi": "Copy UPI ID", "leadHead": "Request a Callback / Inquiry",
+            "leadName": "Your Name", "leadPhone": "Phone / WhatsApp Number",
+            "leadMsg": "How can we help you?", "leadBtn": "Send Inquiry →",
+            "leadOk": "✅ Thank you! Your inquiry has been sent to the owner.",
+            "shareQr": "Share This Website", "waShare": "Share on WhatsApp",
+            "viral": "Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →",
+            "swLead": "Need custom Showroom POS, CRM or ERP? → Explore AuraGravity Software",
+        }
+
+    parts = [x for x in (biz or name).split() if x]
+    initials_txt = ((parts[0][0] + (parts[1][0] if len(parts) > 1 else "")) if parts else "AG").upper()
+    photo = _sanitize_site_img(p.get("photoData") or "", 280000)
+    avatar_html = f'<img src="{photo}" alt="{html.escape(biz, quote=True)}" />' if photo else html.escape(initials_txt)
+
+    services = p.get("services") if isinstance(p.get("services"), list) else []
+    catalog_html = ""
+    if has_catalog and services:
+        items_html = []
+        for s_item in services[:8]:
+            if not isinstance(s_item, dict):
+                continue
+            title_s = str(s_item.get("title") or "").strip()
+            if not title_s:
+                continue
+            price_s = str(s_item.get("price") or "").strip()
+            s_photo = _sanitize_site_img(s_item.get("photo") or "", 120000)
+            s_photo_html = f'<img class="srv-thumb" src="{s_photo}" alt="{html.escape(title_s, quote=True)}" />' if s_photo else ""
+            wa_msg = f'Hi, I am interested in "{title_s}"' + (f" ({price_s})" if price_s else "") + f" via {live_url}"
+            wa_href = f"https://wa.me/{wa_num}?text={urllib.parse.quote(wa_msg)}" if wa_num else "#"
+            items_html.append(
+                f'<div class="srv-item"><div class="srv-left">{s_photo_html}<div>'
+                f'<div class="srv-title">{html.escape(title_s)}</div>'
+                + (f'<div class="srv-price">{html.escape(price_s)}</div>' if price_s else "")
+                + '</div></div>'
+                + (f'<a class="srv-btn" target="_blank" rel="noopener" href="{html.escape(wa_href, quote=True)}">{html.escape(t["enqBtn"])}</a>' if wa_num else "")
+                + '</div>'
+            )
+        if items_html:
+            catalog_html = (
+                f'<section class="card-sec" id="secCatalog"><div class="sec-h"><span>{html.escape(t["srvHead"])}</span>'
+                f'<span class="sec-sub">{html.escape(t["tapEnq"])}</span></div><div class="srv-list">{"".join(items_html)}</div></section>'
+            )
+
+    upi_uri = f"upi://pay?pa={urllib.parse.quote(upi)}&pn={urllib.parse.quote(biz)}&cu=INR"
+    upi_html = ""
+    if has_upi and upi:
+        upi_html = (
+            f'<section class="qr-card" id="secUpiQr"><div class="qr-title">{html.escape(t["payQr"])}</div>'
+            f'<div class="qr-svg" data-qr="{html.escape(upi_uri, quote=True)}"></div>'
+            f'<div class="qr-meta">{html.escape(upi)}</div>'
+            f'<button type="button" class="qr-btn" id="copyUpiBtn" data-upi="{html.escape(upi, quote=True)}">{html.escape(t["copyUpi"])}</button></section>'
+        )
+
+    share_html = (
+        f'<section class="qr-card" id="secShareQr"><div class="qr-title">{html.escape(t["shareQr"])}</div>'
+        f'<div class="qr-svg" data-qr="{html.escape(live_url, quote=True)}"></div>'
+        f'<div class="qr-meta">{html.escape(slug)}.auragravity.in</div>'
+        f'<a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + " — " + live_url)}">{html.escape(t["waShare"])}</a></section>'
+    )
+
+    lead_html = ""
+    if has_lead:
+        lead_html = (
+            f'<section class="card-sec" id="secLeadForm"><div class="sec-h"><span>{html.escape(t["leadHead"])}</span></div>'
+            f'<form id="visitorLeadForm" class="lead-form">'
+            f'<input type="text" id="leadName" required placeholder="{html.escape(t["leadName"], quote=True)}" />'
+            f'<input type="tel" id="leadPhone" required placeholder="{html.escape(t["leadPhone"], quote=True)}" />'
+            f'<textarea id="leadMsg" rows="2" placeholder="{html.escape(t["leadMsg"], quote=True)}"></textarea>'
+            f'<button type="submit" class="lead-submit" id="leadSubmitBtn">{html.escape(t["leadBtn"])}</button>'
+            f'<div id="leadStatus" class="lead-status hidden"></div></form></section>'
+        )
+
+    branding_html = "" if has_pro_brand else (
+        f'<footer class="site-footer" id="siteBrandingFooter">'
+        f'<a class="viral-cta" href="/sites">{t["viral"]}</a>'
+        f'<a class="sw-cta" href="/software">{html.escape(t["swLead"])}</a></footer>'
+    )
+
+    vcf_meta = {
+        "fn": name or biz, "org": biz, "title": role, "tel": phone,
+        "email": email, "url": live_url, "adr": city, "slug": slug,
+    }
+    person_line = " • ".join(x for x in (name, role) if x)
+    qr_cols = "1fr 1fr" if (has_upi and upi) else "1fr"
+
+    return f"""<!doctype html>
+<html lang="{'hi' if is_hi else 'en'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(biz)} — {html.escape(city)} | {html.escape(slug)}.auragravity.in</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {{ --bg:{theme['bg']}; --fg:{theme['fg']}; --muted:{theme['muted']}; --accent:{theme['accent']}; --soft:{theme['soft']}; --border:{theme['border']}; --hero-bg:{theme['heroBg']}; --hero-fg:{theme['heroFg']}; --head-font:{theme['font']}; }}
+    * {{ box-sizing: border-box; }}
+    html, body {{ margin: 0; padding: 0; background: #EAE6DC; color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }}
+    a {{ color: inherit; text-decoration: none; }}
+    .page-shell {{ min-height: 100vh; display: flex; justify-content: center; padding: 18px 12px 36px; }}
+    .site-card {{ width: 100%; max-width: 460px; background: var(--bg); border-radius: 26px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(15,23,42,0.14); align-self: flex-start; }}
+    .hero {{ background: var(--hero-bg); color: var(--hero-fg); padding: 26px 20px 22px; text-align: center; }}
+    .verified {{ display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }}
+    .avatar {{ width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 12px; border: 3px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.14); display: grid; place-items: center; font-family: var(--head-font); font-size: 28px; font-weight: 800; overflow: hidden; }}
+    .avatar img {{ width: 100%; height: 100%; object-fit: cover; }}
+    h1 {{ margin: 0; font-family: var(--head-font); font-size: 23px; font-weight: 800; line-height: 1.18; }}
+    .person {{ margin-top: 5px; font-size: 13px; font-weight: 700; opacity: 0.92; }}
+    .tagline {{ margin-top: 6px; font-size: 12.2px; opacity: 0.84; line-height: 1.45; }}
+    .chips {{ margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 11px; font-weight: 700; }}
+    .chips span {{ background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; }}
+    .body {{ padding: 16px; display: flex; flex-direction: column; gap: 14px; }}
+    .dock {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }}
+    .dock-btn {{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 4px; font-size: 11px; font-weight: 800; color: var(--fg); cursor: pointer; }}
+    .dock-btn.wa {{ background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }}
+    .dock-btn .ico {{ font-size: 17px; }}
+    .card-sec {{ background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }}
+    .sec-h {{ display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }}
+    .sec-sub {{ font-size: 10px; opacity: 0.8; }}
+    .srv-list {{ display: flex; flex-direction: column; gap: 8px; }}
+    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }}
+    .srv-left {{ display: flex; align-items: center; gap: 9px; min-width: 0; }}
+    .srv-thumb {{ width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }}
+    .srv-title {{ font-size: 13px; font-weight: 700; color: var(--fg); line-height: 1.3; }}
+    .srv-price {{ font-size: 11.5px; font-weight: 800; color: var(--accent); margin-top: 2px; }}
+    .srv-btn {{ flex-shrink: 0; padding: 6px 10px; border-radius: 9px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 11px; font-weight: 800; white-space: nowrap; }}
+    .qr-grid {{ display: grid; grid-template-columns: {qr_cols}; gap: 10px; }}
+    .qr-card {{ background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }}
+    .qr-title {{ font-size: 11px; font-weight: 800; color: var(--fg); }}
+    .qr-svg svg {{ width: 96px; height: 96px; border: 1px solid #E2E8F0; border-radius: 9px; padding: 4px; background: #fff; display: block; }}
+    .qr-meta {{ font-size: 10.2px; color: var(--muted); font-weight: 700; word-break: break-all; }}
+    .qr-btn {{ border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 5px 10px; font-size: 10.5px; font-weight: 800; cursor: pointer; }}
+    .lead-form {{ display: flex; flex-direction: column; gap: 8px; }}
+    .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13px; font-weight: 600; }}
+    .lead-submit {{ border: none; border-radius: 11px; padding: 11px; background: var(--hero-bg); color: var(--hero-fg); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }}
+    .lead-status {{ font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 8px; padding: 7px 10px; }}
+    .hidden {{ display: none !important; }}
+    .site-footer {{ border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; text-align: center; }}
+    .viral-cta {{ font-size: 11.5px; font-weight: 700; color: var(--muted); }}
+    .sw-cta {{ display: block; padding: 9px 10px; border-radius: 11px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 11.2px; font-weight: 800; }}
+    .manage-bar {{ text-align: center; margin-top: 6px; font-size: 11px; color: var(--muted); font-weight: 700; }}
+    .manage-bar a {{ text-decoration: underline; }}
+    @media (max-width: 480px) {{ .page-shell {{ padding: 0; background: var(--bg); }} .site-card {{ border-radius: 0; border: none; box-shadow: none; }} }}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="site-card" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
+      <header class="hero">
+        <div class="verified">{html.escape(t['verified'])}</div>
+        <div class="avatar">{avatar_html}</div>
+        <h1>{html.escape(biz)}</h1>
+        {f'<div class="person">{html.escape(person_line)}</div>' if person_line else ''}
+        {f'<div class="tagline">{html.escape(tag)}</div>' if tag else ''}
+        <div class="chips">
+          {f'<span>📍 {html.escape(city)}</span>' if city else ''}
+          {f'<span>🕒 {html.escape(hours)}</span>' if hours else ''}
+          {f'<span>📸 {html.escape(insta)}</span>' if insta else ''}
+        </div>
+      </header>
+      <div class="body">
+        <nav class="dock" aria-label="Quick Actions">
+          <a class="dock-btn" href="{'tel:' + html.escape(phone.replace(' ', ''), quote=True) if phone else '#'}"><span class="ico">📞</span><span>{html.escape(t['call'])}</span></a>
+          <a class="dock-btn wa" target="_blank" rel="noopener" href="{'https://wa.me/' + html.escape(wa_num, quote=True) + '?text=' + urllib.parse.quote('Hi, visiting ' + live_url) if wa_num else '#'}"><span class="ico">💬</span><span>{html.escape(t['wa'])}</span></a>
+          <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">📍</span><span>{html.escape(t['map'])}</span></a>
+          <button type="button" class="dock-btn" id="saveVcfBtn"><span class="ico">📇</span><span>{html.escape(t['vcf'])}</span></button>
+        </nav>
+        {catalog_html}
+        <div class="qr-grid">{upi_html}{share_html}</div>
+        {lead_html}
+        {branding_html}
+        <div class="manage-bar"><a href="/sites?manage={urllib.parse.quote(slug)}">Owner? Edit Site or View Leads →</a></div>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {{
+      var EXP = new Uint8Array(512), LOG = new Uint8Array(256), v = 1;
+      for (var i = 0; i < 255; i++) {{ EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 0x100) v ^= 0x11d; }}
+      for (var i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      var mul = function (a, b) {{ return a && b ? EXP[LOG[a] + LOG[b]] : 0; }};
+      function rsPoly(ecLen) {{
+        var p = [1];
+        for (var i = 0; i < ecLen; i++) {{
+          var np = new Array(p.length + 1).fill(0);
+          for (var j = 0; j < p.length; j++) {{ np[j] ^= p[j]; np[j + 1] ^= mul(p[j], EXP[i]); }}
+          p = np;
+        }}
+        return p;
+      }}
+      function rsRem(data, ecLen) {{
+        var gen = rsPoly(ecLen), res = data.concat(new Array(ecLen).fill(0));
+        for (var i = 0; i < data.length; i++) {{
+          var c = res[i];
+          if (c) for (var j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
+        }}
+        return res.slice(data.length);
+      }}
+      var VERS = [null,[1,19,7,1,[]],[2,34,10,1,[6,18]],[3,55,15,1,[6,22]],[4,80,20,1,[6,26]],[5,108,26,1,[6,30]],[6,136,18,2,[6,34]],[7,156,20,2,[6,22,38]],[8,194,24,2,[6,24,42]],[9,232,30,2,[6,26,46]],[10,274,18,4,[6,28,50]]];
+      function qrSvg(text) {{
+        var bytes = [].slice.call(new TextEncoder().encode(String(text || 'https://auragravity.in')));
+        var vInfo = VERS[10];
+        for (var i = 1; i < VERS.length; i++) {{ if (bytes.length + (i < 10 ? 2 : 3) <= VERS[i][1]) {{ vInfo = VERS[i]; break; }} }}
+        var ver = vInfo[0], totalData = vInfo[1], ecPer = vInfo[2], blocks = vInfo[3], aligns = vInfo[4], size = 17 + ver * 4, bits = [];
+        var pushBits = function (val, len) {{ for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }};
+        pushBits(4, 4);
+        var maxBytes = totalData - (ver < 10 ? 2 : 3);
+        pushBits(Math.min(bytes.length, maxBytes), ver < 10 ? 8 : 16);
+        for (var i = 0; i < Math.min(bytes.length, maxBytes); i++) pushBits(bytes[i], 8);
+        for (var i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        var pt = 0; while (bits.length < totalData * 8) {{ pushBits(pt % 2 === 0 ? 0xEC : 0x11, 8); pt++; }}
+        var cw = []; for (var i = 0; i < bits.length; i += 8) {{ var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b); }}
+        var baseLen = Math.floor(totalData / blocks), extra = totalData % blocks, dB = [], eB = [], pos = 0;
+        for (var b = 0; b < blocks; b++) {{
+          var blen = baseLen + (b >= blocks - extra ? 1 : 0), sl = cw.slice(pos, pos + blen); pos += blen;
+          dB.push(sl); eB.push(rsRem(sl, ecPer));
+        }}
+        var fin = [], maxD = Math.max.apply(null, dB.map(function (d) {{ return d.length; }}));
+        for (var i = 0; i < maxD; i++) dB.forEach(function (d) {{ if (i < d.length) fin.push(d[i]); }});
+        for (var i = 0; i < ecPer; i++) eB.forEach(function (e) {{ if (i < e.length) fin.push(e[i]); }});
+        var mat = Array.from({{ length: size }}, function () {{ return new Array(size).fill(null); }});
+        var isFn = Array.from({{ length: size }}, function () {{ return new Array(size).fill(false); }});
+        var setFn = function (r, c, val) {{ if (r >= 0 && r < size && c >= 0 && c < size) {{ mat[r][c] = val; isFn[r][c] = true; }} }};
+        function pf(r0, c0) {{
+          for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {{
+            var rr = r0 + dr, cc = c0 + dc;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            setFn(rr, cc, dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+          }}
+        }}
+        pf(0, 0); pf(0, size - 7); pf(size - 7, 0);
+        aligns.forEach(function (ar) {{ aligns.forEach(function (ac) {{
+          if (mat[ar][ac] !== null) return;
+          for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) setFn(ar + dr, ac + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+        }}); }});
+        for (var i = 8; i < size - 8; i++) {{ if (!isFn[6][i]) setFn(6, i, i % 2 === 0); if (!isFn[i][6]) setFn(i, 6, i % 2 === 0); }}
+        setFn(size - 8, 8, true);
+        for (var i = 0; i < 9; i++) {{ if (!isFn[8][i]) setFn(8, i, false); if (!isFn[i][8]) setFn(i, 8, false); }}
+        for (var i = 0; i < 8; i++) {{ if (!isFn[8][size - 1 - i]) setFn(8, size - 1 - i, false); if (!isFn[size - 1 - i][8]) setFn(size - 1 - i, 8, false); }}
+        if (ver >= 7) {{
+          var d = ver; for (var i = 0; i < 12; i++) d = (d << 1) ^ ((d >> 11) & 1 ? 0x1f25 : 0);
+          var vb = (ver << 12) | d;
+          for (var i = 0; i < 18; i++) {{ var bit = ((vb >> i) & 1) === 1; setFn(Math.floor(i / 3), size - 11 + (i % 3), bit); setFn(size - 11 + (i % 3), Math.floor(i / 3), bit); }}
+        }}
+        var stream = []; fin.forEach(function (b) {{ for (var i = 7; i >= 0; i--) stream.push((b >> i) & 1); }});
+        var idx = 0, up = true;
+        for (var c = size - 1; c > 0; c -= 2) {{
+          if (c === 6) c--;
+          for (var step = 0; step < size; step++) {{
+            var r = up ? size - 1 - step : step;
+            for (var dc = 0; dc < 2; dc++) {{
+              var cc = c - dc;
+              if (!isFn[r][cc]) {{ var raw = idx < stream.length ? stream[idx++] : 0; mat[r][cc] = raw ^ ((r + cc) % 2 === 0 ? 1 : 0) ? true : false; }}
+            }}
+          }}
+          up = !up;
+        }}
+        var fmt = 0x77c4, f1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]], f2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+        for (var i = 0; i < 15; i++) {{ var bit = ((fmt >> (14 - i)) & 1) === 1; mat[f1[i][0]][f1[i][1]] = bit; mat[f2[i][0]][f2[i][1]] = bit; }}
+        var paths = '';
+        for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (mat[r][c]) paths += 'M' + (c + 2) + ',' + (r + 2) + 'h1v1h-1z';
+        return '<svg viewBox="0 0 ' + (size + 4) + ' ' + (size + 4) + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="' + (size + 4) + '" height="' + (size + 4) + '" fill="#ffffff"/><path d="' + paths + '" fill="#0f172a"/></svg>';
+      }}
+      document.querySelectorAll('[data-qr]').forEach(function (el) {{ el.innerHTML = qrSvg(el.getAttribute('data-qr')); }});
+
+      var vcfMeta = {json.dumps(vcf_meta)};
+      var vcfBtn = document.getElementById('saveVcfBtn');
+      if (vcfBtn) {{
+        vcfBtn.addEventListener('click', function () {{
+          var vcf = ['BEGIN:VCARD','VERSION:3.0','FN:'+(vcfMeta.fn||''),'ORG:'+(vcfMeta.org||''),'TITLE:'+(vcfMeta.title||''),'TEL;TYPE=CELL:'+(vcfMeta.tel||''),'EMAIL:'+(vcfMeta.email||''),'URL:'+(vcfMeta.url||''),'ADR:;;'+(vcfMeta.adr||''),'END:VCARD'].join('\\r\\n');
+          var blob = new Blob([vcf], {{ type: 'text/vcard;charset=utf-8' }});
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (vcfMeta.slug || 'contact') + '.vcf'; a.click(); URL.revokeObjectURL(a.href);
+        }});
+      }}
+      var copyBtn = document.getElementById('copyUpiBtn');
+      if (copyBtn) {{
+        copyBtn.addEventListener('click', async function () {{
+          var u = copyBtn.getAttribute('data-upi') || '';
+          try {{ await navigator.clipboard.writeText(u); }} catch (_) {{}}
+          var o = copyBtn.textContent; copyBtn.textContent = '✓ ' + u; setTimeout(function () {{ copyBtn.textContent = o; }}, 1800);
+        }});
+      }}
+      var leadForm = document.getElementById('visitorLeadForm');
+      if (leadForm) {{
+        leadForm.addEventListener('submit', async function (e) {{
+          e.preventDefault();
+          var btn = document.getElementById('leadSubmitBtn'), st = document.getElementById('leadStatus');
+          btn.disabled = true;
+          try {{
+            var res = await fetch('/api/site', {{
+              method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+              body: JSON.stringify({{ action: 'submit_lead', slug: vcfMeta.slug, name: document.getElementById('leadName').value, phone: document.getElementById('leadPhone').value, message: document.getElementById('leadMsg').value }})
+            }});
+            var data = await res.json();
+            st.classList.remove('hidden');
+            if (res.ok && data.ok) {{
+              st.style.color = '#166534'; st.style.background = '#DCFCE7'; st.textContent = {json.dumps(t['leadOk'])}; leadForm.reset();
+            }} else {{
+              st.style.color = '#991B1B'; st.style.background = '#FEE2E2'; st.textContent = data.error || 'Could not submit inquiry.';
+            }}
+          }} catch (_) {{ st.classList.remove('hidden'); st.textContent = 'Network error.'; }}
+          finally {{ btn.disabled = false; }}
+        }});
+      }}
+    }})();
+  </script>
+</body>
+</html>"""
+
+
 class AuraGravityHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(BASE_DIR), **kwargs)
@@ -1946,10 +2704,53 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
             return
+        if parsed.path.startswith("/s/") and len(parsed.path) > 3:
+            slug = _sanitize_site_slug(parsed.path[len("/s/"):].strip("/"))
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,31}", slug):
+                page_html = build_site_status_html(
+                    "Launch Your Website | AuraGravity", "AuraSites • ₹99/mo",
+                    "Claim Your Custom Website Link",
+                    "Launch your own {name}.auragravity.in website in 2 minutes with a 7-day free trial.",
+                    "Create Your Website Free →", "/sites",
+                )
+                status_code = 404
+            else:
+                site = site_get_public(slug)
+                if not site.get("found"):
+                    page_html = build_site_status_html(
+                        f"Claim {slug}.auragravity.in | AuraSites", "Available Subdomain",
+                        f"https://{slug}.auragravity.in is Available!",
+                        "Claim this custom link right now — includes 7-day free trial and starts at ₹99/mo.",
+                        f"Claim {slug}.auragravity.in Free →", f"/sites?slug={urllib.parse.quote(slug)}",
+                        "Explore AuraGravity.in", "/",
+                    )
+                    status_code = 404
+                elif site.get("is_expired"):
+                    page_html = build_site_status_html(
+                        f"{slug}.auragravity.in — Subscription Paused", "Monthly Plan Expired",
+                        "This Website Subscription Is Paused",
+                        f"If you own {slug}.auragravity.in, enter your Owner PIN and renew your monthly plan (starting ₹99/mo).",
+                        "Owner? Renew Plan Now →", f"/sites?manage={urllib.parse.quote(slug)}",
+                        "Back to AuraGravity.in", "/",
+                    )
+                    status_code = 402
+                else:
+                    page_html = build_live_site_html(site)
+                    status_code = 200
+            raw = page_html.encode("utf-8")
+            self.send_response(status_code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
-        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/passport", "/pdf", "/carousel", "/software", "/ask", "/letter"):
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/passport", "/pdf", "/carousel", "/software", "/ask", "/letter", "/sites"):
             target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
+        elif clean_path == "/card":
+            target_html = BASE_DIR / "sites.html"
         elif parsed.path.startswith(("/vs/", "/galaxy/", "/brand/")):
             target_html = BASE_DIR / "cosmos.html"
         if target_html and target_html.exists():
@@ -2153,6 +2954,37 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             conn.commit()
             conn.close()
             self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/site":
+            action = str(body.get("action", "")).strip().lower()
+            slug = str(body.get("slug", ""))
+            if action == "check_slug":
+                self._send_json(site_check_slug(slug))
+                return
+            if action == "publish":
+                res = site_publish_or_update(
+                    slug,
+                    body.get("pin", ""),
+                    body.get("owner_phone") or (body.get("payload") or {}).get("wa") or (body.get("payload") or {}).get("phone") or "",
+                    body.get("payload") or {},
+                    body.get("monthly_price") or 99,
+                )
+                self._send_json(res, 200 if res.get("ok") else 403)
+                return
+            if action == "load_owner":
+                res = site_get_owner(slug, body.get("pin", ""))
+                self._send_json(res, 200 if res.get("ok") else 403)
+                return
+            if action == "redeem_code":
+                res = site_redeem_code(slug, body.get("pin", ""), body.get("code", ""))
+                self._send_json(res, 200 if res.get("ok") else 403)
+                return
+            if action == "submit_lead":
+                res = site_submit_lead(slug, body.get("name", ""), body.get("phone", ""), body.get("message", ""))
+                self._send_json(res, 200 if res.get("ok") else 400)
+                return
+            self._send_json({"ok": False, "error": "Unknown action"}, 400)
             return
 
         if parsed.path in ("/api/resume-pro", "/api/biodata-pro", "/api/invite-pro", "/api/invoice-pro"):

@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraSites — Launch {yourname}.auragravity.in Website &amp; Digital Card from ₹99/mo</title>
+  <meta name="description" content="Create your own business website or digital visiting card at {yourname}.auragravity.in in 2 minutes. 7-day free trial, Base ₹99/mo hosting + modular add-ons (UPI QR, Product Catalog, Lead Form, Pro Branding)." />
+  <link rel="canonical" href="https://auragravity.in/sites" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://auragravity.in/sites" />
+  <meta property="og:title" content="AuraSites — Launch Your Business Website from ₹99/month" />
+  <meta property="og:description" content="Pick your features, publish your {name}.auragravity.in mini-website in English or हिन्दी with a 7-day free trial, UPI Scan &amp; Pay QR, Product Catalog &amp; Lead Inbox." />
+  <meta property="og:image" content="https://auragravity.in/og-cover.jpg" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AuraSites — Business Website & Digital Card Studio",
+        "url": "https://auragravity.in/sites",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "99",
+          "priceCurrency": "INR",
+          "description": "Base ₹99/month hosting with optional modular add-ons (+₹49 UPI Pay QR, +₹79 Catalog, +₹79 Lead Form, +₹99 Pro Themes & Zero Branding)."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a {name}.auragravity.in website cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every website starts with a free 7-day trial. Base hosting is ₹99/month, and you only pay for modular add-ons you choose: +₹49/mo for UPI Pay QR, +₹79/mo for Products Catalog, +₹79/mo for Lead Inquiry Form, and +₹99/mo for Luxury Pro Themes & Zero Branding."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-2: #FAF8F4;
+      --ink: #171717;
+      --muted: #57534E;
+      --border: #E5DFD3;
+      --accent: #C2410C;
+      --accent-dark: #9A3412;
+      --gold: #B45309;
+      --sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      --serif: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+      --card-bg: #FFFDF8;
+      --card-fg: #1C1917;
+      --card-muted: #57534E;
+      --card-accent: #B45309;
+      --card-accent-soft: #FEF3C7;
+      --card-border: #E7DEC8;
+      --card-hero-bg: linear-gradient(135deg, #1C1917 0%, #44403C 100%);
+      --card-hero-fg: #FFFFFF;
+      --card-font-head: var(--serif);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ================= NAVBAR ================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-ico {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #111827, #C2410C); color: #fff; font-size: 15px;
+    }
+    .sub-pill {
+      display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 999px;
+      padding: 4px 6px 4px 11px; font-size: 12px; font-weight: 700; color: #0F172A;
+    }
+    .sub-pill-url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    .sub-pill-url span { color: #C2410C; font-weight: 800; }
+    .copy-pill-btn {
+      border: none; background: #0F172A; color: #FFFFFF; border-radius: 999px;
+      padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .seg-group { display: inline-flex; background: #EFECE4; padding: 3px; border-radius: 999px; border: 1px solid var(--border); }
+    .seg-btn {
+      border: none; background: transparent; color: #44403C; font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .seg-btn.active { background: #FFFFFF; color: #111827; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .nav-btn {
+      border: 1px solid #D6D0C4; background: #FFFFFF; color: #1C1917; border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .nav-btn.primary {
+      border: none; background: linear-gradient(135deg, #C2410C, #9A3412); color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.25);
+    }
+
+    /* ================= MOBILE TABS ================= */
+    .mob-tabs {
+      display: none; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 12px;
+      background: #FFFFFF; border-bottom: 1px solid var(--border);
+    }
+    .mob-tab {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .mob-tab.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+
+    /* ================= STUDIO SHELL ================= */
+    .studio {
+      max-width: 1440px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(360px, 490px) 1fr; gap: 18px;
+      padding: 16px; align-items: start;
+    }
+    .editor-pane { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .ed-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+    }
+    .ed-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ed-title { font-size: 13px; font-weight: 800; color: #1C1917; }
+    .ed-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid #D6D0C4; background: #FAF8F5; color: #292524;
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .chip.pro-chip { border-color: #FCD34D; background: #FFFBEB; color: #92400E; }
+    .chip.pro-chip.active { background: linear-gradient(135deg, #B45309, #92400E); color: #FFFFFF; border-color: #92400E; }
+
+    /* MODULAR PRICING BUILDER */
+    .addon-list { display: flex; flex-direction: column; gap: 7px; }
+    .addon-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 10px; border-radius: 11px; border: 1px solid #E5DFD3; background: #FAF8F5; cursor: pointer;
+    }
+    .addon-row.base { background: #ECFDF5; border-color: #A7F3D0; cursor: default; }
+    .addon-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .addon-left input { width: 17px; height: 17px; accent-color: #C2410C; flex-shrink: 0; }
+    .addon-name { font-size: 12.5px; font-weight: 800; color: #171717; }
+    .addon-desc { font-size: 11px; color: #57534E; font-weight: 500; }
+    .addon-price { font-size: 12px; font-weight: 800; color: #9A3412; white-space: nowrap; }
+
+    .cycle-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cycle-btn {
+      border: 1px solid #D6D0C4; background: #FFFFFF; border-radius: 10px; padding: 7px 6px;
+      text-align: center; font-size: 11.5px; font-weight: 800; cursor: pointer; color: #44403C;
+    }
+    .cycle-btn.active { border-color: #C2410C; background: #FFF7ED; color: #9A3412; }
+    .price-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #111827; color: #FFFFFF; border-radius: 12px; padding: 11px 13px;
+    }
+    .price-total { font-size: 18px; font-weight: 800; color: #FDE68A; }
+    .price-note { font-size: 11px; color: #D1D5DB; font-weight: 600; }
+    .upgrade-btn {
+      border: none; border-radius: 999px; padding: 8px 13px; background: #F59E0B; color: #111827;
+      font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    /* FORMS */
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .f-full { grid-column: 1 / -1; }
+    .f-lbl { display: block; font-size: 11px; font-weight: 800; color: #57534E; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .f-in {
+      width: 100%; border: 1px solid #D6D0C4; background: #FFFDF9; color: #171717;
+      border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; outline: none;
+    }
+    .f-in:focus { border-color: #C2410C; background: #FFFFFF; }
+    .slug-wrap {
+      display: flex; align-items: center; border: 1px solid #D6D0C4; border-radius: 10px; background: #FFFDF9; overflow: hidden;
+    }
+    .slug-wrap input {
+      border: none; background: transparent; padding: 8px 6px 8px 10px; flex: 1; min-width: 0;
+      font-size: 13px; font-weight: 800; color: #C2410C; outline: none;
+    }
+    .slug-suf { padding-right: 10px; font-size: 11.5px; font-weight: 700; color: #57534E; white-space: nowrap; }
+    .slug-status { font-size: 11px; font-weight: 700; margin-top: 4px; }
+    .slug-status.ok { color: #047857; }
+    .slug-status.warn { color: #B45309; }
+    .slug-status.bad { color: #B91C1C; }
+
+    .photo-up-row { display: flex; align-items: center; gap: 10px; }
+    .photo-prev {
+      width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #D6D0C4; background: #FAF8F5;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0;
+    }
+    .photo-prev img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-sm {
+      border: 1px solid #D6D0C4; background: #FFFFFF; color: #1C1917; border-radius: 8px;
+      padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm.del { border-color: #FECACA; background: #FEF2F2; color: #B91C1C; }
+
+    .srv-row { display: grid; grid-template-columns: 36px 1fr 86px 28px; gap: 6px; align-items: center; }
+    .srv-img-lbl {
+      width: 36px; height: 34px; border: 1px dashed #CBD5E1; border-radius: 8px; background: #FAF8F5;
+      display: grid; place-items: center; font-size: 14px; cursor: pointer; overflow: hidden;
+    }
+    .srv-img-lbl img { width: 100%; height: 100%; object-fit: cover; }
+    .srv-del { width: 28px; height: 32px; border: 1px solid #FECACA; background: #FEF2F2; color: #B91C1C; border-radius: 8px; font-weight: 800; cursor: pointer; }
+
+    /* ================= PREVIEW STAGE ================= */
+    .preview-pane {
+      position: sticky; top: 68px;
+      background: radial-gradient(circle at top, #EDE9DF 0%, #E5DFD3 100%);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 16px 26px; min-height: calc(100vh - 96px);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .stage-status {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #44403C;
+      background: rgba(255,255,255,0.85); padding: 6px 14px; border-radius: 999px; border: 1px solid #D6D0C4;
+    }
+    .mode-chip { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .mode-chip.preview { background: #FEF3C7; color: #92400E; }
+    .mode-chip.unlocked { background: #DCFCE7; color: #166534; }
+
+    .phone-frame {
+      width: 100%; max-width: 400px; background: #111827; border-radius: 34px; padding: 10px;
+      box-shadow: 0 28px 60px rgba(17, 24, 39, 0.25);
+    }
+    .phone-screen { background: var(--card-bg); color: var(--card-fg); border-radius: 26px; overflow: hidden; }
+    .browser-bar {
+      background: #F1F5F9; padding: 8px 12px; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid #E2E8F0; font-size: 11.5px; font-weight: 700; color: #334155;
+    }
+    .browser-url {
+      flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 999px;
+      padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #0F172A;
+    }
+    .mini-hero { background: var(--card-hero-bg); color: var(--card-hero-fg); padding: 20px 18px; text-align: center; }
+    .mini-verified {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .mini-avatar {
+      width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 10px;
+      border: 3px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.14);
+      display: grid; place-items: center; font-family: var(--card-font-head); font-size: 25px; font-weight: 800; overflow: hidden;
+    }
+    .mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-biz { font-family: var(--card-font-head); font-size: 21px; font-weight: 800; line-height: 1.15; }
+    .mini-person { font-size: 12.5px; font-weight: 700; opacity: 0.92; margin-top: 4px; }
+    .mini-tag { font-size: 11.5px; opacity: 0.84; margin-top: 4px; line-height: 1.4; }
+    .mini-meta { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; font-weight: 700; }
+    .mini-meta span { background: rgba(255,255,255,0.14); padding: 3px 8px; border-radius: 999px; }
+
+    .mini-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .dock-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .dock-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: #FFFFFF; color: var(--card-fg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 9px 4px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .dock-btn.wa { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+    .dock-btn .ico { font-size: 16px; }
+
+    .mini-sec { background: #FFFFFF; border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .mini-sec-h { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--card-accent); display: flex; justify-content: space-between; }
+    .srv-card-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--card-border); }
+    .srv-card-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .srv-card-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--card-border); }
+    .srv-name { font-size: 12px; font-weight: 700; color: var(--card-fg); }
+    .srv-price { font-size: 11px; font-weight: 800; color: var(--card-accent); }
+    .srv-enq { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+
+    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .qr-grid.single { grid-template-columns: 1fr; }
+    .qr-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; }
+    .qr-mount svg { width: 86px; height: 86px; border-radius: 8px; border: 1px solid #E2E8F0; padding: 3px; background: #fff; display: block; }
+    .qr-lbl { font-size: 10.5px; font-weight: 800; }
+    .qr-sub { font-size: 9.8px; color: var(--card-muted); font-weight: 600; word-break: break-all; }
+    .qr-mini-btn { border: 1px solid var(--card-border); background: #FFFFFF; border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
+
+    .demo-lead-mock { display: flex; flex-direction: column; gap: 6px; }
+    .demo-lead-mock input { border: 1px solid var(--card-border); background: var(--card-bg); border-radius: 8px; padding: 7px 9px; font-size: 12px; }
+    .demo-lead-mock button { border: none; background: var(--card-hero-bg); color: var(--card-hero-fg); border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 800; }
+
+    .mini-footer { border-top: 1px dashed var(--card-border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+    .viral-link { font-size: 11px; font-weight: 700; color: var(--card-muted); }
+    .sw-lead-btn { display: block; padding: 8px 10px; border-radius: 10px; background: var(--card-accent-soft); font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
+
+    /* PRINTABLE VISITING CARD */
+    .print-sheet { width: 100%; max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .vc-wrap { width: 100%; max-width: 490px; display: flex; flex-direction: column; gap: 6px; }
+    .vc-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #57534E; }
+    .vc-card {
+      width: 100%; aspect-ratio: 7 / 4; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--card-border); box-shadow: 0 18px 38px rgba(17, 24, 39, 0.16);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px;
+    }
+    .vc-front { background: var(--card-hero-bg); color: var(--card-hero-fg); }
+    .vc-front-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .vc-biz { font-family: var(--card-font-head); font-size: 20px; font-weight: 800; }
+    .vc-tag { font-size: 11px; opacity: 0.82; margin-top: 3px; }
+    .vc-logo { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+    .vc-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .vc-front-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
+    .vc-name { font-size: 14.5px; font-weight: 800; }
+    .vc-role { font-size: 11px; opacity: 0.84; margin-top: 2px; }
+    .vc-contact { text-align: right; font-size: 11px; line-height: 1.5; font-weight: 600; }
+    .vc-back { background: var(--card-bg); color: var(--card-fg); }
+    .vc-back-grid { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; height: 100%; }
+    .vc-back-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--card-accent); }
+    .vc-back-srv { font-size: 12px; font-weight: 700; }
+    .vc-back-meta { margin-top: 6px; font-size: 10.8px; color: var(--card-muted); font-weight: 700; line-height: 1.45; }
+    .vc-back-qr { background: #FFFFFF; border: 1px solid var(--card-border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .vc-back-qr svg { width: 86px; height: 86px; display: block; }
+    .vc-back-qr span { font-size: 9px; font-weight: 800; color: var(--card-accent); }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card {
+      width: 100%; max-width: 470px; max-height: calc(100dvh - 28px); overflow-y: auto;
+      background: #FFFFFF; color: #171717; border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-family: var(--serif); font-size: 20px; font-weight: 800; }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: #FAF8F5; font-weight: 800; cursor: pointer; }
+    .box-info { background: #FAF8F5; border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.5; }
+    .live-url-card { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .qr-pay-box { background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .qr-pay-box svg { width: 152px; height: 152px; background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; padding: 6px; }
+    .lead-item { background: #FAF8F5; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+    .err-msg { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; }
+    .ok-msg { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #FFFFFF; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; z-index: 95; box-shadow: 0 10px 26px rgba(0,0,0,0.24);
+    }
+
+    @media (max-width: 960px) {
+      .mob-tabs { display: grid; }
+      .studio { grid-template-columns: 1fr; padding: 12px; }
+      .preview-pane { position: static; min-height: auto; }
+      .studio[data-mob="edit"] .preview-pane { display: none; }
+      .studio[data-mob="preview"] .editor-pane { display: none; }
+      .sub-pill-url { max-width: 155px; }
+    }
+    @media (max-width: 520px) {
+      .f-grid { grid-template-columns: 1fr; }
+      .vc-card { padding: 14px 16px; }
+    }
+    @media print {
+      body { background: #FFFFFF !important; }
+      .topbar, .mob-tabs, .editor-pane, .stage-status, .toast, .modal-backdrop { display: none !important; }
+      .studio { display: block !important; padding: 0 !important; }
+      .preview-pane { position: static !important; background: #FFFFFF !important; border: none !important; padding: 12mm 0 !important; }
+      #viewMini { display: none !important; }
+      #viewPrint { display: flex !important; }
+      .vc-card { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="/" class="brand"><span class="brand-ico">🌐</span> AuraSites</a>
+      <div class="sub-pill">
+        <div class="sub-pill-url">https://<span id="navSlug">sharmamotors</span>.auragravity.in</div>
+        <button type="button" class="copy-pill-btn" id="copyUrlBtn">Copy</button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <div class="seg-group" id="langToggle" aria-label="Language toggle">
+        <button type="button" class="seg-btn active" data-lang="en">🇬🇧 EN</button>
+        <button type="button" class="seg-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+      </div>
+      <div class="seg-group" id="modeToggle" aria-label="Preview view toggle">
+        <button type="button" class="seg-btn active" data-mode="mini">📱 Mini-Site</button>
+        <button type="button" class="seg-btn" data-mode="print">🪪 Print Card</button>
+      </div>
+      <button type="button" class="nav-btn" id="openManageBtn">🔑 My Site / Leads</button>
+      <button type="button" class="nav-btn primary" id="openPublishBtn">🚀 Publish Live</button>
+    </div>
+  </header>
+
+  <div class="mob-tabs">
+    <button type="button" class="mob-tab active" id="mobEditBtn">✏️ Edit &amp; Pricing</button>
+    <button type="button" class="mob-tab" id="mobPrevBtn">📱 Live Preview</button>
+  </div>
+
+  <main class="studio" id="studio" data-mob="edit">
+    <!-- ================= LEFT: EDITOR & PRICING ================= -->
+    <aside class="editor-pane">
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">1. Quick Indian Business Presets</div>
+          <span class="ed-sub">1-tap fill</span>
+        </div>
+        <div class="chip-row" id="presetRow">
+          <button type="button" class="chip active" data-preset="auto">🚗 Car Showroom</button>
+          <button type="button" class="chip" data-preset="jewellery">💎 Jewellery Shop</button>
+          <button type="button" class="chip" data-preset="ca">💼 CA / Consultant</button>
+          <button type="button" class="chip" data-preset="clinic">🏥 Dental Clinic</button>
+        </div>
+      </section>
+
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">2. Modular Monthly Plan — Pick Your Features</div>
+          <span class="ed-sub">7-Day Free Trial</span>
+        </div>
+        <div class="addon-list">
+          <div class="addon-row base">
+            <div class="addon-left">
+              <input type="checkbox" checked disabled />
+              <div>
+                <div class="addon-name">Base Website Hosting &amp; Card</div>
+                <div class="addon-desc">{slug}.auragravity.in + Call, WhatsApp, Maps, .vcf &amp; Print PDF</div>
+              </div>
+            </div>
+            <span class="addon-price" style="color:#065F46">₹99/mo</span>
+          </div>
+
+          <label class="addon-row">
+            <div class="addon-left">
+              <input type="checkbox" class="addon-chk" value="upi_qr" checked />
+              <div>
+                <div class="addon-name">Scan &amp; Pay UPI QR Box</div>
+                <div class="addon-desc">Instant customer UPI QR + 1-tap Copy UPI ID</div>
+              </div>
+            </div>
+            <span class="addon-price">+₹49/mo</span>
+          </label>
+
+          <label class="addon-row">
+            <div class="addon-left">
+              <input type="checkbox" class="addon-chk" value="catalog" checked />
+              <div>
+                <div class="addon-name">Products &amp; Services Catalog</div>
+                <div class="addon-desc">Item photos, ₹ prices &amp; per-item WhatsApp Enquiry</div>
+              </div>
+            </div>
+            <span class="addon-price">+₹79/mo</span>
+          </label>
+
+          <label class="addon-row">
+            <div class="addon-left">
+              <input type="checkbox" class="addon-chk" value="lead_form" />
+              <div>
+                <div class="addon-name">Customer Lead Inquiry Form</div>
+                <div class="addon-desc">Collect visitor callback requests in your PIN Inbox</div>
+              </div>
+            </div>
+            <span class="addon-price">+₹79/mo</span>
+          </label>
+
+          <label class="addon-row">
+            <div class="addon-left">
+              <input type="checkbox" class="addon-chk" value="pro_brand" />
+              <div>
+                <div class="addon-name">Luxury Pro Themes + Zero Branding</div>
+                <div class="addon-desc">Unlock Obsidian, Marble, Sapphire, Saffron &amp; hide AuraGravity footer</div>
+              </div>
+            </div>
+            <span class="addon-price">+₹99/mo</span>
+          </label>
+        </div>
+
+        <div class="cycle-row" id="cycleRow">
+          <button type="button" class="cycle-btn active" data-cycle="1">1 Month</button>
+          <button type="button" class="cycle-btn" data-cycle="6">6 Mo (15% Off)</button>
+          <button type="button" class="cycle-btn" data-cycle="12">1 Yr (2 Mo Free)</button>
+        </div>
+
+        <div class="price-bar">
+          <div>
+            <div class="price-total" id="calcMonthlyText">₹227/mo</div>
+            <div class="price-note" id="calcCycleText">Payable: ₹227 for 1 month</div>
+          </div>
+          <button type="button" class="upgrade-btn" id="openCheckoutBtn">Activate Monthly Plan →</button>
+        </div>
+      </section>
+
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">3. Website Theme</div>
+          <span class="ed-sub">3 Free • 4 Luxury Pro</span>
+        </div>
+        <div class="chip-row" id="themeRow">
+          <button type="button" class="chip active" data-theme="ivory">Ivory Executive</button>
+          <button type="button" class="chip" data-theme="slate">Slate Minimal</button>
+          <button type="button" class="chip" data-theme="emerald">Emerald Trust</button>
+          <button type="button" class="chip pro-chip" data-theme="obsidian">👑 Obsidian Gold</button>
+          <button type="button" class="chip pro-chip" data-theme="marble">👑 Royal Marble</button>
+          <button type="button" class="chip pro-chip" data-theme="sapphire">👑 Midnight Sapphire</button>
+          <button type="button" class="chip pro-chip" data-theme="saffron">👑 Saffron Heritage</button>
+        </div>
+      </section>
+
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">4. Custom Subdomain, Owner PIN &amp; Identity</div>
+        </div>
+        <div class="f-grid">
+          <div>
+            <label class="f-lbl" for="inSlug">Website Link (Subdomain)</label>
+            <div class="slug-wrap">
+              <input type="text" id="inSlug" value="sharmamotors" maxlength="32" placeholder="yourbusiness" />
+              <span class="slug-suf">.auragravity.in</span>
+            </div>
+            <div class="slug-status ok" id="slugStatus">Type link name to check availability</div>
+          </div>
+          <div>
+            <label class="f-lbl" for="inPin">Owner Edit PIN (4–16 chars)</label>
+            <input class="f-in" id="inPin" type="password" value="" maxlength="16" placeholder="e.g. 4829" />
+          </div>
+
+          <div class="f-full photo-up-row">
+            <div class="photo-prev" id="edPhotoPrev">SM</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <label class="btn-sm" style="cursor:pointer">
+                Upload Logo / Photo
+                <input type="file" id="inPhoto" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" class="btn-sm del" id="clearPhotoBtn">Use Initials</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="f-lbl" for="inBiz">Business / Brand Name</label>
+            <input class="f-in" id="inBiz" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inName">Owner Name</label>
+            <input class="f-in" id="inName" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inRole">Role / Specialty</label>
+            <input class="f-in" id="inRole" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inCity">City / Address</label>
+            <input class="f-in" id="inCity" type="text" />
+          </div>
+          <div class="f-full">
+            <label class="f-lbl" for="inTag">Short Tagline</label>
+            <input class="f-in" id="inTag" type="text" />
+          </div>
+        </div>
+      </section>
+
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">5. Contact, UPI Pay &amp; Google Maps</div>
+        </div>
+        <div class="f-grid">
+          <div>
+            <label class="f-lbl" for="inPhone">Phone Number</label>
+            <input class="f-in" id="inPhone" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inWa">WhatsApp Number</label>
+            <input class="f-in" id="inWa" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inEmail">Email</label>
+            <input class="f-in" id="inEmail" type="email" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inHours">Open Hours</label>
+            <input class="f-in" id="inHours" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inUpi">UPI ID (Scan &amp; Pay)</label>
+            <input class="f-in" id="inUpi" type="text" />
+          </div>
+          <div>
+            <label class="f-lbl" for="inInsta">Instagram Handle</label>
+            <input class="f-in" id="inInsta" type="text" />
+          </div>
+          <div class="f-full">
+            <label class="f-lbl" for="inMap">Google Maps Link (optional)</label>
+            <input class="f-in" id="inMap" type="url" placeholder="https://maps.google.com/?q=..." />
+          </div>
+        </div>
+      </section>
+
+      <section class="ed-card">
+        <div class="ed-head">
+          <div class="ed-title">6. Products &amp; Services Catalog (+Photo)</div>
+          <button type="button" class="btn-sm" id="addSrvBtn">+ Add Item</button>
+        </div>
+        <div id="srvList" style="display:flex;flex-direction:column;gap:7px"></div>
+      </section>
+    </aside>
+
+    <!-- ================= RIGHT: LIVE PREVIEW ================= -->
+    <section class="preview-pane">
+      <div class="stage-status">
+        <span class="mode-chip preview" id="stageModeBadge">Previewing Add-Ons</span>
+        <span>Live URL: <strong id="capUrl">https://sharmamotors.auragravity.in</strong></span>
+        <button type="button" class="btn-sm" id="printPdfBtn">🖨️ Print PDF</button>
+      </div>
+
+      <div class="phone-frame" id="viewMini">
+        <div class="phone-screen">
+          <div class="browser-bar">
+            <div class="browser-url">🔒 <span id="phoneUrlText">sharmamotors.auragravity.in</span></div>
+            <span style="font-size:11px">⋮</span>
+          </div>
+
+          <div class="mini-hero">
+            <div class="mini-verified" id="uiVerified">✓ Verified Business Website</div>
+            <div class="mini-avatar" id="miniAvatar">SM</div>
+            <div class="mini-biz" id="miniBiz">Sharma Motors &amp; Detailing</div>
+            <div class="mini-person" id="miniPerson">Rajesh Sharma</div>
+            <div class="mini-tag" id="miniTag"></div>
+            <div class="mini-meta">
+              <span id="miniCity">📍 Dehradun</span>
+              <span id="miniHours">🕒 10 AM – 8 PM</span>
+              <span id="miniInsta">📸 @sharmamotors.in</span>
+            </div>
+          </div>
+
+          <div class="mini-body">
+            <div class="dock-4">
+              <a class="dock-btn" id="actCall" href="#"><span class="ico">📞</span><span id="lblCall">Call</span></a>
+              <a class="dock-btn wa" id="actWa" target="_blank" rel="noopener" href="#"><span class="ico">💬</span><span id="lblWa">WhatsApp</span></a>
+              <a class="dock-btn" id="actMap" target="_blank" rel="noopener" href="#"><span class="ico">📍</span><span id="lblMap">Maps</span></a>
+              <button type="button" class="dock-btn" id="actVcf"><span class="ico">📇</span><span id="lblVcf">Save .vcf</span></button>
+            </div>
+
+            <div class="mini-sec" id="prevCatalogSec">
+              <div class="mini-sec-h">
+                <span id="lblServicesHead">Products &amp; Services</span>
+                <span style="font-size:10px;opacity:0.75" id="lblTapEnq">Tap to WhatsApp</span>
+              </div>
+              <div id="miniSrvMount" style="display:flex;flex-direction:column;gap:6px"></div>
+            </div>
+
+            <div class="qr-grid" id="prevQrGrid">
+              <div class="qr-card" id="prevUpiCard">
+                <div class="qr-lbl" id="lblPayQr">Scan &amp; Pay (UPI)</div>
+                <div class="qr-mount" id="upiQrMount"></div>
+                <div class="qr-sub" id="upiQrLabel">amitcse21@okicici</div>
+                <button type="button" class="qr-mini-btn" id="copyUpiBtn">Copy UPI ID</button>
+              </div>
+              <div class="qr-card">
+                <div class="qr-lbl" id="lblShareQr">Share This Website</div>
+                <div class="qr-mount" id="siteQrMount"></div>
+                <div class="qr-sub" id="siteQrLabel">sharmamotors.auragravity.in</div>
+                <a class="qr-mini-btn" id="waShareCardBtn" target="_blank" rel="noopener" href="#">Share on WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="mini-sec hidden" id="prevLeadSec">
+              <div class="mini-sec-h"><span id="lblLeadHead">Request a Callback / Inquiry</span></div>
+              <div class="demo-lead-mock">
+                <input type="text" readonly placeholder="Your Name" id="prevLeadNamePh" />
+                <input type="text" readonly placeholder="Phone / WhatsApp Number" id="prevLeadPhonePh" />
+                <button type="button" id="prevLeadBtn">Send Inquiry →</button>
+              </div>
+            </div>
+
+            <div class="mini-footer" id="prevBrandingFooter">
+              <a href="/" class="viral-link" id="viralLink">Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →</a>
+              <a href="/software" class="sw-lead-btn" id="swLeadBtn">Need custom Showroom POS, CRM or ERP? → Explore AuraGravity Software</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="print-sheet hidden" id="viewPrint">
+        <div class="vc-wrap">
+          <div class="vc-label">Front Side (3.5 × 2 inch Print Ratio)</div>
+          <div class="vc-card vc-front">
+            <div class="vc-front-top">
+              <div>
+                <div class="vc-biz" id="pFrontBiz">Sharma Motors</div>
+                <div class="vc-tag" id="pFrontTag"></div>
+              </div>
+              <div class="vc-logo" id="pFrontLogo">SM</div>
+            </div>
+            <div class="vc-front-bot">
+              <div>
+                <div class="vc-name" id="pFrontName">Rajesh Sharma</div>
+                <div class="vc-role" id="pFrontRole"></div>
+              </div>
+              <div class="vc-contact" id="pFrontContact"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vc-wrap">
+          <div class="vc-label">Back Side (Scan QR to Visit Website &amp; Save Contact)</div>
+          <div class="vc-card vc-back">
+            <div class="vc-back-grid">
+              <div>
+                <div class="vc-back-h" id="pBackSrvHead">Products &amp; Services</div>
+                <div id="pBackServices" style="display:flex;flex-direction:column;gap:4px;margin-top:4px"></div>
+                <div class="vc-back-meta" id="pBackMeta"></div>
+              </div>
+              <div class="vc-back-qr">
+                <div id="pBackQrMount"></div>
+                <span id="pBackQrUrl">sharmamotors.auragravity.in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL 1: PUBLISH LIVE ================= -->
+  <div class="modal-backdrop hidden" id="publishModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">🚀 Publish Your Live Website</div>
+        <button type="button" class="modal-close" data-close="publishModal">✕</button>
+      </div>
+      <div class="box-info" id="pubSummary">
+        Your website includes a <strong>7-day Free Trial</strong> of Base Hosting (₹99/mo value). Selected paid add-ons stay gated on the live URL until activated via UPI.
+      </div>
+      <div class="err-msg hidden" id="pubErr"></div>
+      <div class="live-url-card hidden" id="pubSuccess">
+        <strong style="color:#065F46">✅ Website Published Live!</strong>
+        <div style="font-size:12.5px">Subdomain URL: <strong id="pubSubLink"></strong></div>
+        <div style="font-size:12.5px">Instant Path URL: <a id="pubPathLink" href="#" target="_blank" style="text-decoration:underline;font-weight:800;color:#047857"></a></div>
+        <div style="font-size:11.5px;color:#374151" id="pubTrialNote"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <button type="button" class="btn-sm" id="pubCopyBtn">Copy Subdomain URL</button>
+          <a class="btn-sm" id="pubVisitBtn" href="#" target="_blank" style="background:#065F46;color:#fff;border-color:#065F46">Open Live Site →</a>
+          <button type="button" class="btn-sm" id="pubUpgradeBtn" style="background:#FEF3C7;border-color:#FCD34D;color:#92400E">Activate Monthly Add-Ons</button>
+        </div>
+      </div>
+      <button type="button" class="nav-btn primary" id="confirmPublishBtn" style="width:100%;padding:11px">Save &amp; Publish Free 7-Day Trial →</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: MONTHLY CHECKOUT & ACTIVATION ================= -->
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">💎 Monthly Plan Checkout &amp; Activation</div>
+        <button type="button" class="modal-close" data-close="checkoutModal">✕</button>
+      </div>
+      <div class="box-info" id="chkBreakdown"></div>
+      <div class="qr-pay-box">
+        <strong style="font-size:13px;color:#92400E" id="chkPayTitle">Scan &amp; Pay ₹227 via Any UPI App</strong>
+        <div id="chkQrMount"></div>
+        <div style="font-size:12px;font-weight:700">UPI ID: <code>amitcse21@okicici</code></div>
+        <a id="chkWaBtn" target="_blank" rel="noopener" class="nav-btn primary" style="width:100%;text-align:center;padding:10px">💬 Send Payment Screenshot on WhatsApp</a>
+      </div>
+
+      <div class="box-info" style="display:flex;flex-direction:column;gap:8px">
+        <label class="f-lbl" for="inPlanCode" style="margin:0">Already Have Your Plan Activation Code?</label>
+        <div style="display:flex;gap:6px">
+          <input class="f-in" id="inPlanCode" type="text" placeholder="e.g. AURA-FULL-4051" style="text-transform:uppercase" />
+          <button type="button" class="nav-btn primary" id="redeemCodeBtn">Activate</button>
+        </div>
+        <div class="err-msg hidden" id="redeemErr"></div>
+        <div class="ok-msg hidden" id="redeemOk"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: MANAGE MY SITE & LEADS INBOX ================= -->
+  <div class="modal-backdrop hidden" id="manageModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">🔑 Manage Site &amp; Customer Leads</div>
+        <button type="button" class="modal-close" data-close="manageModal">✕</button>
+      </div>
+      <div class="f-grid">
+        <div>
+          <label class="f-lbl" for="manSlug">Website Slug</label>
+          <input class="f-in" id="manSlug" type="text" placeholder="sharmamotors" />
+        </div>
+        <div>
+          <label class="f-lbl" for="manPin">Owner PIN</label>
+          <input class="f-in" id="manPin" type="password" placeholder="Your PIN" />
+        </div>
+      </div>
+      <button type="button" class="nav-btn primary" id="loadOwnerBtn" style="width:100%;padding:10px">Unlock &amp; Load Site →</button>
+      <div class="err-msg hidden" id="manErr"></div>
+
+      <div id="manDetails" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+        <div class="box-info" id="manMetaBox"></div>
+        <div style="font-size:12px;font-weight:800;color:#57534E;text-transform:uppercase">Customer Leads Inbox</div>
+        <div id="manLeadsList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast">Copied!</div>
+
+  <script>
+    (() => {
+      // Pure JS QR Code Matrix Encoder
+      const QR = (() => {
+        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+        let v = 1;
+        for (let i = 0; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 0x100) v ^= 0x11d; }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+        const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+        function rsPoly(ecLen) {
+          let p = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const np = new Array(p.length + 1).fill(0);
+            for (let j = 0; j < p.length; j++) { np[j] ^= p[j]; np[j + 1] ^= mul(p[j], EXP[i]); }
+            p = np;
+          }
+          return p;
+        }
+        function rsRem(data, ecLen) {
+          const gen = rsPoly(ecLen), res = data.concat(new Array(ecLen).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const c = res[i];
+            if (c) for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
+          }
+          return res.slice(data.length);
+        }
+        const VERS = [
+          null,[1,19,7,1,[]],[2,34,10,1,[6,18]],[3,55,15,1,[6,22]],[4,80,20,1,[6,26]],
+          [5,108,26,1,[6,30]],[6,136,18,2,[6,34]],[7,156,20,2,[6,22,38]],[8,194,24,2,[6,24,42]],
+          [9,232,30,2,[6,26,46]],[10,274,18,4,[6,28,50]]
+        ];
+        function encode(text) {
+          const bytes = [...new TextEncoder().encode(String(text || 'https://auragravity.in'))];
+          let vInfo = VERS[10];
+          for (let i = 1; i < VERS.length; i++) { if (bytes.length + (i < 10 ? 2 : 3) <= VERS[i][1]) { vInfo = VERS[i]; break; } }
+          const [ver, totalData, ecPerBlock, blocks, aligns] = vInfo;
+          const size = 17 + ver * 4, bits = [];
+          const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          pushBits(4, 4);
+          const maxBytes = totalData - (ver < 10 ? 2 : 3);
+          pushBits(Math.min(bytes.length, maxBytes), ver < 10 ? 8 : 16);
+          for (let i = 0; i < Math.min(bytes.length, maxBytes); i++) pushBits(bytes[i], 8);
+          for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          let pt = 0; while (bits.length < totalData * 8) { pushBits(pt % 2 === 0 ? 0xEC : 0x11, 8); pt++; }
+          const cw = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b); }
+          const baseLen = Math.floor(totalData / blocks), extra = totalData % blocks, dataBlocks = [], ecBlocks = [];
+          let pos = 0;
+          for (let b = 0; b < blocks; b++) {
+            const blen = baseLen + (b >= blocks - extra ? 1 : 0), slice = cw.slice(pos, pos + blen); pos += blen;
+            dataBlocks.push(slice); ecBlocks.push(rsRem(slice, ecPerBlock));
+          }
+          const finalBytes = [], maxD = Math.max(...dataBlocks.map(d => d.length));
+          for (let i = 0; i < maxD; i++) for (const d of dataBlocks) if (i < d.length) finalBytes.push(d[i]);
+          for (let i = 0; i < ecPerBlock; i++) for (const e of ecBlocks) if (i < e.length) finalBytes.push(e[i]);
+          const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+          const isFn = Array.from({ length: size }, () => new Array(size).fill(false));
+          const setFn = (r, c, val) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = val; isFn[r][c] = true; } };
+          function placeFinder(r0, c0) {
+            for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+              const rr = r0 + dr, cc = c0 + dc;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              setFn(rr, cc, dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+            }
+          }
+          placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+          for (const ar of aligns) for (const ac of aligns) {
+            if (mat[ar][ac] !== null) continue;
+            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setFn(ar + dr, ac + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+          for (let i = 8; i < size - 8; i++) { if (!isFn[6][i]) setFn(6, i, i % 2 === 0); if (!isFn[i][6]) setFn(i, 6, i % 2 === 0); }
+          setFn(size - 8, 8, true);
+          for (let i = 0; i < 9; i++) { if (!isFn[8][i]) setFn(8, i, false); if (!isFn[i][8]) setFn(i, 8, false); }
+          for (let i = 0; i < 8; i++) { if (!isFn[8][size - 1 - i]) setFn(8, size - 1 - i, false); if (!isFn[size - 1 - i][8]) setFn(size - 1 - i, 8, false); }
+          if (ver >= 7) {
+            let d = ver; for (let i = 0; i < 12; i++) d = (d << 1) ^ (((d >> 11) & 1) ? 0x1f25 : 0);
+            const vBits = (ver << 12) | d;
+            for (let i = 0; i < 18; i++) { const bit = ((vBits >> i) & 1) === 1; setFn(Math.floor(i / 3), size - 11 + (i % 3), bit); setFn(size - 11 + (i % 3), Math.floor(i / 3), bit); }
+          }
+          const stream = []; for (const b of finalBytes) for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1);
+          let idx = 0, up = true;
+          for (let c = size - 1; c > 0; c -= 2) {
+            if (c === 6) c--;
+            for (let step = 0; step < size; step++) {
+              const r = up ? size - 1 - step : step;
+              for (let dc = 0; dc < 2; dc++) { const cc = c - dc; if (!isFn[r][cc]) { const raw = idx < stream.length ? stream[idx++] : 0; mat[r][cc] = raw ^ ((r + cc) % 2 === 0 ? 1 : 0) ? true : false; } }
+            }
+            up = !up;
+          }
+          const fmt = 0x77c4, f1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]], f2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+          for (let i = 0; i < 15; i++) { const bit = ((fmt >> (14 - i)) & 1) === 1; mat[f1[i][0]][f1[i][1]] = bit; mat[f2[i][0]][f2[i][1]] = bit; }
+          return mat;
+        }
+        function toSvg(text) {
+          const mat = encode(text), n = mat.length;
+          let paths = '';
+          for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) paths += `M${c + 2},${r + 2}h1v1h-1z`;
+          return `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${n + 4}" height="${n + 4}" fill="#ffffff"/><path d="${paths}" fill="#0f172a"/></svg>`;
+        }
+        return { toSvg };
+      })();
+
+      const ADDON_META = {
+        upi_qr: { label: 'Scan & Pay UPI QR', price: 49 },
+        catalog: { label: 'Products & Services Catalog', price: 79 },
+        lead_form: { label: 'Customer Lead Inquiry Form', price: 79 },
+        pro_brand: { label: 'Luxury Pro Themes + Zero Branding', price: 99 }
+      };
+
+      const THEMES = {
+        ivory: { bg: '#FFFDF8', fg: '#1C1917', muted: '#57534E', accent: '#B45309', soft: '#FEF3C7', border: '#E7DEC8', heroBg: 'linear-gradient(135deg, #1C1917 0%, #44403C 100%)', heroFg: '#FFFFFF', font: 'var(--serif)' },
+        slate: { bg: '#F8FAFC', fg: '#0F172A', muted: '#475569', accent: '#1D4ED8', soft: '#DBEAFE', border: '#CBD5E1', heroBg: 'linear-gradient(135deg, #0F172A 0%, #334155 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        emerald: { bg: '#F4FBF7', fg: '#064E3B', muted: '#374151', accent: '#047857', soft: '#D1FAE5', border: '#A7F3D0', heroBg: 'linear-gradient(135deg, #022C22 0%, #065F46 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        obsidian: { bg: '#FAF9F6', fg: '#0F172A', muted: '#475569', accent: '#D97706', soft: '#FEF3C7', border: '#E2E8F0', heroBg: 'linear-gradient(135deg, #09090B 0%, #27272A 100%)', heroFg: '#FDE68A', font: 'var(--sans)' },
+        marble: { bg: '#FAF7F5', fg: '#271219', muted: '#6B4F57', accent: '#881337', soft: '#FFE4E6', border: '#F3D4DA', heroBg: 'linear-gradient(135deg, #4C0519 0%, #881337 100%)', heroFg: '#FFF1F2', font: 'var(--serif)' },
+        sapphire: { bg: '#F4F7FC', fg: '#0F172A', muted: '#475569', accent: '#1D4ED8', soft: '#DBEAFE', border: '#BFDBFE', heroBg: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        saffron: { bg: '#FFFBF2', fg: '#291507', muted: '#6D4C3D', accent: '#C2410C', soft: '#FFEDD5', border: '#FED7AA', heroBg: 'linear-gradient(135deg, #7C2D12 0%, #C2410C 100%)', heroFg: '#FFFBEB', font: 'var(--serif)' }
+      };
+
+      const PRESETS = {
+        auto: {
+          theme: 'ivory', slug: 'sharmamotors',
+          en: {
+            biz: 'Sharma Motors & Detailing', name: 'Rajesh Sharma', role: 'Founder & Pre-Owned Auto Advisor',
+            city: 'Dehradun, Uttarakhand', tag: 'Certified Used SUVs • 9H Ceramic Coating • Instant Insurance', hours: '10 AM – 8 PM',
+            services: [
+              { title: 'Certified Used SUV Inspection', price: '₹999', photo: '' },
+              { title: '9H Nano Ceramic Coating (5-Yr)', price: '₹14,999', photo: '' },
+              { title: 'RTO Transfer & Fastag Desk', price: 'On Request', photo: '' }
+            ]
+          },
+          hi: {
+            biz: 'शर्मा मोटर्स एंड डिटेलिंग', name: 'राजेश शर्मा', role: 'संस्थापक एवं ऑटो सलाहकार',
+            city: 'देहरादून, उत्तराखंड', tag: 'प्रमाणित प्री-ओन्ड SUV • 9H सिरेमिक कोटिंग • तुरंत बीमा सेवा', hours: 'सुबह 10 – रात 8',
+            services: [
+              { title: 'प्रमाणित सेकेंड-हैंड SUV जांच', price: '₹999', photo: '' },
+              { title: '9H सिरेमिक कोटिंग (5 वर्ष वारंटी)', price: '₹14,999', photo: '' },
+              { title: 'RTO ट्रांसफर एवं बीमा नवीनीकरण', price: 'कॉल करें', photo: '' }
+            ]
+          },
+          phone: '+91 74171 74025', wa: '917417174025', email: 'hello@sharmamotors.in', upi: 'amitcse21@okicici', insta: '@sharmamotors.in', mapUrl: ''
+        },
+        jewellery: {
+          theme: 'marble', slug: 'kaverijewels',
+          en: {
+            biz: 'Kaveri Heritage Jewels', name: 'Meenakshi Rathore', role: 'Bridal Polki & 22K Hallmarked Gold',
+            city: 'Johari Bazaar, Jaipur', tag: 'BIS HUID 22K Gold • Royal Kundan Bridal Sets • Custom Orders', hours: '11 AM – 8:30 PM',
+            services: [
+              { title: 'Bridal Kundan & Polki Trousseau', price: '₹45,000+', photo: '' },
+              { title: 'BIS HUID 22K Gold Coins & Sets', price: 'Live Gold Rate', photo: '' },
+              { title: 'Private Video Call Showroom Tour', price: 'Free Slot', photo: '' }
+            ]
+          },
+          hi: {
+            biz: 'कावेरी हेरिटेज ज्वैलर्स', name: 'मीनाक्षी राठौर', role: 'ब्राइडल पोल्की एवं 22K हॉलमार्क गोल्ड',
+            city: 'जौहरी बाजार, जयपुर', tag: 'BIS HUID 22K सोना • शाही कुंदन ब्राइडल सेट • कस्टम डिज़ाइन', hours: 'सुबह 11 – रात 8:30',
+            services: [
+              { title: 'ब्राइडल कुंदन और पोल्की सेट', price: '₹45,000+', photo: '' },
+              { title: '22K हॉलमार्क गोल्ड सिक्के व हार', price: 'आज के रेट पर', photo: '' },
+              { title: 'वीडियो कॉल शोरूम दर्शन', price: 'निःशुल्क बुकिंग', photo: '' }
+            ]
+          },
+          phone: '+91 98290 44110', wa: '919829044110', email: 'care@kaverijewels.in', upi: 'amitcse21@okicici', insta: '@kaverijewels.jaipur', mapUrl: ''
+        },
+        ca: {
+          theme: 'sapphire', slug: 'amitverma',
+          en: {
+            biz: 'CA Amit Verma & Associates', name: 'CA Amit Verma, FCA', role: 'Chartered Accountant • GST & Startup Tax',
+            city: 'Sector 62, Noida', tag: 'Pvt Ltd Registration • Monthly GST & TDS • Income Tax Advisory', hours: 'Mon–Sat • 10 AM – 7 PM',
+            services: [
+              { title: 'Income Tax Return (ITR + Audit)', price: '₹1,499+', photo: '' },
+              { title: 'GST Registration & Monthly Filing', price: '₹999/mo', photo: '' },
+              { title: 'Pvt Ltd / LLP Startup Incorporation', price: '₹6,999', photo: '' }
+            ]
+          },
+          hi: {
+            biz: 'सीए अमित वर्मा एंड एसोसिएट्स', name: 'सीए अमित वर्मा, FCA', role: 'चार्टर्ड अकाउंटेंट • GST और टैक्स सलाहकार',
+            city: 'सेक्टर 62, नोएडा', tag: 'कंपनी रजिस्ट्रेशन • मासिक GST और TDS • इनकम टैक्स फाइलिंग', hours: 'सोम–शनि • 10–7 बजे',
+            services: [
+              { title: 'इनकम टैक्स रिटर्न (ITR व ऑडिट)', price: '₹1,499+', photo: '' },
+              { title: 'GST रजिस्ट्रेशन व मासिक रिटर्न', price: '₹999/माह', photo: '' },
+              { title: 'Pvt Ltd / स्टार्टअप रजिस्ट्रेशन', price: '₹6,999', photo: '' }
+            ]
+          },
+          phone: '+91 98110 22334', wa: '919811022334', email: 'office@caamitverma.in', upi: 'amitcse21@okicici', insta: '@ca.amitverma', mapUrl: ''
+        },
+        clinic: {
+          theme: 'emerald', slug: 'drneha',
+          en: {
+            biz: 'SmileCraft Dental & Implant Studio', name: 'Dr. Neha Kapoor (MDS)', role: 'Cosmetic Dentist & Root Canal Specialist',
+            city: 'Koregaon Park, Pune', tag: 'Painless Single-Sitting RCT • Invisible Aligners • Digital Smile Design', hours: '10 AM – 8 PM',
+            services: [
+              { title: 'Dental Consultation & Digital X-Ray', price: '₹400', photo: '' },
+              { title: 'Ultrasonic Scaling & Polishing', price: '₹1,200', photo: '' },
+              { title: 'Clear Aligners Smile Assessment', price: '₹999', photo: '' }
+            ]
+          },
+          hi: {
+            biz: 'स्माइलक्राफ्ट डेंटल एंड इम्प्लांट क्लिनिक', name: 'डॉ. नेहा कपूर (MDS)', role: 'डेंटल सर्जन एवं रूट कैनाल विशेषज्ञ',
+            city: 'कोरेगांव पार्क, पुणे', tag: 'बिना दर्द रूट कैनाल • इनविजिबल अलाइनर • डिजिटल स्माइल डिज़ाइन', hours: 'मंगल–रवि • 10–8 बजे',
+            services: [
+              { title: 'दंत परामर्श एवं डिजिटल एक्स-रे', price: '₹400', photo: '' },
+              { title: 'अल्ट्रासोनिक क्लीनिंग व पॉलिशिंग', price: '₹1,200', photo: '' },
+              { title: 'क्लियर अलाइनर स्माइल जांच', price: '₹999', photo: '' }
+            ]
+          },
+          phone: '+91 98220 55667', wa: '919822055667', email: 'appointments@smilecraft.in', upi: 'amitcse21@okicici', insta: '@smilecraft.pune', mapUrl: ''
+        }
+      };
+
+      const I18N = {
+        en: {
+          verified: '✓ Verified Business Website', call: 'Call', wa: 'WhatsApp', map: 'Maps', vcf: 'Save .vcf',
+          srvHead: 'Products & Services', tapEnq: 'Tap to WhatsApp', enqBtn: 'Enquire →',
+          payQr: 'Scan & Pay (UPI)', shareQr: 'Share This Website', copyUpi: 'Copy UPI ID', waShare: 'Share on WhatsApp',
+          leadHead: 'Request a Callback / Inquiry', leadBtn: 'Send Inquiry →',
+          viral: 'Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →',
+          swLead: 'Need custom Showroom POS, CRM or ERP? → Explore AuraGravity Software'
+        },
+        hi: {
+          verified: '✓ सत्यापित बिजनेस वेबसाइट', call: 'कॉल करें', wa: 'व्हाट्सऐप', map: 'लोकेशन', vcf: 'सेव (.vcf)',
+          srvHead: 'प्रमुख सेवाएं एवं प्रोडक्ट्स', tapEnq: 'व्हाट्सऐप पूछताछ', enqBtn: 'पूछें →',
+          payQr: 'स्कैन व भुगतान (UPI)', shareQr: 'यह वेबसाइट शेयर करें', copyUpi: 'UPI कॉपी करें', waShare: 'व्हाट्सऐप पर भेजें',
+          leadHead: 'फ्री कॉल-बैक / पूछताछ फॉर्म', leadBtn: 'रिक्वेस्ट भेजें →',
+          viral: '<strong>AuraGravity.in</strong> पर बनी वेबसाइट • ₹99/माह से अपनी वेबसाइट बनाएं →',
+          swLead: 'कस्टम सॉफ्टवेयर, बिलिंग POS या CRM चाहिए? → AuraGravity सॉफ्टवेयर देखें'
+        }
+      };
+
+      const state = {
+        lang: 'en', mode: 'mini', preset: 'auto', theme: 'ivory',
+        slug: 'sharmamotors', pin: '',
+        biz: '', name: '', role: '', city: '', tag: '',
+        phone: '', wa: '', email: '', hours: '', upi: '', insta: '', mapUrl: '',
+        photoData: '', services: [],
+        selectedFeatures: new Set(['upi_qr', 'catalog']),
+        unlockedFeatures: new Set(),
+        cycleMonths: 1,
+        planStatus: 'trial'
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      const sanitizeSlug = (raw) => String(raw || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 32) || 'yoursite';
+      const waClean = (num) => { const d = String(num || '').replace(/[^0-9]/g, ''); return d.length === 10 ? '91' + d : d; };
+      const initials = (txt) => { const p = String(txt || 'AG').trim().split(/\s+/).filter(Boolean); return (p[0] ? (p[0][0] + (p[1] ? p[1][0] : '')) : 'AG').toUpperCase(); };
+
+      function showToast(msg) {
+        const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      function compressImageFile(file, maxDim, maxChars) {
+        return new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const cv = document.createElement('canvas');
+              cv.width = w; cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              let data = cv.toDataURL('image/jpeg', 0.82);
+              if (data.length > maxChars) data = cv.toDataURL('image/jpeg', 0.62);
+              resolve(data.length <= maxChars ? data : '');
+            };
+            img.src = String(r.result || '');
+          };
+          r.readAsDataURL(file);
+        });
+      }
+
+      function calcPricing() {
+        let monthly = 99;
+        state.selectedFeatures.forEach((f) => { if (ADDON_META[f]) monthly += ADDON_META[f].price; });
+        let payable = monthly;
+        let desc = `Payable: ₹${monthly} for 1 month`;
+        if (state.cycleMonths === 6) {
+          payable = Math.round(monthly * 6 * 0.85);
+          desc = `Payable: ₹${payable} for 6 months (15% off)`;
+        } else if (state.cycleMonths === 12) {
+          payable = monthly * 10;
+          desc = `Payable: ₹${payable} for 12 months (2 months free)`;
+        }
+        return { monthly, payable, desc };
+      }
+
+      function applyTheme() {
+        const t = THEMES[state.theme] || THEMES.ivory;
+        const r = document.documentElement.style;
+        r.setProperty('--card-bg', t.bg); r.setProperty('--card-fg', t.fg); r.setProperty('--card-muted', t.muted);
+        r.setProperty('--card-accent', t.accent); r.setProperty('--card-accent-soft', t.soft); r.setProperty('--card-border', t.border);
+        r.setProperty('--card-hero-bg', t.heroBg); r.setProperty('--card-hero-fg', t.heroFg); r.setProperty('--card-font-head', t.font);
+      }
+
+      function loadPreset(key, keepLang = true, keepSlug = false) {
+        const p = PRESETS[key] || PRESETS.auto;
+        state.preset = key;
+        if (!keepLang) state.lang = 'en';
+        const copy = p[state.lang] || p.en;
+        state.theme = p.theme;
+        if (!keepSlug) state.slug = p.slug;
+        state.biz = copy.biz; state.name = copy.name; state.role = copy.role;
+        state.city = copy.city; state.tag = copy.tag; state.hours = copy.hours;
+        state.phone = p.phone; state.wa = p.wa; state.email = p.email;
+        state.upi = p.upi; state.insta = p.insta; state.mapUrl = p.mapUrl;
+        state.services = copy.services.map((s) => ({ ...s }));
+        syncInputsFromState();
+        renderAll();
+      }
+
+      function syncInputsFromState() {
+        $('inSlug').value = state.slug;
+        $('inBiz').value = state.biz; $('inName').value = state.name; $('inRole').value = state.role;
+        $('inCity').value = state.city; $('inTag').value = state.tag; $('inPhone').value = state.phone;
+        $('inWa').value = state.wa; $('inEmail').value = state.email; $('inHours').value = state.hours;
+        $('inUpi').value = state.upi; $('inInsta').value = state.insta; $('inMap').value = state.mapUrl;
+        document.querySelectorAll('.addon-chk').forEach((chk) => {
+          chk.checked = state.selectedFeatures.has(chk.value);
+        });
+        renderServiceInputs();
+      }
+
+      function renderServiceInputs() {
+        const mount = $('srvList'); mount.innerHTML = '';
+        state.services.forEach((srv, idx) => {
+          const row = document.createElement('div');
+          row.className = 'srv-row';
+          row.innerHTML = `
+            <label class="srv-img-lbl" title="Upload product photo">
+              ${srv.photo ? `<img src="${srv.photo}" alt="item" />` : '📷'}
+              <input type="file" accept="image/*" class="hidden" data-srv-img="${idx}" />
+            </label>
+            <input class="f-in" type="text" value="${escapeHtml(srv.title)}" placeholder="Item / Service" data-srv-t="${idx}" />
+            <input class="f-in" type="text" value="${escapeHtml(srv.price)}" placeholder="₹ Price" data-srv-p="${idx}" />
+            <button type="button" class="srv-del" data-srv-d="${idx}" title="Remove">×</button>
+          `;
+          mount.appendChild(row);
+        });
+        mount.querySelectorAll('[data-srv-t]').forEach(el => el.addEventListener('input', (e) => { state.services[Number(e.target.dataset.srvT)].title = e.target.value; renderPreview(); }));
+        mount.querySelectorAll('[data-srv-p]').forEach(el => el.addEventListener('input', (e) => { state.services[Number(e.target.dataset.srvP)].price = e.target.value; renderPreview(); }));
+        mount.querySelectorAll('[data-srv-d]').forEach(el => el.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.srvD);
+          if (state.services.length > 1) { state.services.splice(i, 1); renderServiceInputs(); renderPreview(); }
+        }));
+        mount.querySelectorAll('[data-srv-img]').forEach(el => el.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0]; if (!file) return;
+          const data = await compressImageFile(file, 220, 110000);
+          state.services[Number(e.target.dataset.srvImg)].photo = data;
+          renderServiceInputs(); renderPreview();
+        }));
+      }
+
+      function renderAll() {
+        document.querySelectorAll('#presetRow .chip').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
+        document.querySelectorAll('#themeRow .chip').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
+        document.querySelectorAll('#langToggle .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+        document.querySelectorAll('#modeToggle .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+        document.querySelectorAll('#cycleRow .cycle-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.cycle) === state.cycleMonths));
+        $('viewMini').classList.toggle('hidden', state.mode !== 'mini');
+        $('viewPrint').classList.toggle('hidden', state.mode !== 'print');
+
+        const { monthly, desc } = calcPricing();
+        $('calcMonthlyText').textContent = `₹${monthly}/mo`;
+        $('calcCycleText').textContent = desc;
+
+        applyTheme();
+        renderPreview();
+      }
+
+      function renderPreview() {
+        const slug = sanitizeSlug(state.slug);
+        const liveHost = `${slug}.auragravity.in`;
+        const liveUrl = `https://${liveHost}`;
+        const t = I18N[state.lang] || I18N.en;
+
+        $('navSlug').textContent = slug;
+        $('capUrl').textContent = liveUrl;
+        $('phoneUrlText').textContent = liveHost;
+        $('siteQrLabel').textContent = liveHost;
+        $('pBackQrUrl').textContent = liveHost;
+
+        const allSelectedUnlocked = [...state.selectedFeatures].every((f) => state.unlockedFeatures.has(f));
+        const badge = $('stageModeBadge');
+        if (state.unlockedFeatures.size > 0 && allSelectedUnlocked) {
+          badge.className = 'mode-chip unlocked';
+          badge.textContent = '✓ Plan Unlocked';
+        } else {
+          badge.className = 'mode-chip preview';
+          badge.textContent = 'Previewing Add-Ons';
+        }
+
+        const avHtml = state.photoData ? `<img src="${state.photoData}" alt="${escapeHtml(state.biz)}" />` : escapeHtml(initials(state.biz || state.name));
+        $('edPhotoPrev').innerHTML = avHtml;
+        $('miniAvatar').innerHTML = avHtml;
+        $('pFrontLogo').innerHTML = avHtml;
+
+        $('uiVerified').textContent = t.verified;
+        $('lblCall').textContent = t.call; $('lblWa').textContent = t.wa; $('lblMap').textContent = t.map; $('lblVcf').textContent = t.vcf;
+        $('lblServicesHead').textContent = t.srvHead; $('lblTapEnq').textContent = t.tapEnq;
+        $('lblPayQr').textContent = t.payQr; $('lblShareQr').textContent = t.shareQr;
+        $('copyUpiBtn').textContent = t.copyUpi; $('waShareCardBtn').textContent = t.waShare;
+        $('lblLeadHead').textContent = t.leadHead; $('prevLeadBtn').textContent = t.leadBtn;
+        $('viralLink').innerHTML = t.viral; $('swLeadBtn').textContent = t.swLead;
+
+        $('miniBiz').textContent = state.biz || 'Your Business';
+        $('miniPerson').textContent = [state.name, state.role].filter(Boolean).join(' • ');
+        $('miniTag').textContent = state.tag;
+        $('miniCity').textContent = '📍 ' + (state.city || 'India');
+        $('miniHours').textContent = '🕒 ' + (state.hours || 'Open Today');
+        $('miniInsta').textContent = '📸 ' + (state.insta || '@auragravity.in');
+
+        const waNum = waClean(state.wa || state.phone);
+        $('actCall').href = 'tel:' + String(state.phone || '').replace(/\s+/g, '');
+        $('actWa').href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi ${state.name || ''}, visiting ${liveUrl}`)}`;
+        $('actMap').href = (state.mapUrl || '').trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([state.biz, state.city].filter(Boolean).join(', '))}`;
+        $('waShareCardBtn').href = `https://wa.me/?text=${encodeURIComponent(`${state.biz} — ${liveUrl}`)}`;
+
+        // Toggle add-on sections live in preview
+        const showCat = state.selectedFeatures.has('catalog');
+        const showUpi = state.selectedFeatures.has('upi_qr');
+        const showLead = state.selectedFeatures.has('lead_form');
+        const hideBrand = state.selectedFeatures.has('pro_brand');
+
+        $('prevCatalogSec').classList.toggle('hidden', !showCat);
+        $('prevUpiCard').classList.toggle('hidden', !showUpi);
+        $('prevQrGrid').classList.toggle('single', !showUpi);
+        $('prevLeadSec').classList.toggle('hidden', !showLead);
+        $('prevBrandingFooter').classList.toggle('hidden', hideBrand);
+
+        $('miniSrvMount').innerHTML = state.services.map(s => {
+          const href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi, enquiring about "${s.title}" (${s.price}) on ${liveUrl}`)}`;
+          return `
+            <div class="srv-card-item">
+              <div class="srv-card-left">
+                ${s.photo ? `<img class="srv-card-thumb" src="${s.photo}" alt="item" />` : ''}
+                <div><div class="srv-name">${escapeHtml(s.title)}</div><div class="srv-price">${escapeHtml(s.price)}</div></div>
+              </div>
+              <a class="srv-enq" target="_blank" rel="noopener" href="${href}">${t.enqBtn}</a>
+            </div>`;
+        }).join('');
+
+        const upi = (state.upi || 'amitcse21@okicici').trim();
+        $('upiQrLabel').textContent = upi;
+        $('upiQrMount').innerHTML = QR.toSvg(`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(state.biz || 'Business')}&cu=INR`);
+        const siteSvg = QR.toSvg(liveUrl);
+        $('siteQrMount').innerHTML = siteSvg;
+        $('pBackQrMount').innerHTML = siteSvg;
+
+        $('pFrontBiz').textContent = state.biz; $('pFrontTag').textContent = state.tag;
+        $('pFrontName').textContent = state.name; $('pFrontRole').textContent = state.role;
+        $('pFrontContact').innerHTML = `<div>${escapeHtml(state.phone)}</div><div>${escapeHtml(state.email)}</div><div>${escapeHtml(state.city)}</div><div>${escapeHtml(liveHost)}</div>`;
+        $('pBackServices').innerHTML = state.services.slice(0, 4).map(s => `<div class="vc-back-srv">• ${escapeHtml(s.title)} (${escapeHtml(s.price)})</div>`).join('');
+        $('pBackMeta').innerHTML = `<div>UPI: ${escapeHtml(upi)}</div><div>${escapeHtml(state.insta)} • ${escapeHtml(state.hours)}</div>`;
+      }
+
+      async function checkSlugAvailability() {
+        const slug = sanitizeSlug($('inSlug').value);
+        const st = $('slugStatus');
+        try {
+          const res = await fetch('/api/site', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'check_slug', slug })
+          });
+          const data = await res.json();
+          if (data.available) {
+            st.className = 'slug-status ok';
+            st.textContent = `✓ https://${slug}.auragravity.in is available!`;
+          } else {
+            st.className = data.reserved ? 'slug-status bad' : 'slug-status warn';
+            st.textContent = data.reason || 'Already claimed.';
+          }
+        } catch (_) {}
+      }
+
+      function buildPayload() {
+        return {
+          lang: state.lang, theme: state.theme, biz: state.biz, name: state.name, role: state.role,
+          city: state.city, tag: state.tag, phone: state.phone, wa: state.wa, email: state.email,
+          hours: state.hours, upi: state.upi, insta: state.insta, mapUrl: state.mapUrl,
+          photoData: state.photoData, services: state.services
+        };
+      }
+
+      function openCheckout() {
+        const { monthly, payable, desc } = calcPricing();
+        const slug = sanitizeSlug(state.slug);
+        const items = ['Base Hosting (₹99/mo)'];
+        state.selectedFeatures.forEach((f) => { if (ADDON_META[f]) items.push(`${ADDON_META[f].label} (+₹${ADDON_META[f].price}/mo)`); });
+        $('chkBreakdown').innerHTML = `
+          <div><strong>Website:</strong> https://${escapeHtml(slug)}.auragravity.in</div>
+          <div style="margin-top:4px"><strong>Selected Features:</strong> ${items.map(escapeHtml).join(' • ')}</div>
+          <div style="margin-top:4px"><strong>Total:</strong> ₹${monthly}/mo • ${escapeHtml(desc)}</div>
+        `;
+        $('chkPayTitle').textContent = `Scan & Pay ₹${payable} via Any UPI App`;
+        $('chkQrMount').innerHTML = QR.toSvg(`upi://pay?pa=amitcse21@okicici&pn=AuraGravity%20AuraSites&am=${payable}&cu=INR`);
+        const waText = `Hi! Paid ₹${payable} for AuraSites (${slug}.auragravity.in) Plan: ${items.join(', ')} (${state.cycleMonths} mo). Sending payment screenshot for activation code.`;
+        $('chkWaBtn').href = `https://wa.me/917417174025?text=${encodeURIComponent(waText)}`;
+        $('redeemErr').classList.add('hidden'); $('redeemOk').classList.add('hidden');
+        $('checkoutModal').classList.remove('hidden');
+      }
+
+      // Event Wiring
+      $('presetRow').addEventListener('click', (e) => { const b = e.target.closest('[data-preset]'); if (b) loadPreset(b.dataset.preset, true, false); });
+      $('themeRow').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-theme]'); if (!b) return;
+        state.theme = b.dataset.theme;
+        if (['obsidian', 'marble', 'sapphire', 'saffron'].includes(state.theme)) {
+          state.selectedFeatures.add('pro_brand');
+          syncInputsFromState();
+        }
+        renderAll();
+      });
+      $('langToggle').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === state.lang) return;
+        const nextLang = b.dataset.lang; state.lang = nextLang;
+        const p = PRESETS[state.preset], prevCopy = p[nextLang === 'hi' ? 'en' : 'hi'], nextCopy = p[nextLang];
+        if (state.biz === prevCopy.biz) state.biz = nextCopy.biz;
+        if (state.name === prevCopy.name) state.name = nextCopy.name;
+        if (state.role === prevCopy.role) state.role = nextCopy.role;
+        if (state.city === prevCopy.city) state.city = nextCopy.city;
+        if (state.tag === prevCopy.tag) state.tag = nextCopy.tag;
+        if (state.hours === prevCopy.hours) state.hours = nextCopy.hours;
+        if (JSON.stringify(state.services) === JSON.stringify(prevCopy.services)) state.services = nextCopy.services.map(s => ({ ...s }));
+        syncInputsFromState(); renderAll();
+      });
+      $('modeToggle').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) { state.mode = b.dataset.mode; renderAll(); } });
+      $('cycleRow').addEventListener('click', (e) => { const b = e.target.closest('[data-cycle]'); if (b) { state.cycleMonths = Number(b.dataset.cycle); renderAll(); } });
+
+      document.querySelectorAll('.addon-chk').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          if (chk.checked) state.selectedFeatures.add(chk.value);
+          else state.selectedFeatures.delete(chk.value);
+          renderAll();
+        });
+      });
+
+      const fMap = [
+        ['inSlug', 'slug'], ['inPin', 'pin'], ['inBiz', 'biz'], ['inName', 'name'], ['inRole', 'role'],
+        ['inCity', 'city'], ['inTag', 'tag'], ['inPhone', 'phone'], ['inWa', 'wa'],
+        ['inEmail', 'email'], ['inHours', 'hours'], ['inUpi', 'upi'], ['inInsta', 'insta'], ['inMap', 'mapUrl']
+      ];
+      let slugTimer = null;
+      fMap.forEach(([id, key]) => {
+        $(id).addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          renderPreview();
+          if (key === 'slug') { clearTimeout(slugTimer); slugTimer = setTimeout(checkSlugAvailability, 420); }
+        });
+      });
+
+      $('addSrvBtn').addEventListener('click', () => {
+        if (state.services.length >= 8) return showToast('Max 8 catalog items');
+        state.services.push({ title: state.lang === 'hi' ? 'नई सेवा' : 'New Item', price: '₹999', photo: '' });
+        renderServiceInputs(); renderPreview();
+      });
+
+      $('inPhoto').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        state.photoData = await compressImageFile(file, 320, 260000);
+        renderPreview();
+      });
+      $('clearPhotoBtn').addEventListener('click', () => { state.photoData = ''; renderPreview(); });
+
+      $('copyUrlBtn').addEventListener('click', async () => {
+        const u = `https://${sanitizeSlug(state.slug)}.auragravity.in`;
+        try { await navigator.clipboard.writeText(u); } catch {}
+        showToast('Copied: ' + u);
+      });
+      $('copyUpiBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(state.upi); } catch {}
+        showToast('UPI Copied: ' + state.upi);
+      });
+      $('actVcf').addEventListener('click', () => {
+        const slug = sanitizeSlug(state.slug);
+        const vcf = ['BEGIN:VCARD','VERSION:3.0',`FN:${state.name||state.biz}`,`ORG:${state.biz}`,`TITLE:${state.role}`,`TEL;TYPE=CELL:${state.phone}`,`EMAIL:${state.email}`,`URL:https://${slug}.auragravity.in`,`ADR:;;${state.city}`,'END:VCARD'].join('\r\n');
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${slug}.vcf`; a.click(); URL.revokeObjectURL(a.href);
+        showToast(`Saved ${slug}.vcf`);
+      });
+
+      $('printPdfBtn').addEventListener('click', () => { state.mode = 'print'; renderAll(); setTimeout(() => window.print(), 120); });
+      $('mobEditBtn').addEventListener('click', () => { $('studio').dataset.mob = 'edit'; $('mobEditBtn').classList.add('active'); $('mobPrevBtn').classList.remove('active'); });
+      $('mobPrevBtn').addEventListener('click', () => { $('studio').dataset.mob = 'preview'; $('mobPrevBtn').classList.add('active'); $('mobEditBtn').classList.remove('active'); });
+
+      // Modals
+      document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden')));
+      $('openPublishBtn').addEventListener('click', () => {
+        $('pubErr').classList.add('hidden'); $('pubSuccess').classList.add('hidden');
+        $('publishModal').classList.remove('hidden');
+      });
+      $('openCheckoutBtn').addEventListener('click', openCheckout);
+      $('pubUpgradeBtn').addEventListener('click', () => { $('publishModal').classList.add('hidden'); openCheckout(); });
+      $('openManageBtn').addEventListener('click', () => {
+        $('manSlug').value = sanitizeSlug(state.slug);
+        $('manPin').value = state.pin || '';
+        $('manErr').classList.add('hidden'); $('manDetails').classList.add('hidden');
+        $('manageModal').classList.remove('hidden');
+      });
+
+      // Publish API
+      $('confirmPublishBtn').addEventListener('click', async () => {
+        const slug = sanitizeSlug(state.slug);
+        const pin = String(state.pin || '').trim();
+        const errEl = $('pubErr'), okEl = $('pubSuccess');
+        errEl.classList.add('hidden');
+        if (pin.length < 4) { errEl.textContent = 'Enter a 4–16 character Owner Edit PIN in Section 4 first.'; errEl.classList.remove('hidden'); return; }
+        const { monthly } = calcPricing();
+        $('confirmPublishBtn').disabled = true;
+        try {
+          const res = await fetch('/api/site', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'publish', slug, pin, owner_phone: state.wa || state.phone, payload: buildPayload(), monthly_price: monthly })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errEl.textContent = data.error || 'Could not publish website.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          state.unlockedFeatures = new Set(Array.isArray(data.active_features) ? data.active_features : []);
+          state.planStatus = data.plan_status || 'trial';
+          const subUrl = `https://${slug}.auragravity.in`;
+          const pathUrl = `/s/${slug}`;
+          $('pubSubLink').textContent = subUrl;
+          $('pubPathLink').textContent = pathUrl;
+          $('pubPathLink').href = pathUrl;
+          $('pubVisitBtn').href = pathUrl;
+          $('pubTrialNote').textContent = `Plan: ${state.planStatus.toUpperCase()} (${data.days_left ?? 7} days remaining). Unlocked features: ${[...state.unlockedFeatures].join(', ') || 'Base Hosting only'}.`;
+          $('pubCopyBtn').onclick = async () => { try { await navigator.clipboard.writeText(subUrl); } catch {} showToast('Copied ' + subUrl); };
+          okEl.classList.remove('hidden');
+          renderAll();
+        } catch (_) {
+          errEl.textContent = 'Network error while publishing.';
+          errEl.classList.remove('hidden');
+        } finally {
+          $('confirmPublishBtn').disabled = false;
+        }
+      });
+
+      // Redeem Plan Code API
+      $('redeemCodeBtn').addEventListener('click', async () => {
+        const slug = sanitizeSlug(state.slug);
+        const pin = String(state.pin || '').trim();
+        const code = String($('inPlanCode').value || '').trim().toUpperCase();
+        const errEl = $('redeemErr'), okEl = $('redeemOk');
+        errEl.classList.add('hidden'); okEl.classList.add('hidden');
+        if (pin.length < 4 || code.length < 6) {
+          errEl.textContent = 'Enter your Owner PIN (in Section 4) and a valid Plan Activation Code.';
+          errEl.classList.remove('hidden'); return;
+        }
+        $('redeemCodeBtn').disabled = true;
+        try {
+          const res = await fetch('/api/site', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'redeem_code', slug, pin, code })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errEl.textContent = data.error || 'Could not activate plan code.';
+            errEl.classList.remove('hidden'); return;
+          }
+          state.unlockedFeatures = new Set(Array.isArray(data.active_features) ? data.active_features : []);
+          state.unlockedFeatures.forEach(f => state.selectedFeatures.add(f));
+          state.planStatus = data.plan_status || 'active';
+          okEl.textContent = `✅ Plan Activated! ${data.days_left || 30} days active. Features: ${[...state.unlockedFeatures].join(', ') || 'Base Plan'}.`;
+          okEl.classList.remove('hidden');
+          syncInputsFromState();
+          renderAll();
+        } catch (_) {
+          errEl.textContent = 'Network error while activating.'; errEl.classList.remove('hidden');
+        } finally {
+          $('redeemCodeBtn').disabled = false;
+        }
+      });
+
+      // Manage Site & Leads Inbox API
+      $('loadOwnerBtn').addEventListener('click', async () => {
+        const slug = sanitizeSlug($('manSlug').value);
+        const pin = String($('manPin').value || '').trim();
+        const errEl = $('manErr'), detEl = $('manDetails');
+        errEl.classList.add('hidden'); detEl.classList.add('hidden');
+        try {
+          const res = await fetch('/api/site', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'load_owner', slug, pin })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errEl.textContent = data.error || 'Could not load website.';
+            errEl.classList.remove('hidden'); return;
+          }
+          // Hydrate editor with saved data
+          const p = data.payload || {};
+          state.slug = data.slug; state.pin = pin;
+          state.lang = p.lang === 'hi' ? 'hi' : 'en';
+          state.theme = p.theme || 'ivory';
+          state.biz = p.biz || ''; state.name = p.name || ''; state.role = p.role || '';
+          state.city = p.city || ''; state.tag = p.tag || ''; state.phone = p.phone || '';
+          state.wa = p.wa || ''; state.email = p.email || ''; state.hours = p.hours || '';
+          state.upi = p.upi || ''; state.insta = p.insta || ''; state.mapUrl = p.mapUrl || '';
+          state.photoData = p.photoData || '';
+          state.services = Array.isArray(p.services) && p.services.length ? p.services : [{ title: 'Consultation', price: '₹499', photo: '' }];
+          state.unlockedFeatures = new Set(Array.isArray(data.active_features) ? data.active_features : []);
+          state.unlockedFeatures.forEach(f => state.selectedFeatures.add(f));
+          state.planStatus = data.plan_status || 'trial';
+          $('inPin').value = pin;
+          syncInputsFromState(); renderAll();
+
+          const expDate = String(data.expires_at || '').slice(0, 10);
+          $('manMetaBox').innerHTML = `
+            <div><strong>Live Site:</strong> <a href="/s/${escapeHtml(data.slug)}" target="_blank" style="text-decoration:underline">${escapeHtml(data.slug)}.auragravity.in</a></div>
+            <div><strong>Plan:</strong> ${escapeHtml(String(data.plan_status || '').toUpperCase())} (${data.days_left ?? 0} days left, expires ${escapeHtml(expDate)})</div>
+            <div><strong>Unlocked Add-Ons:</strong> ${escapeHtml([...state.unlockedFeatures].join(', ') || 'Base Hosting only')}</div>
+            <div><strong>Total Views:</strong> ${Number(data.view_count || 0)}</div>
+          `;
+          const leads = Array.isArray(data.leads) ? data.leads : [];
+          $('manLeadsList').innerHTML = leads.length
+            ? leads.map(l => `
+              <div class="lead-item">
+                <div><strong>${escapeHtml(l.visitor_name)}</strong> • ${escapeHtml(l.visitor_phone)}</div>
+                ${l.message ? `<div style="color:#57534E">${escapeHtml(l.message)}</div>` : ''}
+                <div style="display:flex;gap:8px;margin-top:2px">
+                  <a class="btn-sm" href="tel:${escapeHtml(l.visitor_phone)}">📞 Call</a>
+                  <a class="btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waClean(l.visitor_phone)}">💬 WhatsApp</a>
+                </div>
+              </div>`).join('')
+            : '<div class="box-info" style="color:#57534E">No visitor inquiries yet.</div>';
+          detEl.classList.remove('hidden');
+        } catch (_) {
+          errEl.textContent = 'Network error loading site.'; errEl.classList.remove('hidden');
+        }
+      });
+
+      // Init + URL Query Params (?slug=... / ?manage=...)
+      loadPreset('auto', false, false);
+      const qp = new URLSearchParams(window.location.search);
+      const qSlug = qp.get('slug');
+      const qManage = qp.get('manage');
+      if (qSlug) {
+        state.slug = sanitizeSlug(qSlug);
+        $('inSlug').value = state.slug;
+        renderPreview();
+        checkSlugAvailability();
+      }
+      if (qManage) {
+        const ms = sanitizeSlug(qManage);
+        state.slug = ms;
+        $('inSlug').value = ms;
+        $('manSlug').value = ms;
+        renderPreview();
+        $('manageModal').classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
