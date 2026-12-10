@@ -2480,16 +2480,18 @@ def build_live_site_html(site: dict) -> str:
     * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
     html {{ scroll-behavior: smooth; }}
     html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }}
+    body {{ padding-top: 60px; }}
     a {{ color: inherit; text-decoration: none; }}
     a, button, input, textarea {{ touch-action: manipulation; }}
-    .desktop-nav {{ display: none; position: sticky; top: 0; z-index: 50; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }}
-    .dnav-inner {{ max-width: 1140px; margin: 0 auto; padding: 11px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
-    .dnav-brand {{ display: inline-flex; align-items: center; gap: 11px; font-weight: 800; font-size: 15.5px; color: var(--fg); min-width: 0; }}
-    .dnav-logo {{ width: 38px; height: 38px; border-radius: 11px; background: var(--hero-bg); color: var(--hero-fg); border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0; }}
+    .desktop-nav {{ display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }}
+    .dnav-inner {{ max-width: 1140px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
+    .dnav-brand {{ display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; color: var(--fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+    .dnav-logo {{ width: 36px; height: 36px; border-radius: 10px; background: var(--hero-bg); color: var(--hero-fg); border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0; }}
     .dnav-logo img {{ width: 100%; height: 100%; object-fit: cover; background: #fff; }}
-    .dnav-links {{ display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
+    .dnav-links {{ display: none; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
     .dnav-links a:hover {{ color: var(--accent); }}
-    .dnav-ctas {{ display: flex; align-items: center; gap: 8px; }}
+    .dnav-ctas {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }}
+    .dnav-ctas .dnav-btn:not(.wa) {{ display: none; }}
     .ico-s {{ width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }}
     .dnav-btn {{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
     .dnav-btn.wa {{ background: #15803D; color: #fff; border-color: #15803D; }}
@@ -2573,7 +2575,11 @@ def build_live_site_html(site: dict) -> str:
     .manage-link {{ text-decoration: underline; opacity: 0.85; }}
     .mobile-sticky-bar {{ display: none; }}
     @media (min-width: 768px) {{
-      .desktop-nav {{ display: block; }}
+      body {{ padding-top: 62px; }}
+      .dnav-inner {{ padding: 11px 24px; }}
+      .dnav-brand {{ font-size: 15.5px; }}
+      .dnav-links {{ display: flex; }}
+      .dnav-ctas .dnav-btn:not(.wa) {{ display: inline-flex; }}
       .dock {{ display: none; }}
       .hero {{ padding: 48px 24px 56px; }}
       .highlights-wrap {{ margin-top: -28px; padding: 0 24px; }}
