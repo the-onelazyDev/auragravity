@@ -1917,6 +1917,11 @@ def _sanitize_site_payload(raw: dict) -> dict:
         "insta": str(p.get("insta") or "").strip()[:60],
         "mapUrl": str(p.get("mapUrl") or "").strip()[:300],
         "photoData": _sanitize_site_img(p.get("photoData") or "", 280000),
+        "bannerData": _sanitize_site_img(p.get("bannerData") or "", 360000),
+        "selectedFeatures": [
+            str(f) for f in (p.get("selectedFeatures") if isinstance(p.get("selectedFeatures"), list) else [])
+            if str(f) in {"upi_qr", "catalog", "lead_form", "pro_brand"}
+        ],
         "services": services,
     }
 
@@ -2082,7 +2087,7 @@ def site_submit_lead(slug: str, name: str, phone: str, message: str) -> dict:
         conn.close()
         return {"ok": False, "error": "Website subscription is currently paused."}
     feats = set(json.loads(row["active_features_json"] or "[]"))
-    if "lead_form" not in feats:
+    if "lead_form" not in feats and row["plan_status"] != "trial":
         conn.close()
         return {"ok": False, "error": "Lead Form add-on is not enabled for this website."}
     conn.execute(
@@ -2163,13 +2168,18 @@ def build_live_site_html(site: dict) -> str:
     slug = _sanitize_site_slug(site.get("slug") or "") or "aurasite"
     p = site.get("payload") if isinstance(site.get("payload"), dict) else {}
     feats = set(site.get("active_features") or [])
-    has_catalog = "catalog" in feats
-    has_upi = "upi_qr" in feats
-    has_lead = "lead_form" in feats
-    has_pro_brand = "pro_brand" in feats
+    is_trial = str(site.get("plan_status") or "") == "trial" and not bool(site.get("is_expired"))
+    raw_sel = p.get("selectedFeatures") if isinstance(p.get("selectedFeatures"), list) and p.get("selectedFeatures") else ["upi_qr", "catalog", "lead_form"]
+    trial_feats = set(str(f) for f in raw_sel)
+
+    has_catalog = ("catalog" in feats) or (is_trial and "catalog" in trial_feats)
+    has_upi = ("upi_qr" in feats) or (is_trial and "upi_qr" in trial_feats)
+    has_lead = ("lead_form" in feats) or (is_trial and "lead_form" in trial_feats)
+    allow_pro_theme = ("pro_brand" in feats) or is_trial
+    hide_branding = str(site.get("plan_status") or "") == "active" and ("pro_brand" in feats)
 
     req_theme = str(p.get("theme") or "ivory").lower()
-    if has_pro_brand:
+    if allow_pro_theme:
         theme = SITE_PRO_THEMES.get(req_theme) or SITE_FREE_THEMES.get(req_theme) or SITE_FREE_THEMES["ivory"]
     else:
         theme = SITE_FREE_THEMES.get(req_theme) or SITE_FREE_THEMES["ivory"]
@@ -2221,7 +2231,8 @@ def build_live_site_html(site: dict) -> str:
             "contactHead": "संपर्क, पता और डायरेक्शन", "shareHead": "डिजिटल वेबसाइट कार्ड शेयर करें",
             "shareQr": "स्कैन करके वेबसाइट खोलें", "waShare": "व्हाट्सऐप पर भेजें",
             "viral": "<strong>AuraGravity.in</strong> द्वारा संचालित • ₹99/माह से अपनी वेबसाइट बनाएं →",
-            "swLead": "बड़ा बिजनेस सॉफ्टवेयर या कस्टम वेबसाइट चाहिए? → AuraGravity Software देखें",
+            "swLead": "बड़ा बिजनेस सॉफ्टवेयर या CRM/ERP चाहिए? → AuraGravity Software देखें",
+            "customSite": "✨ अपनी पसंद के अनुसार कस्टम वेबसाइट डिज़ाइन कराएं (अतिरिक्त शुल्क लागू) → व्हाट्सऐप करें",
         }
     else:
         t = {
@@ -2245,7 +2256,8 @@ def build_live_site_html(site: dict) -> str:
             "contactHead": "Visit Us & Direct Contact", "shareHead": "Share & Save Digital Card",
             "shareQr": "Scan to open on phone", "waShare": "Share on WhatsApp",
             "viral": "Built on <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →",
-            "swLead": "Need Showroom POS, CRM or Custom Site? → Explore AuraGravity Software",
+            "swLead": "Need Showroom POS, CRM or ERP? → Explore AuraGravity Software",
+            "customSite": "✨ Want custom design, layout or extra pages? Custom Tailoring Available (Extra Charges Apply) → WhatsApp Team",
         }
 
     raw_specs = [x.strip() for x in re.split(r"[•|,]+", tag) if len(x.strip()) >= 2][:4]
@@ -2255,6 +2267,7 @@ def build_live_site_html(site: dict) -> str:
     parts = [x for x in (biz or name).split() if x]
     initials_txt = ((parts[0][0] + (parts[1][0] if len(parts) > 1 else "")) if parts else "AG").upper()
     photo = _sanitize_site_img(p.get("photoData") or "", 280000)
+    banner_data = _sanitize_site_img(p.get("bannerData") or "", 360000)
     avatar_html = f'<img src="{photo}" alt="{html.escape(biz, quote=True)}" />' if photo else html.escape(initials_txt)
 
     services = p.get("services") if isinstance(p.get("services"), list) else []
@@ -2318,10 +2331,38 @@ def build_live_site_html(site: dict) -> str:
             f'<div id="leadStatus" class="lead-status hidden"></div></form></section>'
         )
 
-    branding_html = "" if has_pro_brand else (
+    custom_quote_msg = (
+        f"नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट ({slug}.auragravity.in) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।"
+        if is_hi
+        else f"Hi AuraGravity team, I want to customize my website ({slug}.auragravity.in) with custom design/features. Please share extra charge details."
+    )
+    custom_quote_href = "https://wa.me/917417174025?text=" + urllib.parse.quote(custom_quote_msg)
+    days_left_val = max(0, int(site.get("days_left") if site.get("days_left") is not None else 7))
+    if is_trial:
+        t_head = "7-दिन का फ्री डेमो / ट्रायल चालू है" if is_hi else "7-Day Full-Feature Free Demo"
+        t_days_lbl = "दिन शेष" if is_hi else "days left"
+        t_desc = "सभी चुने हुए फीचर्स लाइव दिख रहे हैं।" if is_hi else "All selected add-ons & themes unlocked for live preview."
+        t_cta = "प्लान एक्टिवेट / कस्टमाइज़ करें →" if is_hi else "Activate Plan / Custom Design →"
+        trial_banner_html = (
+            f'<div class="trial-demo-bar" id="trialDemoBanner">'
+            f'<span>🚀 <strong>{t_head}</strong> ({days_left_val} {t_days_lbl}) — {t_desc}</span>'
+            f'<a class="trial-cta" href="/sites?manage={urllib.parse.quote(slug)}">{t_cta}</a></div>'
+        )
+    else:
+        trial_banner_html = ""
+
+    hero_class = "hero hero-has-banner" if banner_data else "hero"
+    hero_style = (
+        f' style="background: linear-gradient(135deg, rgba(10,10,14,0.74), rgba(10,10,14,0.52)), url(\'{banner_data}\') center/cover no-repeat; color: #FFFFFF;"'
+        if banner_data
+        else ""
+    )
+
+    branding_html = "" if hide_branding else (
         f'<div class="brand-strip" id="siteBrandingFooter">'
         f'<a class="viral-pill" href="/sites">{t["viral"]}</a>'
-        f'<a class="sw-pill" href="/software">{html.escape(t["swLead"])}</a></div>'
+        f'<a class="sw-pill" href="/software">{html.escape(t["swLead"])}</a>'
+        f'<a class="custom-pill" target="_blank" rel="noopener" href="{html.escape(custom_quote_href, quote=True)}">{html.escape(t["customSite"])}</a></div>'
     )
 
     vcf_meta = {
@@ -2389,6 +2430,11 @@ def build_live_site_html(site: dict) -> str:
     .tagline {{ margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }}
     .chips {{ margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }}
     .chips span {{ background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
+    .hero-has-banner .hero-side-card {{ background: rgba(10,10,14,0.48); border-color: rgba(255,255,255,0.28); }}
+    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn {{ color: #FFFFFF; border-color: rgba(255,255,255,0.34); background: rgba(10,10,14,0.42); }}
+    .trial-demo-bar {{ background: linear-gradient(90deg, #9A3412, #C2410C); color: #FFFBEB; padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }}
+    .trial-cta {{ background: #FFFFFF; color: #9A3412; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }}
+    .custom-pill {{ display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent); background: var(--surface); color: var(--accent); font-size: 11.5px; font-weight: 800; }}
     .highlights-wrap {{ max-width: 1140px; margin: -18px auto 0; padding: 0 16px; position: relative; z-index: 10; }}
     .highlights-strip {{ display: grid; grid-template-columns: 1fr; gap: 10px; }}
     .hl-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 10px 28px rgba(0,0,0,{dark_shadow}); }}
@@ -2487,6 +2533,7 @@ def build_live_site_html(site: dict) -> str:
   </style>
 </head>
 <body>
+  {trial_banner_html}
   <header class="desktop-nav" id="desktopNav">
     <div class="dnav-inner">
       <a href="#top" class="dnav-brand">
@@ -2506,7 +2553,7 @@ def build_live_site_html(site: dict) -> str:
       </div>
     </div>
   </header>
-  <section class="hero" id="top">
+  <section class="{hero_class}" id="top"{hero_style}>
     <div class="hero-inner">
       <div class="hero-main">
         <div class="verified">{html.escape(t['verified'])}</div>

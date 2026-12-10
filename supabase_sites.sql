@@ -323,7 +323,7 @@ BEGIN
   IF NOW() > v_row.expires_at OR v_row.plan_status = 'paused' THEN
     RETURN jsonb_build_object('ok', false, 'error', 'Website subscription is currently paused.');
   END IF;
-  IF NOT ('lead_form' = ANY(v_row.active_features)) THEN
+  IF NOT ('lead_form' = ANY(v_row.active_features) OR v_row.plan_status = 'trial') THEN
     RETURN jsonb_build_object('ok', false, 'error', 'Lead Form add-on is not enabled for this website.');
   END IF;
 

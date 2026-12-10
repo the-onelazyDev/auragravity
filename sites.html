@@ -221,6 +221,20 @@
       display: grid; place-items: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0;
     }
     .photo-prev img { width: 100%; height: 100%; object-fit: cover; }
+    .banner-prev {
+      width: 78px; height: 44px; border-radius: 10px; border: 1.5px solid #D6D0C4; background: #FAF8F5;
+      display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #57534E; overflow: hidden; flex-shrink: 0;
+    }
+    .banner-prev img { width: 100%; height: 100%; object-fit: cover; }
+    .custom-tailor-box {
+      background: linear-gradient(135deg, #FFF7ED, #FEF3C7); border: 1.5px dashed #C2410C; border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #431407; line-height: 1.45;
+    }
+    .custom-tailor-btn {
+      display: inline-block; align-self: flex-start; background: #9A3412; color: #FFFFFF;
+      border-radius: 999px; padding: 6px 13px; font-size: 11.5px; font-weight: 800; text-decoration: none;
+    }
+    .mini-hero.has-banner, .dprev-hero.has-banner { color: #FFFFFF !important; }
     .btn-sm {
       border: 1px solid #D6D0C4; background: #FFFFFF; color: #1C1917; border-radius: 8px;
       padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
@@ -567,6 +581,11 @@
           </div>
           <button type="button" class="upgrade-btn" id="openCheckoutBtn">Activate Monthly Plan →</button>
         </div>
+
+        <div class="custom-tailor-box" id="customTailorCard">
+          <div><strong>✨ Want Custom Design, Layout or Features?</strong> Need a bespoke website built specifically to your requirements? Our team will customize it for an extra charge.</div>
+          <a class="custom-tailor-btn" id="customTailorLink" target="_blank" rel="noopener" href="https://wa.me/917417174025">💬 Request Custom Tailoring (WhatsApp) →</a>
+        </div>
       </section>
 
       <section class="ed-card">
@@ -614,6 +633,18 @@
                 <input type="file" id="inPhoto" accept="image/*" class="hidden" />
               </label>
               <button type="button" class="btn-sm del" id="clearPhotoBtn">Use Initials</button>
+            </div>
+          </div>
+
+          <div class="f-full photo-up-row">
+            <div class="banner-prev" id="edBannerPrev">Banner</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <label class="btn-sm" style="cursor:pointer">
+                Upload Hero Banner
+                <input type="file" id="inBanner" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" class="btn-sm del" id="clearBannerBtn">Theme Gradient</button>
+              <span style="font-size:10.5px;color:#57534E">16:9 wide recommended</span>
             </div>
           </div>
 
@@ -704,7 +735,7 @@
             <span style="font-size:11px">⋮</span>
           </div>
 
-          <div class="mini-hero">
+          <div class="mini-hero" id="miniHeroBox">
             <div class="mini-verified" id="uiVerified">✓ Verified Business Website</div>
             <div class="mini-avatar" id="miniAvatar">SM</div>
             <div class="mini-biz" id="miniBiz">Sharma Motors &amp; Detailing</div>
@@ -787,7 +818,7 @@
             <span style="padding:4px 10px;border-radius:999px;background:#16A34A;color:#fff">💬 WhatsApp</span>
           </div>
         </div>
-        <div class="dprev-hero">
+        <div class="dprev-hero" id="deskHeroBox">
           <div>
             <div class="mini-verified" id="deskVerified">✓ Verified Business Website</div>
             <h2 id="deskBiz">Sharma Motors &amp; Detailing</h2>
@@ -901,7 +932,7 @@
         <button type="button" class="modal-close" data-close="publishModal">✕</button>
       </div>
       <div class="box-info" id="pubSummary">
-        Your website includes a <strong>7-day Free Trial</strong> of Base Hosting (₹99/mo value). Selected paid add-ons stay gated on the live URL until activated via UPI.
+        Your website includes a <strong>7-Day Full-Feature Free Demo / Trial</strong> — your Hero Banner, chosen Theme &amp; all selected Add-Ons go live immediately so you can test everything! Only AuraGravity footer branding remains until you activate a monthly plan (or request custom tailoring for extra charges).
       </div>
       <div class="err-msg hidden" id="pubErr"></div>
       <div class="live-url-card hidden" id="pubSuccess">
@@ -942,6 +973,11 @@
         </div>
         <div class="err-msg hidden" id="redeemErr"></div>
         <div class="ok-msg hidden" id="redeemOk"></div>
+      </div>
+
+      <div class="custom-tailor-box">
+        <div><strong>✨ Need Custom Website Tailoring?</strong> Custom layouts, extra pages or CRM/ERP workflows built to order (extra charges apply).</div>
+        <a class="custom-tailor-btn" id="chkCustomLink" target="_blank" rel="noopener" href="https://wa.me/917417174025">💬 Discuss Custom Build on WhatsApp →</a>
       </div>
     </div>
   </div>
@@ -1213,7 +1249,7 @@
         slug: 'sharmamotors', pin: '',
         biz: '', name: '', role: '', city: '', tag: '', about: '',
         phone: '', wa: '', email: '', hours: '', upi: '', insta: '', mapUrl: '',
-        photoData: '', services: [],
+        photoData: '', bannerData: '', services: [],
         selectedFeatures: new Set(['upi_qr', 'catalog']),
         unlockedFeatures: new Set(),
         cycleMonths: 1,
@@ -1368,18 +1404,32 @@
 
         const allSelectedUnlocked = [...state.selectedFeatures].every((f) => state.unlockedFeatures.has(f));
         const badge = $('stageModeBadge');
-        if (state.unlockedFeatures.size > 0 && allSelectedUnlocked) {
+        if (state.planStatus === 'active' && state.unlockedFeatures.size > 0 && allSelectedUnlocked) {
           badge.className = 'mode-chip unlocked';
           badge.textContent = '✓ Plan Unlocked';
         } else {
           badge.className = 'mode-chip preview';
-          badge.textContent = 'Previewing Add-Ons';
+          badge.textContent = '🚀 7-Day Full Demo Preview';
         }
 
         const avHtml = state.photoData ? `<img src="${state.photoData}" alt="${escapeHtml(state.biz)}" />` : escapeHtml(initials(state.biz || state.name));
         $('edPhotoPrev').innerHTML = avHtml;
         $('miniAvatar').innerHTML = avHtml;
         $('pFrontLogo').innerHTML = avHtml;
+
+        $('edBannerPrev').innerHTML = state.bannerData ? `<img src="${state.bannerData}" alt="banner" />` : 'Banner';
+        const bannerBg = state.bannerData
+          ? `linear-gradient(135deg, rgba(10,10,14,0.74), rgba(10,10,14,0.52)), url("${state.bannerData}") center/cover no-repeat`
+          : '';
+        [$('miniHeroBox'), $('deskHeroBox')].forEach((heroEl) => {
+          if (!heroEl) return;
+          heroEl.classList.toggle('has-banner', Boolean(state.bannerData));
+          heroEl.style.background = bannerBg;
+        });
+
+        const customWaHref = `https://wa.me/917417174025?text=${encodeURIComponent(`Hi AuraGravity team, I want custom design/features for my website (${liveHost}). Please share extra charge details.`)}`;
+        if ($('customTailorLink')) $('customTailorLink').href = customWaHref;
+        if ($('chkCustomLink')) $('chkCustomLink').href = customWaHref;
 
         $('uiVerified').textContent = t.verified;
         $('lblCall').textContent = t.call; $('lblWa').textContent = t.wa; $('lblMap').textContent = t.map; $('lblVcf').textContent = t.vcf;
@@ -1512,7 +1562,8 @@
           lang: state.lang, theme: state.theme, biz: state.biz, name: state.name, role: state.role,
           city: state.city, tag: state.tag, about: state.about, phone: state.phone, wa: state.wa, email: state.email,
           hours: state.hours, upi: state.upi, insta: state.insta, mapUrl: state.mapUrl,
-          photoData: state.photoData, services: state.services
+          photoData: state.photoData, bannerData: state.bannerData,
+          selectedFeatures: [...state.selectedFeatures], services: state.services
         };
       }
 
@@ -1595,6 +1646,14 @@
         renderPreview();
       });
       $('clearPhotoBtn').addEventListener('click', () => { state.photoData = ''; renderPreview(); });
+      $('inBanner').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const data = await compressImageFile(file, 1200, 320000);
+        if (!data) return showToast('Banner image too large, try a smaller JPG/PNG');
+        state.bannerData = data;
+        renderPreview();
+      });
+      $('clearBannerBtn').addEventListener('click', () => { state.bannerData = ''; renderPreview(); });
 
       $('copyUrlBtn').addEventListener('click', async () => {
         const u = `https://${sanitizeSlug(state.slug)}.auragravity.in`;
@@ -1660,7 +1719,7 @@
           $('pubPathLink').textContent = pathUrl;
           $('pubPathLink').href = pathUrl;
           $('pubVisitBtn').href = pathUrl;
-          $('pubTrialNote').textContent = `Plan: ${state.planStatus.toUpperCase()} (${data.days_left ?? 7} days remaining). Unlocked features: ${[...state.unlockedFeatures].join(', ') || 'Base Hosting only'}.`;
+          $('pubTrialNote').textContent = `Plan: ${state.planStatus.toUpperCase()} (${data.days_left ?? 7} days remaining). Full Demo active for your configured features: ${[...state.selectedFeatures].join(', ') || 'Base Hosting'}.`;
           $('pubCopyBtn').onclick = async () => { try { await navigator.clipboard.writeText(subUrl); } catch {} showToast('Copied ' + subUrl); };
           okEl.classList.remove('hidden');
           renderAll();
@@ -1734,8 +1793,12 @@
           state.wa = p.wa || ''; state.email = p.email || ''; state.hours = p.hours || '';
           state.upi = p.upi || ''; state.insta = p.insta || ''; state.mapUrl = p.mapUrl || '';
           state.photoData = p.photoData || '';
+          state.bannerData = p.bannerData || '';
           state.services = Array.isArray(p.services) && p.services.length ? p.services : [{ title: 'Consultation', price: '₹499', photo: '' }];
           state.unlockedFeatures = new Set(Array.isArray(data.active_features) ? data.active_features : []);
+          if (Array.isArray(p.selectedFeatures) && p.selectedFeatures.length) {
+            state.selectedFeatures = new Set(p.selectedFeatures);
+          }
           state.unlockedFeatures.forEach(f => state.selectedFeatures.add(f));
           state.planStatus = data.plan_status || 'trial';
           $('inPin').value = pin;

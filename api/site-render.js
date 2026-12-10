@@ -328,14 +328,22 @@ function renderLiveSiteHtml(site) {
   const p = site.payload && typeof site.payload === 'object' ? site.payload : {};
   const feats = new Set(Array.isArray(site.active_features) ? site.active_features : []);
 
-  const hasCatalog = feats.has('catalog');
-  const hasUpi = feats.has('upi_qr');
-  const hasLead = feats.has('lead_form');
-  const hasProBrand = feats.has('pro_brand');
+  const isTrial = String(site.plan_status || '') === 'trial' && !site.is_expired;
+  const trialFeats = new Set(
+    Array.isArray(p.selectedFeatures) && p.selectedFeatures.length
+      ? p.selectedFeatures
+      : ['upi_qr', 'catalog', 'lead_form']
+  );
 
-  // Strict server-side theme gating: Pro themes require 'pro_brand'
+  const hasCatalog = feats.has('catalog') || (isTrial && trialFeats.has('catalog'));
+  const hasUpi = feats.has('upi_qr') || (isTrial && trialFeats.has('upi_qr'));
+  const hasLead = feats.has('lead_form') || (isTrial && trialFeats.has('lead_form'));
+  const allowProTheme = feats.has('pro_brand') || isTrial;
+  const hideBranding = String(site.plan_status || '') === 'active' && feats.has('pro_brand');
+
+  // Strict server-side theme gating: Pro themes require 'pro_brand' or active 7-day Trial
   const requestedTheme = String(p.theme || 'ivory').toLowerCase();
-  const theme = hasProBrand
+  const theme = allowProTheme
     ? (PRO_THEMES[requestedTheme] || FREE_THEMES[requestedTheme] || FREE_THEMES.ivory)
     : (FREE_THEMES[requestedTheme] || FREE_THEMES.ivory);
 
@@ -397,7 +405,8 @@ function renderLiveSiteHtml(site) {
         callNow: '📞 कॉल करें',
         waNow: '💬 व्हाट्सऐप',
         viral: '<strong>AuraGravity.in</strong> द्वारा संचालित • ₹99/माह से अपनी वेबसाइट बनाएं →',
-        swLead: 'बड़ा बिजनेस सॉफ्टवेयर या कस्टम वेबसाइट चाहिए? → AuraGravity Software देखें',
+        swLead: 'बड़ा बिजनेस सॉफ्टवेयर या CRM/ERP चाहिए? → AuraGravity Software देखें',
+        customSite: '✨ अपनी पसंद के अनुसार कस्टम वेबसाइट डिज़ाइन कराएं (अतिरिक्त शुल्क लागू) → व्हाट्सऐप करें',
       }
     : {
         verified: '✓ Verified Business Website',
@@ -439,7 +448,8 @@ function renderLiveSiteHtml(site) {
         callNow: '📞 Call Now',
         waNow: '💬 WhatsApp',
         viral: 'Built on <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →',
-        swLead: 'Need Showroom POS, CRM or Custom Site? → Explore AuraGravity Software',
+        swLead: 'Need Showroom POS, CRM or ERP? → Explore AuraGravity Software',
+        customSite: '✨ Want custom design, layout or extra pages? Custom Tailoring Available (Extra Charges Apply) → WhatsApp Team',
       };
 
   const rawSpecs = tag
@@ -452,6 +462,9 @@ function renderLiveSiteHtml(site) {
 
   const photo = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,280000}$/i.test(String(p.photoData || ''))
     ? String(p.photoData)
+    : '';
+  const bannerData = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]{1,360000}$/i.test(String(p.bannerData || ''))
+    ? String(p.bannerData)
     : '';
   const avatarHtml = photo
     ? `<img src="${photo}" alt="${esc(biz)}" />`
@@ -520,12 +533,30 @@ function renderLiveSiteHtml(site) {
       </section>`
     : '';
 
-  const brandingFooter = hasProBrand
+  const customQuoteMsg = isHi
+    ? `नमस्ते AuraGravity टीम, मैं अपनी वेबसाइट (${slug}.auragravity.in) को कस्टम डिज़ाइन और फीचर्स के साथ बनवाना चाहता/चाहती हूँ। कृपया एक्स्ट्रा चार्ज की जानकारी दें।`
+    : `Hi AuraGravity team, I want to customize my website (${slug}.auragravity.in) with custom design/features. Please share extra charge details.`;
+  const customQuoteHref = `https://wa.me/917417174025?text=${encodeURIComponent(customQuoteMsg)}`;
+  const daysLeft = Math.max(0, Number(site.days_left ?? 7));
+
+  const trialBanner = isTrial
+    ? `<div class="trial-demo-bar" id="trialDemoBanner">
+        <span>🚀 <strong>${isHi ? '7-दिन का फ्री डेमो / ट्रायल चालू है' : '7-Day Full-Feature Free Demo'}</strong> (${daysLeft} ${isHi ? 'दिन शेष' : 'days left'}) — ${isHi ? 'सभी चुने हुए फीचर्स लाइव दिख रहे हैं।' : 'All selected add-ons & themes unlocked for live preview.'}</span>
+        <a class="trial-cta" href="https://auragravity.in/sites?manage=${encodeURIComponent(slug)}">${isHi ? 'प्लान एक्टिवेट / कस्टमाइज़ करें →' : 'Activate Plan / Custom Design →'}</a>
+      </div>`
+    : '';
+
+  const heroBannerStyle = bannerData
+    ? ` style="background: linear-gradient(135deg, rgba(10,10,14,0.74), rgba(10,10,14,0.52)), url('${bannerData}') center/cover no-repeat; color: #FFFFFF;"`
+    : '';
+
+  const brandingFooter = hideBranding
     ? ''
     : `
       <div class="brand-strip" id="siteBrandingFooter">
         <a class="viral-pill" href="https://auragravity.in/sites">${t.viral}</a>
         <a class="sw-pill" href="https://auragravity.in/software">${esc(t.swLead)}</a>
+        <a class="custom-pill" target="_blank" rel="noopener" href="${esc(customQuoteHref)}">${esc(t.customSite)}</a>
       </div>`;
 
   const telHref = phone ? `tel:${phone.replace(/\s+/g, '')}` : '#';
@@ -638,6 +669,21 @@ function renderLiveSiteHtml(site) {
     .tagline { margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }
     .chips { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }
     .chips span { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }
+
+    .hero-has-banner .hero-side-card { background: rgba(10,10,14,0.48); border-color: rgba(255,255,255,0.28); }
+    .hero-has-banner .dh-btn:not(.wa), .hero-has-banner .hero-copy-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.34); background: rgba(10,10,14,0.42); }
+    .trial-demo-bar {
+      background: linear-gradient(90deg, #9A3412, #C2410C); color: #FFFBEB;
+      padding: 8px 16px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .trial-cta {
+      background: #FFFFFF; color: #9A3412; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    }
+    .custom-pill {
+      display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent);
+      background: var(--surface); color: var(--accent); font-size: 11.5px; font-weight: 800;
+    }
 
     /* FLOATING HIGHLIGHTS STRIP */
     .highlights-wrap { max-width: 1140px; margin: -18px auto 0; padding: 0 16px; position: relative; z-index: 10; }
@@ -835,6 +881,7 @@ function renderLiveSiteHtml(site) {
   </style>
 </head>
 <body>
+  ${trialBanner}
   <header class="desktop-nav" id="desktopNav">
     <div class="dnav-inner">
       <a href="#top" class="dnav-brand">
@@ -855,7 +902,7 @@ function renderLiveSiteHtml(site) {
     </div>
   </header>
 
-  <section class="hero" id="top">
+  <section class="hero${bannerData ? ' hero-has-banner' : ''}" id="top"${heroBannerStyle}>
     <div class="hero-inner">
       <div class="hero-main">
         <div class="verified">${esc(t.verified)}</div>

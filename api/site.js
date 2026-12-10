@@ -66,6 +66,9 @@ function sanitizePayload(raw) {
     insta: cleanStr(p.insta, 60),
     mapUrl: cleanStr(p.mapUrl, 300),
     photoData: sanitizeImg(p.photoData, 280000),
+    bannerData: sanitizeImg(p.bannerData, 360000),
+    selectedFeatures: (Array.isArray(p.selectedFeatures) ? p.selectedFeatures : [])
+      .filter((f) => ['upi_qr', 'catalog', 'lead_form', 'pro_brand'].includes(String(f))),
     services,
   };
 }
