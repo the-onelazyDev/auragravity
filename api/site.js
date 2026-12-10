@@ -3,7 +3,10 @@ const crypto = require('crypto');
 const SUPABASE_URL = 'https://kqgxpxwvmybpahbajcpq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mf9zS1f9g8-9NuYHYhhWnw_pWFCBkXG';
 
-const VALID_THEMES = new Set(['ivory', 'slate', 'emerald', 'obsidian', 'marble', 'sapphire', 'saffron']);
+const VALID_THEMES = new Set([
+  'ivory', 'slate', 'emerald', 'sunset', 'minimal',
+  'obsidian', 'marble', 'sapphire', 'saffron', 'rose'
+]);
 
 function sanitizeSlug(raw) {
   return String(raw || '')
@@ -54,6 +57,7 @@ function sanitizePayload(raw) {
     role: cleanStr(p.role, 90),
     city: cleanStr(p.city, 80),
     tag: cleanStr(p.tag, 160),
+    about: cleanStr(p.about, 420),
     phone: cleanStr(p.phone, 24),
     wa: cleanStr(p.wa, 24),
     email: cleanStr(p.email, 90),

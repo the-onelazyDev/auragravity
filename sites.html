@@ -65,13 +65,16 @@
       --gold: #B45309;
       --sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
       --serif: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
-      --card-bg: #FFFDF8;
+      --card-bg: #FAF8F4;
+      --card-surface: #FFFFFF;
+      --card-surface2: #F4F0E8;
       --card-fg: #1C1917;
       --card-muted: #57534E;
       --card-accent: #B45309;
       --card-accent-soft: #FEF3C7;
       --card-border: #E7DEC8;
-      --card-hero-bg: linear-gradient(135deg, #1C1917 0%, #44403C 100%);
+      --card-nav-bg: rgba(255, 253, 248, 0.94);
+      --card-hero-bg: linear-gradient(135deg, #1C1917 0%, #3E2C22 100%);
       --card-hero-fg: #FFFFFF;
       --card-font-head: var(--serif);
     }
@@ -290,34 +293,40 @@
     .dock-btn.wa { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
     .dock-btn .ico { font-size: 16px; }
 
-    .mini-sec { background: #FFFFFF; border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .mini-sec { background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .mini-sec-h { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--card-accent); display: flex; justify-content: space-between; }
-    .srv-card-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--card-border); }
+    .srv-card-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border-radius: 10px; background: var(--card-surface2); border: 1px solid var(--card-border); }
     .srv-card-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .srv-card-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--card-border); }
+    .srv-card-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--card-border); background: #fff; }
     .srv-name { font-size: 12px; font-weight: 700; color: var(--card-fg); }
     .srv-price { font-size: 11px; font-weight: 800; color: var(--card-accent); }
-    .srv-enq { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .srv-enq { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; background: #16A34A; color: #FFFFFF; }
 
     .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .qr-grid.single { grid-template-columns: 1fr; }
-    .qr-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; }
+    .qr-card { background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; color: var(--card-fg); }
     .qr-mount svg { width: 86px; height: 86px; border-radius: 8px; border: 1px solid #E2E8F0; padding: 3px; background: #fff; display: block; }
-    .qr-lbl { font-size: 10.5px; font-weight: 800; }
+    .qr-lbl { font-size: 10.5px; font-weight: 800; color: var(--card-fg); }
     .qr-sub { font-size: 9.8px; color: var(--card-muted); font-weight: 600; word-break: break-all; }
-    .qr-mini-btn { border: 1px solid var(--card-border); background: #FFFFFF; border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .qr-mini-btn { border: 1px solid var(--card-border); background: var(--card-surface2); color: var(--card-fg); border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
 
     .demo-lead-mock { display: flex; flex-direction: column; gap: 6px; }
-    .demo-lead-mock input { border: 1px solid var(--card-border); background: var(--card-bg); border-radius: 8px; padding: 7px 9px; font-size: 12px; }
-    .demo-lead-mock button { border: none; background: var(--card-hero-bg); color: var(--card-hero-fg); border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 800; }
+    .demo-lead-mock input { border: 1px solid var(--card-border); background: var(--card-surface2); color: var(--card-fg); border-radius: 8px; padding: 7px 9px; font-size: 12px; }
+    .demo-lead-mock button { border: none; background: var(--card-accent); color: #FFFFFF; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 800; }
 
     .mini-footer { border-top: 1px dashed var(--card-border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
     .viral-link { font-size: 11px; font-weight: 700; color: var(--card-muted); }
-    .sw-lead-btn { display: block; padding: 8px 10px; border-radius: 10px; background: var(--card-accent-soft); font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
+    .sw-lead-btn { display: block; padding: 8px 10px; border-radius: 10px; background: var(--card-accent-soft); color: var(--card-fg); font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
+
+    .prev-hl-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: -12px; padding: 0 14px; position: relative; z-index: 4; }
+    .prev-hl-card { background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 11px; padding: 9px 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .prev-hl-lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--card-muted); }
+    .prev-hl-val { font-size: 11px; font-weight: 800; color: var(--card-fg); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prev-spec-pill { font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 8px; background: var(--card-surface2); border: 1px solid var(--card-border); color: var(--card-fg); }
 
     /* DESKTOP BROWSER PREVIEW FRAME */
     .desktop-frame {
-      width: 100%; max-width: 820px; background: #FFFFFF; border-radius: 18px; overflow: hidden;
+      width: 100%; max-width: 820px; background: var(--card-bg); border-radius: 18px; overflow: hidden;
       border: 1px solid #CBD5E1; box-shadow: 0 24px 60px rgba(17, 24, 39, 0.16);
     }
     .dprev-chrome {
@@ -329,10 +338,10 @@
     .dprev-url { flex: 1; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; color: #0F172A; }
     .dprev-nav {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px;
-      background: #FFFFFF; border-bottom: 1px solid var(--card-border);
+      background: var(--card-nav-bg); border-bottom: 1px solid var(--card-border);
     }
     .dprev-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--card-fg); }
-    .dprev-logo { width: 28px; height: 28px; border-radius: 50%; background: var(--card-hero-bg); color: var(--card-hero-fg); display: grid; place-items: center; font-size: 11px; overflow: hidden; }
+    .dprev-logo { width: 30px; height: 30px; border-radius: 8px; background: var(--card-hero-bg); color: var(--card-hero-fg); display: grid; place-items: center; font-size: 11px; overflow: hidden; }
     .dprev-logo img { width: 100%; height: 100%; object-fit: cover; }
     .dprev-nav-right { display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; color: var(--card-muted); }
     .dprev-hero {
@@ -562,17 +571,20 @@
 
       <section class="ed-card">
         <div class="ed-head">
-          <div class="ed-title">3. Website Theme</div>
-          <span class="ed-sub">3 Free • 4 Luxury Pro</span>
+          <div class="ed-title">3. Website Theme (5 Free + 5 Pro)</div>
+          <span class="ed-sub">Light &amp; Dark Modes</span>
         </div>
         <div class="chip-row" id="themeRow">
-          <button type="button" class="chip active" data-theme="ivory">Ivory Executive</button>
-          <button type="button" class="chip" data-theme="slate">Slate Minimal</button>
-          <button type="button" class="chip" data-theme="emerald">Emerald Trust</button>
-          <button type="button" class="chip pro-chip" data-theme="obsidian">👑 Obsidian Gold</button>
-          <button type="button" class="chip pro-chip" data-theme="marble">👑 Royal Marble</button>
-          <button type="button" class="chip pro-chip" data-theme="sapphire">👑 Midnight Sapphire</button>
-          <button type="button" class="chip pro-chip" data-theme="saffron">👑 Saffron Heritage</button>
+          <button type="button" class="chip active" data-theme="ivory">Ivory Editorial</button>
+          <button type="button" class="chip" data-theme="slate">Modern Corporate</button>
+          <button type="button" class="chip" data-theme="emerald">Fresh Emerald</button>
+          <button type="button" class="chip" data-theme="sunset">Warm Terracotta</button>
+          <button type="button" class="chip" data-theme="minimal">Pure Monochrome</button>
+          <button type="button" class="chip pro-chip" data-theme="obsidian">👑 Obsidian Dark</button>
+          <button type="button" class="chip pro-chip" data-theme="sapphire">👑 Midnight Dark</button>
+          <button type="button" class="chip pro-chip" data-theme="marble">👑 Royal Velvet</button>
+          <button type="button" class="chip pro-chip" data-theme="saffron">👑 Jaipur Saffron</button>
+          <button type="button" class="chip pro-chip" data-theme="rose">👑 Blush Atelier</button>
         </div>
       </section>
 
@@ -622,8 +634,12 @@
             <input class="f-in" id="inCity" type="text" />
           </div>
           <div class="f-full">
-            <label class="f-lbl" for="inTag">Short Tagline</label>
+            <label class="f-lbl" for="inTag">Short Tagline &amp; Highlights (separate with •)</label>
             <input class="f-in" id="inTag" type="text" />
+          </div>
+          <div class="f-full">
+            <label class="f-lbl" for="inAbout">About Your Business (Shown on Base &amp; Pro)</label>
+            <textarea class="f-in" id="inAbout" rows="2" placeholder="Describe what makes your business trusted..."></textarea>
           </div>
         </div>
       </section>
@@ -709,6 +725,11 @@
               <button type="button" class="dock-btn" id="actVcf"><span class="ico">📇</span><span id="lblVcf">Save .vcf</span></button>
             </div>
 
+            <div class="mini-sec" id="prevMobAboutSec">
+              <div class="mini-sec-h"><span id="lblMobAboutHead">Overview</span></div>
+              <div style="font-size:11.5px;line-height:1.5;color:var(--card-muted)" id="prevMobAboutTxt"></div>
+            </div>
+
             <div class="mini-sec" id="prevCatalogSec">
               <div class="mini-sec-h">
                 <span id="lblServicesHead">Products &amp; Services</span>
@@ -789,7 +810,23 @@
             <span style="font-size:10px;opacity:0.85;font-weight:700" id="deskShareCap">Share Website</span>
           </div>
         </div>
-        <div class="dprev-body">
+        <div class="dprev-body" style="padding-top:0">
+          <div class="prev-hl-strip">
+            <div class="prev-hl-card"><div class="prev-hl-lbl">📍 Visit Us</div><div class="prev-hl-val" id="deskHlCity">Dehradun</div></div>
+            <div class="prev-hl-card"><div class="prev-hl-lbl">🕒 Hours</div><div class="prev-hl-val" id="deskHlHours">10 AM – 8 PM</div></div>
+            <div class="prev-hl-card"><div class="prev-hl-lbl">⚡ Direct Desk</div><div class="prev-hl-val" id="deskHlPhone">+91 74171 74025</div></div>
+          </div>
+          <div class="mini-sec" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:12px">
+            <div>
+              <div class="mini-sec-h"><span>Overview</span></div>
+              <div style="font-size:12px;font-weight:800;color:var(--card-fg);margin-top:4px" id="deskAboutTitle"></div>
+              <div style="font-size:11.5px;line-height:1.55;color:var(--card-muted);margin-top:4px" id="deskAboutCopy"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div class="mini-sec-h"><span>Key Highlights</span></div>
+              <div id="deskSpecsMount" style="display:flex;flex-direction:column;gap:5px"></div>
+            </div>
+          </div>
           <div class="mini-sec" id="prevDeskCat">
             <div class="mini-sec-h"><span id="deskSrvHead">Products &amp; Services</span><span id="deskTapEnq">Tap to WhatsApp</span></div>
             <div class="dprev-srv-grid" id="deskSrvMount"></div>
@@ -1049,13 +1086,16 @@
       };
 
       const THEMES = {
-        ivory: { bg: '#FFFDF8', fg: '#1C1917', muted: '#57534E', accent: '#B45309', soft: '#FEF3C7', border: '#E7DEC8', heroBg: 'linear-gradient(135deg, #1C1917 0%, #44403C 100%)', heroFg: '#FFFFFF', font: 'var(--serif)' },
-        slate: { bg: '#F8FAFC', fg: '#0F172A', muted: '#475569', accent: '#1D4ED8', soft: '#DBEAFE', border: '#CBD5E1', heroBg: 'linear-gradient(135deg, #0F172A 0%, #334155 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
-        emerald: { bg: '#F4FBF7', fg: '#064E3B', muted: '#374151', accent: '#047857', soft: '#D1FAE5', border: '#A7F3D0', heroBg: 'linear-gradient(135deg, #022C22 0%, #065F46 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
-        obsidian: { bg: '#FAF9F6', fg: '#0F172A', muted: '#475569', accent: '#D97706', soft: '#FEF3C7', border: '#E2E8F0', heroBg: 'linear-gradient(135deg, #09090B 0%, #27272A 100%)', heroFg: '#FDE68A', font: 'var(--sans)' },
-        marble: { bg: '#FAF7F5', fg: '#271219', muted: '#6B4F57', accent: '#881337', soft: '#FFE4E6', border: '#F3D4DA', heroBg: 'linear-gradient(135deg, #4C0519 0%, #881337 100%)', heroFg: '#FFF1F2', font: 'var(--serif)' },
-        sapphire: { bg: '#F4F7FC', fg: '#0F172A', muted: '#475569', accent: '#1D4ED8', soft: '#DBEAFE', border: '#BFDBFE', heroBg: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
-        saffron: { bg: '#FFFBF2', fg: '#291507', muted: '#6D4C3D', accent: '#C2410C', soft: '#FFEDD5', border: '#FED7AA', heroBg: 'linear-gradient(135deg, #7C2D12 0%, #C2410C 100%)', heroFg: '#FFFBEB', font: 'var(--serif)' }
+        ivory: { bg: '#FAF8F4', surface: '#FFFFFF', surface2: '#F4F0E8', fg: '#1C1917', muted: '#57534E', accent: '#B45309', soft: '#FEF3C7', border: '#E7DEC8', navBg: 'rgba(255,253,248,0.94)', heroBg: 'linear-gradient(135deg, #1C1917 0%, #3E2C22 100%)', heroFg: '#FFFFFF', font: 'var(--serif)' },
+        slate: { bg: '#F8FAFC', surface: '#FFFFFF', surface2: '#F1F5F9', fg: '#0F172A', muted: '#475569', accent: '#2563EB', soft: '#DBEAFE', border: '#E2E8F0', navBg: 'rgba(255,255,255,0.94)', heroBg: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        emerald: { bg: '#F3FAF7', surface: '#FFFFFF', surface2: '#ECFDF5', fg: '#064E3B', muted: '#374151', accent: '#059669', soft: '#D1FAE5', border: '#A7F3D0', navBg: 'rgba(255,255,255,0.94)', heroBg: 'linear-gradient(135deg, #022C22 0%, #065F46 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        sunset: { bg: '#FFF9F5', surface: '#FFFFFF', surface2: '#FFF1E8', fg: '#291507', muted: '#6D4C3D', accent: '#EA580C', soft: '#FFEDD5', border: '#FED7AA', navBg: 'rgba(255,250,245,0.94)', heroBg: 'linear-gradient(135deg, #431407 0%, #9A3412 100%)', heroFg: '#FFFBEB', font: 'var(--sans)' },
+        minimal: { bg: '#FFFFFF', surface: '#FAFAFA', surface2: '#F4F4F5', fg: '#09090B', muted: '#52525B', accent: '#18181B', soft: '#E4E4E7', border: '#E4E4E7', navBg: 'rgba(255,255,255,0.95)', heroBg: 'linear-gradient(135deg, #09090B 0%, #27272A 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        obsidian: { bg: '#09090B', surface: '#141418', surface2: '#1C1C22', fg: '#FAFAFA', muted: '#A1A1AA', accent: '#F59E0B', soft: 'rgba(245,158,11,0.16)', border: '#27272A', navBg: 'rgba(9,9,11,0.92)', heroBg: 'linear-gradient(135deg, #09090B 0%, #231C12 58%, #32240E 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        sapphire: { bg: '#0B1120', surface: '#111C33', surface2: '#172542', fg: '#F8FAFC', muted: '#94A3B8', accent: '#38BDF8', soft: 'rgba(56,189,248,0.16)', border: '#1E293B', navBg: 'rgba(11,17,32,0.92)', heroBg: 'linear-gradient(135deg, #090D16 0%, #172554 100%)', heroFg: '#FFFFFF', font: 'var(--sans)' },
+        marble: { bg: '#FAF6F7', surface: '#FFFFFF', surface2: '#FFF1F2', fg: '#271219', muted: '#6B4F57', accent: '#9F1239', soft: '#FFE4E6', border: '#F3D4DA', navBg: 'rgba(255,250,251,0.94)', heroBg: 'linear-gradient(135deg, #4C0519 0%, #881337 100%)', heroFg: '#FFF1F2', font: 'var(--serif)' },
+        saffron: { bg: '#FFFBF2', surface: '#FFFFFF', surface2: '#FFF7ED', fg: '#291507', muted: '#6D4C3D', accent: '#C2410C', soft: '#FFEDD5', border: '#FED7AA', navBg: 'rgba(255,251,242,0.94)', heroBg: 'linear-gradient(135deg, #7C2D12 0%, #C2410C 100%)', heroFg: '#FFFBEB', font: 'var(--serif)' },
+        rose: { bg: '#FFF5F7', surface: '#FFFFFF', surface2: '#FCE7F3', fg: '#3B0726', muted: '#7A3E5D', accent: '#DB2777', soft: '#FBCFE8', border: '#FBCFE8', navBg: 'rgba(255,245,247,0.94)', heroBg: 'linear-gradient(135deg, #500724 0%, #9D174D 100%)', heroFg: '#FFF1F2', font: 'var(--serif)' }
       };
 
       const PRESETS = {
@@ -1171,7 +1211,7 @@
       const state = {
         lang: 'en', mode: 'mini', preset: 'auto', theme: 'ivory',
         slug: 'sharmamotors', pin: '',
-        biz: '', name: '', role: '', city: '', tag: '',
+        biz: '', name: '', role: '', city: '', tag: '', about: '',
         phone: '', wa: '', email: '', hours: '', upi: '', insta: '', mapUrl: '',
         photoData: '', services: [],
         selectedFeatures: new Set(['upi_qr', 'catalog']),
@@ -1231,8 +1271,10 @@
       function applyTheme() {
         const t = THEMES[state.theme] || THEMES.ivory;
         const r = document.documentElement.style;
-        r.setProperty('--card-bg', t.bg); r.setProperty('--card-fg', t.fg); r.setProperty('--card-muted', t.muted);
+        r.setProperty('--card-bg', t.bg); r.setProperty('--card-surface', t.surface); r.setProperty('--card-surface2', t.surface2);
+        r.setProperty('--card-fg', t.fg); r.setProperty('--card-muted', t.muted);
         r.setProperty('--card-accent', t.accent); r.setProperty('--card-accent-soft', t.soft); r.setProperty('--card-border', t.border);
+        r.setProperty('--card-nav-bg', t.navBg);
         r.setProperty('--card-hero-bg', t.heroBg); r.setProperty('--card-hero-fg', t.heroFg); r.setProperty('--card-font-head', t.font);
       }
 
@@ -1244,7 +1286,7 @@
         state.theme = p.theme;
         if (!keepSlug) state.slug = p.slug;
         state.biz = copy.biz; state.name = copy.name; state.role = copy.role;
-        state.city = copy.city; state.tag = copy.tag; state.hours = copy.hours;
+        state.city = copy.city; state.tag = copy.tag; state.hours = copy.hours; state.about = copy.about || '';
         state.phone = p.phone; state.wa = p.wa; state.email = p.email;
         state.upi = p.upi; state.insta = p.insta; state.mapUrl = p.mapUrl;
         state.services = copy.services.map((s) => ({ ...s }));
@@ -1255,7 +1297,7 @@
       function syncInputsFromState() {
         $('inSlug').value = state.slug;
         $('inBiz').value = state.biz; $('inName').value = state.name; $('inRole').value = state.role;
-        $('inCity').value = state.city; $('inTag').value = state.tag; $('inPhone').value = state.phone;
+        $('inCity').value = state.city; $('inTag').value = state.tag; $('inAbout').value = state.about; $('inPhone').value = state.phone;
         $('inWa').value = state.wa; $('inEmail').value = state.email; $('inHours').value = state.hours;
         $('inUpi').value = state.upi; $('inInsta').value = state.insta; $('inMap').value = state.mapUrl;
         document.querySelectorAll('.addon-chk').forEach((chk) => {
@@ -1393,7 +1435,21 @@
         $('siteQrMount').innerHTML = siteSvg;
         $('pBackQrMount').innerHTML = siteSvg;
 
-        // Hydrate Desktop preview (#viewDesktop)
+        // Hydrate Overview + Highlights + Desktop preview (#viewDesktop)
+        const autoAbout = state.about || (state.lang === 'hi'
+          ? `${state.biz || 'हमारी संस्था'}${state.city ? ` (${state.city})` : ''} में आपका स्वागत है। विश्वसनीय गुणवत्ता और सीधे व्हाट्सऐप/कॉल सहायता के लिए आज ही संपर्क करें।`
+          : `Welcome to ${state.biz || 'our business'}${state.city ? ` in ${state.city}` : ''}. We deliver dependable quality, transparent pricing, and fast support via Call & WhatsApp.`);
+        $('lblMobAboutHead').textContent = state.lang === 'hi' ? 'परिचय' : 'Overview';
+        $('prevMobAboutTxt').textContent = autoAbout;
+        $('deskHlCity').textContent = state.city || 'India';
+        $('deskHlHours').textContent = state.hours || 'Mon–Sat • 10 AM – 8 PM';
+        $('deskHlPhone').textContent = state.phone || liveHost;
+        $('deskAboutTitle').textContent = state.lang === 'hi' ? `${state.biz || ''} के बारे में` : `About ${state.biz || 'Us'}`;
+        $('deskAboutCopy').textContent = autoAbout;
+        const specs = String(state.tag || '').split(/[•|,]+/).map(x => x.trim()).filter(x => x.length >= 2).slice(0, 3);
+        const showSpecs = specs.length ? specs : ['Trusted Quality', 'Direct WhatsApp Support', 'Transparent Pricing'];
+        $('deskSpecsMount').innerHTML = showSpecs.map((sp, i) => `<div class="prev-spec-pill">0${i + 1} • ${escapeHtml(sp)}</div>`).join('');
+
         $('deskUrlText').textContent = liveHost;
         $('deskNavLogo').innerHTML = avHtml;
         $('deskNavBiz').textContent = state.biz || 'Your Business';
@@ -1454,7 +1510,7 @@
       function buildPayload() {
         return {
           lang: state.lang, theme: state.theme, biz: state.biz, name: state.name, role: state.role,
-          city: state.city, tag: state.tag, phone: state.phone, wa: state.wa, email: state.email,
+          city: state.city, tag: state.tag, about: state.about, phone: state.phone, wa: state.wa, email: state.email,
           hours: state.hours, upi: state.upi, insta: state.insta, mapUrl: state.mapUrl,
           photoData: state.photoData, services: state.services
         };
@@ -1483,7 +1539,7 @@
       $('themeRow').addEventListener('click', (e) => {
         const b = e.target.closest('[data-theme]'); if (!b) return;
         state.theme = b.dataset.theme;
-        if (['obsidian', 'marble', 'sapphire', 'saffron'].includes(state.theme)) {
+        if (['obsidian', 'marble', 'sapphire', 'saffron', 'rose'].includes(state.theme)) {
           state.selectedFeatures.add('pro_brand');
           syncInputsFromState();
         }
@@ -1515,7 +1571,7 @@
 
       const fMap = [
         ['inSlug', 'slug'], ['inPin', 'pin'], ['inBiz', 'biz'], ['inName', 'name'], ['inRole', 'role'],
-        ['inCity', 'city'], ['inTag', 'tag'], ['inPhone', 'phone'], ['inWa', 'wa'],
+        ['inCity', 'city'], ['inTag', 'tag'], ['inAbout', 'about'], ['inPhone', 'phone'], ['inWa', 'wa'],
         ['inEmail', 'email'], ['inHours', 'hours'], ['inUpi', 'upi'], ['inInsta', 'insta'], ['inMap', 'mapUrl']
       ];
       let slugTimer = null;
@@ -1674,7 +1730,7 @@
           state.lang = p.lang === 'hi' ? 'hi' : 'en';
           state.theme = p.theme || 'ivory';
           state.biz = p.biz || ''; state.name = p.name || ''; state.role = p.role || '';
-          state.city = p.city || ''; state.tag = p.tag || ''; state.phone = p.phone || '';
+          state.city = p.city || ''; state.tag = p.tag || ''; state.about = p.about || ''; state.phone = p.phone || '';
           state.wa = p.wa || ''; state.email = p.email || ''; state.hours = p.hours || '';
           state.upi = p.upi || ''; state.insta = p.insta || ''; state.mapUrl = p.mapUrl || '';
           state.photoData = p.photoData || '';

@@ -1799,49 +1799,67 @@ RESERVED_SITE_SLUGS = {
 
 SITE_FREE_THEMES = {
     "ivory": {
-        "bg": "#FFFDF8", "fg": "#1C1917", "muted": "#57534E", "accent": "#B45309",
-        "soft": "#FEF3C7", "border": "#E7DEC8",
-        "heroBg": "linear-gradient(135deg, #1C1917 0%, #44403C 100%)", "heroFg": "#FFFFFF",
-        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+        "bg": "#FAF8F4", "surface": "#FFFFFF", "surface2": "#F4F0E8", "fg": "#1C1917", "muted": "#57534E",
+        "accent": "#B45309", "soft": "#FEF3C7", "border": "#E7DEC8", "navBg": "rgba(255, 253, 248, 0.94)",
+        "heroBg": "linear-gradient(135deg, #1C1917 0%, #3E2C22 100%)", "heroFg": "#FFFFFF",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif", "isDark": False,
     },
     "slate": {
-        "bg": "#F8FAFC", "fg": "#0F172A", "muted": "#475569", "accent": "#1D4ED8",
-        "soft": "#DBEAFE", "border": "#CBD5E1",
-        "heroBg": "linear-gradient(135deg, #0F172A 0%, #334155 100%)", "heroFg": "#FFFFFF",
-        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+        "bg": "#F8FAFC", "surface": "#FFFFFF", "surface2": "#F1F5F9", "fg": "#0F172A", "muted": "#475569",
+        "accent": "#2563EB", "soft": "#DBEAFE", "border": "#E2E8F0", "navBg": "rgba(255, 255, 255, 0.94)",
+        "heroBg": "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
     },
     "emerald": {
-        "bg": "#F4FBF7", "fg": "#064E3B", "muted": "#374151", "accent": "#047857",
-        "soft": "#D1FAE5", "border": "#A7F3D0",
+        "bg": "#F3FAF7", "surface": "#FFFFFF", "surface2": "#ECFDF5", "fg": "#064E3B", "muted": "#374151",
+        "accent": "#059669", "soft": "#D1FAE5", "border": "#A7F3D0", "navBg": "rgba(255, 255, 255, 0.94)",
         "heroBg": "linear-gradient(135deg, #022C22 0%, #065F46 100%)", "heroFg": "#FFFFFF",
-        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
+    },
+    "sunset": {
+        "bg": "#FFF9F5", "surface": "#FFFFFF", "surface2": "#FFF1E8", "fg": "#291507", "muted": "#6D4C3D",
+        "accent": "#EA580C", "soft": "#FFEDD5", "border": "#FED7AA", "navBg": "rgba(255, 250, 245, 0.94)",
+        "heroBg": "linear-gradient(135deg, #431407 0%, #9A3412 100%)", "heroFg": "#FFFBEB",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
+    },
+    "minimal": {
+        "bg": "#FFFFFF", "surface": "#FAFAFA", "surface2": "#F4F4F5", "fg": "#09090B", "muted": "#52525B",
+        "accent": "#18181B", "soft": "#E4E4E7", "border": "#E4E4E7", "navBg": "rgba(255, 255, 255, 0.95)",
+        "heroBg": "linear-gradient(135deg, #09090B 0%, #27272A 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": False,
     },
 }
 
 SITE_PRO_THEMES = {
     "obsidian": {
-        "bg": "#FAF9F6", "fg": "#0F172A", "muted": "#475569", "accent": "#D97706",
-        "soft": "#FEF3C7", "border": "#E2E8F0",
-        "heroBg": "linear-gradient(135deg, #09090B 0%, #27272A 100%)", "heroFg": "#FDE68A",
-        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+        "bg": "#09090B", "surface": "#141418", "surface2": "#1C1C22", "fg": "#FAFAFA", "muted": "#A1A1AA",
+        "accent": "#F59E0B", "soft": "rgba(245, 158, 11, 0.16)", "border": "#27272A", "navBg": "rgba(9, 9, 11, 0.92)",
+        "heroBg": "linear-gradient(135deg, #09090B 0%, #231C12 58%, #32240E 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": True,
     },
     "marble": {
-        "bg": "#FAF7F5", "fg": "#271219", "muted": "#6B4F57", "accent": "#881337",
-        "soft": "#FFE4E6", "border": "#F3D4DA",
+        "bg": "#FAF6F7", "surface": "#FFFFFF", "surface2": "#FFF1F2", "fg": "#271219", "muted": "#6B4F57",
+        "accent": "#9F1239", "soft": "#FFE4E6", "border": "#F3D4DA", "navBg": "rgba(255, 250, 251, 0.94)",
         "heroBg": "linear-gradient(135deg, #4C0519 0%, #881337 100%)", "heroFg": "#FFF1F2",
-        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif", "isDark": False,
     },
     "sapphire": {
-        "bg": "#F4F7FC", "fg": "#0F172A", "muted": "#475569", "accent": "#1D4ED8",
-        "soft": "#DBEAFE", "border": "#BFDBFE",
-        "heroBg": "linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)", "heroFg": "#FFFFFF",
-        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif",
+        "bg": "#0B1120", "surface": "#111C33", "surface2": "#172542", "fg": "#F8FAFC", "muted": "#94A3B8",
+        "accent": "#38BDF8", "soft": "rgba(56, 189, 248, 0.16)", "border": "#1E293B", "navBg": "rgba(11, 17, 32, 0.92)",
+        "heroBg": "linear-gradient(135deg, #090D16 0%, #172554 100%)", "heroFg": "#FFFFFF",
+        "font": "'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", "isDark": True,
     },
     "saffron": {
-        "bg": "#FFFBF2", "fg": "#291507", "muted": "#6D4C3D", "accent": "#C2410C",
-        "soft": "#FFEDD5", "border": "#FED7AA",
+        "bg": "#FFFBF2", "surface": "#FFFFFF", "surface2": "#FFF7ED", "fg": "#291507", "muted": "#6D4C3D",
+        "accent": "#C2410C", "soft": "#FFEDD5", "border": "#FED7AA", "navBg": "rgba(255, 251, 242, 0.94)",
         "heroBg": "linear-gradient(135deg, #7C2D12 0%, #C2410C 100%)", "heroFg": "#FFFBEB",
-        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif", "isDark": False,
+    },
+    "rose": {
+        "bg": "#FFF5F7", "surface": "#FFFFFF", "surface2": "#FCE7F3", "fg": "#3B0726", "muted": "#7A3E5D",
+        "accent": "#DB2777", "soft": "#FBCFE8", "border": "#FBCFE8", "navBg": "rgba(255, 245, 247, 0.94)",
+        "heroBg": "linear-gradient(135deg, #500724 0%, #9D174D 100%)", "heroFg": "#FFF1F2",
+        "font": "'Playfair Display', 'Noto Sans Devanagari', Georgia, serif", "isDark": False,
     },
 }
 
@@ -1890,6 +1908,7 @@ def _sanitize_site_payload(raw: dict) -> dict:
         "role": str(p.get("role") or "").strip()[:90],
         "city": str(p.get("city") or "").strip()[:80],
         "tag": str(p.get("tag") or "").strip()[:160],
+        "about": str(p.get("about") or "").strip()[:420],
         "phone": str(p.get("phone") or "").strip()[:24],
         "wa": str(p.get("wa") or "").strip()[:24],
         "email": str(p.get("email") or "").strip()[:90],
@@ -2161,12 +2180,13 @@ def build_live_site_html(site: dict) -> str:
     role = str(p.get("role") or "").strip()
     city = str(p.get("city") or "").strip() or "India"
     tag = str(p.get("tag") or "").strip()
+    about_custom = str(p.get("about") or "").strip()
     phone = str(p.get("phone") or "").strip()
     wa_raw = str(p.get("wa") or phone).strip()
     wa_digits = re.sub(r"[^0-9]", "", wa_raw)
     wa_num = ("91" + wa_digits) if len(wa_digits) == 10 else wa_digits
     email = str(p.get("email") or "").strip()
-    hours = str(p.get("hours") or "").strip()
+    hours = str(p.get("hours") or "").strip() or ("सोम–शनि • 10–8 बजे" if is_hi else "Mon–Sat • 10 AM – 8 PM")
     upi = str(p.get("upi") or "").strip()
     insta = str(p.get("insta") or "").strip()
     live_url = f"https://{slug}.auragravity.in"
@@ -2174,11 +2194,23 @@ def build_live_site_html(site: dict) -> str:
         "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in (biz, city) if x))
     )
 
+    city_paren = f" ({city})" if city else ""
+    city_in = f" in {city}" if city else ""
+    leader_hi = f"{name}{f' — {role}' if role else ''} के नेतृत्व में " if name != biz else ""
+    leader_en = f"Led by {name}{f' ({role})' if role else ''}, we" if name != biz else "We"
+
     if is_hi:
         t = {
-            "verified": "✓ सत्यापित बिजनेस वेबसाइट", "navSrv": "सेवाएं", "navPay": "UPI भुगतान", "navLead": "पूछताछ",
+            "verified": "✓ सत्यापित बिजनेस वेबसाइट", "navAbout": "परिचय", "navSrv": "सेवाएं", "navPay": "UPI भुगतान", "navContact": "संपर्क",
             "call": "कॉल करें", "wa": "व्हाट्सऐप",
-            "map": "लोकेशन", "vcf": "सेव (.vcf)", "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
+            "map": "लोकेशन", "vcf": "सेव कॉन्टैक्ट", "copyLink": "लिंक कॉपी करें",
+            "visitLbl": "हमारा स्थान", "openMaps": "गूगल मैप्स खोलें →",
+            "hoursLbl": "खुलने का समय", "hoursSub": "कॉल व व्हाट्सऐप सहायता उपलब्ध",
+            "deskLbl": "सीधा संपर्क डेस्क", "aboutKicker": "हमारे बारे में", "aboutTitle": f"{biz} के बारे में",
+            "aboutAuto": f"{biz}{city_paren} में आपका स्वागत है। {leader_hi}हम अपने ग्राहकों को विश्वसनीय, समयबद्ध और उच्च-गुणवत्ता वाली सेवाएं प्रदान करने के लिए समर्पित हैं। किसी भी जानकारी, रेट या अपॉइंटमेंट के लिए सीधे कॉल या व्हाट्सऐप करें।",
+            "specHead": "प्रमुख विशेषताएं एवं सेवाएं",
+            "specFallback": ["प्रमाणित व विश्वसनीय सेवा", "तुरंत व्हाट्सऐप व कॉल सहायता", "पारदर्शी एवं उचित मूल्य"],
+            "srvHead": "प्रमुख सेवाएं एवं प्रोडक्ट्स",
             "tapEnq": "व्हाट्सऐप पूछताछ", "enqBtn": "पूछें →", "payQr": "स्कैन व भुगतान (UPI)",
             "payAppBtn": "UPI ऐप से भुगतान", "copyUpi": "UPI कॉपी करें",
             "callNow": "📞 कॉल करें", "waNow": "💬 व्हाट्सऐप",
@@ -2186,15 +2218,23 @@ def build_live_site_html(site: dict) -> str:
             "leadName": "आपका नाम", "leadPhone": "मोबाइल / व्हाट्सऐप नंबर",
             "leadMsg": "आपको क्या जानकारी चाहिए?", "leadBtn": "रिक्वेस्ट भेजें →",
             "leadOk": "✅ धन्यवाद! आपकी जानकारी बिजनेस को भेज दी गई है।",
-            "shareQr": "यह वेबसाइट शेयर करें", "waShare": "व्हाट्सऐप पर भेजें",
-            "viral": "<strong>AuraGravity.in</strong> पर बनी वेबसाइट • ₹99/माह से अपनी वेबसाइट बनाएं →",
-            "swLead": "कस्टम सॉफ्टवेयर, बिलिंग POS या CRM चाहिए? → AuraGravity सॉफ्टवेयर देखें",
+            "contactHead": "संपर्क, पता और डायरेक्शन", "shareHead": "डिजिटल वेबसाइट कार्ड शेयर करें",
+            "shareQr": "स्कैन करके वेबसाइट खोलें", "waShare": "व्हाट्सऐप पर भेजें",
+            "viral": "<strong>AuraGravity.in</strong> द्वारा संचालित • ₹99/माह से अपनी वेबसाइट बनाएं →",
+            "swLead": "बड़ा बिजनेस सॉफ्टवेयर या कस्टम वेबसाइट चाहिए? → AuraGravity Software देखें",
         }
     else:
         t = {
-            "verified": "✓ Verified Business Website", "navSrv": "Services", "navPay": "UPI Pay", "navLead": "Enquiry",
+            "verified": "✓ Verified Business Website", "navAbout": "About", "navSrv": "Services", "navPay": "UPI Pay", "navContact": "Contact",
             "call": "Call", "wa": "WhatsApp",
-            "map": "Maps", "vcf": "Save .vcf", "srvHead": "Products & Services",
+            "map": "Directions", "vcf": "Save Contact", "copyLink": "Copy Link",
+            "visitLbl": "Visit Us", "openMaps": "Open Google Maps →",
+            "hoursLbl": "Business Hours", "hoursSub": "Direct Call & WhatsApp Support",
+            "deskLbl": "Direct Contact Desk", "aboutKicker": "Overview", "aboutTitle": f"About {biz}",
+            "aboutAuto": f"Welcome to {biz}{city_in}. {leader_en} deliver dependable quality, transparent pricing, and responsive customer support. Reach out directly via Call, WhatsApp, or visit us for tailored assistance.",
+            "specHead": "Key Highlights & Focus",
+            "specFallback": ["Trusted Quality & Transparent Pricing", "Direct WhatsApp & Call Assistance", "Personalized Local Service"],
+            "srvHead": "Products & Services",
             "tapEnq": "Tap to WhatsApp", "enqBtn": "Enquire →", "payQr": "Scan & Pay (UPI)",
             "payAppBtn": "Pay via UPI App", "copyUpi": "Copy UPI ID",
             "callNow": "📞 Call Now", "waNow": "💬 WhatsApp",
@@ -2202,10 +2242,15 @@ def build_live_site_html(site: dict) -> str:
             "leadName": "Your Name", "leadPhone": "Phone / WhatsApp Number",
             "leadMsg": "How can we help you?", "leadBtn": "Send Inquiry →",
             "leadOk": "✅ Thank you! Your inquiry has been sent to the owner.",
-            "shareQr": "Share This Website", "waShare": "Share on WhatsApp",
-            "viral": "Powered by <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →",
-            "swLead": "Need custom Showroom POS, CRM or ERP? → Explore AuraGravity Software",
+            "contactHead": "Visit Us & Direct Contact", "shareHead": "Share & Save Digital Card",
+            "shareQr": "Scan to open on phone", "waShare": "Share on WhatsApp",
+            "viral": "Built on <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →",
+            "swLead": "Need Showroom POS, CRM or Custom Site? → Explore AuraGravity Software",
         }
+
+    raw_specs = [x.strip() for x in re.split(r"[•|,]+", tag) if len(x.strip()) >= 2][:4]
+    specialties = raw_specs if raw_specs else t["specFallback"]
+    about_copy = about_custom or t["aboutAuto"]
 
     parts = [x for x in (biz or name).split() if x]
     initials_txt = ((parts[0][0] + (parts[1][0] if len(parts) > 1 else "")) if parts else "AG").upper()
@@ -2274,9 +2319,9 @@ def build_live_site_html(site: dict) -> str:
         )
 
     branding_html = "" if has_pro_brand else (
-        f'<footer class="site-footer" id="siteBrandingFooter">'
-        f'<a class="viral-cta" href="/sites">{t["viral"]}</a>'
-        f'<a class="sw-cta" href="/software">{html.escape(t["swLead"])}</a></footer>'
+        f'<div class="brand-strip" id="siteBrandingFooter">'
+        f'<a class="viral-pill" href="/sites">{t["viral"]}</a>'
+        f'<a class="sw-pill" href="/software">{html.escape(t["swLead"])}</a></div>'
     )
 
     vcf_meta = {
@@ -2284,13 +2329,28 @@ def build_live_site_html(site: dict) -> str:
         "email": email, "url": live_url, "adr": city, "slug": slug,
     }
     person_line = " • ".join(x for x in (name, role) if x)
-    qr_cols = "1fr 1fr" if (has_upi and upi) else "1fr"
-
     tel_href = ("tel:" + phone.replace(" ", "")) if phone else "#"
     wa_direct_href = (f"https://wa.me/{wa_num}?text={urllib.parse.quote('Hi, visiting ' + live_url)}") if wa_num else "#"
-    bottom_pair_count = (1 if (has_upi and upi) else 0) + (1 if has_lead else 0)
-    bottom_cols = "0.9fr 1.1fr" if bottom_pair_count == 2 else "minmax(0, 600px)"
-    bottom_justify = "stretch" if bottom_pair_count == 2 else "center"
+    has_addon_grid = bool((has_upi and upi) or has_lead)
+    both_addons = bool((has_upi and upi) and has_lead)
+    addon_cols = "0.85fr 1.15fr" if both_addons else "minmax(0, 620px)"
+    addon_justify = "stretch" if both_addons else "center"
+    dark_shadow = "0.35" if theme.get("isDark") else "0.06"
+    card_shadow = "0.28" if theme.get("isDark") else "0.04"
+    wa_dock_bg = "rgba(22,163,74,0.18)" if theme.get("isDark") else "#ECFDF5"
+    wa_dock_bd = "rgba(34,197,94,0.4)" if theme.get("isDark") else "#A7F3D0"
+    wa_dock_fg = "#4ADE80" if theme.get("isDark") else "#065F46"
+
+    specs_html = "".join(
+        f'<div class="spec-card"><div class="spec-num">0{i + 1}</div><div class="spec-txt">{html.escape(sp)}</div></div>'
+        for i, sp in enumerate(specialties)
+    )
+    leader_html = (
+        f'<div class="leader-chip"><div class="leader-dot">{html.escape(initials_txt)}</div><div>'
+        f'<div style="font-size:13px;font-weight:800;color:var(--fg)">{html.escape(name)}</div>'
+        + (f'<div style="font-size:11.5px;font-weight:600;color:var(--muted)">{html.escape(role)}</div>' if role else "")
+        + "</div></div>"
+    ) if (name or role) else ""
 
     return f"""<!doctype html>
 <html lang="{'hi' if is_hi else 'en'}">
@@ -2301,103 +2361,126 @@ def build_live_site_html(site: dict) -> str:
   <title>{html.escape(biz)} — {html.escape(city)} | {html.escape(slug)}.auragravity.in</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {{ --bg:{theme['bg']}; --fg:{theme['fg']}; --muted:{theme['muted']}; --accent:{theme['accent']}; --soft:{theme['soft']}; --border:{theme['border']}; --hero-bg:{theme['heroBg']}; --hero-fg:{theme['heroFg']}; --head-font:{theme['font']}; }}
+    :root {{ --bg:{theme['bg']}; --surface:{theme['surface']}; --surface2:{theme['surface2']}; --fg:{theme['fg']}; --muted:{theme['muted']}; --accent:{theme['accent']}; --soft:{theme['soft']}; --border:{theme['border']}; --nav-bg:{theme['navBg']}; --hero-bg:{theme['heroBg']}; --hero-fg:{theme['heroFg']}; --head-font:{theme['font']}; }}
     * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
     html {{ scroll-behavior: smooth; }}
     html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; overflow-x: hidden; }}
     a {{ color: inherit; text-decoration: none; }}
     a, button, input, textarea {{ touch-action: manipulation; }}
-    .desktop-nav {{ display: none; position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }}
-    .dnav-inner {{ max-width: 1120px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
-    .dnav-brand {{ display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; min-width: 0; }}
-    .dnav-logo {{ width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--hero-fg); display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0; }}
-    .dnav-logo img {{ width: 100%; height: 100%; object-fit: cover; }}
-    .dnav-links {{ display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
+    .desktop-nav {{ display: none; position: sticky; top: 0; z-index: 50; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }}
+    .dnav-inner {{ max-width: 1140px; margin: 0 auto; padding: 11px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
+    .dnav-brand {{ display: inline-flex; align-items: center; gap: 11px; font-weight: 800; font-size: 15.5px; color: var(--fg); min-width: 0; }}
+    .dnav-logo {{ width: 38px; height: 38px; border-radius: 11px; background: var(--hero-bg); color: var(--hero-fg); border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 800; overflow: hidden; flex-shrink: 0; }}
+    .dnav-logo img {{ width: 100%; height: 100%; object-fit: cover; background: #fff; }}
+    .dnav-links {{ display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--muted); }}
     .dnav-links a:hover {{ color: var(--accent); }}
     .dnav-ctas {{ display: flex; align-items: center; gap: 8px; }}
-    .dnav-btn {{ padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
+    .dnav-btn {{ padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--fg); cursor: pointer; white-space: nowrap; }}
     .dnav-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
-    .hero {{ background: var(--hero-bg); color: var(--hero-fg); padding: 26px 18px 22px; }}
-    .hero-inner {{ max-width: 1120px; margin: 0 auto; text-align: center; }}
-    .hero-side-card {{ display: none; }}
-    .desktop-hero-ctas {{ display: none; }}
-    .verified {{ display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }}
-    .avatar {{ width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 12px; border: 3px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.14); display: grid; place-items: center; font-family: var(--head-font); font-size: 28px; font-weight: 800; overflow: hidden; }}
-    .avatar img {{ width: 100%; height: 100%; object-fit: cover; }}
-    h1 {{ margin: 0; font-family: var(--head-font); font-size: clamp(22px, 4.5vw, 40px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }}
-    .person {{ margin-top: 6px; font-size: 14px; font-weight: 700; opacity: 0.92; overflow-wrap: anywhere; }}
-    .tagline {{ margin-top: 8px; font-size: 13.5px; opacity: 0.86; line-height: 1.5; max-width: 620px; overflow-wrap: anywhere; }}
-    .chips {{ margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; font-size: 11.5px; font-weight: 700; }}
-    .chips span {{ background: rgba(255,255,255,0.15); padding: 5px 11px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
-    .site-container {{ max-width: 1120px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }}
+    .hero {{ position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-fg); padding: 32px 18px 34px; }}
+    .hero::before {{ content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 80% 18%, rgba(255,255,255,0.16) 0%, transparent 52%), radial-gradient(circle at 12% 85%, rgba(255,255,255,0.08) 0%, transparent 45%); }}
+    .hero-inner {{ position: relative; max-width: 1140px; margin: 0 auto; text-align: center; }}
+    .hero-side-card, .desktop-hero-ctas {{ display: none; }}
+    .verified {{ display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }}
+    .avatar {{ width: 92px; height: 92px; border-radius: 22px; margin: 0 auto 14px; border: 2.5px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.12); display: grid; place-items: center; font-family: var(--head-font); font-size: 30px; font-weight: 800; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,0.28); }}
+    .avatar img {{ width: 100%; height: 100%; object-fit: cover; background: #fff; }}
+    h1 {{ margin: 0; font-family: var(--head-font); font-size: clamp(24px, 4.4vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; overflow-wrap: anywhere; }}
+    .person {{ margin-top: 8px; font-size: 14.5px; font-weight: 700; opacity: 0.94; overflow-wrap: anywhere; }}
+    .tagline {{ margin-top: 8px; font-size: 14px; opacity: 0.86; line-height: 1.55; max-width: 640px; overflow-wrap: anywhere; }}
+    .chips {{ margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; }}
+    .chips span {{ background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere; }}
+    .highlights-wrap {{ max-width: 1140px; margin: -18px auto 0; padding: 0 16px; position: relative; z-index: 10; }}
+    .highlights-strip {{ display: grid; grid-template-columns: 1fr; gap: 10px; }}
+    .hl-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 10px 28px rgba(0,0,0,{dark_shadow}); }}
+    .hl-ico {{ width: 40px; height: 40px; border-radius: 12px; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }}
+    .hl-lbl {{ font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }}
+    .hl-val {{ font-size: 14px; font-weight: 800; color: var(--fg); margin-top: 2px; overflow-wrap: anywhere; }}
+    .hl-sub {{ font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 3px; display: inline-block; }}
+    .site-container {{ max-width: 1140px; margin: 0 auto; padding: 18px 16px 32px; display: flex; flex-direction: column; gap: 18px; }}
     .dock {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }}
-    .dock-btn {{ min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 4px; font-size: 11px; font-weight: 800; color: var(--fg); cursor: pointer; text-align: center; }}
-    .dock-btn.wa {{ background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }}
+    .dock-btn {{ min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; font-size: 11px; font-weight: 800; color: var(--fg); cursor: pointer; text-align: center; }}
+    .dock-btn.wa {{ background: {wa_dock_bg}; border-color: {wa_dock_bd}; color: {wa_dock_fg}; }}
     .dock-btn .ico {{ font-size: 17px; }}
-    .card-sec {{ background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }}
-    .sec-h {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }}
-    .sec-sub {{ font-size: 10.5px; opacity: 0.8; }}
+    .card-sec {{ background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 26px rgba(0,0,0,{card_shadow}); }}
+    .sec-h {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }}
+    .sec-sub {{ font-size: 11px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 700; }}
+    .about-grid {{ display: grid; grid-template-columns: 1fr; gap: 18px; }}
+    .about-title {{ margin: 0; font-family: var(--head-font); font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: var(--fg); line-height: 1.2; }}
+    .about-copy {{ margin: 8px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--muted); overflow-wrap: anywhere; }}
+    .leader-chip {{ margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }}
+    .leader-dot {{ width: 32px; height: 32px; border-radius: 9px; background: var(--hero-bg); color: var(--hero-fg); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }}
+    .specs-list {{ display: flex; flex-direction: column; gap: 10px; }}
+    .spec-card {{ background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }}
+    .spec-num {{ width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }}
+    .spec-txt {{ font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
     .srv-list {{ display: flex; flex-direction: column; gap: 10px; }}
-    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 13px; background: var(--bg); border: 1px solid var(--border); }}
+    .srv-item {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }}
     .srv-left {{ display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }}
-    .srv-thumb {{ width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }}
-    .srv-title {{ font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
-    .srv-price {{ font-size: 12px; font-weight: 800; color: var(--accent); margin-top: 3px; }}
-    .srv-btn {{ flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 13px; border-radius: 10px; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 12px; font-weight: 800; white-space: nowrap; }}
-    .bottom-grid {{ display: flex; flex-direction: column; gap: 14px; }}
-    .qr-pair {{ display: grid; grid-template-columns: {qr_cols}; gap: 12px; }}
-    .qr-card {{ background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; box-shadow: 0 6px 20px rgba(15,23,42,0.04); }}
-    .qr-title {{ font-size: 12px; font-weight: 800; color: var(--fg); }}
-    .qr-svg svg {{ width: 108px; height: 108px; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px; background: #fff; display: block; }}
-    .qr-meta {{ font-size: 11px; color: var(--muted); font-weight: 700; word-break: break-all; }}
-    .qr-actions {{ display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 240px; }}
-    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }}
-    .qr-btn.primary {{ background: var(--hero-bg); color: var(--hero-fg); border-color: transparent; }}
-    .lead-form {{ display: flex; flex-direction: column; gap: 9px; }}
-    .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 11px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600; }}
-    .lead-submit {{ min-height: 44px; border: none; border-radius: 11px; padding: 11px; background: var(--hero-bg); color: var(--hero-fg); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }}
-    .lead-status {{ font-size: 12.5px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 8px; padding: 8px 10px; }}
+    .srv-thumb {{ width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); background: #fff; }}
+    .srv-title {{ font-size: 14px; font-weight: 700; color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }}
+    .srv-price {{ font-size: 12.5px; font-weight: 800; color: var(--accent); margin-top: 3px; }}
+    .srv-btn {{ flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 10px; background: #16A34A; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }}
+    .addon-grid {{ display: grid; grid-template-columns: 1fr; gap: 16px; }}
+    .qr-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px; box-shadow: 0 8px 26px rgba(0,0,0,{card_shadow}); }}
+    .qr-title {{ font-size: 13px; font-weight: 800; color: var(--fg); }}
+    .qr-svg svg {{ width: 118px; height: 118px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 5px; background: #fff; display: block; }}
+    .qr-meta {{ font-size: 11.5px; color: var(--muted); font-weight: 700; word-break: break-all; }}
+    .qr-actions {{ display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 260px; }}
+    .qr-btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }}
+    .qr-btn.primary {{ background: var(--accent); color: #fff; border-color: transparent; }}
+    .lead-form {{ display: flex; flex-direction: column; gap: 10px; }}
+    .lead-form input, .lead-form textarea {{ width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 11px; padding: 11px 13px; font-family: inherit; font-size: 14px; font-weight: 600; }}
+    .lead-submit {{ min-height: 44px; border: none; border-radius: 11px; padding: 12px; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }}
+    .lead-status {{ font-size: 12.5px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 8px; padding: 9px 11px; }}
+    .contact-grid, .contact-rows {{ display: grid; grid-template-columns: 1fr; gap: 12px; }}
+    .c-row {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--fg); }}
+    .c-row span:first-child {{ color: var(--muted); font-size: 12px; }}
     .hidden {{ display: none !important; }}
-    .site-footer {{ border-top: 1px dashed var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }}
-    .viral-cta {{ font-size: 12px; font-weight: 700; color: var(--muted); }}
-    .sw-cta {{ display: inline-block; margin: 0 auto; padding: 10px 16px; border-radius: 12px; background: var(--soft); color: var(--fg); border: 1px solid var(--border); font-size: 12px; font-weight: 800; }}
-    .manage-bar {{ text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; padding-bottom: 12px; }}
-    .manage-bar a {{ text-decoration: underline; }}
+    .site-footer-meta {{ border-top: 1px solid var(--border); padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; }}
+    .brand-strip {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }}
+    .viral-pill, .sw-pill {{ display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 11.5px; font-weight: 700; }}
+    .sw-pill {{ background: var(--soft); color: var(--fg); border-color: transparent; }}
+    .manage-link {{ text-decoration: underline; opacity: 0.85; }}
     .mobile-sticky-bar {{ display: none; }}
     @media (min-width: 768px) {{
       .desktop-nav {{ display: block; }}
       .dock {{ display: none; }}
-      .hero {{ padding: 40px 24px; }}
-      .site-container {{ padding: 28px 24px 48px; gap: 22px; }}
+      .hero {{ padding: 48px 24px 56px; }}
+      .highlights-wrap {{ margin-top: -28px; padding: 0 24px; }}
+      .highlights-strip {{ grid-template-columns: repeat(3, 1fr); gap: 14px; }}
+      .site-container {{ padding: 26px 24px 52px; gap: 24px; }}
+      .card-sec {{ padding: 24px; }}
+      .about-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }}
       .srv-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }}
-      .srv-item {{ flex-direction: column; align-items: stretch; justify-content: space-between; padding: 14px; }}
+      .srv-item {{ flex-direction: column; align-items: stretch; justify-content: space-between; padding: 16px; }}
       .srv-btn {{ width: 100%; }}
-      .desktop-hero-ctas {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: center; }}
-      .dh-btn {{ min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: var(--hero-fg); cursor: pointer; }}
+      .contact-grid {{ grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }}
+      .desktop-hero-ctas {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }}
+      .dh-btn {{ min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: var(--hero-fg); cursor: pointer; }}
       .dh-btn.wa {{ background: #16A34A; color: #fff; border-color: #16A34A; }}
     }}
     @media (min-width: 900px) {{
-      .hero-inner {{ display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; text-align: left; }}
+      .hero-inner {{ display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 38px; align-items: center; text-align: left; }}
       .hero-main .avatar {{ display: none; }}
       .chips, .desktop-hero-ctas {{ justify-content: flex-start; }}
-      .hero-side-card {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 22px; padding: 20px; backdrop-filter: blur(8px); }}
-      .hero-side-qr svg {{ width: 108px; height: 108px; border-radius: 10px; padding: 4px; background: #fff; display: block; }}
-      .hero-side-domain {{ font-size: 12px; font-weight: 800; letter-spacing: .02em; background: rgba(0,0,0,0.24); padding: 5px 12px; border-radius: 999px; }}
-      .bottom-grid {{ display: grid; grid-template-columns: {bottom_cols}; justify-content: {bottom_justify}; gap: 20px; align-items: start; }}
-      .qr-pair {{ grid-template-columns: 1fr; }}
-      #secShareQr {{ display: none; }}
+      .hero-side-card {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 11px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24); border-radius: 24px; padding: 22px; backdrop-filter: blur(10px); box-shadow: 0 22px 48px rgba(0,0,0,0.25); }}
+      .hero-side-qr svg {{ width: 114px; height: 114px; border-radius: 12px; padding: 5px; background: #fff; display: block; }}
+      .hero-side-domain {{ font-size: 12px; font-weight: 800; letter-spacing: .02em; background: rgba(0,0,0,0.28); padding: 6px 13px; border-radius: 999px; }}
+      .hero-copy-btn {{ border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: var(--hero-fg); border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 800; cursor: pointer; }}
+      .addon-grid {{ grid-template-columns: {addon_cols}; justify-content: {addon_justify}; }}
+      .site-footer-meta {{ flex-direction: row; justify-content: space-between; text-align: left; }}
     }}
     @media (max-width: 640px) {{
+      .highlights-wrap {{ margin-top: -14px; }}
       .lead-form input, .lead-form textarea {{ font-size: 16px; }}
-      .manage-bar {{ padding-bottom: 84px; }}
-      .mobile-sticky-bar {{ position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }}
+      .site-footer-meta {{ padding-bottom: 84px; }}
+      .mobile-sticky-bar {{ position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--nav-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,{dark_shadow}); }}
       .sticky-btn {{ min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }}
-      .sticky-btn.call {{ background: var(--hero-bg); color: var(--hero-fg); }}
+      .sticky-btn.call {{ background: var(--surface2); color: var(--fg); border: 1px solid var(--border); }}
       .sticky-btn.wa {{ background: #16A34A; color: #fff; }}
     }}
     @media (max-width: 360px) {{
       .dock {{ grid-template-columns: repeat(2, 1fr); }}
-      .qr-pair {{ grid-template-columns: 1fr; }}
       .srv-item {{ flex-wrap: wrap; }}
       .srv-btn {{ width: 100%; }}
     }}
@@ -2411,9 +2494,10 @@ def build_live_site_html(site: dict) -> str:
         <span>{html.escape(biz)}</span>
       </a>
       <nav class="dnav-links" aria-label="Section Navigation">
+        <a href="#secAbout">{html.escape(t["navAbout"])}</a>
         {f'<a href="#secCatalog">{html.escape(t["navSrv"])}</a>' if (has_catalog and services) else ''}
         {f'<a href="#secUpiQr">{html.escape(t["navPay"])}</a>' if (has_upi and upi) else ''}
-        {f'<a href="#secLeadForm">{html.escape(t["navLead"])}</a>' if has_lead else ''}
+        <a href="{'#secLeadForm' if has_lead else '#secContact'}">{html.escape(t["navContact"])}</a>
       </nav>
       <div class="dnav-ctas">
         <a class="dnav-btn" href="{html.escape(tel_href, quote=True)}">📞 {html.escape(t['call'])}</a>
@@ -2446,10 +2530,17 @@ def build_live_site_html(site: dict) -> str:
         <div class="avatar" style="margin-bottom:4px">{avatar_html}</div>
         <div class="hero-side-domain">🔒 {html.escape(slug)}.auragravity.in</div>
         <div class="hero-side-qr" data-qr="{html.escape(live_url, quote=True)}"></div>
-        <span style="font-size:11px;opacity:0.86;font-weight:700">{html.escape(t['shareQr'])}</span>
+        <button type="button" class="hero-copy-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
       </aside>
     </div>
   </section>
+  <div class="highlights-wrap">
+    <section class="highlights-strip" aria-label="Business Quick Highlights">
+      <div class="hl-card"><div class="hl-ico">📍</div><div><div class="hl-lbl">{html.escape(t['visitLbl'])}</div><div class="hl-val">{html.escape(city)}</div><a class="hl-sub" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">{html.escape(t['openMaps'])}</a></div></div>
+      <div class="hl-card"><div class="hl-ico">🕒</div><div><div class="hl-lbl">{html.escape(t['hoursLbl'])}</div><div class="hl-val">{html.escape(hours)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(t['hoursSub'])}</div></div></div>
+      <div class="hl-card"><div class="hl-ico">⚡</div><div><div class="hl-lbl">{html.escape(t['deskLbl'])}</div><div class="hl-val">{html.escape(phone or wa_raw or live_url)}</div><div class="hl-sub" style="color:var(--muted)">{html.escape(email or insta or (slug + '.auragravity.in'))}</div></div></div>
+    </section>
+  </div>
   <main class="site-container" data-slug="{html.escape(slug, quote=True)}" data-plan="{html.escape(str(site.get('plan_status') or 'trial'), quote=True)}">
     <nav class="dock" aria-label="Quick Actions">
       <a class="dock-btn" href="{html.escape(tel_href, quote=True)}"><span class="ico">📞</span><span>{html.escape(t['call'])}</span></a>
@@ -2457,13 +2548,51 @@ def build_live_site_html(site: dict) -> str:
       <a class="dock-btn" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}"><span class="ico">📍</span><span>{html.escape(t['map'])}</span></a>
       <button type="button" class="dock-btn save-vcf-trigger" id="saveVcfBtn"><span class="ico">📇</span><span>{html.escape(t['vcf'])}</span></button>
     </nav>
+    <section class="card-sec" id="secAbout">
+      <div class="about-grid">
+        <div>
+          <div class="sec-h"><span>{html.escape(t['aboutKicker'])}</span></div>
+          <h2 class="about-title">{html.escape(t['aboutTitle'])}</h2>
+          <p class="about-copy">{html.escape(about_copy)}</p>
+          {leader_html}
+        </div>
+        <div>
+          <div class="sec-h" style="margin-bottom:10px"><span>{html.escape(t['specHead'])}</span></div>
+          <div class="specs-list">{specs_html}</div>
+        </div>
+      </div>
+    </section>
     {catalog_html}
-    <div class="bottom-grid">
-      <div class="qr-pair">{upi_html}{share_html}</div>
-      {lead_html}
-    </div>
-    {branding_html}
-    <div class="manage-bar"><a href="/sites?manage={urllib.parse.quote(slug)}">Owner? Edit Site or View Leads →</a></div>
+    {f'<div class="addon-grid">{upi_html}{lead_html}</div>' if has_addon_grid else ''}
+    <section class="contact-grid" id="secContact">
+      <div class="card-sec">
+        <div class="sec-h"><span>{html.escape(t['contactHead'])}</span></div>
+        <div class="contact-rows">
+          {f'<a class="c-row" href="{html.escape(tel_href, quote=True)}"><span>📞 Phone</span><span>{html.escape(phone)}</span></a>' if phone else ''}
+          {f'<a class="c-row" target="_blank" rel="noopener" href="{html.escape(wa_direct_href, quote=True)}"><span>💬 WhatsApp</span><span>+{html.escape(wa_num)}</span></a>' if wa_num else ''}
+          {f'<a class="c-row" href="mailto:{html.escape(email, quote=True)}"><span>✉️ Email</span><span>{html.escape(email)}</span></a>' if email else ''}
+          {f'<div class="c-row"><span>📸 Instagram</span><span>{html.escape(insta)}</span></div>' if insta else ''}
+          <div class="c-row"><span>📍 Location</span><span>{html.escape(city)}</span></div>
+          <div class="c-row"><span>🕒 Hours</span><span>{html.escape(hours)}</span></div>
+        </div>
+        <a class="qr-btn primary" target="_blank" rel="noopener" href="{html.escape(map_dest, quote=True)}">📍 {html.escape(t['openMaps'])}</a>
+      </div>
+      <div class="qr-card" id="secShareQr">
+        <div class="qr-title">{html.escape(t['shareHead'])}</div>
+        <div class="qr-svg" data-qr="{html.escape(live_url, quote=True)}"></div>
+        <div class="qr-meta">{html.escape(slug)}.auragravity.in</div>
+        <div class="qr-actions">
+          <button type="button" class="qr-btn copy-site-link" data-url="{html.escape(live_url, quote=True)}">🔗 {html.escape(t['copyLink'])}</button>
+          <a class="qr-btn" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(biz + ' — ' + live_url)}">💬 {html.escape(t['waShare'])}</a>
+          <button type="button" class="qr-btn save-vcf-trigger">📇 {html.escape(t['vcf'])}</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer-meta">
+      <div>© 2026 {html.escape(biz)}{f' • {html.escape(city)}' if city else ''}</div>
+      {branding_html}
+      <a class="manage-link" href="/sites?manage={urllib.parse.quote(slug)}">Owner? Edit Site or View Leads →</a>
+    </footer>
   </main>
   <div class="mobile-sticky-bar" id="mobileStickyBar">
     <a class="sticky-btn call" href="{html.escape(tel_href, quote=True)}">{html.escape(t['callNow'])}</a>
@@ -2576,6 +2705,13 @@ def build_live_site_html(site: dict) -> str:
           var o = copyBtn.textContent; copyBtn.textContent = '✓ ' + u; setTimeout(function () {{ copyBtn.textContent = o; }}, 1800);
         }});
       }}
+      document.querySelectorAll('.copy-site-link').forEach(function (btn) {{
+        btn.addEventListener('click', async function () {{
+          var u = btn.getAttribute('data-url') || '';
+          try {{ await navigator.clipboard.writeText(u); }} catch (_) {{}}
+          var o = btn.textContent; btn.textContent = '✓ Copied!'; setTimeout(function () {{ btn.textContent = o; }}, 1800);
+        }});
+      }});
       var leadForm = document.getElementById('visitorLeadForm');
       if (leadForm) {{
         leadForm.addEventListener('submit', async function (e) {{
