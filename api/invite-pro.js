@@ -48,15 +48,16 @@ function buildMapUrl(rawUrl, venueName, venueAddr) {
 
 function buildProInviteHtml(tplId, layout, rawData) {
   const d = rawData && typeof rawData === 'object' ? rawData : {};
+  const isHi = d.lang === 'hi';
   const sacredKey = d.sacred && SACRED_HEADERS[d.sacred] ? d.sacred : 'ganesh';
-  const sacredLine = SACRED_HEADERS[sacredKey];
-  const shape = ['circle', 'arch', 'rounded'].includes(d.photoShape) ? d.photoShape : 'arch';
+  const sacredLine = (isHi && sacredKey === 'neutral') ? '✦ सादर निमंत्रण ✦' : SACRED_HEADERS[sacredKey];
+  const shape = d.photoShape && ['circle', 'arch', 'rounded'].includes(d.photoShape) ? d.photoShape : 'arch';
   const safePhoto = sanitizePhoto(d.photo);
   const portraitHtml = safePhoto
     ? `<img class="inv-photo shape-${shape}" src="${safePhoto}" alt="${esc(d.names || 'Invitation')}" />`
     : `<div class="inv-monogram shape-${shape}">${esc(getInitials(d.names))}</div>`;
 
-  const kicker = esc(d.eventType || 'Wedding Invitation');
+  const kicker = esc(d.eventType || (isHi ? 'शुभ विवाह निमंत्रण' : 'Wedding Invitation'));
   const hostLine = esc(d.hostLine || 'Together with their families, joyfully invite you');
   const names = esc(d.names || 'Aarav & Ananya');
   const subNote = esc(d.subNote || 'Request the honour of your gracious presence & blessings');
@@ -78,8 +79,9 @@ function buildProInviteHtml(tplId, layout, rawData) {
 
   const mapUrl = d.showQr !== false ? buildMapUrl(d.mapUrl, d.venueName, d.venueAddr) : '';
   const qrBlock = mapUrl
-    ? `<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="${esc(mapUrl)}"></div><div class="inv-qr-cap"><strong>📍 SCAN FOR VENUE MAP</strong><span>Google Maps Directions</span></div></div>`
+    ? `<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="${esc(mapUrl)}"></div><div class="inv-qr-cap"><strong>${isHi ? '📍 मैप के लिए स्कैन करें' : '📍 SCAN FOR VENUE MAP'}</strong><span>${isHi ? 'गूगल मैप्स लोकेशन' : 'Google Maps Directions'}</span></div></div>`
     : '';
+  const rsvpLbl = isHi ? 'संपर्क:' : 'RSVP:';
 
   const bodyBlock = `
     ${portraitHtml}
@@ -93,7 +95,7 @@ function buildProInviteHtml(tplId, layout, rawData) {
     ${itinHtml ? `<div class="inv-itin-list">${itinHtml}</div>` : ''}
     <div class="inv-footer-row">
       <div class="inv-rsvp-col">
-        ${rsvpText ? `<div class="inv-rsvp">RSVP: <strong>${rsvpText}</strong></div>` : ''}
+        ${rsvpText ? `<div class="inv-rsvp">${rsvpLbl} <strong>${rsvpText}</strong></div>` : ''}
         ${familySign ? `<div class="inv-sign inv-muted">${familySign}</div>` : ''}
       </div>
       ${qrBlock}

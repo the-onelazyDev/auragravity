@@ -1151,10 +1151,43 @@ def _safe_bio_photo(raw) -> str:
     return ""
 
 
+_BIO_I18N = {
+    "en": {
+        "neutralSacred": "✦ FAMILY & MARRIAGE BIODATA ✦",
+        "personal": "Personal Details", "career": "Education & Career", "family": "Family Background",
+        "about": "About & Lifestyle", "expectations": "Partner Preference", "contact": "Contact & Residence",
+        "fullName": "Full Name", "dobTime": "Date & Time", "dob": "Date of Birth", "birthTimePlace": "Birth Time & Place",
+        "ageHeight": "Age / Height", "relCaste": "Religion / Caste", "gotraManglik": "Gotra / Manglik",
+        "dietComp": "Complexion / Diet", "languages": "Languages",
+        "degree": "Highest Degree", "college": "College / Institute", "role": "Profession / Role",
+        "company": "Organization", "income": "Annual Income", "workCity": "Work Location",
+        "father": "Father's Name", "mother": "Mother's Name", "siblings": "Siblings",
+        "maternal": "Maternal (Nana/Mama)", "familyType": "Family Type / Values", "hometown": "Native / Hometown",
+        "contactPerson": "Contact Person", "phone": "Mobile / WhatsApp", "email": "Email", "address": "Residence Address",
+        "atWord": "at", "defaultName": "Candidate Name", "sideProfile": "Personal Profile", "sideContact": "Family Contact",
+    },
+    "hi": {
+        "neutralSacred": "✦ पारिवारिक एवं विवाह परिचय पत्र ✦",
+        "personal": "व्यक्तिगत विवरण", "career": "शिक्षा एवं करियर", "family": "पारिवारिक विवरण",
+        "about": "परिचय एवं जीवनशैली", "expectations": "जीवनसाथी की अपेक्षाएँ", "contact": "संपर्क एवं निवास",
+        "fullName": "पूरा नाम", "dobTime": "जन्म तिथि एवं समय", "dob": "जन्म तिथि", "birthTimePlace": "जन्म समय एवं स्थान",
+        "ageHeight": "आयु / कद", "relCaste": "धर्म / जाति", "gotraManglik": "गोत्र / मांगलिक",
+        "dietComp": "रंग / खान-पान", "languages": "भाषाएँ",
+        "degree": "उच्चतम शिक्षा", "college": "कॉलेज / संस्थान", "role": "व्यवसाय / पद",
+        "company": "संस्थान / कंपनी", "income": "वार्षिक आय", "workCity": "कार्यस्थल",
+        "father": "पिता का नाम", "mother": "माता का नाम", "siblings": "भाई-बहन",
+        "maternal": "ननिहाल पक्ष", "familyType": "पारिवारिक मूल्य", "hometown": "मूल निवास",
+        "contactPerson": "संपर्क व्यक्ति", "phone": "मोबाइल / व्हाट्सएप", "email": "ईमेल", "address": "निवास पता",
+        "atWord": "बजे", "defaultName": "प्रत्याशी का नाम", "sideProfile": "व्यक्तिगत परिचय", "sideContact": "पारिवारिक संपर्क",
+    },
+}
+
+
 def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
     d = raw_data if isinstance(raw_data, dict) else {}
+    L = _BIO_I18N["hi" if d.get("lang") == "hi" else "en"]
     sacred_key = d.get("sacred") if d.get("sacred") in _BIO_SACRED else "ganesh"
-    sacred_line = _BIO_SACRED[sacred_key]
+    sacred_line = L["neutralSacred"] if sacred_key == "neutral" else _BIO_SACRED[sacred_key]
     shape = d.get("photoShape") if d.get("photoShape") in ("circle", "arch", "rounded") else "arch"
     initials = _initials(d.get("fullName") or "AS")
     safe_photo = _safe_bio_photo(d.get("photo", ""))
@@ -1164,46 +1197,46 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         else f'<div class="b-monogram shape-{shape}">{_esc_html(initials)}</div>'
     )
 
-    dob_comb = " • ".join([x for x in [d.get("dob"), f'at {d.get("birthTime")}' if d.get("birthTime") else "", d.get("birthPlace")] if x])
+    dob_comb = " • ".join([x for x in [d.get("dob"), f'{L["atWord"]} {d.get("birthTime")}' if d.get("birthTime") else "", d.get("birthPlace")] if x])
     personal_html = _bio_kv(
         [
-            ("Full Name", d.get("fullName")),
-            ("Date & Time", dob_comb),
-            ("Age / Height", " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
-            ("Religion / Caste", " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
-            ("Gotra / Manglik", " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
-            ("Complexion / Diet", " • ".join([x for x in [d.get("complexion"), d.get("diet")] if x])),
-            ("Languages", d.get("languages")),
+            (L["fullName"], d.get("fullName")),
+            (L["dobTime"], dob_comb),
+            (L["ageHeight"], " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
+            (L["relCaste"], " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
+            (L["gotraManglik"], " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
+            (L["dietComp"], " • ".join([x for x in [d.get("complexion"), d.get("diet")] if x])),
+            (L["languages"], d.get("languages")),
         ]
     )
     career_html = _bio_kv(
         [
-            ("Highest Degree", d.get("education")),
-            ("College / Institute", d.get("college")),
-            ("Profession / Role", d.get("occupation")),
-            ("Organization", d.get("company")),
-            ("Annual Income", d.get("income")),
-            ("Work Location", d.get("workCity")),
+            (L["degree"], d.get("education")),
+            (L["college"], d.get("college")),
+            (L["role"], d.get("occupation")),
+            (L["company"], d.get("company")),
+            (L["income"], d.get("income")),
+            (L["workCity"], d.get("workCity")),
         ]
     )
     f_str = " ".join([x for x in [d.get("fatherName"), f'({d.get("fatherOcc")})' if d.get("fatherOcc") else ""] if x])
     m_str = " ".join([x for x in [d.get("motherName"), f'({d.get("motherOcc")})' if d.get("motherOcc") else ""] if x])
     family_html = _bio_kv(
         [
-            ("Father's Name", f_str),
-            ("Mother's Name", m_str),
-            ("Siblings", d.get("siblings")),
-            ("Maternal (Nana/Mama)", d.get("maternal")),
-            ("Family Type / Values", d.get("familyType")),
-            ("Native / Hometown", d.get("hometown")),
+            (L["father"], f_str),
+            (L["mother"], m_str),
+            (L["siblings"], d.get("siblings")),
+            (L["maternal"], d.get("maternal")),
+            (L["familyType"], d.get("familyType")),
+            (L["hometown"], d.get("hometown")),
         ]
     )
     contact_html = _bio_kv(
         [
-            ("Contact Person", d.get("contactPerson")),
-            ("Mobile / WhatsApp", d.get("phone")),
-            ("Email", d.get("email")),
-            ("Residence Address", d.get("address")),
+            (L["contactPerson"], d.get("contactPerson")),
+            (L["phone"], d.get("phone")),
+            (L["email"], d.get("email")),
+            (L["address"], d.get("address")),
         ]
     )
     about_txt = str(d.get("about") or "").strip()
@@ -1214,48 +1247,48 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         vitals_rows = "".join(
             f'<div class="bio-sb-row"><strong>{_esc_html(k)}</strong>{_esc_html(v)}</div>'
             for k, v in [
-                ("Date of Birth", d.get("dob")),
-                ("Birth Time & Place", ", ".join([x for x in [d.get("birthTime"), d.get("birthPlace")] if x])),
-                ("Age / Height", " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
-                ("Religion / Caste", " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
-                ("Gotra / Manglik", " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
-                ("Diet / Complexion", " • ".join([x for x in [d.get("diet"), d.get("complexion")] if x])),
-                ("Languages", d.get("languages")),
+                (L["dob"], d.get("dob")),
+                (L["birthTimePlace"], ", ".join([x for x in [d.get("birthTime"), d.get("birthPlace")] if x])),
+                (L["ageHeight"], " • ".join([x for x in [d.get("age"), d.get("height")] if x])),
+                (L["relCaste"], " • ".join([x for x in [d.get("religion"), d.get("caste")] if x])),
+                (L["gotraManglik"], " • ".join([x for x in [d.get("gotra"), d.get("manglik")] if x])),
+                (L["dietComp"], " • ".join([x for x in [d.get("diet"), d.get("complexion")] if x])),
+                (L["languages"], d.get("languages")),
             ]
             if str(v or "").strip()
         )
         contact_rows = "".join(
             f'<div class="bio-sb-row"><strong>{_esc_html(k)}</strong>{_esc_html(v)}</div>'
             for k, v in [
-                ("Contact", d.get("contactPerson")),
-                ("Phone", d.get("phone")),
-                ("Email", d.get("email")),
-                ("Address", d.get("address")),
+                (L["contactPerson"], d.get("contactPerson")),
+                (L["phone"], d.get("phone")),
+                (L["email"], d.get("email")),
+                (L["address"], d.get("address")),
             ]
             if str(v or "").strip()
         )
         sub_div = f'<div class="b-sub" style="text-align:center">{_esc_html(sub_line)}</div>' if sub_line else ""
-        sb_v = f'<div><div class="bio-sb-h">Personal Profile</div>{vitals_rows}</div>' if vitals_rows else ""
-        sb_c = f'<div><div class="bio-sb-h">Family Contact</div>{contact_rows}</div>' if contact_rows else ""
-        sec_car = f'<section><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</section>' if career_html else ""
-        sec_fam = f'<section><h2 class="b-sec-h">Family Background</h2>{family_html}</section>' if family_html else ""
-        sec_abt = f'<section><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">{_esc_html(about_txt)}</p></section>' if about_txt else ""
-        sec_prt = f'<section><h2 class="b-sec-h">Partner Preference</h2><p class="b-about">{_esc_html(partner_txt)}</p></section>' if partner_txt else ""
+        sb_v = f'<div><div class="bio-sb-h">{_esc_html(L["sideProfile"])}</div>{vitals_rows}</div>' if vitals_rows else ""
+        sb_c = f'<div><div class="bio-sb-h">{_esc_html(L["sideContact"])}</div>{contact_rows}</div>' if contact_rows else ""
+        sec_car = f'<section><h2 class="b-sec-h">{_esc_html(L["career"])}</h2>{career_html}</section>' if career_html else ""
+        sec_fam = f'<section><h2 class="b-sec-h">{_esc_html(L["family"])}</h2>{family_html}</section>' if family_html else ""
+        sec_abt = f'<section><h2 class="b-sec-h">{_esc_html(L["about"])}</h2><p class="b-about">{_esc_html(about_txt)}</p></section>' if about_txt else ""
+        sec_prt = f'<section><h2 class="b-sec-h">{_esc_html(L["expectations"])}</h2><p class="b-about">{_esc_html(partner_txt)}</p></section>' if partner_txt else ""
         return (
             '<div class="bio-sb-grid"><aside class="bio-sb-aside">'
             '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">'
             f'{portrait_html}<div class="b-sacred" style="text-align:center">{_esc_html(sacred_line)}</div>'
-            f'<h1 class="b-name" style="text-align:center">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_div}'
+            f'<h1 class="b-name" style="text-align:center">{_esc_html(d.get("fullName") or L["defaultName"])}</h1>{sub_div}'
             f"</div>{sb_v}{sb_c}</aside>"
             f'<div class="bio-sb-main">{sec_car}{sec_fam}{sec_abt}{sec_prt}</div></div>'
         )
 
     sub_el = f'<div class="b-sub">{_esc_html(sub_line)}</div>' if sub_line else ""
-    about_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">{_esc_html(about_txt)}</p></div>' if about_txt else ""
-    partner_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">Partner Expectations</h2><p class="b-about">{_esc_html(partner_txt)}</p></div>' if partner_txt else ""
+    about_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["about"])}</h2><p class="b-about">{_esc_html(about_txt)}</p></div>' if about_txt else ""
+    partner_card = f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["expectations"])}</h2><p class="b-about">{_esc_html(partner_txt)}</p></div>' if partner_txt else ""
     extra_row = f'<div class="bio-2col">{about_card}{partner_card}</div>' if (about_txt or partner_txt) else ""
     contact_band = (
-        f'<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">Contact &amp; Residence</h2><div class="bio-2col">{contact_html}</div></div></div>'
+        f'<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">{_esc_html(L["contact"])}</h2><div class="bio-2col">{contact_html}</div></div></div>'
         if contact_html
         else ""
     )
@@ -1264,12 +1297,12 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         return (
             '<div class="bio-mh-wrap"><header class="bio-mh-top"><div style="flex:1">'
             f'<div class="b-sacred">{_esc_html(sacred_line)}</div>'
-            f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_el}'
+            f'<h1 class="b-name">{_esc_html(d.get("fullName") or L["defaultName"])}</h1>{sub_el}'
             f"</div>{portrait_html}</header>"
             '<div class="bio-mh-body"><div class="bio-2col">'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>{family_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["personal"])}</h2>{personal_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["career"])}</h2>{career_html}</div></div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["family"])}</h2>{family_html}</div>'
             f"{extra_row}{contact_band}</div></div>"
         )
 
@@ -1278,12 +1311,12 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         return (
             '<div class="bio-ed-wrap"><header class="bio-ed-head"><div>'
             f'<div class="b-sacred" style="color:var(--r-accent)">{_esc_html(sacred_line)}</div>'
-            f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_ed}'
+            f'<h1 class="b-name">{_esc_html(d.get("fullName") or L["defaultName"])}</h1>{sub_ed}'
             f"</div>{portrait_html}</header>"
             '<div class="bio-2col">'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
-            f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Heritage</h2>{family_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["personal"])}</h2>{personal_html}</div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["career"])}</h2>{career_html}</div></div>'
+            f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["family"])}</h2>{family_html}</div>'
             f"{extra_row}{contact_band}</div>"
         )
 
@@ -1295,12 +1328,12 @@ def build_pro_biodata_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         '<div class="bio-ornate-outer"><div class="bio-ornate-inner"><div class="bio-ornate-body">'
         f'{corners}<div class="b-sacred" style="text-align:center;color:var(--r-accent)">{_esc_html(sacred_line)}</div>'
         '<div class="bio-hero-row"><div style="flex:1">'
-        f'<h1 class="b-name">{_esc_html(d.get("fullName") or "Candidate Name")}</h1>{sub_orn}{meta_div}'
+        f'<h1 class="b-name">{_esc_html(d.get("fullName") or L["defaultName"])}</h1>{sub_orn}{meta_div}'
         f"</div>{portrait_html}</div>"
         '<div class="bio-2col">'
-        f'<div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>{personal_html}</div>'
-        f'<div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>{career_html}</div></div>'
-        f'<div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>{family_html}</div>'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["personal"])}</h2>{personal_html}</div>'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["career"])}</h2>{career_html}</div></div>'
+        f'<div class="bio-sec-card"><h2 class="b-sec-h">{_esc_html(L["family"])}</h2>{family_html}</div>'
         f"{extra_row}{contact_band}</div></div></div>"
     )
 
@@ -1315,8 +1348,9 @@ def build_pro_invite_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         "cross": "✝ With God’s Grace & Family Blessings",
         "neutral": "✦ CORDIAL INVITATION ✦",
     }
+    is_hi = d.get("lang") == "hi"
     sacred_key = d.get("sacred") if d.get("sacred") in sacred_headers else "ganesh"
-    sacred_line = sacred_headers[sacred_key]
+    sacred_line = "✦ सादर निमंत्रण ✦" if (is_hi and sacred_key == "neutral") else sacred_headers[sacred_key]
     shape = d.get("photoShape") if d.get("photoShape") in ("circle", "arch", "rounded") else "arch"
 
     raw_names = str(d.get("names") or "Aarav & Ananya").strip()
@@ -1329,7 +1363,7 @@ def build_pro_invite_html(tpl_id: str, layout: str, raw_data: dict) -> str:
     else:
         portrait_html = f'<div class="inv-monogram shape-{shape}">{html.escape(initials)}</div>'
 
-    kicker = html.escape(str(d.get("eventType") or "Wedding Invitation"))
+    kicker = html.escape(str(d.get("eventType") or ("शुभ विवाह निमंत्रण" if is_hi else "Wedding Invitation")))
     host_line = html.escape(str(d.get("hostLine") or "Together with their families, joyfully invite you"))
     names = html.escape(raw_names or "Aarav & Ananya")
     sub_note = html.escape(str(d.get("subNote") or "Request the honour of your gracious presence & blessings"))
@@ -1358,9 +1392,12 @@ def build_pro_invite_html(tpl_id: str, layout: str, raw_data: dict) -> str:
         q = ", ".join([x for x in (str(d.get("venueName") or "").strip(), str(d.get("venueAddr") or "").strip()) if x])
         map_url = f"https://maps.google.com/?q={urllib.parse.quote(q)}" if q else ""
 
+    qr_cap_title = "📍 मैप के लिए स्कैन करें" if is_hi else "📍 SCAN FOR VENUE MAP"
+    qr_cap_sub = "गूगल मैप्स लोकेशन" if is_hi else "Google Maps Directions"
+    rsvp_lbl = "संपर्क:" if is_hi else "RSVP:"
     qr_block = (
         f'<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="{html.escape(map_url, True)}"></div>'
-        '<div class="inv-qr-cap"><strong>📍 SCAN FOR VENUE MAP</strong><span>Google Maps Directions</span></div></div>'
+        f'<div class="inv-qr-cap"><strong>{qr_cap_title}</strong><span>{qr_cap_sub}</span></div></div>'
         if (show_qr and map_url)
         else ""
     )
@@ -1377,7 +1414,7 @@ def build_pro_invite_html(tpl_id: str, layout: str, raw_data: dict) -> str:
       {itin_html}
       <div class="inv-footer-row">
         <div class="inv-rsvp-col">
-          {f'<div class="inv-rsvp">RSVP: <strong>{rsvp_text}</strong></div>' if rsvp_text else ''}
+          {f'<div class="inv-rsvp">{rsvp_lbl} <strong>{rsvp_text}</strong></div>' if rsvp_text else ''}
           {f'<div class="inv-sign inv-muted">{family_sign}</div>' if family_sign else ''}
         </div>
         {qr_block}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AuraInvite — Wedding, Engagement &amp; Event E-Invite Studio | AuraGravity</title>
-  <meta name="description" content="Create luxury Indian Wedding, Haldi, Engagement &amp; Griha Pravesh e-invites in 2 minutes. 3 Free Forever designs + 10 Royal Pro cards (₹199) with 9:16 WhatsApp HD PNG, Print PDF &amp; scannable Google Maps Venue QR." />
+  <title>AuraInvite — English &amp; हिन्दी Wedding, Engagement &amp; Event E-Invite Studio | AuraGravity</title>
+  <meta name="description" content="Create luxury Indian Wedding, Haldi, Engagement &amp; Griha Pravesh e-invites in English or हिन्दी (Hindi) in 2 minutes. 3 Free Forever designs + 10 Royal Pro cards (₹199) with 9:16 WhatsApp HD PNG, Print PDF &amp; scannable Google Maps Venue QR." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://auragravity.in/invite" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -334,6 +334,8 @@
     .invite-sheet.tpl-minimal-sage .inv-names { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 800; color: #064E3B; line-height: 1.12; }
     .invite-sheet.tpl-minimal-sage .inv-card-box { background: #FFFFFF; border: 1px solid #A7F3D0; border-radius: 12px; padding: 12px 16px; width: 100%; }
     .invite-sheet.tpl-minimal-sage .inv-itin-row { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 9px; padding: 7px 10px; }
+    .invite-sheet.lang-hi, .invite-sheet.lang-hi .inv-names { font-family: 'Noto Sans Devanagari', 'Playfair Display', sans-serif !important; letter-spacing: 0.01em !important; }
+    .invite-sheet.lang-hi .inv-kicker { letter-spacing: 0.04em !important; }
 
     /* ================= MODAL ================= */
     .modal-bg {
@@ -377,15 +379,14 @@
       #backGalleryBtn { padding: 6px 9px !important; font-size: 11.5px !important; white-space: nowrap; }
       .studio-status-chip { font-size: 10px; padding: 4px 8px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
       #openUnlockBtn { padding: 6px 9px !important; font-size: 11px !important; white-space: nowrap; }
-    }
-    @media (max-width: 560px) {
-      .studio-status-chip { display: none; }
-    }
       .mobile-mode-tabs { display: flex; }
       .studio-shell { height: calc(100dvh - 102px); }
       .editor-pane, .preview-pane { width: 100%; }
       body[data-mobile-tab="preview"] .editor-pane { display: none; }
       body[data-mobile-tab="edit"] .preview-pane { display: none; }
+    }
+    @media (max-width: 560px) {
+      .studio-status-chip { display: none; }
     }
 
     .faq-sec { max-width: 960px; margin: 0 auto; padding: 38px 18px 26px; }
@@ -601,9 +602,13 @@
 
     <div class="studio-shell">
       <aside class="editor-pane">
-        <!-- Event Preset Selector -->
+        <!-- Event Preset Selector + Language -->
         <div class="ed-card">
-          <div class="ed-title"><span>1. Occasion Preset (1-Tap)</span></div>
+          <div class="ed-title"><span>1. Language &amp; Occasion Preset</span></div>
+          <div class="preset-row" id="langRow" style="margin-bottom:4px">
+            <button type="button" class="chip-btn active" data-lang="en">🇬🇧 English</button>
+            <button type="button" class="chip-btn" data-lang="hi">🇮🇳 हिन्दी (Hindi)</button>
+          </div>
           <div class="preset-row" id="presetRow">
             <button type="button" class="chip-btn active" data-preset="wedding">💍 Wedding</button>
             <button type="button" class="chip-btn" data-preset="engagement">💐 Engagement</button>
@@ -892,6 +897,93 @@
         }
       };
 
+      const PRESETS_HI = {
+        wedding: {
+          sacred: 'ganesh',
+          eventType: 'शुभ विवाह निमंत्रण',
+          names: 'आरव संग अनन्या',
+          hostLine: 'श्रीमती सुनीता एवं श्री राजेश मल्होत्रा सादर आमंत्रित करते हैं',
+          subNote: 'वर-वधू को स्नेह एवं आशीर्वाद देने हेतु सपरिवार पधारने की कृपा करें',
+          dateText: 'रविवार, 14 दिसंबर 2026',
+          timeText: 'सायं 7:00 बजे से',
+          venueName: 'रामबाग हेरिटेज कोर्टयार्ड',
+          venueAddr: 'भवानी सिंह रोड, जयपुर',
+          events: [{ name: 'बारात स्वागत', when: 'सायं 6:30 बजे • मुख्य द्वार' }, { name: 'शुभ फेरे एवं प्रीतिभोज', when: 'रात्रि 8:15 बजे • लॉन' }],
+          rsvp: '+91 98290 11223',
+          familySign: 'दर्शनाभिलाषी: मल्होत्रा एवं देशमुख परिवार'
+        },
+        engagement: {
+          sacred: 'ganesh',
+          eventType: 'शुभ सगाई समारोह',
+          names: 'सिद्धार्थ संग मीरा',
+          hostLine: 'परिवार की ओर से सगाई एवं प्रीतिभोज में सादर आमंत्रण',
+          subNote: 'आपकी स्नेहमयी उपस्थिति समारोह की शोभा बढ़ाएगी',
+          dateText: 'शनिवार, 28 नवंबर 2026',
+          timeText: 'सायं 7:30 बजे से',
+          venueName: 'जय महल पैलेस पैवेलियन',
+          venueAddr: 'सिविल लाइन्स, जयपुर',
+          events: [{ name: 'अंगूठी रस्म', when: 'सायं 7:45 बजे • हॉल' }, { name: 'सुरुचि भोज', when: 'रात्रि 9:00 बजे • लॉन' }],
+          rsvp: '+91 98110 44556',
+          familySign: 'राठौड़ एवं सिंघानिया परिवार'
+        },
+        haldi: {
+          sacred: 'ganesh',
+          eventType: 'हल्दी एवं मेहंदी उत्सव',
+          names: 'देव संग कृति',
+          hostLine: 'पीले व हरे परिधानों में संगीतमय हल्दी समारोह में पधारें',
+          subNote: 'फूलों की होली, ढोल एवं पारपरिक गीत-संगीत का आनंद लें',
+          dateText: 'शनिवार, 12 दिसंबर 2026',
+          timeText: 'प्रातः 10:30 बजे',
+          venueName: 'उदय कोठी पूलसाइड डेक',
+          venueAddr: 'पिछोला झील, उदयपुर',
+          events: [{ name: 'हल्दी एवं पुष्प वर्षा', when: 'प्रातः 10:30 बजे' }, { name: 'मेहंदी एवं दोपहर भोज', when: 'दोपहर 1:00 बजे' }],
+          rsvp: '+91 98281 99001',
+          familySign: 'स्वागतोत्सुक: समस्त परिवारजन'
+        },
+        reception: {
+          sacred: 'neutral',
+          eventType: 'शुभ स्वागत समारोह (रिसेप्शन)',
+          names: 'आदित्य संग नताशा',
+          hostLine: 'नवदंपति को आशीर्वाद एवं शुभकामनाएं देने हेतु पधारें',
+          subNote: 'सपरिवार सहभोज एवं संगीतमय संध्या',
+          dateText: 'रविवार, 27 दिसंबर 2026',
+          timeText: 'रात्रि 8:00 बजे से',
+          venueName: 'द लीला पैलेस बॉलरूम',
+          venueAddr: 'चाणक्यपुरी, नई दिल्ली',
+          events: [{ name: 'नवदंपति स्वागत', when: 'रात्रि 8:30 बजे' }, { name: 'प्रीतिभोज', when: 'रात्रि 9:30 बजे' }],
+          rsvp: '+91 98102 55667',
+          familySign: 'कपूर एवं खन्ना परिवार'
+        },
+        griha: {
+          sacred: 'ganesh',
+          eventType: 'शुभ गृह प्रवेश निमंत्रण',
+          names: 'शर्मा परिवार',
+          hostLine: 'श्रीमती रेखा एवं श्री प्रदीप शर्मा नवीन गृह प्रवेश पर आमंत्रित करते हैं',
+          subNote: 'श्री गणेश पूजन, वास्तु शांति हवन एवं प्रसाद भोज में पधारें',
+          dateText: 'रविवार, 6 दिसंबर 2026',
+          timeText: 'प्रातः 9:30 बजे पूजन',
+          venueName: 'बी-402 सेरेनिटी विलाज',
+          venueAddr: 'गोल्फ कोर्स रोड, गुरुग्राम',
+          events: [{ name: 'कलश पूजन एवं हवन', when: 'प्रातः 9:30 बजे' }, { name: 'प्रीतिभोज प्रसाद', when: 'दोपहर 12:30 बजे' }],
+          rsvp: '+91 98711 22446',
+          familySign: 'आपके आशीर्वाद से हमारा नया घर शुभ बनेगा'
+        },
+        birthday: {
+          sacred: 'neutral',
+          eventType: 'प्रथम जन्मदिन समारोह',
+          names: 'नन्हा विहान',
+          hostLine: 'पापा रोहित एवं मम्मी पूजा जन्मदिन उत्सव में सादर आमंत्रित करते हैं',
+          subNote: 'हमारे लाडले के पहले जन्मदिन को अपने स्नेह से यादगार बनाएं',
+          dateText: 'रविवार, 13 दिसंबर 2026',
+          timeText: 'सायं 6:00 बजे से',
+          venueName: 'द गार्डेनिया लॉन्स',
+          venueAddr: 'इंदिरानगर, बेंगलुरु',
+          events: [{ name: 'मैजिक शो एवं गेम्स', when: 'सायं 6:30 बजे' }, { name: 'केक कटिंग एवं डिनर', when: 'रात्रि 7:45 बजे' }],
+          rsvp: '+91 99001 44552',
+          familySign: 'स्नेह सहित: समस्त परिवार'
+        }
+      };
+
       // ================= PURE JS QR CODE MATRIX ENCODER (BYTE MODE, NO EXTERNAL REQUESTS) =================
       const QR = (() => {
         const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
@@ -1104,12 +1196,14 @@
 
       const state = {
         tpl: 'classic-ivory',
+        currentPreset: 'wedding',
         unlocked: false,
         proCode: localStorage.getItem(STORAGE_CODE_KEY) || '',
         proTemplates: [],
         proCssInjected: false,
         renderSeq: 0,
         data: {
+          lang: 'en',
           ...PRESETS.wedding,
           photo: '',
           photoShape: 'arch',
@@ -1242,7 +1336,8 @@
 
       function buildFreeInviteHtml() {
         const d = state.data;
-        const sacredLine = SACRED_MAP[d.sacred] || SACRED_MAP.ganesh;
+        const isHi = d.lang === 'hi';
+        const sacredLine = (isHi && d.sacred === 'neutral') ? '✦ सादर निमंत्रण ✦' : (SACRED_MAP[d.sacred] || SACRED_MAP.ganesh);
         const cleanNames = String(d.names || 'Aarav & Ananya').replace(/&/g, ' ').trim();
         const parts = cleanNames.split(/\s+/).filter(Boolean);
         const initials = (((parts[0] && parts[0][0]) || 'A') + ((parts[1] && parts[1][0]) || (parts[0] && parts[0][1]) || 'A')).toUpperCase();
@@ -1257,11 +1352,12 @@
 
         const mapUrl = d.showQr ? getMapUrl() : '';
         const qrBlock = mapUrl
-          ? `<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="${esc(mapUrl)}"></div><div class="inv-qr-cap"><strong>📍 SCAN FOR VENUE MAP</strong><span>Google Maps Directions</span></div></div>`
+          ? `<div class="inv-qr-box"><div class="inv-qr-mount" data-qr-url="${esc(mapUrl)}"></div><div class="inv-qr-cap"><strong>${isHi ? '📍 मैप के लिए स्कैन करें' : '📍 SCAN FOR VENUE MAP'}</strong><span>${isHi ? 'गूगल मैप्स लोकेशन' : 'Google Maps Directions'}</span></div></div>`
           : '';
 
         const cornerSvg = '<svg class="inv-corner __POS__" viewBox="0 0 64 64" fill="none"><path d="M4 4H46M4 4V46M4 4C18 4 22 18 14 26C9 31 4 26 4 20M12 12H32M12 12V32M22 4C22 14 14 22 4 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>';
         const corners = ['tl', 'tr', 'bl', 'br'].map((p) => cornerSvg.replace('__POS__', p)).join('');
+        const rsvpLabel = isHi ? 'संपर्क:' : 'RSVP:';
 
         return `
           <div class="inv-outer"><div class="inv-inner">
@@ -1282,7 +1378,7 @@
             ${itinRows ? `<div class="inv-itin-list">${itinRows}</div>` : ''}
             <div class="inv-footer-row">
               <div class="inv-rsvp-col">
-                ${d.rsvp ? `<div class="inv-rsvp">RSVP: <strong>${esc(d.rsvp)}</strong></div>` : ''}
+                ${d.rsvp ? `<div class="inv-rsvp">${rsvpLabel} <strong>${esc(d.rsvp)}</strong></div>` : ''}
                 ${d.familySign ? `<div class="inv-sign">${esc(d.familySign)}</div>` : ''}
               </div>
               ${qrBlock}
@@ -1294,10 +1390,11 @@
         const sheet = document.getElementById('inviteSheet');
         const lockBanner = document.getElementById('printLockedBanner');
         const isPro = isProTemplate(state.tpl);
+        const hiCls = state.data.lang === 'hi' ? ' lang-hi' : '';
 
         if (!isPro) {
           lockBanner.classList.add('hidden');
-          sheet.className = `invite-sheet tpl-${state.tpl}`;
+          sheet.className = `invite-sheet tpl-${state.tpl}${hiCls}`;
           sheet.innerHTML = buildFreeInviteHtml();
           hydrateQrMounts(sheet);
           scalePreview();
@@ -1357,7 +1454,7 @@
             const existing = state.proTemplates.find((t) => t.id === state.tpl);
             if (existing) existing.theme = res.theme;
           }
-          sheet.className = `invite-sheet tpl-${state.tpl}`;
+          sheet.className = `invite-sheet tpl-${state.tpl}${hiCls}`;
           sheet.innerHTML = res.html;
           hydrateQrMounts(sheet);
           scalePreview();
@@ -1515,19 +1612,24 @@
           ctx.strokeRect(66, 66, 948, 1788);
         }
 
+        const isHi = d.lang === 'hi';
+        const sansF = isHi ? '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif' : '"Plus Jakarta Sans", sans-serif';
+        const dispF = isHi ? '"Noto Sans Devanagari", "Playfair Display", serif' : '"Playfair Display", Georgia, serif';
+
         ctx.textAlign = 'center';
         ctx.fillStyle = theme.sacred || '#B45309';
-        ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(SACRED_MAP[d.sacred] || SACRED_MAP.ganesh, 540, yCursor);
+        ctx.font = `700 30px ${sansF}`;
+        const sacredCanvasTxt = (isHi && d.sacred === 'neutral') ? '✦ सादर निमंत्रण ✦' : (SACRED_MAP[d.sacred] || SACRED_MAP.ganesh);
+        ctx.fillText(sacredCanvasTxt, 540, yCursor);
         yCursor += 68;
 
         ctx.fillStyle = theme.headerText ? '#FDE68A' : (theme.accent || '#7C1D2E');
-        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(String(d.eventType || 'WEDDING INVITATION').toUpperCase(), 540, yCursor);
+        ctx.font = `800 24px ${sansF}`;
+        ctx.fillText(String(d.eventType || (isHi ? 'शुभ विवाह निमंत्रण' : 'WEDDING INVITATION')).toUpperCase(), 540, yCursor);
         yCursor += 95;
 
         ctx.fillStyle = theme.headerText || (theme.dark ? '#FDE68A' : (theme.accent || '#1C1917'));
-        ctx.font = '800 76px "Playfair Display", Georgia, serif';
+        ctx.font = `800 76px ${dispF}`;
         yCursor = wrapCanvasText(ctx, d.names || 'Aarav & Ananya', 540, yCursor, 860, 86) + 20;
 
         if (theme.headerBg && yCursor < 550) yCursor = 560;
@@ -1555,7 +1657,7 @@
           const clean = String(d.names || 'AA').replace(/&/g, ' ').trim().split(/\s+/);
           const ini = (((clean[0] && clean[0][0]) || 'A') + ((clean[1] && clean[1][0]) || 'A')).toUpperCase();
           ctx.fillStyle = theme.accent || '#7C1D2E';
-          ctx.font = '800 64px "Playfair Display", Georgia, serif';
+          ctx.font = `800 64px ${dispF}`;
           ctx.fillText(ini, 540, py + 116);
         }
         ctx.restore();
@@ -1570,11 +1672,11 @@
         yCursor = py + pSize + 64;
 
         ctx.fillStyle = theme.text || '#1C1917';
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.font = `700 28px ${sansF}`;
         yCursor = wrapCanvasText(ctx, d.hostLine, 540, yCursor, 840, 40) + 12;
 
         ctx.fillStyle = theme.muted || '#57534E';
-        ctx.font = '500 25px "Plus Jakarta Sans", sans-serif';
+        ctx.font = `500 25px ${sansF}`;
         yCursor = wrapCanvasText(ctx, d.subNote, 540, yCursor, 820, 36) + 28;
 
         // Date & Venue Card
@@ -1588,15 +1690,15 @@
         ctx.stroke();
 
         ctx.fillStyle = theme.accent || '#7C1D2E';
-        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.font = `800 28px ${sansF}`;
         ctx.fillText(`${d.dateText}  •  ${d.timeText}`, 540, yCursor + 66);
 
         ctx.fillStyle = theme.text || '#1C1917';
-        ctx.font = '700 38px "Playfair Display", Georgia, serif';
+        ctx.font = `700 38px ${dispF}`;
         ctx.fillText(d.venueName, 540, yCursor + 126);
 
         ctx.fillStyle = theme.muted || '#57534E';
-        ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+        ctx.font = `600 24px ${sansF}`;
         ctx.fillText(d.venueAddr, 540, yCursor + 178);
         yCursor += cardH + 34;
 
@@ -1611,7 +1713,7 @@
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = theme.text || '#1C1917';
-          ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+          ctx.font = `800 24px ${sansF}`;
           ctx.fillText(`${ev.name}  —  ${ev.when}`, 540, yCursor + 42);
           yCursor += 82;
         }
@@ -1623,12 +1725,12 @@
         const tx = mapUrl ? 120 : 540;
         if (d.rsvp) {
           ctx.fillStyle = theme.text || '#1C1917';
-          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(`RSVP: ${d.rsvp}`, tx, footY + 45);
+          ctx.font = `800 26px ${sansF}`;
+          ctx.fillText(`${isHi ? 'संपर्क' : 'RSVP'}: ${d.rsvp}`, tx, footY + 45);
         }
         if (d.familySign) {
           ctx.fillStyle = theme.muted || '#57534E';
-          ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+          ctx.font = `600 24px ${sansF}`;
           ctx.fillText(d.familySign, tx, footY + 95);
         }
 
@@ -1640,8 +1742,8 @@
           QR.drawOnCanvas(ctx, mapUrl, 795, footY + 4, 148);
           ctx.textAlign = 'center';
           ctx.fillStyle = theme.muted || '#57534E';
-          ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('SCAN FOR VENUE MAP', 869, footY + 190);
+          ctx.font = `800 17px ${sansF}`;
+          ctx.fillText(isHi ? 'मैप के लिए स्कैन करें' : 'SCAN FOR VENUE MAP', 869, footY + 190);
         }
 
         const slug = String(d.names || 'invite').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
@@ -1705,15 +1807,31 @@
         scalePreview();
       });
 
-      // Presets
+      // Language & Presets
+      function applyInvitePreset(key, langOverride) {
+        const l = langOverride || state.data.lang || 'en';
+        state.currentPreset = key;
+        const src = (l === 'hi' ? PRESETS_HI : PRESETS)[key] || PRESETS.wedding;
+        Object.assign(state.data, JSON.parse(JSON.stringify(src)));
+        state.data.lang = l;
+        syncInputsFromState();
+        renderInvite();
+      }
+
+      document.getElementById('langRow').querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang') === 'hi' ? 'hi' : 'en';
+          document.getElementById('langRow').querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyInvitePreset(state.currentPreset || 'wedding', lang);
+          showToast(lang === 'hi' ? '🇮🇳 हिन्दी निमंत्रण मोड चालू!' : '🇬🇧 English Invite Mode Active');
+        });
+      });
+
       document.getElementById('presetRow').querySelectorAll('[data-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-preset');
           document.getElementById('presetRow').querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active', b === btn));
-          const p = PRESETS[key];
-          Object.assign(state.data, JSON.parse(JSON.stringify(p)));
-          syncInputsFromState();
-          renderInvite();
+          applyInvitePreset(key, state.data.lang || 'en');
         });
       });
 

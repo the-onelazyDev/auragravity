@@ -45,10 +45,42 @@ function kvRows(pairs) {
     .join('');
 }
 
+const BIO_I18N = {
+  en: {
+    neutralSacred: '✦ FAMILY & MARRIAGE BIODATA ✦',
+    personal: 'Personal Details', career: 'Education & Career', family: 'Family Background',
+    about: 'About & Lifestyle', expectations: 'Partner Preference', contact: 'Contact & Residence',
+    fullName: 'Full Name', dobTime: 'Date & Time', dob: 'Date of Birth', birthTimePlace: 'Birth Time & Place',
+    ageHeight: 'Age / Height', relCaste: 'Religion / Caste', gotraManglik: 'Gotra / Manglik',
+    dietComp: 'Complexion / Diet', languages: 'Languages',
+    degree: 'Highest Degree', college: 'College / Institute', role: 'Profession / Role',
+    company: 'Organization', income: 'Annual Income', workCity: 'Work Location',
+    father: "Father's Name", mother: "Mother's Name", siblings: 'Siblings',
+    maternal: 'Maternal (Nana/Mama)', familyType: 'Family Type / Values', hometown: 'Native / Hometown',
+    contactPerson: 'Contact Person', phone: 'Mobile / WhatsApp', email: 'Email', address: 'Residence Address',
+    atWord: 'at', defaultName: 'Candidate Name', sideProfile: 'Personal Profile', sideContact: 'Family Contact'
+  },
+  hi: {
+    neutralSacred: '✦ पारिवारिक एवं विवाह परिचय पत्र ✦',
+    personal: 'व्यक्तिगत विवरण', career: 'शिक्षा एवं करियर', family: 'पारिवारिक विवरण',
+    about: 'परिचय एवं जीवनशैली', expectations: 'जीवनसाथी की अपेक्षाएँ', contact: 'संपर्क एवं निवास',
+    fullName: 'पूरा नाम', dobTime: 'जन्म तिथि एवं समय', dob: 'जन्म तिथि', birthTimePlace: 'जन्म समय एवं स्थान',
+    ageHeight: 'आयु / कद', relCaste: 'धर्म / जाति', gotraManglik: 'गोत्र / मांगलिक',
+    dietComp: 'रंग / खान-पान', languages: 'भाषाएँ',
+    degree: 'उच्चतम शिक्षा', college: 'कॉलेज / संस्थान', role: 'व्यवसाय / पद',
+    company: 'संस्थान / कंपनी', income: 'वार्षिक आय', workCity: 'कार्यस्थल',
+    father: 'पिता का नाम', mother: 'माता का नाम', siblings: 'भाई-बहन',
+    maternal: 'ननिहाल पक्ष', familyType: 'पारिवारिक मूल्य', hometown: 'मूल निवास',
+    contactPerson: 'संपर्क व्यक्ति', phone: 'मोबाइल / व्हाट्सएप', email: 'ईमेल', address: 'निवास पता',
+    atWord: 'बजे', defaultName: 'प्रत्याशी का नाम', sideProfile: 'व्यक्तिगत परिचय', sideContact: 'पारिवारिक संपर्क'
+  }
+};
+
 function buildProBiodataHtml(tplId, layout, rawData) {
   const d = rawData && typeof rawData === 'object' ? rawData : {};
+  const L = BIO_I18N[d.lang === 'hi' ? 'hi' : 'en'];
   const sacredKey = d.sacred && SACRED_HEADERS[d.sacred] ? d.sacred : 'ganesh';
-  const sacredLine = SACRED_HEADERS[sacredKey];
+  const sacredLine = sacredKey === 'neutral' ? L.neutralSacred : SACRED_HEADERS[sacredKey];
   const shape = ['circle', 'arch', 'rounded'].includes(d.photoShape) ? d.photoShape : 'arch';
   const initials = getInitials(d.fullName);
   const safePhoto = sanitizePhoto(d.photo);
@@ -57,40 +89,40 @@ function buildProBiodataHtml(tplId, layout, rawData) {
     ? `<img class="b-photo shape-${shape}" src="${safePhoto}" alt="${esc(d.fullName)}" />`
     : `<div class="b-monogram shape-${shape}">${esc(initials)}</div>`;
 
-  const dobCombined = [d.dob, d.birthTime ? `at ${d.birthTime}` : '', d.birthPlace].filter(Boolean).join(' • ');
+  const dobCombined = [d.dob, d.birthTime ? `${L.atWord} ${d.birthTime}` : '', d.birthPlace].filter(Boolean).join(' • ');
   const personalPairs = [
-    ['Full Name', d.fullName],
-    ['Date & Time', dobCombined],
-    ['Age / Height', [d.age, d.height].filter(Boolean).join(' • ')],
-    ['Religion / Caste', [d.religion, d.caste].filter(Boolean).join(' • ')],
-    ['Gotra / Manglik', [d.gotra, d.manglik].filter(Boolean).join(' • ')],
-    ['Complexion / Diet', [d.complexion, d.diet].filter(Boolean).join(' • ')],
-    ['Languages', d.languages],
+    [L.fullName, d.fullName],
+    [L.dobTime, dobCombined],
+    [L.ageHeight, [d.age, d.height].filter(Boolean).join(' • ')],
+    [L.relCaste, [d.religion, d.caste].filter(Boolean).join(' • ')],
+    [L.gotraManglik, [d.gotra, d.manglik].filter(Boolean).join(' • ')],
+    [L.dietComp, [d.complexion, d.diet].filter(Boolean).join(' • ')],
+    [L.languages, d.languages],
   ];
 
   const careerPairs = [
-    ['Highest Degree', d.education],
-    ['College / Institute', d.college],
-    ['Profession / Role', d.occupation],
-    ['Organization', d.company],
-    ['Annual Income', d.income],
-    ['Work Location', d.workCity],
+    [L.degree, d.education],
+    [L.college, d.college],
+    [L.role, d.occupation],
+    [L.company, d.company],
+    [L.income, d.income],
+    [L.workCity, d.workCity],
   ];
 
   const familyPairs = [
-    ["Father's Name", [d.fatherName, d.fatherOcc ? `(${d.fatherOcc})` : ''].filter(Boolean).join(' ')],
-    ["Mother's Name", [d.motherName, d.motherOcc ? `(${d.motherOcc})` : ''].filter(Boolean).join(' ')],
-    ['Siblings', d.siblings],
-    ['Maternal (Nana/Mama)', d.maternal],
-    ['Family Type / Values', d.familyType],
-    ['Native / Hometown', d.hometown],
+    [L.father, [d.fatherName, d.fatherOcc ? `(${d.fatherOcc})` : ''].filter(Boolean).join(' ')],
+    [L.mother, [d.motherName, d.motherOcc ? `(${d.motherOcc})` : ''].filter(Boolean).join(' ')],
+    [L.siblings, d.siblings],
+    [L.maternal, d.maternal],
+    [L.familyType, d.familyType],
+    [L.hometown, d.hometown],
   ];
 
   const contactPairs = [
-    ['Contact Person', d.contactPerson],
-    ['Mobile / WhatsApp', d.phone],
-    ['Email', d.email],
-    ['Residence Address', d.address],
+    [L.contactPerson, d.contactPerson],
+    [L.phone, d.phone],
+    [L.email, d.email],
+    [L.address, d.address],
   ];
 
   const personalHtml = kvRows(personalPairs);
@@ -103,23 +135,23 @@ function buildProBiodataHtml(tplId, layout, rawData) {
 
   if (layout === 'sidebar-royal') {
     const sideVitals = [
-      ['Date of Birth', d.dob],
-      ['Birth Time & Place', [d.birthTime, d.birthPlace].filter(Boolean).join(', ')],
-      ['Age / Height', [d.age, d.height].filter(Boolean).join(' • ')],
-      ['Religion / Caste', [d.religion, d.caste].filter(Boolean).join(' • ')],
-      ['Gotra / Manglik', [d.gotra, d.manglik].filter(Boolean).join(' • ')],
-      ['Diet / Complexion', [d.diet, d.complexion].filter(Boolean).join(' • ')],
-      ['Languages', d.languages],
+      [L.dob, d.dob],
+      [L.birthTimePlace, [d.birthTime, d.birthPlace].filter(Boolean).join(', ')],
+      [L.ageHeight, [d.age, d.height].filter(Boolean).join(' • ')],
+      [L.relCaste, [d.religion, d.caste].filter(Boolean).join(' • ')],
+      [L.gotraManglik, [d.gotra, d.manglik].filter(Boolean).join(' • ')],
+      [L.dietComp, [d.diet, d.complexion].filter(Boolean).join(' • ')],
+      [L.languages, d.languages],
     ]
       .filter(([, v]) => String(v || '').trim())
       .map(([k, v]) => `<div class="bio-sb-row"><strong>${esc(k)}</strong>${esc(v)}</div>`)
       .join('');
 
     const sideContact = [
-      ['Contact', d.contactPerson],
-      ['Phone', d.phone],
-      ['Email', d.email],
-      ['Address', d.address],
+      [L.contactPerson, d.contactPerson],
+      [L.phone, d.phone],
+      [L.email, d.email],
+      [L.address, d.address],
     ]
       .filter(([, v]) => String(v || '').trim())
       .map(([k, v]) => `<div class="bio-sb-row"><strong>${esc(k)}</strong>${esc(v)}</div>`)
@@ -131,17 +163,17 @@ function buildProBiodataHtml(tplId, layout, rawData) {
           <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
             ${portraitHtml}
             <div class="b-sacred" style="text-align:center">${esc(sacredLine)}</div>
-            <h1 class="b-name" style="text-align:center">${esc(d.fullName || 'Candidate Name')}</h1>
+            <h1 class="b-name" style="text-align:center">${esc(d.fullName || L.defaultName)}</h1>
             ${subLine ? `<div class="b-sub" style="text-align:center">${esc(subLine)}</div>` : ''}
           </div>
-          ${sideVitals ? `<div><div class="bio-sb-h">Personal Profile</div>${sideVitals}</div>` : ''}
-          ${sideContact ? `<div><div class="bio-sb-h">Family Contact</div>${sideContact}</div>` : ''}
+          ${sideVitals ? `<div><div class="bio-sb-h">${esc(L.sideProfile)}</div>${sideVitals}</div>` : ''}
+          ${sideContact ? `<div><div class="bio-sb-h">${esc(L.sideContact)}</div>${sideContact}</div>` : ''}
         </aside>
         <div class="bio-sb-main">
-          ${careerHtml ? `<section><h2 class="b-sec-h">Education &amp; Career</h2>${careerHtml}</section>` : ''}
-          ${familyHtml ? `<section><h2 class="b-sec-h">Family Background</h2>${familyHtml}</section>` : ''}
-          ${aboutText ? `<section><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">${esc(aboutText)}</p></section>` : ''}
-          ${partnerText ? `<section><h2 class="b-sec-h">Partner Preference</h2><p class="b-about">${esc(partnerText)}</p></section>` : ''}
+          ${careerHtml ? `<section><h2 class="b-sec-h">${esc(L.career)}</h2>${careerHtml}</section>` : ''}
+          ${familyHtml ? `<section><h2 class="b-sec-h">${esc(L.family)}</h2>${familyHtml}</section>` : ''}
+          ${aboutText ? `<section><h2 class="b-sec-h">${esc(L.about)}</h2><p class="b-about">${esc(aboutText)}</p></section>` : ''}
+          ${partnerText ? `<section><h2 class="b-sec-h">${esc(L.expectations)}</h2><p class="b-about">${esc(partnerText)}</p></section>` : ''}
         </div>
       </div>`;
   }
@@ -152,23 +184,23 @@ function buildProBiodataHtml(tplId, layout, rawData) {
         <header class="bio-mh-top">
           <div style="flex:1">
             <div class="b-sacred">${esc(sacredLine)}</div>
-            <h1 class="b-name">${esc(d.fullName || 'Candidate Name')}</h1>
+            <h1 class="b-name">${esc(d.fullName || L.defaultName)}</h1>
             ${subLine ? `<div class="b-sub">${esc(subLine)}</div>` : ''}
           </div>
           ${portraitHtml}
         </header>
         <div class="bio-mh-body">
           <div class="bio-2col">
-            <div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>${personalHtml}</div>
-            <div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>${careerHtml}</div>
+            <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.personal)}</h2>${personalHtml}</div>
+            <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.career)}</h2>${careerHtml}</div>
           </div>
-          <div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>${familyHtml}</div>
+          <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.family)}</h2>${familyHtml}</div>
           ${aboutText || partnerText ? `
             <div class="bio-2col">
-              ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">About Me &amp; Hobbies</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
-              ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">Partner Expectations</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
+              ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.about)}</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
+              ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.expectations)}</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
             </div>` : ''}
-          ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">Contact &amp; Residence</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
+          ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">${esc(L.contact)}</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
         </div>
       </div>`;
   }
@@ -179,22 +211,22 @@ function buildProBiodataHtml(tplId, layout, rawData) {
         <header class="bio-ed-head">
           <div>
             <div class="b-sacred" style="color:var(--r-accent)">${esc(sacredLine)}</div>
-            <h1 class="b-name">${esc(d.fullName || 'Candidate Name')}</h1>
+            <h1 class="b-name">${esc(d.fullName || L.defaultName)}</h1>
             ${subLine ? `<div class="b-sub" style="color:#57534E;margin-top:4px">${esc(subLine)}</div>` : ''}
           </div>
           ${portraitHtml}
         </header>
         <div class="bio-2col">
-          <div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>${personalHtml}</div>
-          <div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>${careerHtml}</div>
+          <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.personal)}</h2>${personalHtml}</div>
+          <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.career)}</h2>${careerHtml}</div>
         </div>
-        <div class="bio-sec-card"><h2 class="b-sec-h">Family Heritage</h2>${familyHtml}</div>
+        <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.family)}</h2>${familyHtml}</div>
         ${aboutText || partnerText ? `
           <div class="bio-2col">
-            ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">Personal Note</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
-            ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">Partner Preference</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
+            ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.about)}</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
+            ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.expectations)}</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
           </div>` : ''}
-        ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">Family Contact Details</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
+        ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">${esc(L.contact)}</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
       </div>`;
   }
 
@@ -208,23 +240,23 @@ function buildProBiodataHtml(tplId, layout, rawData) {
           <div class="b-sacred" style="text-align:center;color:var(--r-accent)">${esc(sacredLine)}</div>
           <div class="bio-hero-row">
             <div style="flex:1">
-              <h1 class="b-name">${esc(d.fullName || 'Candidate Name')}</h1>
+              <h1 class="b-name">${esc(d.fullName || L.defaultName)}</h1>
               ${subLine ? `<div class="b-sub" style="color:#57534E;margin-top:3px">${esc(subLine)}</div>` : ''}
               ${d.age || d.height || d.dob ? `<div style="font-size:11.2px;font-weight:600;color:#44403C;margin-top:6px">${esc([d.dob, d.age, d.height].filter(Boolean).join(' • '))}</div>` : ''}
             </div>
             ${portraitHtml}
           </div>
           <div class="bio-2col">
-            <div class="bio-sec-card"><h2 class="b-sec-h">Personal Details</h2>${personalHtml}</div>
-            <div class="bio-sec-card"><h2 class="b-sec-h">Education &amp; Career</h2>${careerHtml}</div>
+            <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.personal)}</h2>${personalHtml}</div>
+            <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.career)}</h2>${careerHtml}</div>
           </div>
-          <div class="bio-sec-card"><h2 class="b-sec-h">Family Background</h2>${familyHtml}</div>
+          <div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.family)}</h2>${familyHtml}</div>
           ${aboutText || partnerText ? `
             <div class="bio-2col">
-              ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">About &amp; Lifestyle</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
-              ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">Partner Expectations</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
+              ${aboutText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.about)}</h2><p class="b-about">${esc(aboutText)}</p></div>` : ''}
+              ${partnerText ? `<div class="bio-sec-card"><h2 class="b-sec-h">${esc(L.expectations)}</h2><p class="b-about">${esc(partnerText)}</p></div>` : ''}
             </div>` : ''}
-          ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">Contact &amp; Residence</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
+          ${contactHtml ? `<div class="bio-contact-band"><div style="width:100%"><h2 class="b-sec-h" style="margin-bottom:5px">${esc(L.contact)}</h2><div class="bio-2col">${contactHtml}</div></div></div>` : ''}
         </div>
       </div>
     </div>`;

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AuraBiodata — Free Marriage Biodata Maker PDF &amp; Royal Pro Templates | AuraGravity</title>
-  <meta name="description" content="Create a graceful, family-ready 1-page Indian Marriage Biodata PDF with zero paywall traps. 3 Free classic formats forever + 10 Royal Gold, Mandala & Arch Pro templates on auragravity.in/biodata." />
+  <title>AuraBiodata — Free English &amp; हिन्दी Marriage Biodata Maker PDF &amp; Royal Pro Templates | AuraGravity</title>
+  <meta name="description" content="Create a graceful, family-ready 1-page Indian Marriage Biodata PDF in English or हिन्दी (Hindi) with zero paywall traps. 3 Free classic formats forever + 16 Royal Gold, Mandala &amp; Arch Pro templates on auragravity.in/biodata." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://auragravity.in/biodata" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -544,6 +544,8 @@
     .a4-sheet.tpl-graceful-serif { background: #FFFFFF; border-top: 8px solid var(--r-accent); padding: 28px 38px; }
     .a4-sheet.tpl-graceful-serif .b-name { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 800; color: #1C1917; }
     .a4-sheet.tpl-graceful-serif .b-sec-h { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #1C1917; background: #FAF5F0; padding: 4px 9px; border-left: 3px solid var(--r-accent); margin-top: 12px; margin-bottom: 6px; }
+    .a4-sheet.lang-hi, .a4-sheet.lang-hi .b-name, .a4-sheet.lang-hi .b-sec-h, .a4-sheet.lang-hi .album-title, .a4-sheet.lang-hi .album-cap { font-family: 'Noto Sans Devanagari', 'Playfair Display', sans-serif !important; letter-spacing: 0.01em !important; }
+    .a4-sheet.lang-hi .b-kv { line-height: 1.48; }
 
     .free-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 1.5px solid rgba(120, 113, 108, 0.25); }
     .free-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -894,6 +896,13 @@
         <!-- TAB: DESIGN -->
         <div id="sec-design" class="form-card">
           <div>
+            <div class="tb-row-lbl">Document Language • भाषा चुनें</div>
+            <div class="pill-row" id="langRow">
+              <button class="ctrl-pill active" type="button" data-lang="en">🇬🇧 English</button>
+              <button class="ctrl-pill" type="button" data-lang="hi">🇮🇳 हिन्दी (Hindi)</button>
+            </div>
+          </div>
+          <div>
             <div class="tb-row-lbl">Free Biodata Templates (₹0 Forever)</div>
             <div class="pill-row" id="tplRow">
               <button class="ctrl-pill active" data-tpl="classic-ivory">Classic Ivory</button>
@@ -960,6 +969,7 @@
               <button class="ctrl-pill" data-preset="bride">👰 Bride (Product Mgr)</button>
               <button class="ctrl-pill" data-preset="groom">🤵 Groom (Tech Lead)</button>
               <button class="ctrl-pill" data-preset="doctor">🩺 Doctor / CA</button>
+              <button class="ctrl-pill" data-preset="hindi">🇮🇳 हिन्दी बायोडाटा (Sample)</button>
               <button class="ctrl-pill" type="button" id="jumpPhotosBtn">📸 Add Page 2 Photos</button>
               <button class="ctrl-pill" id="exportJsonBtn">💾 Export JSON</button>
               <button class="ctrl-pill" id="importJsonBtn">📂 Load JSON</button>
@@ -1200,9 +1210,40 @@
         if (msg) toast(msg);
       }
 
+      const BIO_I18N = {
+        en: {
+          neutralSacred: '✦ FAMILY & MARRIAGE BIODATA ✦',
+          personal: 'Personal Details', career: 'Education & Career', family: 'Family Background',
+          about: 'About & Hobbies', expectations: 'Partner Preference', contact: 'Contact & Residence',
+          fullName: 'Full Name', dobTime: 'Date & Time', ageHeight: 'Age / Height',
+          relCaste: 'Religion / Caste', gotraManglik: 'Gotra / Manglik', dietComp: 'Complexion / Diet', languages: 'Languages',
+          degree: 'Highest Degree', college: 'College / Institute', role: 'Profession / Role',
+          company: 'Organization', income: 'Annual Income', workCity: 'Work Location',
+          father: "Father's Name", mother: "Mother's Name", siblings: 'Siblings',
+          maternal: 'Maternal Family', familyType: 'Family Values', hometown: 'Native Hometown',
+          contactPerson: 'Contact Person', phone: 'Phone / WhatsApp', email: 'Email', address: 'Address',
+          atWord: 'at', defaultName: 'Candidate Full Name',
+          albumTitle: 'Photo Gallery', albumSub: 'Page 2 • Family & Personal Portraits', albumContact: 'Contact:'
+        },
+        hi: {
+          neutralSacred: '✦ पारिवारिक एवं विवाह परिचय पत्र (बायोडाटा) ✦',
+          personal: 'व्यक्तिगत विवरण', career: 'शिक्षा एवं करियर', family: 'पारिवारिक विवरण',
+          about: 'परिचय एवं रुचियाँ', expectations: 'जीवनसाथी की अपेक्षाएँ', contact: 'संपर्क एवं निवास',
+          fullName: 'पूरा नाम', dobTime: 'जन्म तिथि एवं समय', ageHeight: 'आयु / कद',
+          relCaste: 'धर्म / जाति', gotraManglik: 'गोत्र / मांगलिक', dietComp: 'रंग / खान-पान', languages: 'भाषाएँ',
+          degree: 'उच्चतम शिक्षा', college: 'कॉलेज / संस्थान', role: 'व्यवसाय / पद',
+          company: 'संस्थान / कंपनी', income: 'वार्षिक आय', workCity: 'कार्यस्थल',
+          father: 'पिता का नाम', mother: 'माता का नाम', siblings: 'भाई-बहन',
+          maternal: 'ननिहाल पक्ष', familyType: 'पारिवारिक मूल्य', hometown: 'मूल निवास',
+          contactPerson: 'संपर्क व्यक्ति', phone: 'मोबाइल / व्हाट्सएप', email: 'ईमेल', address: 'निवास पता',
+          atWord: 'बजे', defaultName: 'प्रत्याशी का पूरा नाम',
+          albumTitle: 'फोटो गैलरी', albumSub: 'पृष्ठ 2 • पारिवारिक एवं व्यक्तिगत फोटो', albumContact: 'संपर्क:'
+        }
+      };
+
       const PRESETS = {
         bride: {
-          tpl: 'classic-ivory', accent: '#b45309', sacred: 'ganesh', photoShape: 'arch', photo: '',
+          lang: 'en', tpl: 'classic-ivory', accent: '#b45309', sacred: 'ganesh', photoShape: 'arch', photo: '',
           fullName: 'Ananya Malhotra', dob: '18 September 1998', age: '28 Years', height: '5 ft 5 in',
           birthTime: '06:35 AM', birthPlace: 'Chandigarh, India',
           religion: 'Hindu', caste: 'Punjabi Khatri', gotra: 'Kaushal', manglik: 'Non-Manglik',
@@ -1222,7 +1263,7 @@
           email: 'malhotra.family98@gmail.com', address: 'House 214, Sector 11-A, Chandigarh'
         },
         groom: {
-          tpl: 'modern-minimal', accent: '#1e3a8a', sacred: 'ganesh', photoShape: 'rounded', photo: '',
+          lang: 'en', tpl: 'modern-minimal', accent: '#1e3a8a', sacred: 'ganesh', photoShape: 'rounded', photo: '',
           fullName: 'Siddharth Deshmukh', dob: '04 February 1997', age: '29 Years', height: '5 ft 11 in',
           birthTime: '11:20 AM', birthPlace: 'Pune, Maharashtra',
           religion: 'Hindu', caste: 'Maratha (96 Kuli)', gotra: 'Kashyap', manglik: 'Non-Manglik',
@@ -1242,7 +1283,7 @@
           email: 'deshmukh.pune@gmail.com', address: '14 Prabhat Road, Deccan, Pune'
         },
         doctor: {
-          tpl: 'graceful-serif', accent: '#065f46', sacred: 'om', photoShape: 'circle', photo: '',
+          lang: 'en', tpl: 'graceful-serif', accent: '#065f46', sacred: 'om', photoShape: 'circle', photo: '',
           fullName: 'Dr. Kavya Iyer', dob: '22 November 1998', age: '27 Years', height: '5 ft 4 in',
           birthTime: '08:15 PM', birthPlace: 'Chennai, Tamil Nadu',
           religion: 'Hindu', caste: 'Iyer (Smartha)', gotra: 'Bharadwaj', manglik: 'Non-Manglik',
@@ -1260,6 +1301,26 @@
           expectations: 'Preferably a doctor, civil servant, or senior corporate professional with gentle values and mutual warmth.',
           contactPerson: 'Mr. Subramanian Iyer (Father)', phone: '+91 98401 33902',
           email: 'iyer.adyar@gmail.com', address: 'Gandhi Nagar, Adyar, Chennai'
+        },
+        hindi: {
+          lang: 'hi', tpl: 'classic-ivory', accent: '#b45309', sacred: 'ganesh', photoShape: 'arch', photo: '',
+          fullName: 'अनन्या शर्मा', dob: '18 सितंबर 1998', age: '28 वर्ष', height: '5 फीट 5 इंच',
+          birthTime: 'प्रातः 06:35', birthPlace: 'जयपुर, राजस्थान',
+          religion: 'हिन्दू', caste: 'ब्राह्मण', gotra: 'कौशल', manglik: 'मांगलिक नहीं',
+          complexion: 'गौर वर्ण', diet: 'शाकाहारी', languages: 'हिन्दी, अंग्रेज़ी',
+          education: 'एम.बी.ए. (वित्त) • बी.टेक', college: 'एम.एन.आई.टी. जयपुर',
+          occupation: 'सीनियर प्रोडक्ट मैनेजर', company: 'इन्फोसिस / बैंगलोर',
+          income: '₹28 लाख प्रति वर्ष', workCity: 'बेंगलुरु / जयपुर',
+          fatherName: 'श्री राजेश शर्मा', fatherOcc: 'वरिष्ठ अधिकारी (स्टेट बैंक)',
+          motherName: 'श्रीमती सुनीता शर्मा', motherOcc: 'प्रधानाचार्या (शासकीय विद्यालय)',
+          siblings: '1 छोटा भाई (सॉफ्टवेयर इंजीनियर, पुणे)',
+          maternal: 'मामा: डॉ. वी. के. मिश्रा (नई दिल्ली)',
+          familyType: 'सुशिक्षित, संस्कारी एवं प्रगतिशील परिवार',
+          hometown: 'मालवीय नगर, जयपुर',
+          about: 'पारिवारिक मूल्यों से जुड़ी, सरल स्वभाव एवं करियर के प्रति समर्पित। शास्त्रीय संगीत, यात्रा एवं पुस्तक पठन में विशेष रुचि।',
+          expectations: 'सुशिक्षित, संस्कारी, आत्मनिर्भर एवं परिवार के प्रति सम्मान रखने वाले जीवनसाथी की अपेक्षा।',
+          contactPerson: 'श्री राजेश शर्मा (पिता)', phone: '+91 98290 55210',
+          email: 'sharma.family98@gmail.com', address: 'मकान नं. 214, मालवीय नगर, जयपुर'
         }
       };
 
@@ -1294,44 +1355,45 @@
 
       // --- FREE BIODATA RENDERER ONLY (Pro templates are built strictly server-side!) ---
       function buildFreeBiodataMarkup(d) {
-        const sacred = SACRED_HEADERS[d.sacred] || SACRED_HEADERS.ganesh;
+        const L = BIO_I18N[d.lang === 'hi' ? 'hi' : 'en'];
+        const sacred = d.sacred === 'neutral' ? L.neutralSacred : (SACRED_HEADERS[d.sacred] || SACRED_HEADERS.ganesh);
         const shape = ['circle', 'arch', 'rounded'].includes(d.photoShape) ? d.photoShape : 'arch';
         const initials = getInitials(d.fullName);
         const portraitHtml = d.photo
           ? `<img class="b-photo shape-${shape}" src="${d.photo}" alt="${esc(d.fullName)}" />`
           : `<div class="b-monogram shape-${shape}">${esc(initials)}</div>`;
 
-        const dobCombined = [d.dob, d.birthTime ? `at ${d.birthTime}` : '', d.birthPlace].filter(Boolean).join(' • ');
+        const dobCombined = [d.dob, d.birthTime ? `${L.atWord} ${d.birthTime}` : '', d.birthPlace].filter(Boolean).join(' • ');
         const personalHtml = kvRows([
-          ['Full Name', d.fullName],
-          ['Date & Time', dobCombined],
-          ['Age / Height', [d.age, d.height].filter(Boolean).join(' • ')],
-          ['Religion / Caste', [d.religion, d.caste].filter(Boolean).join(' • ')],
-          ['Gotra / Manglik', [d.gotra, d.manglik].filter(Boolean).join(' • ')],
-          ['Complexion / Diet', [d.complexion, d.diet].filter(Boolean).join(' • ')],
-          ['Languages', d.languages]
+          [L.fullName, d.fullName],
+          [L.dobTime, dobCombined],
+          [L.ageHeight, [d.age, d.height].filter(Boolean).join(' • ')],
+          [L.relCaste, [d.religion, d.caste].filter(Boolean).join(' • ')],
+          [L.gotraManglik, [d.gotra, d.manglik].filter(Boolean).join(' • ')],
+          [L.dietComp, [d.complexion, d.diet].filter(Boolean).join(' • ')],
+          [L.languages, d.languages]
         ]);
         const careerHtml = kvRows([
-          ['Highest Degree', d.education],
-          ['College / Institute', d.college],
-          ['Profession / Role', d.occupation],
-          ['Organization', d.company],
-          ['Annual Income', d.income],
-          ['Work Location', d.workCity]
+          [L.degree, d.education],
+          [L.college, d.college],
+          [L.role, d.occupation],
+          [L.company, d.company],
+          [L.income, d.income],
+          [L.workCity, d.workCity]
         ]);
         const familyHtml = kvRows([
-          ["Father's Name", [d.fatherName, d.fatherOcc ? `(${d.fatherOcc})` : ''].filter(Boolean).join(' ')],
-          ["Mother's Name", [d.motherName, d.motherOcc ? `(${d.motherOcc})` : ''].filter(Boolean).join(' ')],
-          ['Siblings', d.siblings],
-          ['Maternal Family', d.maternal],
-          ['Family Values', d.familyType],
-          ['Native Hometown', d.hometown]
+          [L.father, [d.fatherName, d.fatherOcc ? `(${d.fatherOcc})` : ''].filter(Boolean).join(' ')],
+          [L.mother, [d.motherName, d.motherOcc ? `(${d.motherOcc})` : ''].filter(Boolean).join(' ')],
+          [L.siblings, d.siblings],
+          [L.maternal, d.maternal],
+          [L.familyType, d.familyType],
+          [L.hometown, d.hometown]
         ]);
         const contactHtml = kvRows([
-          ['Contact Person', d.contactPerson],
-          ['Phone / WhatsApp', d.phone],
-          ['Email', d.email],
-          ['Address', d.address]
+          [L.contactPerson, d.contactPerson],
+          [L.phone, d.phone],
+          [L.email, d.email],
+          [L.address, d.address]
         ]);
         const subLine = [d.occupation, d.workCity || d.hometown].filter(Boolean).join(' • ');
 
@@ -1339,23 +1401,23 @@
           <div class="b-sacred" style="text-align:center">${esc(sacred)}</div>
           <header class="free-head">
             <div style="flex:1">
-              <h1 class="b-name">${esc(d.fullName || 'Candidate Full Name')}</h1>
+              <h1 class="b-name">${esc(d.fullName || L.defaultName)}</h1>
               ${subLine ? `<div class="b-sub">${esc(subLine)}</div>` : ''}
               ${d.dob || d.age || d.height ? `<div style="font-size:11.2px;font-weight:600;color:#57534E;margin-top:5px">${esc([d.dob, d.age, d.height].filter(Boolean).join(' • '))}</div>` : ''}
             </div>
             ${portraitHtml}
           </header>
           <div class="free-2col">
-            <section><h2 class="b-sec-h">Personal Details</h2>${personalHtml}</section>
-            <section><h2 class="b-sec-h">Education &amp; Career</h2>${careerHtml}</section>
+            <section><h2 class="b-sec-h">${esc(L.personal)}</h2>${personalHtml}</section>
+            <section><h2 class="b-sec-h">${esc(L.career)}</h2>${careerHtml}</section>
           </div>
-          <section><h2 class="b-sec-h">Family Background</h2>${familyHtml}</section>
+          <section><h2 class="b-sec-h">${esc(L.family)}</h2>${familyHtml}</section>
           ${(d.about || '').trim() || (d.expectations || '').trim() ? `
             <div class="free-2col">
-              ${(d.about || '').trim() ? `<section><h2 class="b-sec-h">About &amp; Hobbies</h2><p class="b-about">${esc(d.about)}</p></section>` : ''}
-              ${(d.expectations || '').trim() ? `<section><h2 class="b-sec-h">Partner Preference</h2><p class="b-about">${esc(d.expectations)}</p></section>` : ''}
+              ${(d.about || '').trim() ? `<section><h2 class="b-sec-h">${esc(L.about)}</h2><p class="b-about">${esc(d.about)}</p></section>` : ''}
+              ${(d.expectations || '').trim() ? `<section><h2 class="b-sec-h">${esc(L.expectations)}</h2><p class="b-about">${esc(d.expectations)}</p></section>` : ''}
             </div>` : ''}
-          ${contactHtml ? `<section><h2 class="b-sec-h">Contact &amp; Residence</h2><div class="free-2col">${contactHtml}</div></section>` : ''}
+          ${contactHtml ? `<section><h2 class="b-sec-h">${esc(L.contact)}</h2><div class="free-2col">${contactHtml}</div></section>` : ''}
         `;
       }
 
@@ -1496,8 +1558,9 @@
           page.innerHTML = '';
           return;
         }
+        const L = BIO_I18N[state.lang === 'hi' ? 'hi' : 'en'];
         const meta = TPL_MAP[state.tpl] || TPL_MAP['classic-ivory'];
-        const sacred = SACRED_HEADERS[state.sacred] || SACRED_HEADERS.ganesh;
+        const sacred = state.sacred === 'neutral' ? L.neutralSacred : (SACRED_HEADERS[state.sacred] || SACRED_HEADERS.ganesh);
         const cntCls = extras.length === 1 ? 'count-1' : extras.length === 2 ? 'count-2' : 'count-many';
         const cardsHtml = extras.map((item, idx) => `
           <div class="album-card">
@@ -1505,18 +1568,18 @@
             ${(item.caption || '').trim() ? `<div class="album-cap">${esc(item.caption)}</div>` : ''}
           </div>`).join('');
 
-        page.className = 'a4-sheet photo-album-sheet';
+        page.className = `a4-sheet photo-album-sheet${state.lang === 'hi' ? ' lang-hi' : ''}`;
         page.style.setProperty('--r-accent', state.accent || meta.accent);
         page.innerHTML = `
           <div class="album-outer">
             <div class="album-inner">
               <div class="album-head">
                 <div class="b-sacred">${esc(sacred)}</div>
-                <div class="album-title">Photo Gallery &bull; ${esc(state.fullName || 'Candidate')}</div>
-                <div class="album-sub">Page 2 &bull; Family &amp; Personal Portraits</div>
+                <div class="album-title">${esc(L.albumTitle)} &bull; ${esc(state.fullName || L.defaultName)}</div>
+                <div class="album-sub">${esc(L.albumSub)}</div>
               </div>
               <div class="album-grid ${cntCls}">${cardsHtml}</div>
-              ${state.phone || state.contactPerson ? `<div class="album-foot">Contact: ${esc([state.contactPerson, state.phone].filter(Boolean).join(' • '))}</div>` : ''}
+              ${state.phone || state.contactPerson ? `<div class="album-foot">${esc(L.albumContact)} ${esc([state.contactPerson, state.phone].filter(Boolean).join(' • '))}</div>` : ''}
             </div>
           </div>`;
       }
@@ -1582,7 +1645,7 @@
           if (data.css && !document.getElementById('proBioCss').textContent) {
             applyProCss(data.css);
           }
-          sheet.className = `a4-sheet tpl-${tpl} is-fullbleed`;
+          sheet.className = `a4-sheet tpl-${tpl} is-fullbleed${state.lang === 'hi' ? ' lang-hi' : ''}`;
           sheet.style.setProperty('--r-accent', state.accent || meta.accent);
           document.getElementById('printLockedBanner').classList.remove('is-visible-print');
           sheet.innerHTML = data.html;
@@ -1609,7 +1672,7 @@
           proRenderSeq++;
           clearTimeout(proRenderTimer);
           printBanner.classList.remove('is-visible-print');
-          sheet.className = `a4-sheet tpl-${tpl}`;
+          sheet.className = `a4-sheet tpl-${tpl}${state.lang === 'hi' ? ' lang-hi' : ''}`;
           sheet.style.setProperty('--r-accent', state.accent || meta.accent);
           sheet.innerHTML = buildFreeBiodataMarkup(state);
           const { contentH, fitsOnePage } = measureAndApplyFit(sheet);
@@ -1732,12 +1795,18 @@
             if (idx === 0) return;
             const [moved] = state.extraPhotos.splice(idx, 1);
             state.extraPhotos.splice(idx - 1, 0, moved);
-            renderExtraPhotoEditor();
+            document.querySelectorAll('#langRow .ctrl-pill').forEach((b) =>
+          b.classList.toggle('active', b.dataset.lang === (state.lang === 'hi' ? 'hi' : 'en'))
+        );
+        renderExtraPhotoEditor();
             renderBiodata(true);
           };
           row.querySelector('.del').onclick = () => {
             state.extraPhotos.splice(idx, 1);
-            renderExtraPhotoEditor();
+            document.querySelectorAll('#langRow .ctrl-pill').forEach((b) =>
+          b.classList.toggle('active', b.dataset.lang === (state.lang === 'hi' ? 'hi' : 'en'))
+        );
+        renderExtraPhotoEditor();
             renderBiodata(true);
           };
           host.appendChild(row);
@@ -1779,6 +1848,9 @@
             reader.readAsDataURL(f);
           });
         }
+        document.querySelectorAll('#langRow .ctrl-pill').forEach((b) =>
+          b.classList.toggle('active', b.dataset.lang === (state.lang === 'hi' ? 'hi' : 'en'))
+        );
         renderExtraPhotoEditor();
         renderBiodata(true);
         toast(`📸 Added ${toAdd.length} photo(s) to Page 2 PDF!`);
@@ -1816,6 +1888,9 @@
         );
         document.querySelectorAll('#accentRow .acc-dot').forEach((d) =>
           d.classList.toggle('active', d.dataset.accent === (state.accent || '#b45309'))
+        );
+        document.querySelectorAll('#langRow .ctrl-pill').forEach((b) =>
+          b.classList.toggle('active', b.dataset.lang === (state.lang === 'hi' ? 'hi' : 'en'))
         );
         renderExtraPhotoEditor();
       }
@@ -1867,6 +1942,27 @@
         if (tab === 'preview') scalePreviewToFit();
       }
 
+      function setLang(lang) {
+        const nextLang = lang === 'hi' ? 'hi' : 'en';
+        const isDefaultEn = ['Ananya Malhotra', 'Siddharth Deshmukh', 'Dr. Kavya Iyer'].includes(state.fullName);
+        const isDefaultHi = state.fullName === 'अनन्या शर्मा';
+        state.lang = nextLang;
+        if (nextLang === 'hi' && isDefaultEn) {
+          const keepTpl = state.tpl, keepAcc = state.accent, keepExtras = state.extraPhotos || [];
+          state = clone(PRESETS.hindi);
+          if (keepTpl && TPL_MAP[keepTpl]) { state.tpl = keepTpl; state.accent = keepAcc; }
+          state.extraPhotos = keepExtras;
+        } else if (nextLang === 'en' && isDefaultHi) {
+          const keepTpl = state.tpl, keepAcc = state.accent, keepExtras = state.extraPhotos || [];
+          state = clone(PRESETS.bride);
+          if (keepTpl && TPL_MAP[keepTpl]) { state.tpl = keepTpl; state.accent = keepAcc; }
+          state.extraPhotos = keepExtras;
+        }
+        syncBasicInputs();
+        renderBiodata(true);
+        toast(nextLang === 'hi' ? '🇮🇳 हिन्दी मोड चालू (सभी शीर्षक एवं लेबल हिन्दी में)!' : '🇬🇧 Switched to English Biodata Mode');
+      }
+      document.querySelectorAll('#langRow .ctrl-pill').forEach((b) => { b.onclick = () => setLang(b.dataset.lang); });
       document.querySelectorAll('#tplRow .ctrl-pill, #proTplRow .ctrl-pill').forEach((b) => { b.onclick = () => setTemplate(b.dataset.tpl); });
       document.querySelectorAll('#accentRow .acc-dot').forEach((d) => { d.onclick = () => setAccent(d.dataset.accent); });
       document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => loadPreset(b.dataset.preset); });
