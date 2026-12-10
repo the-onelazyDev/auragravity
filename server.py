@@ -2237,8 +2237,8 @@ def build_live_site_html(site: dict) -> str:
             "callNow": "कॉल करें", "waNow": "व्हाट्सऐप",
             "leadHead": "फ्री कॉल-बैक / पूछताछ फॉर्म",
             "leadName": "आपका नाम", "leadPhone": "मोबाइल / व्हाट्सऐप नंबर",
-            "leadMsg": "आपको क्या जानकारी चाहिए?", "leadBtn": "रिक्वेस्ट भेजें →",
-            "leadOk": "✅ धन्यवाद! आपकी जानकारी बिजनेस को भेज दी गई है।",
+            "leadMsg": "आपको क्या जानकारी चाहिए?", "leadBtn": "व्हाट्सऐप पर भेजें →",
+            "leadOk": "✅ व्हाट्सऐप खुल रहा है — अपनी पूछताछ भेजें!",
             "contactHead": "संपर्क, पता और डायरेक्शन", "shareHead": "डिजिटल वेबसाइट कार्ड शेयर करें",
             "shareQr": "स्कैन करके वेबसाइट खोलें", "waShare": "व्हाट्सऐप पर भेजें",
             "viral": "<strong>AuraGravity.in</strong> द्वारा संचालित • ₹99/माह से अपनी वेबसाइट बनाएं →",
@@ -2262,8 +2262,8 @@ def build_live_site_html(site: dict) -> str:
             "callNow": "Call Now", "waNow": "WhatsApp",
             "leadHead": "Request a Callback / Inquiry",
             "leadName": "Your Name", "leadPhone": "Phone / WhatsApp Number",
-            "leadMsg": "How can we help you?", "leadBtn": "Send Inquiry →",
-            "leadOk": "✅ Thank you! Your inquiry has been sent to the owner.",
+            "leadMsg": "How can we help you?", "leadBtn": "Send Inquiry on WhatsApp →",
+            "leadOk": "✅ Opening WhatsApp with your inquiry details!",
             "contactHead": "Visit Us & Direct Contact", "shareHead": "Share & Save Digital Card",
             "shareQr": "Scan to open on phone", "waShare": "Share on WhatsApp",
             "viral": "Built on <strong>AuraGravity.in</strong> • Launch your site from ₹99/mo →",
@@ -2844,24 +2844,24 @@ def build_live_site_html(site: dict) -> str:
       }});
       var leadForm = document.getElementById('visitorLeadForm');
       if (leadForm) {{
-        leadForm.addEventListener('submit', async function (e) {{
+        leadForm.addEventListener('submit', function (e) {{
           e.preventDefault();
-          var btn = document.getElementById('leadSubmitBtn'), st = document.getElementById('leadStatus');
-          btn.disabled = true;
-          try {{
-            var res = await fetch('/api/site', {{
-              method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
-              body: JSON.stringify({{ action: 'submit_lead', slug: vcfMeta.slug, name: document.getElementById('leadName').value, phone: document.getElementById('leadPhone').value, message: document.getElementById('leadMsg').value }})
-            }});
-            var data = await res.json();
-            st.classList.remove('hidden');
-            if (res.ok && data.ok) {{
-              st.style.color = '#166534'; st.style.background = '#DCFCE7'; st.textContent = {json.dumps(t['leadOk'])}; leadForm.reset();
-            }} else {{
-              st.style.color = '#991B1B'; st.style.background = '#FEE2E2'; st.textContent = data.error || 'Could not submit inquiry.';
-            }}
-          }} catch (_) {{ st.classList.remove('hidden'); st.textContent = 'Network error.'; }}
-          finally {{ btn.disabled = false; }}
+          var vName = String(document.getElementById('leadName').value || '').trim();
+          var vPhone = String(document.getElementById('leadPhone').value || '').trim();
+          var vMsg = String(document.getElementById('leadMsg').value || '').trim();
+          var st = document.getElementById('leadStatus');
+          var waTarget = {json.dumps(wa_num)};
+          if (!waTarget) {{
+            st.classList.remove('hidden'); st.style.color = '#991B1B'; st.style.background = '#FEE2E2';
+            st.textContent = 'Owner WhatsApp number is not configured.'; return;
+          }}
+          var txt = 'New Website Inquiry (' + (vcfMeta.org || vcfMeta.slug) + ')\\nName: ' + vName + '\\nPhone: ' + vPhone + (vMsg ? '\\nMessage: ' + vMsg : '') + '\\nVia: ' + (vcfMeta.url || '');
+          var waUrl = 'https://wa.me/' + waTarget + '?text=' + encodeURIComponent(txt);
+          st.classList.remove('hidden'); st.style.color = '#166534'; st.style.background = '#DCFCE7';
+          st.textContent = {json.dumps(t['leadOk'])};
+          var w = window.open(waUrl, '_blank', 'noopener');
+          if (!w) window.location.href = waUrl;
+          leadForm.reset();
         }});
       }}
     }})();
