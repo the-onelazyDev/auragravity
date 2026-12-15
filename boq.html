@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free House Construction BOQ &amp; Quotation Studio | AuraGravity.in</title>
+  <meta name="description" content="Calculate instant cement, TMT steel, bricks, sand &amp; labour quantities for house construction in India. Generate a free printable BOQ PDF quotation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --warm: #F4EFE6;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #9A3412;
+      --accent-dark: #7C2D12;
+      --border: #E7E0D6;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      background: #15803D; color: #FFFFFF; padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .hero { padding: 92px 0 28px; text-align: center; }
+    .kicker {
+      display: inline-block; background: var(--warm); border: 1px solid var(--border);
+      color: var(--accent-dark); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 0 0 10px; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.96rem; line-height: 1.6; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 24px;
+      padding: 20px 0 56px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
+    }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl label {
+      display: flex; justify-content: space-between; font-weight: 700;
+      font-size: 0.88rem; margin-bottom: 8px;
+    }
+    .ctrl label span { color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .input-txt {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-family: inherit; font-size: 0.9rem; color: var(--ink);
+    }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .seg-btn {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .boq-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .total-box {
+      background: var(--warm); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 18px; text-align: right;
+    }
+    .total-val { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--accent-dark); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    td.num, th.num { text-align: right; font-weight: 700; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn-primary {
+      flex: 1; min-width: 180px; background: var(--accent); color: #FFFFFF;
+      border: none; padding: 13px 18px; border-radius: 12px; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn-wa {
+      flex: 1; min-width: 200px; background: #15803D; color: #FFFFFF;
+      border: none; padding: 13px 18px; border-radius: 12px; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    footer {
+      text-align: center; padding: 24px 0 36px; font-size: 0.84rem;
+      color: var(--muted); border-top: 1px solid var(--border);
+    }
+    @media print {
+      .navbar, .no-print, footer { display: none !important; }
+      .grid { grid-template-columns: 1fr; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Aura<span>Gravity</span> • BOQ Studio</a>
+      <a href="/architect" class="nav-cta">Need 2D/3D Plan? →</a>
+    </div>
+  </header>
+
+  <section class="hero no-print">
+    <div class="container">
+      <span class="kicker">Free Construction Estimator &amp; Quotation</span>
+      <h1>House Construction BOQ &amp; Material Studio</h1>
+      <p>Instantly calculate Cement, TMT Steel, Bricks, Sand &amp; Labour quantities — and print a clean A4 quotation PDF.</p>
+    </div>
+  </section>
+
+  <main class="container grid">
+    <div class="card no-print">
+      <h2 style="margin:0 0 18px;font-size:1.35rem;">Project Inputs</h2>
+      <div class="ctrl">
+        <label>Built-up Area (Per Floor) <span id="areaLbl">1,500 Sq.Ft</span></label>
+        <input id="areaRange" type="range" min="500" max="5000" step="100" value="1500" />
+      </div>
+      <div class="ctrl">
+        <label>Floors</label>
+        <div class="seg-4" id="floorSeg">
+          <button type="button" class="seg-btn" data-f="1">G</button>
+          <button type="button" class="seg-btn active" data-f="2">G+1</button>
+          <button type="button" class="seg-btn" data-f="3">G+2</button>
+          <button type="button" class="seg-btn" data-f="4">G+3</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>Construction Tier</label>
+        <div class="seg" id="tierSeg">
+          <button type="button" class="seg-btn" data-r="1250">Grey Structure</button>
+          <button type="button" class="seg-btn active" data-r="1850">Standard</button>
+          <button type="button" class="seg-btn" data-r="2450">Luxury</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>Contractor / Firm Name (Optional)</label>
+        <input id="firmInp" class="input-txt" type="text" placeholder="e.g. Sharma Builders &amp; Contractors" />
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <label>Client / Owner Name (Optional)</label>
+        <input id="clientInp" class="input-txt" type="text" placeholder="e.g. Mr. Rajesh Kumar" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="boq-head">
+        <div>
+          <div id="boqFirm" style="font-weight:800;font-size:1.1rem;">Construction BOQ Quotation</div>
+          <div id="boqSub" style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Total Built-up: 3,000 Sq.Ft • Standard Turnkey</div>
+        </div>
+        <div class="total-box">
+          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);">Estimated Total</div>
+          <div id="totalVal" class="total-val">₹55.50 Lakhs</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Material / Work Item</th>
+            <th>Est. Quantity</th>
+            <th class="num">Est. Cost (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="boqBody"></tbody>
+      </table>
+
+      <div class="actions no-print">
+        <button type="button" class="btn-primary" onclick="window.print()">🖨️ Print / Save BOQ PDF</button>
+        <button type="button" class="btn-wa" onclick="sendBoqWa()">Get Structural &amp; 3D Plan on WhatsApp →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Powered by <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Need 2D/3D Architecture &amp; Govt. Approved Valuation? Visit <a href="/architect" style="color:var(--accent);font-weight:700;text-decoration:none;">Design Build Associates</a>
+    </div>
+  </footer>
+
+  <script>
+    var area = 1500, floors = 2, rate = 1850, tierName = 'Standard';
+    function fmtINR(n) {
+      return n >= 10000000
+        ? '₹' + (n / 10000000).toFixed(2) + ' Cr'
+        : '₹' + (n / 100000).toFixed(2) + ' Lakhs';
+    }
+    function render() {
+      var totalSqft = area * floors;
+      var totalCost = totalSqft * rate;
+      document.getElementById('areaLbl').textContent = area.toLocaleString('en-IN') + ' Sq.Ft';
+      document.getElementById('totalVal').textContent = fmtINR(totalCost);
+      var firm = document.getElementById('firmInp').value.trim();
+      var client = document.getElementById('clientInp').value.trim();
+      document.getElementById('boqFirm').textContent = firm || 'Construction BOQ Quotation';
+      document.getElementById('boqSub').textContent =
+        (client ? 'Client: ' + client + ' • ' : '') +
+        'Total Built-up: ' + totalSqft.toLocaleString('en-IN') + ' Sq.Ft • ' + tierName;
+
+      var rows = [
+        ['Cement (OPC/PPC 53 Grade)', Math.round(totalSqft * 0.40).toLocaleString('en-IN') + ' Bags', totalCost * 0.16],
+        ['TMT Steel Bars (Fe-500D)', Math.round(totalSqft * 3.8).toLocaleString('en-IN') + ' Kg', totalCost * 0.22],
+        ['Bricks / AAC Blocks', Math.round(totalSqft * 20).toLocaleString('en-IN') + ' Nos', totalCost * 0.14],
+        ['River Sand &amp; Aggregate', Math.round(totalSqft * 2.0).toLocaleString('en-IN') + ' Cu.Ft', totalCost * 0.11],
+        ['Mason &amp; Construction Labour', totalSqft.toLocaleString('en-IN') + ' Sq.Ft', totalCost * 0.20],
+        ['Plumbing, Electrical &amp; Finishing', 'Lump Sum', totalCost * 0.17],
+      ];
+      document.getElementById('boqBody').innerHTML = rows.map(function(r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + fmtINR(r[2]) + '</td></tr>';
+      }).join('');
+    }
+    document.getElementById('areaRange').addEventListener('input', function(e) { area = +e.target.value; render(); });
+    document.getElementById('firmInp').addEventListener('input', render);
+    document.getElementById('clientInp').addEventListener('input', render);
+    document.querySelectorAll('#floorSeg .seg-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        document.querySelectorAll('#floorSeg .seg-btn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active'); floors = +b.dataset.f; render();
+      });
+    });
+    document.querySelectorAll('#tierSeg .seg-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        document.querySelectorAll('#tierSeg .seg-btn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active'); rate = +b.dataset.r; tierName = b.textContent; render();
+      });
+    });
+    function sendBoqWa() {
+      var msg = 'Hello Design Build Associates, I generated a BOQ on AuraGravity:\n• Built-up: ' + (area * floors) + ' Sq.Ft\n• Tier: ' + tierName + '\n• Est. Total: ' + document.getElementById('totalVal').textContent + '\nI need 2D/3D architectural & structural drawings.';
+      window.location.href = 'https://wa.me/917417174025?text=' + encodeURIComponent(msg);
+    }
+    render();
+  </script>
+</body>
+</html>
