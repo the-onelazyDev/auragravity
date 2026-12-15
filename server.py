@@ -2434,7 +2434,7 @@ def build_live_site_html(site: dict) -> str:
 
     branding_html = "" if hide_branding else (
         f'<div class="brand-strip" id="siteBrandingFooter">'
-        f'<a class="viral-pill" href="/sites">{t["viral"]}</a>'
+        f'<a class="viral-pill" href="/sites", "/architect">{t["viral"]}</a>'
         f'<a class="sw-pill" href="/software">{html.escape(t["swLead"])}</a>'
         f'<a class="custom-pill" target="_blank" rel="noopener" href="{html.escape(custom_quote_href, quote=True)}">{html.escape(t["customSite"])}</a></div>'
     )
@@ -3084,7 +3084,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
             return
         clean_path = parsed.path.rstrip("/") or "/"
         target_html = None
-        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/passport", "/pdf", "/carousel", "/software", "/ask", "/letter", "/sites"):
+        if clean_path in ("/cosmos", "/resume", "/biodata", "/invite", "/invoice", "/passport", "/pdf", "/carousel", "/software", "/ask", "/letter", "/sites", "/architect"):
             target_html = BASE_DIR / f"{clean_path.lstrip('/')}.html"
         elif clean_path == "/card":
             target_html = BASE_DIR / "sites.html"
@@ -3118,7 +3118,7 @@ class AuraGravityHandler(SimpleHTTPRequestHandler):
                 "Launch Your Website | AuraGravity", "AuraSites • ₹99/mo",
                 "Claim Your Custom Website Link",
                 "Launch your own auragravity.in/yourname website in 2 minutes with a 7-day free trial.",
-                "Create Your Website Free →", "/sites",
+                "Create Your Website Free →", "/sites", "/architect",
             )
             status_code = 404
         else:
