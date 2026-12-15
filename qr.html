@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Custom Branded QR Code &amp; Google Review Studio | AuraGravity.in</title>
+  <meta name="description" content="Create custom colored QR codes for WhatsApp, Google Reviews, Instagram, or Menu in 5 seconds. Download PNG or print A4 counter standee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --warm: #F4EFE6;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #9A3412;
+      --border: #E7E0D6;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #FFFFFF; padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .hero { padding: 92px 0 24px; text-align: center; }
+    .kicker {
+      display: inline-block; background: var(--warm); border: 1px solid var(--border);
+      color: var(--accent); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 0 0 10px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 0.96rem; line-height: 1.6; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 24px;
+      padding: 16px 0 56px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
+    }
+    .ctrl { margin-bottom: 16px; }
+    .ctrl label { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 7px; }
+    .inp {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-family: inherit; font-size: 0.92rem; color: var(--ink);
+    }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btn {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .colors { display: flex; gap: 10px; }
+    .swatch {
+      width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
+    }
+    .swatch.active { border-color: var(--ink); transform: scale(1.08); }
+
+    /* Standee Preview */
+    .standee {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .standee-biz { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .standee-tag {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; color: #FFFFFF; background: var(--accent);
+      margin-bottom: 18px;
+    }
+    #qrcode { display: flex; justify-content: center; margin: 10px 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-primary {
+      flex: 1; min-width: 150px; background: var(--accent); color: #FFFFFF;
+      border: none; padding: 12px 16px; border-radius: 12px; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer;
+    }
+    .btn-sec {
+      flex: 1; min-width: 150px; background: var(--warm); color: var(--ink);
+      border: 1px solid var(--border); padding: 12px 16px; border-radius: 12px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .upsell {
+      margin-top: 16px; background: var(--warm); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; text-align: center; font-size: 0.84rem;
+    }
+    .upsell a { color: var(--accent); font-weight: 800; text-decoration: none; }
+    footer {
+      text-align: center; padding: 24px 0 36px; font-size: 0.84rem;
+      color: var(--muted); border-top: 1px solid var(--border);
+    }
+    @media print {
+      .navbar, .no-print, footer, .upsell { display: none !important; }
+      .grid { grid-template-columns: 1fr; padding: 0; }
+      .card { box-shadow: none; border: none; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Aura<span>Gravity</span> • QR Studio</a>
+      <a href="/sites" class="nav-cta">Launch Website ₹99/mo →</a>
+    </div>
+  </header>
+
+  <section class="hero no-print">
+    <div class="container">
+      <span class="kicker">Free 5-Second Business Tool</span>
+      <h1>Custom Branded QR &amp; Google Review Studio</h1>
+      <p>Create a custom-colored QR standee for WhatsApp, Google Reviews, Instagram, or your Menu — download PNG or print for your counter.</p>
+    </div>
+  </section>
+
+  <main class="container grid">
+    <div class="card no-print">
+      <div class="ctrl">
+        <label>1. QR Type</label>
+        <div class="seg" id="typeSeg">
+          <button type="button" class="seg-btn active" data-t="wa">💬 WhatsApp</button>
+          <button type="button" class="seg-btn" data-t="review">⭐ Google Review</button>
+          <button type="button" class="seg-btn" data-t="url">🌐 Link / Menu</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>2. Business / Shop Name</label>
+        <input id="bizInp" class="inp" type="text" value="Design Build Associates" />
+      </div>
+      <div class="ctrl">
+        <label id="valLabel">3. WhatsApp Number (with 91)</label>
+        <input id="valInp" class="inp" type="text" value="917417174025" />
+      </div>
+      <div class="ctrl">
+        <label>4. Standee Label</label>
+        <input id="tagInp" class="inp" type="text" value="Scan to Chat on WhatsApp" />
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <label>5. Brand Colour</label>
+        <div class="colors" id="colorSeg">
+          <button type="button" class="swatch active" data-c="#1C1917" style="background:#1C1917;"></button>
+          <button type="button" class="swatch" data-c="#9A3412" style="background:#9A3412;"></button>
+          <button type="button" class="swatch" data-c="#15803D" style="background:#15803D;"></button>
+          <button type="button" class="swatch" data-c="#1D4ED8" style="background:#1D4ED8;"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="standee">
+        <div id="stBiz" class="standee-biz">Design Build Associates</div>
+        <div id="stTag" class="standee-tag">Scan to Chat on WhatsApp</div>
+        <div id="qrcode"></div>
+        <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">Powered by AuraGravity.in</div>
+      </div>
+      <div class="actions no-print">
+        <button type="button" class="btn-primary" onclick="downloadQR()">⬇ Download PNG</button>
+        <button type="button" class="btn-sec" onclick="window.print()">🖨️ Print Standee</button>
+      </div>
+      <div class="upsell no-print">
+        Don't have a website for your QR code yet? <a href="/sites">Launch your own Business Website from ₹99/mo →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Everyday Digital Studios for India
+    </div>
+  </footer>
+
+  <script>
+    var qrType = 'wa', qrColor = '#1C1917', qrObj = null;
+
+    function buildTarget() {
+      var v = document.getElementById('valInp').value.trim();
+      if (qrType === 'wa') {
+        var num = v.replace(/[^0-9]/g, '') || '917417174025';
+        return 'https://wa.me/' + num;
+      }
+      return v || 'https://auragravity.in';
+    }
+
+    function renderQR() {
+      document.getElementById('stBiz').textContent = document.getElementById('bizInp').value.trim() || 'Your Business';
+      var tagEl = document.getElementById('stTag');
+      tagEl.textContent = document.getElementById('tagInp').value.trim() || 'Scan Me';
+      tagEl.style.background = qrColor;
+
+      var box = document.getElementById('qrcode');
+      box.innerHTML = '';
+      qrObj = new QRCode(box, {
+        text: buildTarget(),
+        width: 220,
+        height: 220,
+        colorDark: qrColor,
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    document.querySelectorAll('#typeSeg .seg-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        document.querySelectorAll('#typeSeg .seg-btn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        qrType = b.dataset.t;
+        if (qrType === 'wa') {
+          document.getElementById('valLabel').textContent = '3. WhatsApp Number (with 91)';
+          document.getElementById('valInp').value = '917417174025';
+          document.getElementById('tagInp').value = 'Scan to Chat on WhatsApp';
+        } else if (qrType === 'review') {
+          document.getElementById('valLabel').textContent = '3. Google Maps / Review Link';
+          document.getElementById('valInp').value = 'https://g.page/r/';
+          document.getElementById('tagInp').value = '★★★★★ Review Us on Google';
+        } else {
+          document.getElementById('valLabel').textContent = '3. Website / Instagram / Menu URL';
+          document.getElementById('valInp').value = 'https://auragravity.in/architect';
+          document.getElementById('tagInp').value = 'Scan to Visit Website';
+        }
+        renderQR();
+      });
+    });
+
+    document.querySelectorAll('#colorSeg .swatch').forEach(function(s) {
+      s.addEventListener('click', function() {
+        document.querySelectorAll('#colorSeg .swatch').forEach(function(x) { x.classList.remove('active'); });
+        s.classList.add('active');
+        qrColor = s.dataset.c;
+        renderQR();
+      });
+    });
+
+    ['bizInp', 'valInp', 'tagInp'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', renderQR);
+    });
+
+    function downloadQR() {
+      var canvas = document.querySelector('#qrcode canvas');
+      if (!canvas) return;
+      var a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'auragravity-qr.png';
+      a.click();
+    }
+
+    renderQR();
+  </script>
+</body>
+</html>
