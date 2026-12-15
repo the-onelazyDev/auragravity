@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Interactive Home Vastu Checker &amp; Planner | AuraGravity.in</title>
+  <meta name="description" content="Check your home Vastu yourself by placing Kitchen, Pooja Room, Master Bedroom, Entrance &amp; Toilet on the 9-direction Vastu grid. Get instant Vastu score &amp; book a Vastu visit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --warm: #F4EFE6;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #9A3412;
+      --accent-dark: #7C2D12;
+      --border: #E7E0D6;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      background: #15803D; color: #FFFFFF; padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .hero { padding: 92px 0 26px; text-align: center; }
+    .kicker {
+      display: inline-block; background: var(--warm); border: 1px solid var(--border);
+      color: var(--accent-dark); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 0 0 10px; }
+    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 0.96rem; line-height: 1.6; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      padding: 16px 0 56px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
+    }
+
+    /* 3x3 Vastu Mandala */
+    .mandala {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cell {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cell:hover { border-color: var(--accent); }
+    .cell.good { background: #F0FDF4; border-color: #22C55E; }
+    .cell.warn { background: #FEF2F2; border-color: #EF4444; }
+    .cell-dir {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px;
+    }
+    .cell-room { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .cell-status { font-size: 0.72rem; margin-top: 4px; font-weight: 700; }
+    .cell.good .cell-status { color: #15803D; }
+    .cell.warn .cell-status { color: #B91C1C; }
+
+    /* Room Picker */
+    .palette {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .pal-btn {
+      padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .score-box {
+      background: var(--warm); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; text-align: center; margin-bottom: 16px;
+    }
+    .score-num {
+      font-family: 'Playfair Display', serif; font-size: 2.6rem;
+      font-weight: 700; color: var(--accent-dark); line-height: 1;
+    }
+    .report-list {
+      list-style: none; padding: 0; margin: 0 0 18px;
+      font-size: 0.86rem; line-height: 1.55;
+    }
+    .report-list li {
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+    }
+    .form-inp {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-family: inherit; font-size: 0.9rem; margin-bottom: 10px;
+    }
+    .btn-wa {
+      width: 100%; background: #15803D; color: #FFFFFF; border: none;
+      padding: 13px 18px; border-radius: 12px; font-weight: 700; font-size: 0.94rem;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center; padding: 24px 0 36px; font-size: 0.84rem;
+      color: var(--muted); border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Aura<span>Gravity</span> • Vastu Studio</a>
+      <a href="/architect" class="nav-cta">3D Architecture Studio →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">Interactive 9-Direction Vastu Purusha Mandala</span>
+      <h1>Check Your Home Vastu Yourself</h1>
+      <p>Select a room or item below, then tap any direction on the 3×3 grid to place it. Get your live Vastu Score and book an on-site Vastu visit.</p>
+    </div>
+  </section>
+
+  <main class="container grid">
+    <div class="card">
+      <div style="font-weight:800;font-size:0.86rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:8px;">
+        1. Select Room / Item to Place:
+      </div>
+      <div class="palette" id="palette">
+        <button type="button" class="pal-btn active" data-r="Pooja Room">🪔 Pooja Room</button>
+        <button type="button" class="pal-btn" data-r="Kitchen">🔥 Kitchen</button>
+        <button type="button" class="pal-btn" data-r="Master Bedroom">🛏️ Master Bedroom</button>
+        <button type="button" class="pal-btn" data-r="Main Entrance">🚪 Main Entrance</button>
+        <button type="button" class="pal-btn" data-r="Toilet / Bath">🚿 Toilet / Bath</button>
+        <button type="button" class="pal-btn" data-r="Living Room">🛋️ Living Room</button>
+        <button type="button" class="pal-btn" data-r="Open / Empty">🌿 Open / Empty</button>
+      </div>
+
+      <div style="font-weight:800;font-size:0.86rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">
+        2. Tap Any Direction Cell to Place:
+      </div>
+      <div class="mandala" id="mandala"></div>
+    </div>
+
+    <div class="card">
+      <div class="score-box">
+        <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Live Home Vastu Score</div>
+        <div id="scoreNum" class="score-num">88%</div>
+        <div id="scoreTag" style="font-size:0.86rem;font-weight:700;color:#15803D;margin-top:4px;">Harmonious Vastu Layout</div>
+      </div>
+
+      <ul id="reportList" class="report-list"></ul>
+
+      <form onsubmit="bookVastu(event)">
+        <h3 style="margin:0 0 10px;font-size:1.2rem;">Book an On-Site Vastu Visit</h3>
+        <input id="vName" class="form-inp" type="text" placeholder="Your Name" required />
+        <input id="vPhone" class="form-inp" type="tel" placeholder="Your Phone / WhatsApp" required />
+        <input id="vCity" class="form-inp" type="text" placeholder="City / Address for Home Visit" required />
+        <button type="submit" class="btn-wa">Book Vastu Home Visit on WhatsApp →</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Powered by <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Vastu-Compliant 2D/3D Architecture by <a href="/architect" style="color:var(--accent);font-weight:700;text-decoration:none;">Design Build Associates</a>
+    </div>
+  </footer>
+
+  <script>
+    var dirs = [
+      { id: 'NW', name: 'North-West (Vayu)', room: 'Living Room' },
+      { id: 'N',  name: 'North (Kuber)', room: 'Main Entrance' },
+      { id: 'NE', name: 'North-East (Ishan)', room: 'Pooja Room' },
+      { id: 'W',  name: 'West (Varun)', room: 'Open / Empty' },
+      { id: 'C',  name: 'Center (Brahmasthan)', room: 'Open / Empty' },
+      { id: 'E',  name: 'East (Indra)', room: 'Open / Empty' },
+      { id: 'SW', name: 'South-West (Nairitya)', room: 'Master Bedroom' },
+      { id: 'S',  name: 'South (Yama)', room: 'Toilet / Bath' },
+      { id: 'SE', name: 'South-East (Agni)', room: 'Kitchen' }
+    ];
+
+    var goodMap = {
+      'Pooja Room': ['NE', 'N', 'E'],
+      'Kitchen': ['SE', 'NW'],
+      'Master Bedroom': ['SW', 'S', 'W'],
+      'Main Entrance': ['N', 'NE', 'E'],
+      'Toilet / Bath': ['NW', 'S', 'W'],
+      'Living Room': ['N', 'NE', 'E', 'NW'],
+      'Open / Empty': ['C', 'N', 'NE', 'E', 'W', 'NW', 'S', 'SE', 'SW']
+    };
+
+    var selectedRoom = 'Pooja Room';
+    document.querySelectorAll('#palette .pal-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        document.querySelectorAll('#palette .pal-btn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        selectedRoom = b.dataset.r;
+      });
+    });
+
+    function evaluate() {
+      var mandala = document.getElementById('mandala');
+      var report = [];
+      var score = 100;
+      mandala.innerHTML = '';
+
+      dirs.forEach(function(d, idx) {
+        var isGood = (goodMap[d.room] || []).indexOf(d.id) !== -1;
+        if (d.room === 'Toilet / Bath' && d.id === 'NE') isGood = false;
+        if (d.id === 'C' && d.room !== 'Open / Empty' && d.room !== 'Living Room') isGood = false;
+
+        if (!isGood) {
+          score -= 14;
+          report.push('⚠️ <strong>' + d.id + ' (' + d.room + ')</strong>: Not ideal in ' + d.name + '.');
+        } else if (d.room !== 'Open / Empty') {
+          report.push('✅ <strong>' + d.id + ' (' + d.room + ')</strong>: Auspicious placement.');
+        }
+
+        var cell = document.createElement('div');
+        cell.className = 'cell ' + (d.room === 'Open / Empty' ? '' : (isGood ? 'good' : 'warn'));
+        cell.innerHTML =
+          '<div class="cell-dir">' + d.id + '</div>' +
+          '<div class="cell-room">' + d.room + '</div>' +
+          (d.room !== 'Open / Empty' ? '<div class="cell-status">' + (isGood ? '✓ Vastu OK' : '⚠ Dosha') + '</div>' : '');
+        cell.onclick = function() {
+          dirs[idx].room = selectedRoom;
+          evaluate();
+        };
+        mandala.appendChild(cell);
+      });
+
+      score = Math.max(20, score);
+      document.getElementById('scoreNum').textContent = score + '%';
+      var tag = document.getElementById('scoreTag');
+      if (score >= 80) { tag.textContent = 'Harmonious Vastu Layout'; tag.style.color = '#15803D'; }
+      else if (score >= 60) { tag.textContent = 'Moderate — Minor Remedies Needed'; tag.style.color = '#B45309'; }
+      else { tag.textContent = 'Needs Vastu Consultation'; tag.style.color = '#B91C1C'; }
+
+      document.getElementById('reportList').innerHTML = report.slice(0, 6).map(function(r) {
+        return '<li>' + r + '</li>';
+      }).join('');
+    }
+
+    function bookVastu(e) {
+      e.preventDefault();
+      var summary = dirs.filter(function(d) { return d.room !== 'Open / Empty'; })
+        .map(function(d) { return d.id + ': ' + d.room; }).join(', ');
+      var msg = 'Hello, I checked my Home Vastu on AuraGravity:\n• Score: ' + document.getElementById('scoreNum').textContent +
+        '\n• Layout: ' + summary +
+        '\n• Name: ' + document.getElementById('vName').value.trim() +
+        '\n• Phone: ' + document.getElementById('vPhone').value.trim() +
+        '\n• City/Address: ' + document.getElementById('vCity').value.trim() +
+        '\nPlease book an on-site Vastu visit.';
+      window.location.href = 'https://wa.me/917417174025?text=' + encodeURIComponent(msg);
+    }
+
+    evaluate();
+  </script>
+</body>
+</html>
