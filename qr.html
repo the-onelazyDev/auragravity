@@ -171,13 +171,20 @@
         <label>4. Standee Label</label>
         <input id="tagInp" class="inp" type="text" value="Scan to Chat on WhatsApp" />
       </div>
-      <div class="ctrl" style="margin-bottom:0;">
+      <div class="ctrl">
         <label>5. Brand Colour</label>
         <div class="colors" id="colorSeg">
           <button type="button" class="swatch active" data-c="#1C1917" style="background:#1C1917;"></button>
           <button type="button" class="swatch" data-c="#9A3412" style="background:#9A3412;"></button>
           <button type="button" class="swatch" data-c="#15803D" style="background:#15803D;"></button>
           <button type="button" class="swatch" data-c="#1D4ED8" style="background:#1D4ED8;"></button>
+        </div>
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <label>6. Center Brand Logo (Optional)</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="logoInp" class="inp" type="file" accept="image/*" style="padding:8px;" />
+          <button type="button" class="btn-sec" style="flex:0 0 auto;min-width:auto;padding:9px 12px;" onclick="clearLogo()">Clear</button>
         </div>
       </div>
     </div>
@@ -206,7 +213,7 @@
   </footer>
 
   <script>
-    var qrType = 'wa', qrColor = '#1C1917', qrObj = null;
+    var qrType = 'wa', qrColor = '#1C1917', qrObj = null, logoImg = null;
 
     function buildTarget() {
       var v = document.getElementById('valInp').value.trim();
@@ -215,6 +222,22 @@
         return 'https://wa.me/' + num;
       }
       return v || 'https://auragravity.in';
+    }
+
+    function drawCenterLogo() {
+      if (!logoImg) return;
+      var canvas = document.querySelector('#qrcode canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var size = Math.round(canvas.width * 0.24);
+      var pad = 6;
+      var x = Math.round((canvas.width - size) / 2);
+      var y = Math.round((canvas.height - size) / 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x - pad, y - pad, size + pad * 2, size + pad * 2);
+      ctx.drawImage(logoImg, x, y, size, size);
+      var imgEl = document.querySelector('#qrcode img');
+      if (imgEl) imgEl.src = canvas.toDataURL('image/png');
     }
 
     function renderQR() {
@@ -233,6 +256,25 @@
         colorLight: '#FFFFFF',
         correctLevel: QRCode.CorrectLevel.H
       });
+      setTimeout(drawCenterLogo, 30);
+    }
+
+    document.getElementById('logoInp').addEventListener('change', function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() { logoImg = img; renderQR(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearLogo() {
+      logoImg = null;
+      document.getElementById('logoInp').value = '';
+      renderQR();
     }
 
     document.querySelectorAll('#typeSeg .seg-btn').forEach(function(b) {
