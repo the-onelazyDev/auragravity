@@ -182,8 +182,9 @@
       </div>
       <div class="ctrl" style="margin-bottom:0;">
         <label>6. Center Brand Logo (Optional)</label>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input id="logoInp" class="inp" type="file" accept="image/*" style="padding:8px;" />
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="logoInp" class="inp" type="file" accept="image/*" style="padding:8px;flex:1;min-width:160px;" />
+          <button type="button" class="btn-sec" style="flex:0 0 auto;min-width:auto;padding:9px 12px;" onclick="loadSampleLogo()">✨ Sample Logo</button>
           <button type="button" class="btn-sec" style="flex:0 0 auto;min-width:auto;padding:9px 12px;" onclick="clearLogo()">Clear</button>
         </div>
       </div>
@@ -274,7 +275,15 @@
     function clearLogo() {
       logoImg = null;
       document.getElementById('logoInp').value = '';
-      renderQR();
+      loadSampleLogo();
+    renderQR();
+    }
+
+    function loadSampleLogo() {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#9A3412"/><path d="M16 26 L32 13 L48 26" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 25 V45 H34 C41 45 45 40 45 35 C45 30 41 25 34 25 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/></svg>';
+      var img = new Image();
+      img.onload = function() { logoImg = img; renderQR(); };
+      img.src = 'data:image/svg+xml;base64,' + btoa(svg);
     }
 
     document.querySelectorAll('#typeSeg .seg-btn').forEach(function(b) {
@@ -295,7 +304,8 @@
           document.getElementById('valInp').value = 'https://auragravity.in/architect';
           document.getElementById('tagInp').value = 'Scan to Visit Website';
         }
-        renderQR();
+        loadSampleLogo();
+    renderQR();
       });
     });
 
@@ -304,7 +314,8 @@
         document.querySelectorAll('#colorSeg .swatch').forEach(function(x) { x.classList.remove('active'); });
         s.classList.add('active');
         qrColor = s.dataset.c;
-        renderQR();
+        loadSampleLogo();
+    renderQR();
       });
     });
 
@@ -321,6 +332,7 @@
       a.click();
     }
 
+    loadSampleLogo();
     renderQR();
   </script>
 </body>
