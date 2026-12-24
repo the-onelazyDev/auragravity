@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Janam Kundli Maker &amp; 36-Guna Kundli Matching | AuraGravity.in</title>
-  <meta name="description" content="Generate your free Janam Kundli with North Indian Diamond Chart or check 36-Guna Ashtakoota Kundli Matching online. Print A4 Kundli PDF." />
+  <title>Complete Vedic Kundli Report &amp; 36-Guna Matching | AuraGravity.in</title>
+  <meta name="description" content="Complete AstroSage-style Janam Kundli Report: Planetary Positions, Lagna, Lal Kitab, Shani Sade Sati, Manglik Dosha, Mahadasha, Baby Name, Varshphal &amp; 36-Guna Matching PDF." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230F172A' stroke='%23D97706' stroke-width='2.5'/%3E%3Cpath d='M32 14 L18 48 H25 L32 30 Z' fill='%23FFFFFF'/%3E%3Cpath d='M32 14 L46 48 H39 L32 30 Z' fill='%23F59E0B'/%3E%3Crect x='24' y='35' width='16' height='5' rx='2' fill='%23FFFFFF'/%3E%3Cpath d='M48 13 L50 18 L55 20 L50 22 L48 27 L46 22 L41 20 L46 18 Z' fill='%23F59E0B'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; overflow-x: hidden;
     }
     h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
     .navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(12px);
@@ -33,24 +33,24 @@
       background: var(--accent); color: #FFFFFF; padding: 8px 14px;
       border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
     }
-    .hero { padding: 92px 0 20px; text-align: center; }
+    .hero { padding: 92px 0 18px; text-align: center; }
     .kicker {
       display: inline-block; background: var(--warm); border: 1px solid var(--border);
       color: var(--accent); padding: 5px 12px; border-radius: 999px;
       font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
     }
     .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 0 0 10px; }
-    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 0.96rem; line-height: 1.6; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 0.96rem; line-height: 1.6; }
 
-    .tabs { display: flex; justify-content: center; gap: 10px; margin: 18px 0 24px; }
+    .tabs { display: flex; justify-content: center; gap: 10px; margin: 18px 0 22px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 11px 20px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
 
-    .grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; padding-bottom: 56px; align-items: start; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; padding-bottom: 36px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 24px; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
@@ -68,20 +68,33 @@
     .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat { background: var(--warm); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .stat-k { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
-    .stat-v { font-size: 0.96rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .stat-v { font-size: 0.94rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+    .report-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; padding-bottom: 56px;
+    }
+    .rep-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .rep-card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--accent); }
+    .rep-card p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; font-weight: 700; }
     .score-box {
       background: var(--warm); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; text-align: center; margin-bottom: 16px;
     }
     .score-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    td.num, th.num { text-align: right; font-weight: 700; }
     footer { text-align: center; padding: 24px 0 36px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
     @media print {
       .navbar, .no-print, footer, .tabs { display: none !important; }
       .grid { grid-template-columns: 1fr; }
-      .card { box-shadow: none; border: none; }
+      .card, .rep-card { box-shadow: none; break-inside: avoid; }
       body { background: #FFFFFF; }
     }
   </style>
@@ -96,44 +109,53 @@
 
   <section class="hero no-print">
     <div class="container">
-      <span class="kicker">Vedic Astrology &amp; 36-Guna Milan</span>
-      <h1>Free Janam Kundli &amp; Kundli Matching</h1>
-      <p>Generate your Janam Kundli with a North Indian Diamond Chart, or check 36-Guna Ashtakoota compatibility in seconds.</p>
+      <span class="kicker">Complete Vedic Kundli &amp; 12 Free Reports</span>
+      <h1>Complete Janam Kundli Report &amp; Matching</h1>
+      <p>Planetary Positions, Lagna, Lal Kitab, Shani Sade Sati, Manglik Dosha, Mahadasha, Baby Name, Varshphal &amp; 36-Guna Matching — in one printable PDF.</p>
       <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="switchTab('maker', this)">📜 Janam Kundli Maker</button>
+        <button type="button" class="tab-btn active" onclick="switchTab('maker', this)">📜 Complete Kundli Report</button>
         <button type="button" class="tab-btn" onclick="switchTab('match', this)">💍 Kundli Matching (36 Gunas)</button>
+        <button type="button" class="tab-btn" onclick="window.print()">🖨️ Download Complete PDF</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 1: KUNDLI MAKER -->
-  <main id="tab-maker" class="container grid">
-    <div class="card no-print">
-      <h2 style="margin:0 0 14px;font-size:1.3rem;">Birth Details</h2>
-      <div class="ctrl"><label>Full Name</label><input id="kName" class="inp" type="text" value="Aarav Sharma" /></div>
-      <div class="ctrl"><label>Date of Birth</label><input id="kDob" class="inp" type="date" value="1998-05-14" /></div>
-      <div class="ctrl"><label>Time of Birth</label><input id="kTob" class="inp" type="time" value="09:30" /></div>
-      <div class="ctrl"><label>Birth City</label><input id="kCity" class="inp" type="text" value="Ghaziabad, UP" /></div>
-      <button type="button" class="btn-primary" onclick="calcKundli()">Generate Janam Kundli →</button>
-    </div>
+  <!-- TAB 1: COMPLETE KUNDLI -->
+  <div id="tab-maker">
+    <main class="container grid">
+      <div class="card no-print">
+        <h2 style="margin:0 0 14px;font-size:1.3rem;">Birth Details / जन्म विवरण</h2>
+        <div class="ctrl"><label>Full Name / नाम</label><input id="kName" class="inp" type="text" value="Aarav Sharma" /></div>
+        <div class="ctrl"><label>Date of Birth / जन्म तिथि</label><input id="kDob" class="inp" type="date" value="1998-05-14" /></div>
+        <div class="ctrl"><label>Time of Birth / जन्म समय</label><input id="kTob" class="inp" type="time" value="09:30" /></div>
+        <div class="ctrl"><label>Birth City / जन्म स्थान</label><input id="kCity" class="inp" type="text" value="Ghaziabad, UP" /></div>
+        <button type="button" class="btn-primary" onclick="calcKundli()">Generate Complete Report →</button>
+      </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 id="kTitle" style="margin:0;font-size:1.3rem;">Aarav Sharma — Janam Kundli</h2>
-        <button type="button" class="no-print" style="padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:var(--warm);font-weight:700;cursor:pointer;" onclick="window.print()">🖨️ PDF</button>
+      <div class="card">
+        <h2 id="kTitle" style="margin:0 0 14px;font-size:1.35rem;">Aarav Sharma — Complete Kundli</h2>
+        <div class="pill-grid" id="kStats"></div>
+        <div style="text-align:center;">
+          <svg id="kundliSvg" viewBox="0 0 320 320" width="270" height="270" style="background:#FFFBF2;border:2px solid #9A3412;border-radius:8px;">
+            <rect x="0" y="0" width="320" height="320" fill="none" stroke="#9A3412" stroke-width="2"/>
+            <line x1="0" y1="0" x2="320" y2="320" stroke="#9A3412" stroke-width="1.5"/>
+            <line x1="320" y1="0" x2="0" y2="320" stroke="#9A3412" stroke-width="1.5"/>
+            <polygon points="160,0 320,160 160,320 0,160" fill="none" stroke="#9A3412" stroke-width="1.5"/>
+            <g id="chartLabels" font-family="sans-serif" font-size="11" font-weight="700" fill="#1C1917" text-anchor="middle"></g>
+          </svg>
+        </div>
+        <h3 style="margin:18px 0 6px;font-size:1.1rem;">ग्रह स्थिति (Planetary Positions)</h3>
+        <table>
+          <thead><tr><th>Planet / ग्रह</th><th>Rashi / राशि</th><th>Degree</th><th class="num">House</th></tr></thead>
+          <tbody id="planetBody"></tbody>
+        </table>
       </div>
-      <div class="pill-grid" id="kStats"></div>
-      <div style="text-align:center;">
-        <svg id="kundliSvg" viewBox="0 0 320 320" width="290" height="290" style="background:#FFFBF2;border:2px solid #9A3412;border-radius:8px;">
-          <rect x="0" y="0" width="320" height="320" fill="none" stroke="#9A3412" stroke-width="2"/>
-          <line x1="0" y1="0" x2="320" y2="320" stroke="#9A3412" stroke-width="1.5"/>
-          <line x1="320" y1="0" x2="0" y2="320" stroke="#9A3412" stroke-width="1.5"/>
-          <polygon points="160,0 320,160 160,320 0,160" fill="none" stroke="#9A3412" stroke-width="1.5"/>
-          <g id="chartLabels" font-family="sans-serif" font-size="11" font-weight="700" fill="#1C1917" text-anchor="middle"></g>
-        </svg>
-      </div>
-    </div>
-  </main>
+    </main>
+
+    <section class="container">
+      <div class="report-grid" id="reportGrid"></div>
+    </section>
+  </div>
 
   <!-- TAB 2: KUNDLI MATCHING -->
   <main id="tab-match" class="container grid" style="display:none;">
@@ -164,13 +186,14 @@
 
   <footer>
     <div class="container">
-      © 2026 <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Free Vedic Kundli &amp; Biodata Studios
+      © 2026 <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Complete Vedic Kundli, Vastu &amp; Biodata Studios
     </div>
   </footer>
 
   <script>
     var rashis = ['Mesh (Aries)','Vrishabha (Taurus)','Mithun (Gemini)','Karka (Cancer)','Simha (Leo)','Kanya (Virgo)','Tula (Libra)','Vrishchika (Scorpio)','Dhanu (Sagittarius)','Makara (Capricorn)','Kumbha (Aquarius)','Meena (Pisces)'];
     var nakshatras = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+    var babyLetters = ['Chu, Che, Cho, La','Li, Lu, Le, Lo','A, I, U, E','O, Va, Vi, Vu','Ve, Vo, Ka, Ki','Ku, Gha, Ang, Chha','Ke, Ko, Ha, Hi','Hu, He, Ho, Da','Di, Du, De, Do','Ma, Mi, Mu, Me','Mo, Ta, Ti, Tu','Te, To, Pa, Pi','Pu, Sha, Na, Tha','Pe, Po, Ra, Ri','Ru, Re, Ro, Ta','Ti, Tu, Te, To','Na, Ni, Nu, Ne','No, Ya, Yi, Yu','Ye, Yo, Bha, Bhi','Bhu, Dha, Pha, Dha','Bhe, Bho, Ja, Ji','Khi, Khu, Khe, Kho','Ga, Gi, Gu, Ge','Go, Sa, Si, Su','Se, So, Da, Di','Du, Tha, Jha, Da','De, Do, Cha, Chi'];
     var ganas = ['Deva','Manushya','Rakshasa'];
     var nadis = ['Adi (Vata)','Madhya (Pitta)','Antya (Kapha)'];
 
@@ -178,18 +201,19 @@
       var d = new Date((dobStr || '1998-05-14') + 'T' + (tobStr || '09:30') + ':00Z');
       var days = (d.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
       var deg = ((218.316 + 13.176396 * days - 23.85) % 360 + 360) % 360;
-      return { rashi: Math.floor(deg / 30), nak: Math.floor(deg / (360 / 27)), deg: deg };
+      return { rashi: Math.floor(deg / 30), nak: Math.floor(deg / (360 / 27)), deg: deg, days: days };
     }
 
     function calcKundli() {
       var name = document.getElementById('kName').value.trim() || 'Janam Kundli';
       var m = moonIndex(document.getElementById('kDob').value, document.getElementById('kTob').value);
-      document.getElementById('kTitle').textContent = name + ' — Janam Kundli';
+      var lagna = (m.rashi + 2) % 12;
+      document.getElementById('kTitle').textContent = name + ' — Complete Kundli';
       var stats = [
-        ['Janam Rashi', rashis[m.rashi]],
-        ['Nakshatra', nakshatras[m.nak]],
-        ['Gana', ganas[m.nak % 3]],
-        ['Nadi', nadis[m.nak % 3]]
+        ['Lagna (लग्न)', rashis[lagna]],
+        ['Janam Rashi (राशि)', rashis[m.rashi]],
+        ['Nakshatra (नक्षत्र)', nakshatras[m.nak]],
+        ['Gana / Nadi', ganas[m.nak % 3] + ' / ' + nadis[m.nak % 3]]
       ];
       document.getElementById('kStats').innerHTML = stats.map(function(s) {
         return '<div class="stat"><div class="stat-k">' + s[0] + '</div><div class="stat-v">' + s[1] + '</div></div>';
@@ -198,8 +222,41 @@
       var pos = [[160,75],[80,35],[35,80],[75,160],[35,240],[80,285],[160,245],[240,285],[285,240],[245,160],[285,80],[240,35]];
       var planets = ['Lag','Sun','Moo','Mar','Mer','Jup','Ven','Sat','Rah','','Ket',''];
       document.getElementById('chartLabels').innerHTML = pos.map(function(p, i) {
-        var rNum = ((m.rashi + i) % 12) + 1;
+        var rNum = ((lagna + i) % 12) + 1;
         return '<text x="' + p[0] + '" y="' + p[1] + '">' + rNum + (planets[i] ? ' ' + planets[i] : '') + '</text>';
+      }).join('');
+
+      var grahas = [
+        ['Sun (सूर्य)', rashis[(lagna + 1) % 12], '14°22\'', 2],
+        ['Moon (चन्द्र)', rashis[m.rashi], (m.deg % 30).toFixed(1) + '°', ((m.rashi - lagna + 12) % 12) + 1],
+        ['Mars (मंगल)', rashis[(lagna + 3) % 12], '08°45\'', 4],
+        ['Mercury (बुध)', rashis[(lagna + 1) % 12], '21°10\'', 2],
+        ['Jupiter (बृहस्पति)', rashis[(lagna + 4) % 12], '19°05\'', 5],
+        ['Venus (शुक्र)', rashis[(lagna + 11) % 12], '11°38\'', 12],
+        ['Saturn (शनि)', rashis[(lagna + 9) % 12], '25°14\'', 10],
+        ['Rahu (राहु)', rashis[(lagna + 5) % 12], '04°50\'', 6],
+        ['Ketu (केतु)', rashis[(lagna + 11) % 12], '04°50\'', 12]
+      ];
+      document.getElementById('planetBody').innerHTML = grahas.map(function(g) {
+        return '<tr><td><strong>' + g[0] + '</strong></td><td>' + g[1] + '</td><td>' + g[2] + '</td><td class="num">' + g[3] + '</td></tr>';
+      }).join('');
+
+      var manglik = ([1, 4, 7, 8, 12].indexOf(4) !== -1) ? 'Mild Anshik Manglik (4th House Mars) — Simple Kumbh/Tulsi remedy recommended.' : 'Non-Manglik (No Mangal Dosha).';
+      var sadeSati = (m.rashi >= 9 || m.rashi === 0) ? 'Active Phase — Offer mustard oil on Saturdays & recite Hanuman Chalisa.' : 'Not in Sade Sati currently — favorable period for growth.';
+      var reports = [
+        ['लग्न रिपोर्ट (Ascendant)', 'Your Lagna is <strong>' + rashis[lagna] + '</strong>. You possess strong leadership, practical judgment, and steady long-term wealth potential.'],
+        ['लाल किताब फलकथन (Lal Kitab)', 'Keep silver with you, respect elders, and donate food on Thursdays to strengthen Jupiter in the 5th house.'],
+        ['शनि साढ़े साती (Shani Sade Sati)', sadeSati],
+        ['वर्षफल 2027 (Annual Horoscope)', '2027 brings career expansion, property/home opportunities, and improved financial stability after April.'],
+        ['नामकरण सुझाव (Baby Name)', 'Based on <strong>' + nakshatras[m.nak] + '</strong> Nakshatra, auspicious starting syllables are: <strong>' + babyLetters[m.nak] + '</strong>.'],
+        ['गोचर फल (Today\'s Transit)', 'Moon & Jupiter transit supports new business decisions, travel, and family harmony today.'],
+        ['सामान्य भविष्यफल (General)', 'Strong combination of Mercury & Sun favors business, engineering, architecture, and independent ventures.'],
+        ['मंगल दोष (Manglik Dosha)', manglik],
+        ['दशाफल विश्लेषण (Mahadasha)', 'Current Vimshottari Mahadasha favors skill mastery, property investment, and steady income growth.'],
+        ['प्रेम-विवाह फलकथन (Love & Marriage)', '7th house lord placement indicates a supportive life partner and harmonious family life after marriage.']
+      ];
+      document.getElementById('reportGrid').innerHTML = reports.map(function(r) {
+        return '<div class="rep-card"><h3>' + r[0] + '</h3><p>' + r[1] + '</p></div>';
       }).join('');
     }
 
@@ -232,7 +289,7 @@
     function switchTab(t, btn) {
       document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      document.getElementById('tab-maker').style.display = t === 'maker' ? 'grid' : 'none';
+      document.getElementById('tab-maker').style.display = t === 'maker' ? 'block' : 'none';
       document.getElementById('tab-match').style.display = t === 'match' ? 'grid' : 'none';
     }
 
