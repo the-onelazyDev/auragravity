@@ -129,7 +129,7 @@
         <div class="ctrl"><label>Date of Birth / जन्म तिथि</label><input id="kDob" class="inp" type="date" value="1998-05-14" /></div>
         <div class="ctrl"><label>Time of Birth / जन्म समय</label><input id="kTob" class="inp" type="time" value="09:30" /></div>
         <div class="ctrl"><label>Birth City / जन्म स्थान</label><input id="kCity" class="inp" type="text" value="Ghaziabad, UP" /></div>
-        <button type="button" class="btn-primary" onclick="calcKundli()">Generate Complete Report →</button>
+        <button type="button" class="btn-primary" onclick="calcKundli(true)">Generate Complete Report →</button>
       </div>
 
       <div class="card">
@@ -204,7 +204,7 @@
       return { rashi: Math.floor(deg / 30), nak: Math.floor(deg / (360 / 27)), deg: deg, days: days };
     }
 
-    function calcKundli() {
+    function calcKundli(scroll) {
       var name = document.getElementById('kName').value.trim() || 'Janam Kundli';
       var m = moonIndex(document.getElementById('kDob').value, document.getElementById('kTob').value);
       var lagna = (m.rashi + 2) % 12;
@@ -258,6 +258,9 @@
       document.getElementById('reportGrid').innerHTML = reports.map(function(r) {
         return '<div class="rep-card"><h3>' + r[0] + '</h3><p>' + r[1] + '</p></div>';
       }).join('');
+      if (scroll) {
+        document.getElementById('reportGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function calcMatch() {
