@@ -44,6 +44,16 @@
     }
     .brand { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
     .brand span { color: var(--accent); }
+    .suite-pills { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .suite-pills::-webkit-scrollbar { display: none; }
+    .suite-pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; color: var(--muted); border: 1px solid var(--border);
+      background: var(--surface); white-space: nowrap;
+    }
+    .suite-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .suite-pill.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    @media (max-width: 780px) { .suite-pills { display: none; } }
     .nav-cta {
       background: #15803D; color: #FFFFFF; padding: 8px 14px;
       border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
@@ -135,6 +145,13 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand">Aura<span>Gravity</span> • BOQ Studio</a>
+      <nav class="suite-pills" aria-label="Architecture Pro Suite">
+        <a href="/architect" class="suite-pill">🏛️ 3D Studio</a>
+        <a href="/room" class="suite-pill">📐 2D Room</a>
+        <a href="/sunpath" class="suite-pill">☀️ Sun-Path</a>
+        <a href="/vastu" class="suite-pill">🧭 Vastu</a>
+        <a href="/boq" class="suite-pill active">🧱 BOQ Cost</a>
+      </nav>
       <a href="/architect" class="nav-cta">Need 2D/3D Plan? →</a>
     </div>
   </header>
@@ -213,6 +230,7 @@
 
   <footer>
     <div class="container">
+      Architecture Pro Suite: <a href="/architect" style="color:var(--accent);font-weight:700;text-decoration:none;">3D Studio</a> • <a href="/room" style="color:var(--accent);font-weight:700;text-decoration:none;">2D Room Planner</a> • <a href="/sunpath" style="color:var(--accent);font-weight:700;text-decoration:none;">Plot Sun-Path</a> • <a href="/vastu" style="color:var(--accent);font-weight:700;text-decoration:none;">Home Vastu</a> • <a href="/boq" style="color:var(--accent);font-weight:700;text-decoration:none;">BOQ Cost</a><br/>
       Powered by <a href="https://auragravity.in" style="color:var(--accent);font-weight:700;text-decoration:none;">AuraGravity.in</a> • Need 2D/3D Architecture &amp; Govt. Approved Valuation? Visit <a href="/architect" style="color:var(--accent);font-weight:700;text-decoration:none;">Design Build Associates</a>
     </div>
   </footer>
