@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Golu &amp; Mishi’s World — A Living Daily Husband-Wife Digital House | AuraGravity.in</title>
-  <meta name="description" content="Step inside Golu &amp; Mishi’s living animated digital house synced to real-world time. A brand-new funny husband-wife story unlocks every single day — explore all 6 rooms, tap interactive objects, vote who’s right &amp; share with your partner!" />
+  <meta name="description" content="Step inside Golu &amp; Mishi’s living 3D digital house synced to real-world time. A brand-new funny husband-wife story unlocks every single day — explore all 6 rooms, vote who’s right &amp; share with your partner!" />
   <link rel="canonical" href="https://auragravity.in/world" />
   <meta property="og:title" content="Golu &amp; Mishi’s World — New Funny Couple Episode Every Single Day!" />
-  <meta property="og:description" content="Peek inside their real-time animated digital house! New hilarious husband-wife story every day, interactive rooms, live day/night sky &amp; partner share cards." />
-  <meta property="og:image" content="https://auragravity.in/og-cover.jpg" />
+  <meta property="og:description" content="Peek inside their real-time digital house! New hilarious husband-wife story every day, interactive rooms, live day/night lighting &amp; partner share cards." />
+  <meta property="og:image" content="https://auragravity.in/assets/world/entryway.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://auragravity.in/world" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://auragravity.in/assets/world/entryway.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D1B14'/%3E%3Ccircle cx='18' cy='20' r='9' fill='%23C68642'/%3E%3Ccircle cx='46' cy='20' r='9' fill='%23C68642'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23D4955A'/%3E%3Cellipse cx='32' cy='40' rx='11' ry='8' fill='%23F6DFC5'/%3E%3Ccircle cx='25' cy='30' r='2.8' fill='%231C1917'/%3E%3Ccircle cx='39' cy='30' r='2.8' fill='%231C1917'/%3E%3Cellipse cx='32' cy='37' rx='4' ry='2.8' fill='%233E2723'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,18 +29,34 @@
       --accent-2: #E11D48;
       --border: rgba(146, 64, 14, 0.16);
       --shadow: 0 18px 42px rgba(67, 20, 7, 0.10);
+      --scene-filter: none;
     }
 
-    body.time-morning { --bg-top: #FFF7ED; --bg-bot: #FED7AA; }
-    body.time-afternoon { --bg-top: #F0F9FF; --bg-bot: #FEF3C7; }
-    body.time-sunset { --bg-top: #FFEDD5; --bg-bot: #FBCFE8; }
+    body.time-morning {
+      --bg-top: #FFF7ED;
+      --bg-bot: #FED7AA;
+      --scene-filter: brightness(1.04) saturate(1.06);
+    }
+    body.time-afternoon {
+      --bg-top: #F0F9FF;
+      --bg-bot: #FEF3C7;
+      --scene-filter: brightness(1.02) contrast(1.02);
+    }
+    body.time-sunset {
+      --bg-top: #FFEDD5;
+      --bg-bot: #FBCFE8;
+      --scene-filter: sepia(0.14) saturate(1.18) brightness(0.98);
+    }
     body.time-night {
-      --bg-top: #0F172A; --bg-bot: #1E1B4B;
+      --bg-top: #0F172A;
+      --bg-bot: #1E1B4B;
       --surface: rgba(24, 24, 42, 0.88);
       --surface-solid: #18182B;
-      --ink: #FAF5F0; --muted: #CBD5E1;
+      --ink: #FAF5F0;
+      --muted: #CBD5E1;
       --border: rgba(251, 191, 36, 0.22);
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --scene-filter: brightness(0.84) contrast(1.08) saturate(1.06);
     }
 
     * { box-sizing: border-box; }
@@ -143,7 +160,7 @@
     }
 
     .main-grid {
-      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px;
+      display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 20px;
       padding: 16px 0 28px; align-items: start;
     }
     @media (max-width: 940px) { .main-grid { grid-template-columns: 1fr; } }
@@ -174,12 +191,45 @@
       border-color: transparent; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
     }
 
+    /* Living Pixar 3D Cinema Frame */
     .stage-frame {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 290px;
-      border-radius: 18px; overflow: hidden; background: #1E1B18;
+      position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 260px;
+      border-radius: 18px; overflow: hidden; background: #1C1410;
       border: 2px solid var(--border);
     }
-    #worldCanvas { width: 100%; height: 100%; display: block; }
+    .stage-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: var(--scene-filter);
+      transition: opacity 0.28s ease, filter 0.6s ease;
+      animation: kenBurns 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      100% { transform: scale(1.06) translate(-1%, -0.8%); }
+    }
+    .stage-img.swapping { opacity: 0.25; }
+
+    /* Atmospheric real-world time tint over scene */
+    .stage-atmosphere {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      transition: background 0.6s ease;
+    }
+    body.time-morning .stage-atmosphere {
+      background: radial-gradient(circle at 18% 12%, rgba(254, 240, 138, 0.22), transparent 55%),
+                  linear-gradient(180deg, rgba(0,0,0,0.16) 0%, transparent 28%, transparent 56%, rgba(18, 10, 6, 0.72) 100%);
+    }
+    body.time-afternoon .stage-atmosphere {
+      background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, transparent 28%, transparent 56%, rgba(18, 10, 6, 0.70) 100%);
+    }
+    body.time-sunset .stage-atmosphere {
+      background: radial-gradient(circle at 82% 16%, rgba(251, 146, 60, 0.26), transparent 55%),
+                  linear-gradient(180deg, rgba(67, 20, 7, 0.20) 0%, transparent 32%, transparent 54%, rgba(28, 10, 6, 0.76) 100%);
+    }
+    body.time-night .stage-atmosphere {
+      background: radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.42) 80%),
+                  linear-gradient(180deg, rgba(15, 23, 42, 0.44) 0%, transparent 30%, transparent 52%, rgba(10, 10, 22, 0.82) 100%);
+    }
 
     .stage-top-hud {
       position: absolute; top: 10px; left: 10px; right: 10px;
@@ -187,10 +237,10 @@
       pointer-events: none; z-index: 4;
     }
     .hud-chip {
-      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.74); backdrop-filter: blur(8px);
       color: #FFF; padding: 5px 11px; border-radius: 999px;
       font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
     }
 
     .hotspot {
@@ -198,7 +248,7 @@
       background: rgba(255, 255, 255, 0.94); color: #1C1917;
       border: 2px solid #EA580C; border-radius: 999px;
       padding: 4px 10px; font-size: 0.7rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+      cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,0.34);
       display: inline-flex; align-items: center; gap: 4px;
       animation: bob 2.6s ease-in-out infinite;
       transition: transform 0.15s, background 0.15s;
@@ -214,9 +264,9 @@
       display: flex; flex-direction: column; gap: 6px; pointer-events: none;
     }
     .bubble {
-      max-width: 90%; padding: 10px 14px; border-radius: 16px;
-      font-size: 0.86rem; line-height: 1.4; font-weight: 600;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30);
+      max-width: 90%; padding: 10px 15px; border-radius: 16px;
+      font-size: 0.87rem; line-height: 1.42; font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes popIn {
@@ -243,7 +293,7 @@
     }
 
     .float-emoji {
-      position: absolute; z-index: 10; font-size: 1.65rem; pointer-events: none;
+      position: absolute; z-index: 10; font-size: 1.7rem; pointer-events: none;
       animation: floatUp 1.3s ease-out forwards;
     }
     @keyframes floatUp {
@@ -354,10 +404,7 @@
     }
     .ep-card:hover { transform: translateY(-3px); border-color: var(--accent); }
     .ep-card.current { border: 2px solid var(--accent); box-shadow: 0 10px 24px rgba(234, 88, 12, 0.18); }
-    .ep-banner {
-      height: 76px; padding: 12px; display: flex; align-items: center; justify-content: space-between;
-      color: #FFF; font-size: 2rem;
-    }
+    .ep-thumb { width: 100%; height: 124px; object-fit: cover; display: block; }
     .ep-card-body { padding: 11px 13px; }
     .ep-card-day { font-size: 0.68rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
     .ep-card-title { font-size: 0.88rem; font-weight: 800; margin: 3px 0; line-height: 1.3; }
@@ -405,8 +452,8 @@
         <span>•</span>
         <span style="color:var(--accent);">New Funny Story Every Midnight</span>
       </div>
-      <h1>Welcome to Golu &amp; Mishi’s Living Digital House</h1>
-      <p>A real-time animated husband-wife world synced to your clock &amp; calendar. Watch today’s unique funny episode, walk through all 6 rooms of their house, and come back tomorrow for the next chapter!</p>
+      <h1>Welcome to Golu &amp; Mishi’s Real Digital House</h1>
+      <p>A living husband-wife digital world synced to your real-world clock &amp; calendar. Watch today’s unique funny episode, step inside all 6 rooms of their house, and come back tomorrow for the next chapter!</p>
       <div class="ticker-bar">
         <span class="ticker-tag">LIVE RIGHT NOW</span>
         <span id="liveActivityText">Checking what Golu &amp; Mishi are up to...</span>
@@ -416,7 +463,7 @@
 
   <main class="container">
     <div class="main-grid">
-      <!-- LEFT: LIVE ANIMATED 60FPS HOUSE STAGE -->
+      <!-- LEFT: LIVING 3D CINEMA STAGE -->
       <section class="card">
         <div class="room-tabs" id="roomTabs">
           <button type="button" class="room-tab active" data-room="episode">🎬 Today’s Episode</button>
@@ -429,7 +476,8 @@
         </div>
 
         <div class="stage-frame" id="stageFrame">
-          <canvas id="worldCanvas" aria-label="Live animated digital house of Golu and Mishi"></canvas>
+          <img id="stageImg" class="stage-img" src="/assets/world/entryway.jpg" alt="Golu and Mishi inside their cozy house" />
+          <div class="stage-atmosphere"></div>
 
           <div class="stage-top-hud">
             <div class="hud-chip" id="stageRoomHud">🚪 Entryway • Live</div>
@@ -450,10 +498,10 @@
         </div>
 
         <div class="care-grid">
-          <button type="button" class="care-btn" data-act="chai"><span class="ico">☕</span>Serve Adrak Chai</button>
-          <button type="button" class="care-btn" data-act="maggi"><span class="ico">🍜</span>Drop Midnight Maggi</button>
-          <button type="button" class="care-btn" data-act="bow"><span class="ico">🎀</span>Compliment Mishi</button>
           <button type="button" class="care-btn" data-act="shirt"><span class="ico">👕</span>Blue Shirt Trick!</button>
+          <button type="button" class="care-btn" data-act="maggi"><span class="ico">🍜</span>Drop Midnight Maggi</button>
+          <button type="button" class="care-btn" data-act="remote"><span class="ico">📺</span>Steal TV Remote</button>
+          <button type="button" class="care-btn" data-act="chai"><span class="ico">☕</span>Serve Balcony Chai</button>
         </div>
       </section>
 
@@ -534,100 +582,107 @@
 
   <script>
     (function() {
+      var IMAGES = {
+        exterior: '/assets/world/house-exterior.jpg',
+        entryway: '/assets/world/entryway.jpg',
+        entryway_shirt: '/assets/world/entryway-shirt.jpg',
+        kitchen: '/assets/world/kitchen.jpg',
+        livingroom: '/assets/world/livingroom.jpg',
+        bedroom: '/assets/world/bedroom.jpg',
+        balcony: '/assets/world/balcony.jpg'
+      };
+
+      // Preload all 7 Pixar 3D scenes for instant transitions
+      Object.keys(IMAGES).forEach(function(k) { var p = new Image(); p.src = IMAGES[k]; });
+
       var ROOMS = {
         exterior: {
           name: '🏡 Honeybee Cottage',
-          grad: 'linear-gradient(135deg,#0284C7,#EA580C)',
-          icon: '🏡',
-          intro: { who: 'narrator', text: '🏡 House No. 14, Honeybee Lane — synced live with real-world sky! Tap any room tag on the house to walk inside.' },
+          img: IMAGES.exterior,
+          intro: { who: 'narrator', text: '🏡 Welcome to House No. 14, Honeybee Lane! Tap any glowing room tag on their house to step inside.' },
           hotspots: [
-            { x: 50, y: 66, label: '🚪 Entryway', go: 'entryway' },
-            { x: 27, y: 62, label: '🛋️ Living', go: 'livingroom' },
-            { x: 73, y: 62, label: '🍳 Kitchen', go: 'kitchen' },
-            { x: 50, y: 36, label: '🌅 Balcony', go: 'balcony' },
-            { x: 28, y: 38, label: '🛏️ Bedroom', go: 'bedroom' }
+            { x: 51, y: 66, label: '🚪 Entryway', go: 'entryway' },
+            { x: 34, y: 62, label: '🛋️ Living', go: 'livingroom' },
+            { x: 74, y: 62, label: '🍳 Kitchen', go: 'kitchen' },
+            { x: 56, y: 38, label: '🌅 Balcony', go: 'balcony' },
+            { x: 34, y: 38, label: '🛏️ Bedroom', go: 'bedroom' }
           ]
         },
         entryway: {
           name: '🚪 Walnut Entryway',
-          grad: 'linear-gradient(135deg,#92400E,#B45309)',
-          icon: '🚪',
-          intro: { who: 'mishi', text: 'Every time Golu walks past this wooden shoe bench, a brand-new comedy starts 😂' },
+          img: IMAGES.entryway,
+          intro: { who: 'mishi', text: 'Every time Golu walks past this wooden hallway bench, a brand-new comedy starts 😂' },
           hotspots: [
-            { x: 30, y: 48, label: '👕 Shirt Trick', who: 'golu', pose: 'shirt_trick', text: 'Ta-daa!! Look Mishi, I pulled my blue polo over my head—now my belly is invisible!!' },
-            { x: 70, y: 45, label: '🎀 Pink Bow', who: 'mishi', pose: 'giggle', text: 'Hands off the pink bow! It took 12 minutes to get this exact angle right!' },
-            { x: 78, y: 72, label: '👟 Secret Stash', who: 'golu', pose: 'cheeky', text: 'Shhh... I hid chocolate biscuits behind my slippers in the drawer. Don’t tell Mishi!' }
+            { x: 37, y: 45, label: '👕 Shirt Trick!', who: 'golu', img: IMAGES.entryway_shirt, text: 'Ta-daa!! Look Mishi, I pulled my blue polo over my head — now my belly is completely invisible!!' },
+            { x: 64, y: 36, label: '🎀 Pink Bow', who: 'mishi', img: IMAGES.entryway, text: 'Hands off the pink bow! It took 12 minutes to get this exact angle right!' },
+            { x: 76, y: 74, label: '👟 Secret Drawer', who: 'golu', img: IMAGES.entryway, text: 'Shhh... I hid chocolate biscuits behind my slippers in that drawer. Don’t tell Mishi!' }
           ]
         },
         kitchen: {
           name: '🍳 Cozy Kitchen',
-          grad: 'linear-gradient(135deg,#D97706,#EA580C)',
-          icon: '🍳',
-          intro: { who: 'golu', text: 'Welcome to the kitchen—where Mishi says "I’m not hungry" and then eats 90% of my noodles.' },
+          img: IMAGES.kitchen,
+          intro: { who: 'golu', text: 'Welcome to the crime scene where Mishi says "I’m not hungry" and then eats 95% of my noodles.' },
           hotspots: [
-            { x: 50, y: 58, label: '🍜 Noodle Bowl', who: 'mishi', pose: 'noodle_steal', text: 'I only took ONE bite... okay ONE giant fork... okay I ate the whole bowl. Love you!' },
-            { x: 24, y: 46, label: '☕ Chai Kettle', who: 'golu', pose: 'chai', text: 'Extra ginger, crushed elaichi, and praying the milk doesn’t boil over!' },
-            { x: 78, y: 34, label: '🍪 Cookie Jar', who: 'mishi', pose: 'giggle', text: 'Top shelf cashew cookies—officially protected from 2 AM Golu raids.' }
+            { x: 44, y: 68, label: '🍜 Last Noodle', who: 'mishi', text: 'I only took ONE bite... okay ONE giant fork... okay I ate the whole bowl. Love you!' },
+            { x: 55, y: 58, label: '☕ Chai Kettle', who: 'golu', text: 'Secret recipe: extra ginger, crushed elaichi, and pretending I didn’t spill milk on the counter.' },
+            { x: 75, y: 36, label: '🎀 Innocent Smile', who: 'mishi', text: 'Look at this face. Could I EVER steal your midnight Maggi? ...Yes. Yes I could.' }
           ]
         },
         livingroom: {
           name: '🛋️ Living Room',
-          grad: 'linear-gradient(135deg,#0F766E,#D97706)',
-          icon: '🛋️',
-          intro: { who: 'mishi', text: 'Official Battlefield of the TV Remote & Friday Night Movie Debate.' },
+          img: IMAGES.livingroom,
+          intro: { who: 'mishi', text: 'Official Battlefield of the TV Remote & Friday Night Movie Selection.' },
           hotspots: [
-            { x: 65, y: 38, label: '📺 TV Remote', who: 'mishi', pose: 'remote_war', text: 'Too slow, chubby bear! Tonight we watch MY cozy drama, not 2011 cricket highlights!' },
-            { x: 30, y: 58, label: '🛋️ Golu’s Spot', who: 'golu', pose: 'sleepy', text: 'This sofa corner has my exact shape memory. Instant nap guaranteed in 4 minutes.' },
-            { x: 50, y: 74, label: '🍿 Popcorn', who: 'narrator', pose: 'normal', text: '🍿 Empty popcorn bowl detected. Both bears blame each other.' }
+            { x: 62, y: 30, label: '📺 TV Remote', who: 'mishi', text: 'Too slow, chubby bear! Tonight we watch MY cozy drama, not 2011 cricket highlights!' },
+            { x: 36, y: 44, label: '🐻 Golu Lunge', who: 'golu', text: 'Just 5 minutes! Last over highlights are on — pass the remote nicely!' },
+            { x: 48, y: 76, label: '🍿 Popcorn Bowl', who: 'narrator', text: '🍿 Full popcorn bowl right in the danger zone of a flying husband bear!' }
           ]
         },
         bedroom: {
           name: '🛏️ Cozy Bedroom',
-          grad: 'linear-gradient(135deg,#312E81,#7C3AED)',
-          icon: '🛏️',
-          intro: { who: 'golu', text: 'Welcome to Antarctica: AC at 18°C and Mishi owns 94% of the fluffy blanket.' },
+          img: IMAGES.bedroom,
+          intro: { who: 'golu', text: 'Welcome to Antarctica: AC set to 18°C and Mishi owns 94% of the fluffy duvet.' },
           hotspots: [
-            { x: 36, y: 52, label: '🛌 Blanket 94%', who: 'mishi', pose: 'blanket_war', text: 'Zzz... *tightens blanket burrito by another 5 inches* ...still chilly, Golu!' },
-            { x: 74, y: 50, label: '🥶 Golu’s 6%', who: 'golu', pose: 'blanket_war', text: 'I am covering ONLY my left elbow right now. Send warm chai immediately.' },
-            { x: 18, y: 36, label: '💡 Lamp', who: 'narrator', pose: 'blanket_war', text: '💡 Soft bedside glow — Mishi says "last Reel" every 20 minutes.' }
+            { x: 46, y: 40, label: '🛌 Blanket 94%', who: 'mishi', text: 'Zzz... *tightens blanket burrito by another 5 inches* ...still chilly, Golu!' },
+            { x: 74, y: 48, label: '🥶 Golu’s 6%', who: 'golu', text: 'I am literally clutching a single triangle of cotton right now. Send warm chai.' },
+            { x: 19, y: 34, label: '💡 Bedside Lamp', who: 'narrator', text: '💡 Warm lamp glows softly — Mishi says "one last Reel" every 20 minutes.' }
           ]
         },
         balcony: {
           name: '🌅 Golden Balcony',
-          grad: 'linear-gradient(135deg,#EA580C,#DB2777)',
-          icon: '🌅',
-          intro: { who: 'mishi', text: 'Our favourite corner of the world — fairy lights, hot chai & endless gossip.' },
+          img: IMAGES.balcony,
+          intro: { who: 'mishi', text: 'Our favourite corner of the whole world — golden sunset, fairy lights & endless chai gossip.' },
           hotspots: [
-            { x: 50, y: 54, label: '☕ Clink Mugs', who: 'golu', pose: 'chai_clink', text: 'Cheers to fighting over blankets, noodles & remotes... and still being best friends! ❤️' },
-            { x: 25, y: 26, label: '✨ Fairy Lights', who: 'mishi', pose: 'chai_clink', text: 'Golu spent 2 hours untangling these fairy lights just to see me smile!' },
-            { x: 78, y: 34, label: '🌆 Real Sky', who: 'narrator', pose: 'chai_clink', text: '✨ The balcony sky matches your real-world time of day right now!' }
+            { x: 49, y: 50, label: '☕ Clink Mugs', who: 'golu', text: 'Cheers to fighting over blankets, noodles & remotes... and still being best friends! ❤️' },
+            { x: 79, y: 32, label: '✨ Fairy Lights', who: 'mishi', text: 'Golu spent 2 hours untangling these fairy lights just to see me smile!' },
+            { x: 66, y: 34, label: '🎀 Sunset Smile', who: 'mishi', text: 'Best husband in the whole neighborhood — even when he forgets the coriander!' }
           ]
         }
       };
 
       var HOURLY_LIFE = [
-        '🌙 12 AM: Both swore "sleeping early tonight", both are awake sending each other Reels.',
-        '❄️ 1 AM: Golu is gently pulling back 3 inches of blanket without waking Mishi.',
-        '😴 2 AM: Golu is snoring like a tractor; Mishi just poked his cheek to reset him.',
-        '🌙 3 AM: Peaceful silence in Honeybee Lane. Golu is dreaming about hot samosas.',
-        '🌙 4 AM: Mishi stole the last corner of the quilt. Golu is hugging a cushion.',
+        '🌙 12 AM: Both swore "sleeping early tonight", both are wide awake sending each other Reels.',
+        '❄️ 1 AM: Golu is gently pulling back 3 inches of duvet without waking Mishi.',
+        '😴 2 AM: Golu is snoring softly; Mishi just poked his cheek to reset him.',
+        '🌙 3 AM: Peaceful silence on Honeybee Lane. Golu is dreaming about hot samosas.',
+        '🌙 4 AM: Mishi claimed the final corner of the blanket. Golu is hugging a pillow.',
         '🌅 5 AM: Cool morning breeze on the balcony. Birds are waking up outside.',
         '⏰ 6 AM: Alarm #1 rang. Golu snoozed it with Olympic-level reflexes.',
         '⏰ 7 AM: Alarm #5 rang. Mishi is awake; Golu says "5 more minutes" for the 4th time.',
-        '☕ 8 AM: Adrak chai is boiling in the kitchen! Morning sunlight hits the hallway.',
+        '☕ 8 AM: Adrak chai is boiling in the kitchen! Morning sunlight hits the wooden hallway.',
         '🍳 9 AM: Breakfast debate: Aloo paratha vs. "we are eating healthy oats today".',
         '💼 10 AM: Golu pretends to be super busy while secretly munching roasted makhana.',
         '🪴 11 AM: Mishi waters balcony plants and hands Golu a 7-item grocery list.',
         '🛒 12 PM: Golu went to buy coriander and returned with mango ice cream and no coriander.',
-        '🍛 1 PM: Lunch time in the cozy kitchen! Heavy dal-chawal aroma fills the house.',
+        '🍛 1 PM: Lunch time in the cozy kitchen! Warm dal-chawal aroma fills the house.',
         '😴 2 PM: Post-lunch power nap on the sofa. Do not disturb the bears!',
         '📱 3 PM: Mishi rearranges living room cushions; Golu asks "didn’t it look the same?"',
         '🫖 4 PM: Evening snack alarm activates inside Golu’s stomach automatically.',
         '🌅 5 PM: Balcony fairy lights prep! Tea kettle is whistling again.',
-        '☕ 6 PM: Golden-hour chai & gossip session on the balcony chairs.',
+        '☕ 6 PM: Golden-hour chai & gossip session on the balcony wicker chairs.',
         '📺 7 PM: The daily 25-minute search for "what to watch during dinner" begins.',
         '🍲 8 PM: Dinner prep! Golu is officially assigned to onion chopping (with dramatic tears).',
-        '🛋️ 9 PM: Living room couch potato mode — wrestling gently over the TV remote.',
+        '🛋️ 9 PM: Living room couch potato mode — wrestling playfully over the TV remote.',
         '🍜 10 PM: Sudden midnight Maggi craving! Mishi says "I’m full" (she is NOT).',
         '🛌 11 PM: Bedtime negotiations: AC temperature war between 18°C and 24°C.'
       ];
@@ -639,10 +694,10 @@
           desc: 'Golu & Mishi vowed to party till midnight on their balcony. Sleepy reality had other plans.',
           poll: 'Will they actually make it to 12:00 AM?',
           beats: [
-            { who: 'golu', pose: 'chai_clink', fx: '🎉 PARTY MODE', text: 'Tonight we stay up till 2 AM! I got sparkling juice, fairy lights & snacks!' },
-            { who: 'mishi', pose: 'chai_clink', fx: '✨ EXCITED', text: 'Yes!! 2027 is going to be our most energetic year ever!' },
-            { who: 'narrator', pose: 'sleepy', fx: '⏰ 10:15 PM', text: '90 minutes later... both are wrapped in shawls yawning on the balcony chairs.' },
-            { who: 'golu', pose: 'sleepy', fx: '😴 HAPPY 2027', text: 'Quick, wish me Happy New Year at 10:18 PM — in Australia it’s already midnight! Goodnight! 😂' }
+            { who: 'golu', img: IMAGES.balcony, fx: '🎉 PARTY MODE', text: 'Tonight we stay up till 2 AM! I got hot chai, fairy lights & snacks!' },
+            { who: 'mishi', img: IMAGES.balcony, fx: '✨ EXCITED', text: 'Yes!! 2027 is going to be our most energetic year ever!' },
+            { who: 'narrator', img: IMAGES.bedroom, fx: '⏰ 10:15 PM', text: '90 minutes later... both are already in bed fighting over the duvet.' },
+            { who: 'golu', img: IMAGES.bedroom, fx: '😴 HAPPY 2027', text: 'Quick, wish me Happy New Year at 10:18 PM — in Australia it’s already midnight! Goodnight! 😂' }
           ]
         },
         '01-01': {
@@ -651,10 +706,10 @@
           desc: 'Day 1 of their brand-new 2027 fitness resolution lasts a record-breaking 14 minutes.',
           poll: 'Whose fault was skipping the walk?',
           beats: [
-            { who: 'golu', pose: 'cheeky', fx: '💪 DAY 1', text: 'New year, new us! Look, I wore my blue polo and stretched my left paw!' },
-            { who: 'mishi', pose: 'giggle', fx: '🤨 SKEPTICAL', text: 'Golu, you are literally sitting on the shoe bench eating a leftover laddoo.' },
-            { who: 'golu', pose: 'shirt_trick', fx: '🧠 LOGIC 100', text: 'It’s pre-workout carbs! Plus it’s chilly—we shouldn’t risk catching a cold on Day 1!' },
-            { who: 'mishi', pose: 'giggle', fx: '😂 DEAL', text: 'True. Let’s start our fitness journey next Monday. Put the chai kettle on!' }
+            { who: 'golu', img: IMAGES.entryway, fx: '💪 DAY 1', text: 'New year, new us! Look, I wore my blue polo and stretched my left paw!' },
+            { who: 'mishi', img: IMAGES.entryway, fx: '🤨 SKEPTICAL', text: 'Golu, you are literally eyeing the biscuit drawer by the shoe bench.' },
+            { who: 'golu', img: IMAGES.entryway_shirt, fx: '🧠 LOGIC 100', text: '*Pulls polo over head* See?! Instant six-pack illusion! Plus it’s too chilly outside!' },
+            { who: 'mishi', img: IMAGES.balcony, fx: '😂 DEAL', text: 'True. Let’s start our fitness journey next Monday. Come clink chai mugs on the balcony!' }
           ]
         },
         '02-14': {
@@ -663,10 +718,10 @@
           desc: 'Golu bought Mishi an expensive box of Valentine’s chocolates. Half of it vanished before noon.',
           poll: 'Was Golu "quality-testing" or guilty?',
           beats: [
-            { who: 'mishi', pose: 'noodle_steal', fx: '💝 GIFT TIME', text: 'Aww Golu, chocolates!! Wait... why is the seal broken and 4 pieces missing?!' },
-            { who: 'golu', pose: 'shocked', fx: '😳 SWEATING', text: 'I was checking if any were poisoned! A good husband always takes risks for his wife!' },
-            { who: 'mishi', pose: 'giggle', fx: '🕵️‍♀️ DETECTIVE', text: 'You checked FOUR different flavours?! Even the dark hazelnut one?!' },
-            { who: 'golu', pose: 'chai', fx: '❤️ SMOOTH', text: 'Only the sweetest ones survived—just like you! (Please don’t ban me from dinner.)' }
+            { who: 'mishi', img: IMAGES.kitchen, fx: '💝 GIFT TIME', text: 'Aww Golu, chocolates!! Wait... why is the seal broken and 4 pieces missing?!' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '😳 SWEATING', text: 'I was checking if any were stale! A good husband always takes risks for his wife!' },
+            { who: 'mishi', img: IMAGES.entryway, fx: '🕵️‍♀️ DETECTIVE', text: 'You checked FOUR different flavours?! Even the dark hazelnut one?!' },
+            { who: 'golu', img: IMAGES.balcony, fx: '❤️ SMOOTH', text: 'Only the sweetest ones survived — just like you! Now let’s share chai on the balcony!' }
           ]
         }
       };
@@ -675,13 +730,13 @@
         {
           title: 'The Blue Shirt Ghost Illusion',
           room: 'entryway',
-          desc: 'Golu tried a bold hallway comedy trick with his blue polo to make Mishi laugh after a long day.',
+          desc: 'Golu tried his iconic hallway comedy trick with his blue polo to make Mishi laugh after a long day.',
           poll: 'Did Golu’s trick work on Mishi?',
           beats: [
-            { who: 'golu', pose: 'cheeky', fx: '🤫 SNEAK 100', text: 'Watch closely, Mishi! I’m about to do a magic trick that makes my tummy disappear!' },
-            { who: 'mishi', pose: 'normal', fx: '👀 WAITING', text: 'Okay, I’m sitting right here on the bench. Impress me, magician bear.' },
-            { who: 'golu', pose: 'shirt_trick', fx: '👻 POOF!', text: '*Pulls blue polo straight over his head* Ta-daa!! Completely invisible!!' },
-            { who: 'mishi', pose: 'giggle', fx: '😂 BUSTED', text: 'Golu, your giant caramel belly is STILL right there in full HD! Put your shirt down!! 😂' }
+            { who: 'golu', img: IMAGES.entryway, fx: '🤫 SNEAK 100', text: 'Watch closely, Mishi! I’m about to do a magic trick that makes my tummy disappear!' },
+            { who: 'mishi', img: IMAGES.entryway, fx: '👀 WAITING', text: 'Okay, I’m sitting right here on the bench. Impress me, magician bear!' },
+            { who: 'golu', img: IMAGES.entryway_shirt, fx: '👻 POOF!', text: '*Pulls blue polo straight over his head* Ta-daa!! Completely invisible!!' },
+            { who: 'mishi', img: IMAGES.entryway_shirt, fx: '😂 BUSTED', text: 'Golu, your giant fuzzy belly is STILL right there in full 4K!! Put your shirt down!! 😂' }
           ]
         },
         {
@@ -690,10 +745,10 @@
           desc: 'Mishi swore she was completely full. Ten minutes later, Golu’s hot midnight noodles disappeared.',
           poll: 'Should Golu always cook 2 packets?',
           beats: [
-            { who: 'golu', pose: 'chai', fx: '🍜 COOKING', text: 'Making masala Maggi! Want me to make two packets for us?' },
-            { who: 'mishi', pose: 'normal', fx: '🙅‍♀️ FULL', text: 'Nooo, I’m super full! Don’t waste it—maybe I’ll just taste ONE tiny spoon.' },
-            { who: 'narrator', pose: 'noodle_steal', fx: '⏳ 3 MINS LATER', text: 'Golu turns around for 12 seconds to grab a napkin...' },
-            { who: 'golu', pose: 'shocked', fx: '😱 BETRAYAL', text: 'MISHI! There is literally ONE single noodle left!! You said ONE bite!!' }
+            { who: 'golu', img: IMAGES.kitchen, fx: '🍜 COOKING', text: 'Making masala Maggi! Want me to make two packets for us?' },
+            { who: 'mishi', img: IMAGES.kitchen, fx: '🙅‍♀️ FULL', text: 'Nooo, I’m super full! Don’t waste it — maybe I’ll just taste ONE tiny fork.' },
+            { who: 'narrator', img: IMAGES.kitchen, fx: '⏳ 3 MINS LATER', text: 'Golu turns around for 12 seconds to check the boiling chai kettle...' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '😱 BETRAYAL', text: 'MISHI! There is literally ONE single noodle left!! You said ONE bite!!' }
           ]
         },
         {
@@ -702,10 +757,10 @@
           desc: 'A high-stakes Olympic wrestling match on the sofa over what to watch after dinner.',
           poll: 'Who deserves the TV remote tonight?',
           beats: [
-            { who: 'golu', pose: 'normal', fx: '🏏 MATCH DAY', text: 'Just 5 minutes! Last over highlights are on—pass the remote nicely!' },
-            { who: 'mishi', pose: 'remote_war', fx: '👑 QUEEN', text: 'You said "5 minutes" three episodes ago! Tonight is MY cozy drama night!' },
-            { who: 'golu', pose: 'remote_war', fx: '🤸 LUNGE!', text: '*Dives across the entire beige sofa like a goalkeeper* Almost... got... it!' },
-            { who: 'mishi', pose: 'remote_war', fx: '😂 VICTORY', text: '*Lifts remote 2 inches higher* Too slow, chubby bear! Go fetch the popcorn!' }
+            { who: 'golu', img: IMAGES.livingroom, fx: '🏏 MATCH DAY', text: 'Just 5 minutes! Last over highlights are on — pass the remote nicely!' },
+            { who: 'mishi', img: IMAGES.livingroom, fx: '👑 QUEEN', text: 'You said "5 minutes" three episodes ago! Tonight is MY cozy drama night!' },
+            { who: 'golu', img: IMAGES.livingroom, fx: '🤸 LUNGE!', text: '*Dives across the entire beige sofa past the popcorn* Almost... got... it!' },
+            { who: 'mishi', img: IMAGES.livingroom, fx: '😂 VICTORY', text: '*Lifts remote higher* Too slow, chubby bear! Pass the popcorn bowl!' }
           ]
         },
         {
@@ -714,10 +769,10 @@
           desc: 'At 1:00 AM, Mishi once again claims almost the entire duvet while setting the AC to Arctic mode.',
           poll: 'Should they buy two separate blankets?',
           beats: [
-            { who: 'golu', pose: 'blanket_war', fx: '🥶 SHIVERING', text: 'Mishi... can we please set the AC to 24°C? I can see my own breath.' },
-            { who: 'mishi', pose: 'blanket_war', fx: '❄️ COZY', text: 'No! 18°C is best for sleeping inside a fluffy blanket! *rolls 360° in duvet*' },
-            { who: 'golu', pose: 'blanket_war', fx: '📏 BORDER WAR', text: 'You took 94% of the blanket! I am covering ONE elbow and a thumb right now!' },
-            { who: 'mishi', pose: 'blanket_war', fx: '😴 PEACEFUL', text: 'Zzz... hold my cold paws to warm up then... zzz.' }
+            { who: 'golu', img: IMAGES.bedroom, fx: '🥶 SHIVERING', text: 'Mishi... can we please set the AC to 24°C? I can see my own breath.' },
+            { who: 'mishi', img: IMAGES.bedroom, fx: '❄️ COZY', text: 'No! 18°C is best for sleeping inside a fluffy duvet! *rolls 360° in blanket*' },
+            { who: 'golu', img: IMAGES.bedroom, fx: '📏 BORDER WAR', text: 'You took 94% of the blanket! I am literally clutching ONE tiny corner right now!' },
+            { who: 'mishi', img: IMAGES.bedroom, fx: '😴 PEACEFUL', text: 'Zzz... hold my cold paws to warm up then... zzz.' }
           ]
         },
         {
@@ -726,10 +781,10 @@
           desc: 'Golu went to the market with a 1-item list and returned with 5 bags of snacks and zero coriander.',
           poll: 'Did Golu still do a good job?',
           beats: [
-            { who: 'mishi', pose: 'normal', fx: '📋 CHECKING', text: 'Welcome back! Did you get the fresh dhaniya (coriander) I asked for?' },
-            { who: 'golu', pose: 'cheeky', fx: '😎 PROUD', text: 'Better! I got samosas, mango kulfi, spicy chips, AND a cute fridge magnet!' },
-            { who: 'mishi', pose: 'giggle', fx: '😑 STARE', text: 'Golu. Where. Is. The. Coriander.' },
-            { who: 'golu', pose: 'shirt_trick', fx: '🏃‍♂️ RETREAT', text: 'Oh look, vegetable uncle is calling! Back in 5 minutes!! *hides behind polo*' }
+            { who: 'mishi', img: IMAGES.entryway, fx: '📋 CHECKING', text: 'Welcome back! Did you get the fresh dhaniya (coriander) I asked for?' },
+            { who: 'golu', img: IMAGES.entryway, fx: '😎 PROUD', text: 'Better! I got hot samosas, mango kulfi, spicy chips, AND a cute fridge magnet!' },
+            { who: 'mishi', img: IMAGES.entryway, fx: '😑 STARE', text: 'Golu. Where. Is. The. Coriander.' },
+            { who: 'golu', img: IMAGES.entryway_shirt, fx: '🙈 HIDING', text: '*Pulls blue shirt over face* If I can’t see you, you can’t scold me! Going back now!!' }
           ]
         },
         {
@@ -738,10 +793,10 @@
           desc: 'A peaceful golden-hour chai debate on the balcony turns into a competitive romance battle.',
           poll: 'Who actually loves whom more?',
           beats: [
-            { who: 'mishi', pose: 'chai_clink', fx: '🌇 COZY', text: 'Would you still love me if I turned into a tiny grumpy potato?' },
-            { who: 'golu', pose: 'chai_clink', fx: '🤔 THINKING', text: 'Obviously! I’d make you the happiest, crispiest... wait no, NOT crispy!' },
-            { who: 'mishi', pose: 'chai_clink', fx: '🤨 ALERT', text: 'Excuse me?! Were you about to turn me into French fries?!' },
-            { who: 'golu', pose: 'chai_clink', fx: '☕ SAVED IT', text: 'Never! I’d build you a tiny velvet potato throne right here on the balcony! Cheers! ❤️' }
+            { who: 'mishi', img: IMAGES.balcony, fx: '🌇 COZY', text: 'Would you still love me if I turned into a tiny grumpy potato?' },
+            { who: 'golu', img: IMAGES.balcony, fx: '🤔 THINKING', text: 'Obviously! I’d make you the happiest, crispiest... wait no, NOT crispy!' },
+            { who: 'mishi', img: IMAGES.balcony, fx: '🤨 ALERT', text: 'Excuse me?! Were you about to turn me into French fries?!' },
+            { who: 'golu', img: IMAGES.balcony, fx: '☕ SAVED IT', text: 'Never! I’d build you a tiny velvet potato throne right here on the balcony! Cheers! ❤️' }
           ]
         },
         {
@@ -750,10 +805,10 @@
           desc: 'Golu watched one short DIY video and declared himself a certified home engineer.',
           poll: 'Should Mishi call the real plumber now?',
           beats: [
-            { who: 'golu', pose: 'chai', fx: '🔧 EXPERT', text: 'Don’t pay ₹300 to a plumber! I watched a 40-second Reel, I got this!' },
-            { who: 'mishi', pose: 'normal', fx: '😬 NERVOUS', text: 'Golu, why are you holding a butter knife and a hairdryer near the tap?' },
-            { who: 'narrator', pose: 'shocked', fx: '💦 SPLASH!', text: 'One dramatic turn later, the kitchen sink launches an indoor fountain.' },
-            { who: 'golu', pose: 'shocked', fx: '🚿 SOAKED', text: 'Good news: the tap stopped dripping! Bad news: we now own a waterfall.' }
+            { who: 'golu', img: IMAGES.kitchen, fx: '🔧 EXPERT', text: 'Don’t pay ₹300 to a plumber! I watched a 40-second Reel, I got this!' },
+            { who: 'mishi', img: IMAGES.kitchen, fx: '😬 NERVOUS', text: 'Golu, why are you holding a butter knife and a spoon near the sink?' },
+            { who: 'narrator', img: IMAGES.kitchen, fx: '💦 SPLASH!', text: 'One dramatic twist later, the kitchen tap launches a mini fountain.' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '🚿 SOAKED', text: 'Good news: the tap stopped dripping! Bad news: we now own an indoor waterfall.' }
           ]
         },
         {
@@ -762,10 +817,10 @@
           desc: 'They had to leave for a family dinner at 7:00 PM. It is now 7:45 PM.',
           poll: 'Whose timing is more chaotic?',
           beats: [
-            { who: 'golu', pose: 'normal', fx: '⌚ READY', text: 'I’ve been standing by the front door for 35 minutes! Are we leaving today?' },
-            { who: 'mishi', pose: 'giggle', fx: '🎀 POLISHING', text: 'Two minutes! Quick—does this pink bow look better 2 millimeters left or right?' },
-            { who: 'golu', pose: 'cheeky', fx: '🧠 TRAP', text: 'Uh... both look identical—WAIT NO, left! Definitely left! Gorgeous!' },
-            { who: 'mishi', pose: 'giggle', fx: '💅 SMILE', text: 'Good recovery! Wait, now let me match my slippers to the bow—3 more minutes!' }
+            { who: 'golu', img: IMAGES.entryway, fx: '⌚ READY', text: 'I’ve been standing by the front door for 35 minutes! Are we leaving today?' },
+            { who: 'mishi', img: IMAGES.entryway, fx: '🎀 POLISHING', text: 'Two minutes! Quick — does this pink bow look better 2 millimeters left or right?' },
+            { who: 'golu', img: IMAGES.entryway, fx: '🧠 TRAP', text: 'Uh... both look identical — WAIT NO, left! Definitely left! Gorgeous!' },
+            { who: 'mishi', img: IMAGES.exterior, fx: '💅 SMILE', text: 'Good recovery! Wait, let’s wave from the balcony first — 3 more minutes!' }
           ]
         },
         {
@@ -774,10 +829,10 @@
           desc: 'Golu moved one sofa pillow and demanded a royal feast as reward for "deep cleaning".',
           poll: 'Does moving 1 cushion count as cleaning?',
           beats: [
-            { who: 'mishi', pose: 'normal', fx: '🧹 SUNDAY', text: 'Teamwork! I’ll mop the rooms, you tidy up the living room sofa!' },
-            { who: 'golu', pose: 'sleepy', fx: '💪 ON IT', text: '*Picks up one cushion, straightens TV remote by 1 inch, collapses onto couch*' },
-            { who: 'golu', pose: 'sleepy', fx: '😮‍💨 EXHAUSTED', text: 'Phew! What a workout! Since I cleaned the whole hall, can we order paneer tikka?' },
-            { who: 'mishi', pose: 'remote_war', fx: '😂 CAUGHT', text: 'My step counter says you walked 11 steps total, Mr. Sweeper Bear!' }
+            { who: 'mishi', img: IMAGES.livingroom, fx: '🧹 SUNDAY', text: 'Teamwork! I’ll tidy the kitchen, you clean up the living room sofa!' },
+            { who: 'golu', img: IMAGES.livingroom, fx: '💪 ON IT', text: '*Straightens one beige cushion by 1 inch and dives onto the sofa*' },
+            { who: 'golu', img: IMAGES.livingroom, fx: '😮‍💨 EXHAUSTED', text: 'Phew! What a workout! Since I cleaned the whole hall, can we order paneer tikka?' },
+            { who: 'mishi', img: IMAGES.livingroom, fx: '😂 CAUGHT', text: 'My step counter says you walked 11 steps total, Mr. Sweeper Bear!' }
           ]
         },
         {
@@ -786,22 +841,10 @@
           desc: 'Mishi hears suspicious footsteps tiptoeing past the hallway at 2:14 AM.',
           poll: 'Let Golu eat the midnight gulab jamun?',
           beats: [
-            { who: 'narrator', pose: 'noodle_steal', fx: '🌙 2:14 AM', text: 'Soft tiptoes echo into the kitchen. The fridge door opens with a heroic glow...' },
-            { who: 'golu', pose: 'chai', fx: '🥷 NINJA', text: 'Just checking if the fridge light turns off when the door closes... purely scientific.' },
-            { who: 'mishi', pose: 'noodle_steal', fx: '🔦 BUSTED', text: '*Flips light ON* And why is there a gulab jamun in each paw, Einstein?' },
-            { who: 'golu', pose: 'shocked', fx: '😇 SMART', text: 'One is for YOU! I was literally bringing you midnight room service! Here!' }
-          ]
-        },
-        {
-          title: 'The "Nothing to Wear" Wardrobe Crisis',
-          room: 'bedroom',
-          desc: 'Mishi’s cupboard has 42 outfits, yet a national wardrobe emergency has been declared.',
-          poll: 'Is Golu allowed to joke about her closet?',
-          beats: [
-            { who: 'mishi', pose: 'blanket_war', fx: '😩 CRISIS', text: 'I literally have NOTHING to wear for Sunday brunch!' },
-            { who: 'golu', pose: 'blanket_war', fx: '👔 FACT CHECK', text: 'Honey, your clothes occupy 85% of the wardrobe. My 3 blue polos live in a shoebox!' },
-            { who: 'mishi', pose: 'blanket_war', fx: '✨ LOGIC', text: 'Everyone already saw those outfits in 2025! That’s ancient history!' },
-            { who: 'golu', pose: 'blanket_war', fx: '💳 SURRENDER', text: 'Fair point. Grab your purse, let’s go shopping—only if we stop for momos after!' }
+            { who: 'narrator', img: IMAGES.entryway, fx: '🌙 2:14 AM', text: 'Soft tiptoes echo down the walnut hallway toward the kitchen...' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '🥷 NINJA', text: 'Just checking if the fridge light turns off when the door closes... purely scientific.' },
+            { who: 'mishi', img: IMAGES.kitchen, fx: '🔦 BUSTED', text: '*Flips light ON* And why is there a gulab jamun in each paw, Einstein?' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '😇 SMART', text: 'One is for YOU! I was literally bringing you midnight room service! Here!' }
           ]
         },
         {
@@ -810,10 +853,10 @@
           desc: 'Three drops of rain fall outside Honeybee Lane. Golu immediately activates Pakora Law.',
           poll: 'Do 3 raindrops legally require pakoras?',
           beats: [
-            { who: 'golu', pose: 'chai_clink', fx: '🌧️ ALERT!', text: 'MISHI! Drop everything! One raindrop just hit the balcony railing!' },
-            { who: 'mishi', pose: 'chai_clink', fx: '🤨 CHECKING', text: 'Golu, the sun is still shining. That was water dripping from the AC pipe.' },
-            { who: 'golu', pose: 'chai_clink', fx: '🥟 LAWYER', text: 'Technically it is water falling from above! Constitutionally, we MUST fry pyaaz pakoras!' },
-            { who: 'mishi', pose: 'chai_clink', fx: '😂 SOLD', text: 'You are unstoppable. Go peel the onions while I heat the pan!' }
+            { who: 'golu', img: IMAGES.balcony, fx: '🌧️ ALERT!', text: 'MISHI! Drop everything! One raindrop just hit the balcony railing!' },
+            { who: 'mishi', img: IMAGES.balcony, fx: '🤨 CHECKING', text: 'Golu, the sun is still shining. That was water dripping from the plant pot.' },
+            { who: 'golu', img: IMAGES.balcony, fx: '🥟 LAWYER', text: 'Technically it is water falling from above! Constitutionally, we MUST fry pyaaz pakoras!' },
+            { who: 'mishi', img: IMAGES.kitchen, fx: '😂 SOLD', text: 'You are unstoppable. Go peel the onions while I heat the kettle!' }
           ]
         },
         {
@@ -822,10 +865,10 @@
           desc: 'One single mosquito enters the living room and turns the house into an action movie set.',
           poll: 'Rate Golu’s mosquito-hunting skills',
           beats: [
-            { who: 'mishi', pose: 'remote_war', fx: '🦟 ALERT!', text: 'GOLU! There’s a giant mosquito buzzing near my ear! Save me!' },
-            { who: 'golu', pose: 'remote_war', fx: '⚡ HERO', text: 'Stand back! *grabs electric racket like a lightsaber* I was born for this moment!' },
-            { who: 'narrator', pose: 'remote_war', fx: '💥 WHACK!', text: 'Golu leaps heroically, misses the mosquito, and knocks over two sofa cushions.' },
-            { who: 'mishi', pose: 'normal', fx: '👏 CLAP', text: '*Quietly claps mosquito with one paw* Got it. Good cardio session though, champ! 😂' }
+            { who: 'mishi', img: IMAGES.livingroom, fx: '🦟 ALERT!', text: 'GOLU! There’s a giant mosquito buzzing near my pink bow! Save me!' },
+            { who: 'golu', img: IMAGES.livingroom, fx: '⚡ HERO', text: 'Stand back! *dives across the sofa like an action hero* I was born for this!' },
+            { who: 'narrator', img: IMAGES.livingroom, fx: '💥 WHACK!', text: 'Golu leaps heroically, misses the mosquito, and nearly flips the popcorn bowl.' },
+            { who: 'mishi', img: IMAGES.livingroom, fx: '👏 CLAP', text: '*Quietly claps mosquito with one paw* Got it. Good cardio session though, champ! 😂' }
           ]
         },
         {
@@ -834,22 +877,22 @@
           desc: 'Golu surprises Mishi with "5-Star Pasta" using every single utensil they own.',
           poll: 'Worth the mountain of dirty dishes?',
           beats: [
-            { who: 'golu', pose: 'chai', fx: '👨‍🍳 CHEF GOLU', text: 'Sit back, my queen! Tonight Chef Golu is making 5-star creamy garlic pasta!' },
-            { who: 'mishi', pose: 'noodle_steal', fx: '😳 KITCHEN', text: 'Sweetie... it tastes AMAZING! Also why are 14 bowls and 3 pans in the sink?' },
-            { who: 'golu', pose: 'shocked', fx: '🎨 ART', text: 'True Michelin chefs cannot be restricted by dish-count limits!' },
-            { who: 'mishi', pose: 'giggle', fx: '❤️ SMILE', text: '10/10 taste! And 10/10 chance YOU are washing those 14 bowls while I supervise!' }
+            { who: 'golu', img: IMAGES.kitchen, fx: '👨‍🍳 CHEF GOLU', text: 'Sit back, my queen! Tonight Chef Golu is making 5-star creamy garlic pasta!' },
+            { who: 'mishi', img: IMAGES.kitchen, fx: '😳 KITCHEN', text: 'Sweetie... it tastes AMAZING! Also why are 14 bowls and 3 pans in the sink?' },
+            { who: 'golu', img: IMAGES.kitchen, fx: '🎨 ART', text: 'True Michelin chefs cannot be restricted by dish-count limits!' },
+            { who: 'mishi', img: IMAGES.balcony, fx: '❤️ SMILE', text: '10/10 taste! And 10/10 chance YOU are washing those 14 bowls after chai!' }
           ]
         },
         {
           title: 'The "Did You Turn Off The Geyser?" Panic',
-          room: 'entryway',
-          desc: 'They locked the front door, reached the gate... and the classic Indian couple panic hits.',
+          room: 'exterior',
+          desc: 'They locked the front door, reached the garden path... and the classic Indian couple panic hits.',
           poll: 'Was the geyser actually ON or OFF?',
           beats: [
-            { who: 'mishi', pose: 'normal', fx: '🚨 STOP!', text: 'Wait... did you turn off the bathroom geyser before locking the door?!' },
-            { who: 'golu', pose: 'cheeky', fx: '🤔 MEMORY', text: '100% yes! I definitely remember looking at the switch... wait, or was that yesterday?' },
-            { who: 'narrator', pose: 'normal', fx: '🔑 UNLOCKS DOOR', text: 'Both march back inside to check. The geyser switch was completely OFF.' },
-            { who: 'mishi', pose: 'giggle', fx: '😌 SAFE', text: 'Better safe than sorry! Now... wait—did you turn off the kitchen gas regulator?' }
+            { who: 'mishi', img: IMAGES.exterior, fx: '🚨 STOP!', text: 'Wait... did you turn off the bathroom geyser before locking the front door?!' },
+            { who: 'golu', img: IMAGES.entryway, fx: '🤔 MEMORY', text: '100% yes! I definitely remember looking at the switch... wait, or was that yesterday?' },
+            { who: 'narrator', img: IMAGES.entryway, fx: '🔑 UNLOCKS DOOR', text: 'Both march back inside to check. The geyser switch was completely OFF.' },
+            { who: 'mishi', img: IMAGES.exterior, fx: '😌 SAFE', text: 'Better safe than sorry! Now... wait — did you turn off the kitchen gas regulator?' }
           ]
         }
       ];
@@ -859,19 +902,16 @@
         timeOverride: 'auto',
         skyMode: 'morning',
         activeRoom: 'episode',
+        activeImg: IMAGES.entryway,
         currentEp: null,
         currentEpDayNum: 1,
         currentEpKey: '',
         beatIdx: 0,
-        poseOverride: null,
         autoTimer: null,
         meters: { cozy: 92, love: 98, chaos: 76 }
       };
 
-      var canvas = document.getElementById('worldCanvas');
-      var ctx = canvas.getContext('2d');
-
-      // Generate twinkling stars in page background
+      // Generate twinkling stars for night mode
       var skyEl = document.getElementById('skyParticles');
       for (var st = 0; st < 40; st++) {
         var dot = document.createElement('div');
@@ -882,525 +922,17 @@
         skyEl.appendChild(dot);
       }
 
-      // ================================================================
-      // 60 FPS ILLUSTRATED PIXAR-STYLE 2.5D CANVAS RENDERING ENGINE
-      // ================================================================
-      function drawSkyRect(c, x, y, w, h, t, mode) {
-        var g = c.createLinearGradient(x, y, x, y + h);
-        if (mode === 'morning') { g.addColorStop(0, '#60A5FA'); g.addColorStop(0.65, '#FDE68A'); g.addColorStop(1, '#FDBA74'); }
-        else if (mode === 'afternoon') { g.addColorStop(0, '#0284C7'); g.addColorStop(0.7, '#7DD3FC'); g.addColorStop(1, '#FEF9C3'); }
-        else if (mode === 'sunset') { g.addColorStop(0, '#4338CA'); g.addColorStop(0.5, '#F97316'); g.addColorStop(1, '#FDE047'); }
-        else { g.addColorStop(0, '#0B1120'); g.addColorStop(0.7, '#1E1B4B'); g.addColorStop(1, '#312E81'); }
-        c.fillStyle = g;
-        c.fillRect(x, y, w, h);
-
-        if (mode === 'night') {
-          for (var i = 0; i < 18; i++) {
-            var sx = x + ((i * 73) % 100) / 100 * w;
-            var sy = y + ((i * 37) % 65) / 100 * h;
-            var alpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i));
-            c.fillStyle = 'rgba(254, 243, 199, ' + alpha + ')';
-            c.beginPath(); c.arc(sx, sy, (i % 2) + 1.2, 0, Math.PI * 2); c.fill();
-          }
-          // Crescent Moon
-          c.fillStyle = '#FEF3C7';
-          c.beginPath(); c.arc(x + w * 0.8, y + h * 0.24, Math.min(w, h) * 0.085, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#141736';
-          c.beginPath(); c.arc(x + w * 0.825, y + h * 0.215, Math.min(w, h) * 0.072, 0, Math.PI * 2); c.fill();
-        } else {
-          // Glowing Sun
-          var sunY = mode === 'afternoon' ? y + h * 0.22 : y + h * 0.48;
-          var sunX = mode === 'morning' ? x + w * 0.22 : (mode === 'sunset' ? x + w * 0.78 : x + w * 0.55);
-          var sg = c.createRadialGradient(sunX, sunY, 4, sunX, sunY, Math.min(w, h) * 0.24);
-          sg.addColorStop(0, '#FFFBEB');
-          sg.addColorStop(0.35, '#FCD34D');
-          sg.addColorStop(1, 'rgba(251,191,36,0)');
-          c.fillStyle = sg;
-          c.beginPath(); c.arc(sunX, sunY, Math.min(w, h) * 0.24, 0, Math.PI * 2); c.fill();
-
-          // Drifting Clouds
-          c.fillStyle = 'rgba(255,255,255,0.75)';
-          for (var cl = 0; cl < 3; cl++) {
-            var cx = x + (((t * 14 + cl * 180) % (w + 120)) - 60);
-            var cy = y + h * (0.18 + cl * 0.14);
-            c.beginPath();
-            c.arc(cx, cy, 16, 0, Math.PI * 2);
-            c.arc(cx + 16, cy - 5, 20, 0, Math.PI * 2);
-            c.arc(cx + 34, cy, 15, 0, Math.PI * 2);
-            c.fill();
-          }
-        }
+      function setStageImage(src) {
+        var imgEl = document.getElementById('stageImg');
+        if (state.activeImg === src) return;
+        state.activeImg = src;
+        imgEl.classList.add('swapping');
+        setTimeout(function() {
+          imgEl.src = src;
+          imgEl.classList.remove('swapping');
+        }, 120);
       }
 
-      // Draw Chubby Caramel Husband Bear (Golu in Blue Polo & Cream Pants)
-      function drawGolu(c, x, y, sc, t, pose) {
-        c.save();
-        var bounce = Math.sin(t * 3.2) * 3;
-        var shiver = pose === 'blanket_war' ? Math.sin(t * 28) * 2.5 : 0;
-        c.translate(x + shiver, y + bounce);
-        c.scale(sc, sc);
-
-        // Soft floor shadow
-        c.fillStyle = 'rgba(0,0,0,0.22)';
-        c.beginPath(); c.ellipse(0, 78, 50, 11, 0, 0, Math.PI * 2); c.fill();
-
-        // Cream Lounge Pants + Paws
-        c.fillStyle = '#C88547'; // Bear feet
-        c.beginPath(); c.ellipse(-20, 74, 16, 8, 0, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.ellipse(20, 74, 16, 8, 0, 0, Math.PI * 2); c.fill();
-
-        c.fillStyle = '#F5EFE6';
-        c.strokeStyle = '#D6C7B2'; c.lineWidth = 2;
-        c.beginPath(); c.roundRect(-34, 34, 28, 38, 10); c.fill(); c.stroke();
-        c.beginPath(); c.roundRect(6, 34, 28, 38, 10); c.fill(); c.stroke();
-
-        // Round Chubby Body / Fur Belly
-        var furGrad = c.createRadialGradient(-10, 4, 8, 0, 12, 58);
-        furGrad.addColorStop(0, '#E3A363');
-        furGrad.addColorStop(0.7, '#B87237');
-        furGrad.addColorStop(1, '#8D5020');
-
-        if (pose === 'shirt_trick') {
-          // Hilarious reference pose: Blue polo pulled OVER head, chubby fuzzy belly exposed!
-          c.fillStyle = furGrad;
-          c.beginPath(); c.ellipse(0, 14, 46, 42, 0, 0, Math.PI * 2); c.fill();
-          // Lighter tummy patch
-          c.fillStyle = '#F0C08B';
-          c.beginPath(); c.ellipse(4, 18, 28, 26, 0, 0, Math.PI * 2); c.fill();
-          // Arms lifted holding polo over head
-          c.fillStyle = '#B87237';
-          c.beginPath(); c.ellipse(-38, -20, 14, 26, 0.4, 0, Math.PI * 2); c.fill();
-          c.beginPath(); c.ellipse(38, -20, 14, 26, -0.4, 0, Math.PI * 2); c.fill();
-          // Blue Polo draped like a funny ghost hood over his head!
-          var shirtGrad = c.createLinearGradient(-44, -90, 44, -15);
-          shirtGrad.addColorStop(0, '#60A5FA');
-          shirtGrad.addColorStop(1, '#2563EB');
-          c.fillStyle = shirtGrad;
-          c.beginPath();
-          c.moveTo(-46, -12);
-          c.quadraticCurveTo(-52, -78, 0, -90 + Math.sin(t * 5) * 4);
-          c.quadraticCurveTo(56, -78, 48, -14);
-          c.quadraticCurveTo(18, -24, 0, -14);
-          c.quadraticCurveTo(-22, -22, -46, -12);
-          c.closePath();
-          c.fill();
-          // Floppy shirt sleeve waving!
-          c.save();
-          c.translate(38, -56);
-          c.rotate(-0.4 + Math.sin(t * 7) * 0.25);
-          c.beginPath(); c.roundRect(0, -10, 38, 20, 10); c.fill();
-          c.restore();
-          c.restore();
-          return;
-        }
-
-        // Normal Blue Polo Shirt Torso
-        var poloGrad = c.createLinearGradient(-44, -22, 44, 44);
-        poloGrad.addColorStop(0, '#5B7FD1');
-        poloGrad.addColorStop(0.55, '#3B5998');
-        poloGrad.addColorStop(1, '#243B6B');
-        c.fillStyle = poloGrad;
-        c.beginPath(); c.ellipse(0, 12, 46, 40, 0, 0, Math.PI * 2); c.fill();
-        // Polo collar
-        c.fillStyle = '#2B447A';
-        c.beginPath(); c.moveTo(-18, -24); c.lineTo(0, -10); c.lineTo(18, -24); c.closePath(); c.fill();
-        // Little white buttons
-        c.fillStyle = '#E2E8F0';
-        c.beginPath(); c.arc(0, -4, 2.2, 0, Math.PI * 2); c.arc(0, 6, 2.2, 0, Math.PI * 2); c.fill();
-
-        // Arms
-        var armWave = (pose === 'remote_war' || pose === 'shocked') ? Math.sin(t * 10) * 0.22 : Math.sin(t * 2.5) * 0.08;
-        c.save();
-        c.translate(-40, 4); c.rotate(0.25 + armWave);
-        c.fillStyle = '#3B5998'; c.beginPath(); c.ellipse(0, -4, 15, 16, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#C88547'; c.beginPath(); c.ellipse(-6, 16, 13, 18, 0.2, 0, Math.PI * 2); c.fill();
-        c.restore();
-
-        c.save();
-        c.translate(40, 4); c.rotate(pose === 'remote_war' ? -1.3 + armWave : (pose === 'chai' || pose === 'chai_clink' ? -0.9 : -0.25 - armWave));
-        c.fillStyle = '#3B5998'; c.beginPath(); c.ellipse(0, -4, 15, 16, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#C88547'; c.beginPath(); c.ellipse(6, 16, 13, 18, -0.2, 0, Math.PI * 2); c.fill();
-        if (pose === 'chai' || pose === 'chai_clink') {
-          // Steaming Chai Mug!
-          c.fillStyle = '#FEF3C7'; c.strokeStyle = '#D97706'; c.lineWidth = 2;
-          c.beginPath(); c.roundRect(4, 22, 18, 20, 4); c.fill(); c.stroke();
-        }
-        c.restore();
-
-        // Bear Head + Ears + Tuft
-        c.fillStyle = '#B87237';
-        c.beginPath(); c.arc(-28, -74, 13, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(28, -74, 13, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#F3C69F';
-        c.beginPath(); c.arc(-28, -74, 6.5, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(28, -74, 6.5, 0, Math.PI * 2); c.fill();
-
-        var headG = c.createRadialGradient(-8, -62, 6, 0, -50, 42);
-        headG.addColorStop(0, '#E8AD72');
-        headG.addColorStop(0.75, '#BD7639');
-        headG.addColorStop(1, '#8C4E1F');
-        c.fillStyle = headG;
-        c.beginPath(); c.ellipse(0, -50, 38, 34, 0, 0, Math.PI * 2); c.fill();
-
-        // Cute hair tuft
-        c.fillStyle = '#A86228';
-        c.beginPath(); c.moveTo(-6, -82); c.lineTo(0, -94); c.lineTo(6, -83); c.lineTo(12, -91); c.lineTo(14, -80); c.fill();
-
-        // Cream Snout
-        c.fillStyle = '#F7DFC4';
-        c.beginPath(); c.ellipse(2, -40, 17, 13, 0, 0, Math.PI * 2); c.fill();
-        // Shiny Nose
-        c.fillStyle = '#2A1A14';
-        c.beginPath(); c.ellipse(2, -45, 7, 5, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#FFF'; c.beginPath(); c.arc(0, -46.5, 1.8, 0, Math.PI * 2); c.fill();
-
-        // Expressive Blinking Eyes
-        var blink = (Math.sin(t * 1.4) > 0.96) || pose === 'sleepy';
-        if (blink) {
-          c.strokeStyle = '#2A1A14'; c.lineWidth = 2.6;
-          c.beginPath(); c.arc(-13, -57, 6, 0.15, Math.PI - 0.15); c.stroke();
-          c.beginPath(); c.arc(15, -57, 6, 0.15, Math.PI - 0.15); c.stroke();
-        } else {
-          var eyeR = pose === 'shocked' ? 8.5 : 6.8;
-          c.fillStyle = '#FFFFFF';
-          c.beginPath(); c.arc(-13, -58, eyeR, 0, Math.PI * 2); c.arc(15, -58, eyeR, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#1C1917';
-          c.beginPath(); c.arc(-11.5, -58, eyeR * 0.55, 0, Math.PI * 2); c.arc(16.5, -58, eyeR * 0.55, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#FFFFFF';
-          c.beginPath(); c.arc(-10, -60, 1.9, 0, Math.PI * 2); c.arc(18, -60, 1.9, 0, Math.PI * 2); c.fill();
-        }
-
-        // Mouth Expression
-        c.strokeStyle = '#3E2723'; c.lineWidth = 2.4; c.lineCap = 'round';
-        if (pose === 'shocked' || pose === 'blanket_war') {
-          c.fillStyle = '#7F1D1D';
-          c.beginPath(); c.ellipse(2, -33, 6, 7, 0, 0, Math.PI * 2); c.fill();
-        } else {
-          c.beginPath(); c.arc(2, -37, 8, 0.2, Math.PI - 0.2); c.stroke();
-        }
-        c.restore();
-      }
-
-      // Draw Cute Cream-Beige Wife Bear (Mishi with Signature Pink Bow!)
-      function drawMishi(c, x, y, sc, t, pose) {
-        c.save();
-        var bounce = Math.sin(t * 3.6 + 1.1) * 3;
-        c.translate(x, y + bounce);
-        c.scale(sc, sc);
-
-        // Floor shadow
-        c.fillStyle = 'rgba(0,0,0,0.20)';
-        c.beginPath(); c.ellipse(0, 72, 42, 10, 0, 0, Math.PI * 2); c.fill();
-
-        // Creamy Plush Fur Gradient
-        var creamGrad = c.createRadialGradient(-8, 6, 6, 0, 12, 50);
-        creamGrad.addColorStop(0, '#FFF5EA');
-        creamGrad.addColorStop(0.65, '#E8CEB6');
-        creamGrad.addColorStop(1, '#C5A287');
-
-        // Legs / Paws
-        c.fillStyle = '#D9BBA0';
-        c.beginPath(); c.ellipse(-16, 60, 13, 18, 0.1, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.ellipse(16, 60, 13, 18, -0.1, 0, Math.PI * 2); c.fill();
-
-        // Plush Body
-        c.fillStyle = creamGrad;
-        c.beginPath(); c.ellipse(0, 14, 38, 38, 0, 0, Math.PI * 2); c.fill();
-        // Cute soft pastel belly
-        c.fillStyle = '#FFF9F2';
-        c.beginPath(); c.ellipse(0, 18, 22, 23, 0, 0, Math.PI * 2); c.fill();
-
-        // Arms
-        c.save();
-        c.translate(-34, 6);
-        c.rotate(pose === 'remote_war' ? 2.4 + Math.sin(t * 6) * 0.12 : (pose === 'chai_clink' ? 0.9 : 0.35));
-        c.fillStyle = '#DFC3AA';
-        c.beginPath(); c.ellipse(0, 14, 11, 20, 0, 0, Math.PI * 2); c.fill();
-        if (pose === 'remote_war') {
-          // TV Remote held triumphantly high!
-          c.fillStyle = '#1E293B';
-          c.beginPath(); c.roundRect(-7, 24, 14, 30, 4); c.fill();
-          c.fillStyle = '#EF4444'; c.beginPath(); c.arc(0, 30, 2.5, 0, Math.PI * 2); c.fill();
-        } else if (pose === 'chai_clink') {
-          c.fillStyle = '#FFE4E6'; c.strokeStyle = '#E11D48'; c.lineWidth = 2;
-          c.beginPath(); c.roundRect(-8, 22, 17, 19, 4); c.fill(); c.stroke();
-        }
-        c.restore();
-
-        c.save();
-        c.translate(34, 6);
-        c.rotate(pose === 'noodle_steal' ? -1.1 + Math.sin(t * 5) * 0.15 : -0.35);
-        c.fillStyle = '#DFC3AA';
-        c.beginPath(); c.ellipse(0, 14, 11, 20, 0, 0, Math.PI * 2); c.fill();
-        if (pose === 'noodle_steal') {
-          // Fork with noodles!
-          c.strokeStyle = '#64748B'; c.lineWidth = 2.5;
-          c.beginPath(); c.moveTo(0, 26); c.lineTo(0, 44); c.stroke();
-          c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, 46, 6, 0, Math.PI * 2); c.fill();
-        }
-        c.restore();
-
-        // Head + Ears
-        c.fillStyle = '#DEC2A8';
-        c.beginPath(); c.arc(-25, -66, 12, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(25, -66, 12, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#FBCFE8';
-        c.beginPath(); c.arc(-25, -66, 5.5, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(25, -66, 5.5, 0, Math.PI * 2); c.fill();
-
-        var mHead = c.createRadialGradient(-6, -54, 5, 0, -44, 36);
-        mHead.addColorStop(0, '#FFF7EE');
-        mHead.addColorStop(0.75, '#E5CAB2');
-        mHead.addColorStop(1, '#BE9B80');
-        c.fillStyle = mHead;
-        c.beginPath(); c.ellipse(0, -44, 34, 30, 0, 0, Math.PI * 2); c.fill();
-
-        // SIGNATURE PINK RIBBON BOW by right ear!
-        c.save();
-        c.translate(21, -66); c.rotate(0.35 + Math.sin(t * 4) * 0.06);
-        c.fillStyle = '#F43F5E';
-        c.beginPath(); c.ellipse(-9, 0, 10, 6.5, -0.2, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.ellipse(9, 0, 10, 6.5, 0.2, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#FDA4AF';
-        c.beginPath(); c.arc(0, 0, 4.5, 0, Math.PI * 2); c.fill();
-        c.restore();
-
-        // Snout & Rosy Cheeks
-        c.fillStyle = '#FFFDF9';
-        c.beginPath(); c.ellipse(-2, -35, 14, 10.5, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = 'rgba(244, 63, 94, 0.25)';
-        c.beginPath(); c.ellipse(-21, -37, 7, 4.5, 0, 0, Math.PI * 2); c.ellipse(19, -37, 7, 4.5, 0, 0, Math.PI * 2); c.fill();
-
-        c.fillStyle = '#3E2723';
-        c.beginPath(); c.ellipse(-2, -39, 5.5, 4, 0, 0, Math.PI * 2); c.fill();
-
-        // Cute Eyes with Lashes
-        var blink = (Math.sin(t * 1.5 + 2) > 0.96) || pose === 'blanket_war';
-        if (blink || pose === 'giggle') {
-          c.strokeStyle = '#2A1A14'; c.lineWidth = 2.6; c.lineCap = 'round';
-          c.beginPath(); c.arc(-13, -50, 6, Math.PI + 0.2, -0.2); c.stroke();
-          c.beginPath(); c.arc(11, -50, 6, Math.PI + 0.2, -0.2); c.stroke();
-        } else {
-          c.fillStyle = '#FFFFFF';
-          c.beginPath(); c.arc(-13, -51, 6.5, 0, Math.PI * 2); c.arc(11, -51, 6.5, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#1C1917';
-          c.beginPath(); c.arc(-14, -51, 3.8, 0, Math.PI * 2); c.arc(10, -51, 3.8, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#FFFFFF';
-          c.beginPath(); c.arc(-15, -53, 1.6, 0, Math.PI * 2); c.arc(9, -53, 1.6, 0, Math.PI * 2); c.fill();
-        }
-
-        // Playful Smile
-        c.strokeStyle = '#3E2723'; c.lineWidth = 2.2; c.lineCap = 'round';
-        c.beginPath(); c.arc(-2, -32, 7.5, 0.25, Math.PI - 0.25); c.stroke();
-
-        // Blanket Burrito Wrap if bedroom pose!
-        if (pose === 'blanket_war') {
-          c.fillStyle = '#FDF2F8'; c.strokeStyle = '#FBCFE8'; c.lineWidth = 3;
-          c.beginPath(); c.ellipse(0, 20, 48, 42, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-          c.fillStyle = '#F472B6';
-          c.font = '800 18px "Fredoka", sans-serif';
-          c.fillText('Zzz', 30, -68 + Math.sin(t * 2) * 6);
-        }
-        c.restore();
-      }
-
-      function drawScene(c, w, h, t) {
-        var roomKey = state.activeRoom === 'episode' ? state.currentEp.room : state.activeRoom;
-        var pose = state.poseOverride || (state.activeRoom === 'episode' ? (state.currentEp.beats[state.beatIdx].pose || 'normal') : 'normal');
-        var sky = state.skyMode;
-
-        c.clearRect(0, 0, w, h);
-
-        if (roomKey === 'exterior') {
-          drawSkyRect(c, 0, 0, w, h * 0.72, t, sky);
-          // Lush Garden Ground
-          var grassG = c.createLinearGradient(0, h * 0.68, 0, h);
-          grassG.addColorStop(0, sky === 'night' ? '#14532D' : '#4ADE80');
-          grassG.addColorStop(1, sky === 'night' ? '#052E16' : '#15803D');
-          c.fillStyle = grassG;
-          c.fillRect(0, h * 0.68, w, h * 0.32);
-
-          // Cobblestone Path
-          c.fillStyle = sky === 'night' ? '#475569' : '#E7D7C1';
-          c.beginPath();
-          c.moveTo(w * 0.45, h * 0.76); c.lineTo(w * 0.55, h * 0.76);
-          c.lineTo(w * 0.64, h); c.lineTo(w * 0.36, h); c.closePath(); c.fill();
-
-          // Chimney + Animated Smoke Puffs
-          c.fillStyle = '#9A3412';
-          c.fillRect(w * 0.64, h * 0.16, w * 0.06, h * 0.16);
-          for (var sm = 0; sm < 4; sm++) {
-            var prog = ((t * 0.45 + sm * 0.25) % 1);
-            c.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - prog)) + ')';
-            c.beginPath(); c.arc(w * 0.67 + Math.sin(t + sm) * 12, h * 0.15 - prog * 55, 8 + prog * 16, 0, Math.PI * 2); c.fill();
-          }
-
-          // Cozy Two-Story Cottage Body
-          c.fillStyle = sky === 'night' ? '#785A46' : '#FFF4E6';
-          c.strokeStyle = '#7C2D12'; c.lineWidth = 3;
-          c.beginPath(); c.roundRect(w * 0.20, h * 0.30, w * 0.60, h * 0.48, 12); c.fill(); c.stroke();
-
-          // Terracotta Sloped Roof
-          c.fillStyle = '#B45309';
-          c.beginPath();
-          c.moveTo(w * 0.15, h * 0.32); c.lineTo(w * 0.50, h * 0.12); c.lineTo(w * 0.85, h * 0.32);
-          c.closePath(); c.fill(); c.stroke();
-
-          // Warm Glowing Windows (Night/Sunset glow!)
-          var winCol = (sky === 'night' || sky === 'sunset') ? '#FDE047' : '#BAE6FD';
-          [[0.25, 0.37, 0.12, 0.12], [0.63, 0.37, 0.12, 0.12], [0.24, 0.57, 0.14, 0.14], [0.62, 0.57, 0.14, 0.14]].forEach(function(r) {
-            c.fillStyle = winCol;
-            c.fillRect(w * r[0], h * r[1], w * r[2], h * r[3]);
-            c.strokeStyle = '#78350F'; c.lineWidth = 3;
-            c.strokeRect(w * r[0], h * r[1], w * r[2], h * r[3]);
-          });
-
-          // Upstairs Balcony + Fairy Lights
-          c.fillStyle = '#92400E';
-          c.fillRect(w * 0.41, h * 0.44, w * 0.18, h * 0.06);
-          for (var fl = 0; fl < 7; fl++) {
-            c.fillStyle = fl % 2 === 0 ? '#FEF08A' : '#FB923C';
-            c.beginPath(); c.arc(w * (0.42 + fl * 0.027), h * 0.43 + Math.sin(fl) * 3, 3.5, 0, Math.PI * 2); c.fill();
-          }
-
-          // Wooden Front Door
-          c.fillStyle = '#9A3412';
-          c.beginPath(); c.roundRect(w * 0.45, h * 0.58, w * 0.10, h * 0.20, [14, 14, 0, 0]); c.fill(); c.stroke();
-          c.fillStyle = '#FCD34D'; c.beginPath(); c.arc(w * 0.53, h * 0.69, 3.5, 0, Math.PI * 2); c.fill();
-
-          // Mini Bears waving on the upstairs balcony!
-          drawGolu(c, w * 0.47, h * 0.39, 0.34, t, 'chai_clink');
-          drawMishi(c, w * 0.53, h * 0.40, 0.32, t, 'chai_clink');
-
-          // Mailbox Sign
-          c.fillStyle = '#78350F'; c.fillRect(w * 0.78, h * 0.74, 6, 36);
-          c.fillStyle = '#FEF3C7'; c.strokeStyle = '#9A3412'; c.lineWidth = 2;
-          c.beginPath(); c.roundRect(w * 0.73, h * 0.70, w * 0.14, 24, 6); c.fill(); c.stroke();
-          c.fillStyle = '#7C2D12'; c.font = '800 10px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center';
-          c.fillText('GOLU & MISHI', w * 0.80, h * 0.70 + 15);
-          return;
-        }
-
-        if (roomKey === 'entryway') {
-          // Exact warm walnut hallway & shoe bench vibe!
-          var wallG = c.createLinearGradient(0, 0, 0, h);
-          wallG.addColorStop(0, '#5C3A21'); wallG.addColorStop(1, '#3D2516');
-          c.fillStyle = wallG; c.fillRect(0, 0, w, h);
-          // Warm ceiling spotlight cone
-          var spot = c.createRadialGradient(w * 0.48, 0, 10, w * 0.48, h * 0.35, w * 0.55);
-          spot.addColorStop(0, 'rgba(254, 243, 199, 0.40)'); spot.addColorStop(1, 'rgba(254, 243, 199, 0)');
-          c.fillStyle = spot; c.fillRect(0, 0, w, h);
-          // Tiled Floor
-          c.fillStyle = '#D6C7B2'; c.fillRect(0, h * 0.76, w, h * 0.24);
-          // Walnut Front Door
-          c.fillStyle = '#8B5A2B'; c.strokeStyle = '#4A2C14'; c.lineWidth = 5;
-          c.fillRect(w * 0.08, h * 0.14, w * 0.36, h * 0.62); c.strokeRect(w * 0.08, h * 0.14, w * 0.36, h * 0.62);
-          c.fillStyle = '#CBD5E1'; c.fillRect(w * 0.11, h * 0.48, 22, 7); // Handle
-          // Right Wooden Cabinets + Built-in Shoe Bench!
-          c.fillStyle = '#7C4D26'; c.fillRect(w * 0.56, h * 0.06, w * 0.42, h * 0.30); c.strokeRect(w * 0.56, h * 0.06, w * 0.42, h * 0.30);
-          c.fillStyle = '#A06234'; c.fillRect(w * 0.54, h * 0.60, w * 0.46, h * 0.22); c.strokeRect(w * 0.54, h * 0.60, w * 0.46, h * 0.22);
-          // Draw Golu standing + Mishi sitting happily on the wooden bench!
-          drawGolu(c, w * 0.34, h * 0.61, Math.min(w, h) / 360, t, pose);
-          drawMishi(c, w * 0.68, h * 0.50, Math.min(w, h) / 380, t, pose);
-        } else if (roomKey === 'kitchen') {
-          c.fillStyle = '#FFF7ED'; c.fillRect(0, 0, w, h);
-          // Live Sky Kitchen Window
-          drawSkyRect(c, w * 0.34, h * 0.10, w * 0.32, h * 0.30, t, sky);
-          c.strokeStyle = '#92400E'; c.lineWidth = 5; c.strokeRect(w * 0.34, h * 0.10, w * 0.32, h * 0.30);
-          // Wooden Cabinets + Counter
-          c.fillStyle = '#B45309'; c.fillRect(0, h * 0.60, w, h * 0.40);
-          c.fillStyle = '#F5EFE6'; c.fillRect(0, h * 0.58, w, 14);
-          // Steaming Kettle
-          c.fillStyle = '#D97706'; c.beginPath(); c.arc(w * 0.22, h * 0.53, 18, Math.PI, 0); c.fill();
-          c.fillRect(w * 0.22 - 18, h * 0.53, 36, 10);
-          // Animated Steam
-          c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2.5;
-          for (var stK = 0; stK < 3; stK++) {
-            c.beginPath(); c.moveTo(w * 0.22 + stK * 6 - 6, h * 0.48);
-            c.quadraticCurveTo(w * 0.22 + Math.sin(t * 4 + stK) * 8, h * 0.42, w * 0.22 + stK * 4, h * 0.36); c.stroke();
-          }
-          // Noodle Bowl
-          c.fillStyle = '#EF4444'; c.beginPath(); c.arc(w * 0.50, h * 0.56, 22, 0, Math.PI); c.fill();
-          drawGolu(c, w * 0.30, h * 0.56, Math.min(w, h) / 360, t, pose === 'normal' ? 'shocked' : pose);
-          drawMishi(c, w * 0.68, h * 0.56, Math.min(w, h) / 380, t, pose === 'normal' ? 'noodle_steal' : pose);
-        } else if (roomKey === 'livingroom') {
-          c.fillStyle = sky === 'night' ? '#292524' : '#FAF3E7'; c.fillRect(0, 0, w, h);
-          drawSkyRect(c, w * 0.08, h * 0.12, w * 0.24, h * 0.30, t, sky);
-          c.strokeStyle = '#78350F'; c.lineWidth = 4; c.strokeRect(w * 0.08, h * 0.12, w * 0.24, h * 0.30);
-          // Wooden Floor
-          c.fillStyle = '#A16207'; c.fillRect(0, h * 0.74, w, h * 0.26);
-          // Plush Beige Sofa
-          c.fillStyle = '#E7D7C1'; c.strokeStyle = '#B89B7A'; c.lineWidth = 3;
-          c.beginPath(); c.roundRect(w * 0.16, h * 0.44, w * 0.68, h * 0.34, 22); c.fill(); c.stroke();
-          // Floor Lamp Glow
-          c.fillStyle = 'rgba(253, 224, 71, 0.22)';
-          c.beginPath(); c.arc(w * 0.88, h * 0.32, 65, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#F59E0B'; c.beginPath(); c.moveTo(w * 0.84, h * 0.34); c.lineTo(w * 0.92, h * 0.34); c.lineTo(w * 0.90, h * 0.24); c.lineTo(w * 0.86, h * 0.24); c.closePath(); c.fill();
-          c.fillStyle = '#78350F'; c.fillRect(w * 0.876, h * 0.34, 5, h * 0.42);
-          drawGolu(c, w * 0.34, h * 0.56, Math.min(w, h) / 360, t, pose === 'normal' ? 'remote_war' : pose);
-          drawMishi(c, w * 0.64, h * 0.54, Math.min(w, h) / 380, t, pose === 'normal' ? 'remote_war' : pose);
-          // Coffee Table in front
-          c.fillStyle = '#78350F'; c.beginPath(); c.roundRect(w * 0.32, h * 0.78, w * 0.36, 18, 6); c.fill();
-        } else if (roomKey === 'bedroom') {
-          c.fillStyle = sky === 'night' ? '#1E1B4B' : '#F5ECE2'; c.fillRect(0, 0, w, h);
-          drawSkyRect(c, w * 0.68, h * 0.10, w * 0.24, h * 0.28, t, sky);
-          c.strokeStyle = '#78350F'; c.lineWidth = 4; c.strokeRect(w * 0.68, h * 0.10, w * 0.24, h * 0.28);
-          // Bedside Warm Lamp
-          var lg = c.createRadialGradient(w * 0.16, h * 0.42, 6, w * 0.16, h * 0.42, 110);
-          lg.addColorStop(0, 'rgba(253, 224, 71, 0.48)'); lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
-          c.fillStyle = lg; c.fillRect(0, 0, w, h);
-          // Wooden Headboard + Mattress
-          c.fillStyle = '#78350F'; c.beginPath(); c.roundRect(w * 0.16, h * 0.38, w * 0.68, h * 0.28, 14); c.fill();
-          c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(w * 0.14, h * 0.60, w * 0.72, h * 0.30, 18); c.fill();
-          // Golu shivering on the tiny right edge + Mishi cozy in blanket burrito!
-          drawMishi(c, w * 0.40, h * 0.56, Math.min(w, h) / 360, t, 'blanket_war');
-          drawGolu(c, w * 0.72, h * 0.58, Math.min(w, h) / 380, t, 'blanket_war');
-        } else if (roomKey === 'balcony') {
-          // Full Panoramic Live Sky + Cozy Fairy-Lit Balcony!
-          drawSkyRect(c, 0, 0, w, h, t, sky);
-          // Distant Warm Neighborhood Silhouettes
-          c.fillStyle = sky === 'night' ? '#0F172A' : 'rgba(124, 45, 18, 0.22)';
-          for (var b = 0; b < 9; b++) {
-            var bh = 45 + ((b * 37) % 60);
-            c.fillRect(b * (w / 9), h * 0.64 - bh, w / 9 + 2, bh + 40);
-          }
-          // Glowing Swaying Fairy Lights String
-          c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2;
-          c.beginPath(); c.moveTo(0, h * 0.16); c.quadraticCurveTo(w * 0.5, h * 0.28, w, h * 0.14); c.stroke();
-          for (var fl2 = 1; fl2 < 12; fl2++) {
-            var fx = (w / 12) * fl2;
-            var fy = h * 0.15 + Math.sin((fl2 / 12) * Math.PI) * (h * 0.068);
-            var glow = 0.65 + 0.35 * Math.sin(t * 4 + fl2);
-            c.fillStyle = 'rgba(253, 224, 71, ' + glow + ')';
-            c.beginPath(); c.arc(fx, fy, 6, 0, Math.PI * 2); c.fill();
-          }
-          // Balcony Floor & Wooden Railing
-          c.fillStyle = '#92400E'; c.fillRect(0, h * 0.72, w, h * 0.28);
-          c.strokeStyle = '#78350F'; c.lineWidth = 5;
-          c.beginPath(); c.moveTo(0, h * 0.58); c.lineTo(w, h * 0.58); c.stroke();
-          // Clinking Chai Mugs Together!
-          drawGolu(c, w * 0.38, h * 0.60, Math.min(w, h) / 360, t, 'chai_clink');
-          drawMishi(c, w * 0.62, h * 0.61, Math.min(w, h) / 375, t, 'chai_clink');
-        }
-      }
-
-      function animationTick(ts) {
-        var wrap = document.getElementById('stageFrame');
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var cw = wrap.clientWidth;
-        var ch = wrap.clientHeight;
-        if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
-          canvas.width = Math.round(cw * dpr);
-          canvas.height = Math.round(ch * dpr);
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drawScene(ctx, cw, ch, ts / 1000);
-        requestAnimationFrame(animationTick);
-      }
-
-      // ================================================================
-      // DAILY EPISODE ENGINE + REAL-TIME CLOCK SYNC
-      // ================================================================
       function getDateKey(d) {
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
@@ -1480,7 +1012,7 @@
             if (hs.go) {
               switchRoom(hs.go);
             } else {
-              state.poseOverride = hs.pose || null;
+              if (hs.img) setStageImage(hs.img);
               renderBubble(hs.who, hs.text, '👆 ' + hs.label);
               spawnEmoji(hs.who === 'mishi' ? '🎀' : '🐻');
             }
@@ -1490,10 +1022,10 @@
       }
 
       function renderBeat() {
-        state.poseOverride = null;
         var ep = state.currentEp;
         var beat = ep.beats[state.beatIdx];
         var room = ROOMS[ep.room] || ROOMS.entryway;
+        setStageImage(beat.img || room.img);
         document.getElementById('stageRoomHud').textContent = room.name + ' • Scene ' + (state.beatIdx + 1) + '/' + ep.beats.length;
         renderBubble(beat.who, beat.text, beat.fx);
         renderHotspots(ep.room);
@@ -1510,13 +1042,13 @@
 
       function switchRoom(roomKey) {
         stopAutoPlay();
-        state.poseOverride = null;
         state.activeRoom = roomKey;
         document.querySelectorAll('#roomTabs .room-tab').forEach(function(t) {
           t.classList.toggle('active', t.dataset.room === roomKey);
         });
         if (roomKey === 'episode') { renderBeat(); return; }
         var room = ROOMS[roomKey];
+        setStageImage(room.img);
         document.getElementById('stageRoomHud').textContent = room.name + ' • Live Explore';
         document.getElementById('stageFxHud').textContent = '✨ Tap glowing hotspots!';
         renderBubble(room.intro.who, room.intro.text);
@@ -1543,7 +1075,6 @@
 
       function loadEpisode(epObj, dayNum, epKey, dateLabel) {
         stopAutoPlay();
-        state.poseOverride = null;
         state.currentEp = epObj;
         state.currentEpDayNum = dayNum;
         state.currentEpKey = epKey;
@@ -1585,8 +1116,9 @@
         }
         strip.innerHTML = cards.map(function(c, i) {
           var r = ROOMS[c.ep.room] || ROOMS.entryway;
+          var thumb = (c.ep.beats[2] && c.ep.beats[2].img) || r.img;
           return '<button type="button" class="ep-card ' + (c.isToday ? 'current' : '') + '" data-cidx="' + i + '">' +
-            '<div class="ep-banner" style="background:' + r.grad + ';"><span>' + r.icon + '</span><span style="font-size:1.45rem;">🐻🎀</span></div>' +
+            '<img class="ep-thumb" src="' + thumb + '" alt="' + c.ep.title.replace(/"/g, '&quot;') + '" loading="lazy" />' +
             '<div class="ep-card-body">' +
               '<div class="ep-card-day">' + c.badge + '</div>' +
               '<div class="ep-card-title">' + c.ep.title + '</div>' +
@@ -1605,71 +1137,74 @@
         });
       }
 
-      // Download 9:16 Instagram Story / WhatsApp Status Share Card PNG rendered directly from live canvas!
+      // Download 9:16 Instagram Story / WhatsApp Status Card PNG with real 3D Pixar scene
       function downloadStoryCard() {
         var ep = state.currentEp;
-        var c = document.createElement('canvas');
-        c.width = 1080; c.height = 1920;
-        var sc = c.getContext('2d');
+        var srcImg = state.activeImg || IMAGES.entryway;
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() {
+          var c = document.createElement('canvas');
+          c.width = 1080; c.height = 1920;
+          var sc = c.getContext('2d');
 
-        var grad = sc.createLinearGradient(0, 0, 0, 1920);
-        grad.addColorStop(0, '#2A1610'); grad.addColorStop(0.5, '#431407'); grad.addColorStop(1, '#1C1917');
-        sc.fillStyle = grad; sc.fillRect(0, 0, 1080, 1920);
+          var grad = sc.createLinearGradient(0, 0, 0, 1920);
+          grad.addColorStop(0, '#2A1610'); grad.addColorStop(0.5, '#431407'); grad.addColorStop(1, '#1C1917');
+          sc.fillStyle = grad; sc.fillRect(0, 0, 1080, 1920);
 
-        sc.fillStyle = '#EA580C';
-        sc.beginPath(); sc.roundRect(270, 95, 540, 62, 31); sc.fill();
-        sc.fillStyle = '#FFFFFF'; sc.font = '800 28px "Plus Jakarta Sans", sans-serif'; sc.textAlign = 'center';
-        sc.fillText('🐻 GOLU & MISHI • DAY #' + state.currentEpDayNum, 540, 136);
+          sc.fillStyle = '#EA580C';
+          sc.beginPath(); sc.roundRect(270, 95, 540, 62, 31); sc.fill();
+          sc.fillStyle = '#FFFFFF'; sc.font = '800 28px "Plus Jakarta Sans", sans-serif'; sc.textAlign = 'center';
+          sc.fillText('🐻 GOLU & MISHI • DAY #' + state.currentEpDayNum, 540, 136);
 
-        sc.fillStyle = '#FFF7ED'; sc.font = '700 54px "Fredoka", sans-serif';
-        sc.fillText(ep.title, 540, 240, 960);
+          sc.fillStyle = '#FFF7ED'; sc.font = '700 54px "Fredoka", sans-serif';
+          sc.fillText(ep.title, 540, 240, 960);
 
-        // Render live illustrated scene cleanly into rounded card
-        var snap = document.createElement('canvas');
-        snap.width = 940; snap.height = 560;
-        drawScene(snap.getContext('2d'), 940, 560, 1.2);
-        sc.save();
-        sc.beginPath(); sc.roundRect(70, 300, 940, 560, 34); sc.clip();
-        sc.drawImage(snap, 70, 300);
-        sc.restore();
-        sc.strokeStyle = '#FDBA74'; sc.lineWidth = 6;
-        sc.beginPath(); sc.roundRect(70, 300, 940, 560, 34); sc.stroke();
+          // Center-crop cover draw of real 3D scene
+          sc.save();
+          sc.beginPath(); sc.roundRect(70, 300, 940, 540, 34); sc.clip();
+          sc.drawImage(img, 70, 300, 940, 540);
+          sc.restore();
+          sc.strokeStyle = '#FDBA74'; sc.lineWidth = 6;
+          sc.beginPath(); sc.roundRect(70, 300, 940, 540, 34); sc.stroke();
 
-        var y = 920;
-        function wrapLines(text, maxW) {
-          var words = text.split(' '), lines = [], line = '';
-          words.forEach(function(w) {
-            var test = line ? line + ' ' + w : w;
-            if (sc.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+          var y = 900;
+          function wrapLines(text, maxW) {
+            var words = text.split(' '), lines = [], line = '';
+            words.forEach(function(w) {
+              var test = line ? line + ' ' + w : w;
+              if (sc.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+            });
+            if (line) lines.push(line);
+            return lines;
+          }
+          ep.beats.forEach(function(b) {
+            sc.font = '600 29px "Plus Jakarta Sans", sans-serif';
+            var lines = wrapLines(b.text, 780);
+            var bh = 66 + lines.length * 38;
+            var isMishi = b.who === 'mishi';
+            var bx = isMishi ? 170 : 70;
+            sc.fillStyle = isMishi ? '#FFF1F2' : (b.who === 'golu' ? '#EFF6FF' : '#FEF3C7');
+            sc.beginPath(); sc.roundRect(bx, y, 840, bh, 26); sc.fill();
+            sc.fillStyle = isMishi ? '#BE123C' : (b.who === 'golu' ? '#1D4ED8' : '#B45309');
+            sc.font = '800 22px "Plus Jakarta Sans", sans-serif'; sc.textAlign = 'left';
+            sc.fillText(isMishi ? '🎀 MISHI' : (b.who === 'golu' ? '🐻 GOLU' : '📖 NARRATOR'), bx + 28, y + 38);
+            sc.fillStyle = '#1C1917'; sc.font = '600 29px "Plus Jakarta Sans", sans-serif';
+            lines.forEach(function(ln, li) { sc.fillText(ln, bx + 28, y + 78 + li * 38); });
+            y += bh + 20;
           });
-          if (line) lines.push(line);
-          return lines;
-        }
-        ep.beats.forEach(function(b) {
-          sc.font = '600 29px "Plus Jakarta Sans", sans-serif';
-          var lines = wrapLines(b.text, 780);
-          var bh = 66 + lines.length * 38;
-          var isMishi = b.who === 'mishi';
-          var bx = isMishi ? 170 : 70;
-          sc.fillStyle = isMishi ? '#FFF1F2' : (b.who === 'golu' ? '#EFF6FF' : '#FEF3C7');
-          sc.beginPath(); sc.roundRect(bx, y, 840, bh, 26); sc.fill();
-          sc.fillStyle = isMishi ? '#BE123C' : (b.who === 'golu' ? '#1D4ED8' : '#B45309');
-          sc.font = '800 22px "Plus Jakarta Sans", sans-serif'; sc.textAlign = 'left';
-          sc.fillText(isMishi ? '🎀 MISHI' : (b.who === 'golu' ? '🐻 GOLU' : '📖 NARRATOR'), bx + 28, y + 38);
-          sc.fillStyle = '#1C1917'; sc.font = '600 29px "Plus Jakarta Sans", sans-serif';
-          lines.forEach(function(ln, li) { sc.fillText(ln, bx + 28, y + 78 + li * 38); });
-          y += bh + 20;
-        });
 
-        sc.textAlign = 'center'; sc.fillStyle = '#FDBA74'; sc.font = '700 32px "Fredoka", sans-serif';
-        sc.fillText('New funny husband-wife story every day at', 540, 1805);
-        sc.fillStyle = '#FFFFFF'; sc.font = '800 40px "JetBrains Mono", monospace';
-        sc.fillText('auragravity.in/world', 540, 1860);
+          sc.textAlign = 'center'; sc.fillStyle = '#FDBA74'; sc.font = '700 32px "Fredoka", sans-serif';
+          sc.fillText('New funny husband-wife story every day at', 540, 1805);
+          sc.fillStyle = '#FFFFFF'; sc.font = '800 40px "JetBrains Mono", monospace';
+          sc.fillText('auragravity.in/world', 540, 1860);
 
-        var a = document.createElement('a');
-        a.download = 'golu-mishi-day-' + state.currentEpDayNum + '-auragravity.png';
-        a.href = c.toDataURL('image/png');
-        a.click();
+          var a = document.createElement('a');
+          a.download = 'golu-mishi-day-' + state.currentEpDayNum + '-auragravity.png';
+          a.href = c.toDataURL('image/png');
+          a.click();
+        };
+        img.src = srcImg;
       }
 
       function shareWhatsApp() {
@@ -1714,22 +1249,26 @@
       document.querySelectorAll('.care-btn').forEach(function(btn) {
         btn.addEventListener('click', function() {
           var act = btn.dataset.act;
-          if (act === 'chai') {
-            state.poseOverride = 'chai_clink'; state.meters.cozy += 2; state.meters.love += 1;
-            renderBubble('golu', '☕ Ahh, hot adrak chai! Now Mishi can’t scold me for the next 30 minutes!', '☕ +COZY');
-            spawnEmoji('☕');
-          } else if (act === 'maggi') {
-            state.poseOverride = 'noodle_steal'; state.meters.chaos += 4;
-            renderBubble('mishi', '🍜 Ooh midnight Maggi! Don’t worry Golu, I’ll only take "one" tiny bite... *grabs big fork*', '🍜 SNACK HEIST');
-            spawnEmoji('🍜');
-          } else if (act === 'bow') {
-            state.poseOverride = 'giggle'; state.meters.love += 3;
-            renderBubble('mishi', '🎀 Aww thank you!! Golu, take notes — THAT is how you compliment my pink bow!', '❤️ +ROMANCE');
-            spawnEmoji('💖');
-          } else if (act === 'shirt') {
-            state.poseOverride = 'shirt_trick'; state.meters.chaos += 5;
+          if (act === 'shirt') {
+            setStageImage(IMAGES.entryway_shirt);
+            state.meters.chaos += 5;
             renderBubble('golu', '👻 Ta-daa!! Blue shirt ghost mode activated!! Bet you can’t see my tummy now, Mishi!!', '😂 SHIRT TRICK!');
             spawnEmoji('😂');
+          } else if (act === 'maggi') {
+            setStageImage(IMAGES.kitchen);
+            state.meters.chaos += 4;
+            renderBubble('mishi', '🍜 Ooh midnight Maggi! Don’t worry Golu, I’ll only take "one" tiny bite... *twirls whole fork*', '🍜 SNACK HEIST');
+            spawnEmoji('🍜');
+          } else if (act === 'remote') {
+            setStageImage(IMAGES.livingroom);
+            state.meters.chaos += 4;
+            renderBubble('mishi', '📺 Too slow, chubby bear! Tonight we watch MY drama while you guard the popcorn!', '📺 REMOTE WAR');
+            spawnEmoji('📺');
+          } else if (act === 'chai') {
+            setStageImage(IMAGES.balcony);
+            state.meters.cozy += 3; state.meters.love += 2;
+            renderBubble('golu', '☕ Cheers to golden-hour adrak chai on our balcony — best wife in the world! ❤️', '☕ +COZY');
+            spawnEmoji('❤️');
           }
           updateMeters();
         });
@@ -1769,7 +1308,6 @@
       updateMeters();
       updateRealWorldClock();
       setInterval(updateRealWorldClock, 1000);
-      requestAnimationFrame(animationTick);
     })();
   </script>
 </body>
