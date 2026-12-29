@@ -55,19 +55,21 @@
       overflow: hidden; background: #0C0908;
     }
 
-    /* Double-buffered cinema video layers for seamless zero-flash cuts */
-    .cam-layer {
-      position: absolute; inset: -4%;
-      width: 108%; height: 108%;
+    /* Double-buffered cinema image + native MP4 video layers for zero-flash playback */
+    .cam-layer, .vid-layer {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
       object-fit: cover;
       object-position: center center;
       opacity: 0;
       filter: var(--scene-filter);
-      transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease;
+      transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease;
       will-change: transform, opacity;
       pointer-events: none;
     }
-    .cam-layer.visible { opacity: 1; }
+    .cam-layer { inset: -4%; width: 108%; height: 108%; }
+    .cam-layer.visible, .vid-layer.visible { opacity: 1; }
+    .vid-layer { z-index: 2; }
 
     /* Dynamic Cinema Camera Motions (makes stills feel like live camera video!) */
     .motion-push-left { animation: pushLeft 6.5s ease-in-out forwards; }
@@ -414,10 +416,12 @@
   </style>
 </head>
 <body class="time-night">
-  <!-- FULL-SCREEN LIVE CINEMA VIEWPORT -->
+  <!-- FULL-SCREEN LIVE CINEMA VIEWPORT (Native MP4 <video> + 3D Image Fallback) -->
   <div class="viewport" id="viewport">
     <img id="camA" class="cam-layer visible motion-push-left" src="/assets/world/entryway.jpg" alt="Golu and Mishi Live Stream" />
     <img id="camB" class="cam-layer" src="/assets/world/entryway-shirt.jpg" alt="Golu and Mishi Live Stream" />
+    <video id="vidA" class="vid-layer" autoplay loop muted playsinline preload="auto"></video>
+    <video id="vidB" class="vid-layer" autoplay loop muted playsinline preload="auto"></video>
     <canvas id="fxCanvas"></canvas>
     <div class="cinema-tint"></div>
 
@@ -722,10 +726,32 @@
         playing: true,
         soundOn: false,
         activeLayer: 'A',
+        activeVidLayer: 'A',
+        showingVideo: false,
+        activeVideoEl: null,
         currentSrc: IMAGES.entryway,
         beatStartTs: performance.now(),
         likes: 15240
       };
+
+      // Cache of discovered MP4 videos in /assets/world/*.mp4 (drop any .mp4 matching a scene or day-N.mp4!)
+      var videoExistsCache = {};
+      function checkMp4(url) {
+        if (videoExistsCache[url] !== undefined) return Promise.resolve(videoExistsCache[url]);
+        return fetch(url, { method: 'HEAD' }).then(function(res) {
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          var ok = res.ok && (ct.indexOf('video') !== -1 || ct.indexOf('octet-stream') !== -1 || ct === '');
+          videoExistsCache[url] = ok;
+          return ok;
+        }).catch(function() {
+          videoExistsCache[url] = false;
+          return false;
+        });
+      }
+
+      function imgToMp4(imgSrc) {
+        return imgSrc.replace(/\.jpg$/i, '.mp4');
+      }
 
       // Subtle Web Audio Synth Foley (zero audio files needed!)
       var audioCtx = null;
@@ -798,19 +824,76 @@
         return { ep: EPISODES[idx], dayNum: dayNum, key: getDateKey(d) };
       }
 
-      // Seamless double-buffered crossfade + fresh Ken Burns camera motion
-      function showCameraShot(src, camClass) {
-        var nextLayer = state.activeLayer === 'A' ? 'B' : 'A';
-        var incoming = document.getElementById('cam' + nextLayer);
-        var outgoing = document.getElementById('cam' + state.activeLayer);
-        state.activeLayer = nextLayer;
+      // Seamless double-buffered crossfade: plays real MP4 <video> if dropped in /assets/world/, else smooth 3D image camera
+      var shotToken = 0;
+      function showCameraShot(src, camClass, overrideMp4) {
+        var myToken = ++shotToken;
         state.currentSrc = src;
 
-        incoming.className = 'cam-layer';
-        incoming.src = src;
-        void incoming.offsetWidth; // restart CSS keyframe cleanly
-        incoming.classList.add('visible', camClass || 'motion-zoom-in');
-        outgoing.classList.remove('visible');
+        // Always prepare the instant 3D still fallback immediately (zero black frames while video loads)
+        var nextImgLayer = state.activeLayer === 'A' ? 'B' : 'A';
+        var incomingImg = document.getElementById('cam' + nextImgLayer);
+        var outgoingImg = document.getElementById('cam' + state.activeLayer);
+        state.activeLayer = nextImgLayer;
+
+        incomingImg.className = 'cam-layer';
+        incomingImg.src = src;
+        void incomingImg.offsetWidth;
+        incomingImg.classList.add('visible', camClass || 'motion-zoom-in');
+        outgoingImg.classList.remove('visible');
+
+        var vidA = document.getElementById('vidA');
+        var vidB = document.getElementById('vidB');
+
+        // Check for real MP4 (day-N.mp4 takes priority if provided, otherwise scene-name.mp4)
+        var candidates = [];
+        if (overrideMp4) candidates.push(overrideMp4);
+        candidates.push(imgToMp4(src));
+
+        (function tryNext(i) {
+          if (myToken !== shotToken) return;
+          if (i >= candidates.length) {
+            // No MP4 yet -> hide video layers cleanly and show 3D image camera
+            vidA.classList.remove('visible'); vidB.classList.remove('visible');
+            vidA.pause(); vidB.pause();
+            state.showingVideo = false;
+            state.activeVideoEl = null;
+            return;
+          }
+          var mp4Url = candidates[i];
+          checkMp4(mp4Url).then(function(exists) {
+            if (myToken !== shotToken) return;
+            if (!exists) { tryNext(i + 1); return; }
+
+            // Real MP4 found! Crossfade onto double-buffered native <video> layer
+            var nextV = state.activeVidLayer === 'A' ? 'B' : 'A';
+            var inVid = document.getElementById('vid' + nextV);
+            var outVid = document.getElementById('vid' + state.activeVidLayer);
+            state.activeVidLayer = nextV;
+            state.showingVideo = true;
+            state.activeVideoEl = inVid;
+
+            inVid.poster = src;
+            inVid.muted = !state.soundOn;
+            inVid.loop = true;
+            if (inVid.getAttribute('src') !== mp4Url) {
+              inVid.setAttribute('src', mp4Url);
+              inVid.load();
+            }
+            inVid.currentTime = 0;
+            var playProm = state.playing ? inVid.play() : null;
+            if (playProm && playProm.catch) {
+              playProm.catch(function() {
+                // Browser blocked unmuted autoplay -> fallback to muted autoplay cleanly
+                inVid.muted = true;
+                inVid.play().catch(function() {});
+              });
+            }
+            inVid.classList.add('visible');
+            outVid.classList.remove('visible');
+            setTimeout(function() { if (!outVid.classList.contains('visible')) outVid.pause(); }, 700);
+          });
+        })(0);
       }
 
       function buildProgressBars(count) {
@@ -842,7 +925,8 @@
         var beat = state.playlist[state.beatIdx];
         if (!beat) return;
         state.beatStartTs = performance.now();
-        showCameraShot(beat.img, beat.cam);
+        var dayMp4 = (state.mode === 'live' && state.beatIdx < state.ep.beats.length) ? ('/assets/world/day-' + state.dayNum + '.mp4') : null;
+        showCameraShot(beat.img, beat.cam, dayMp4);
         renderDialogue(beat.who, beat.text, beat.fx);
         playPop(beat.who === 'mishi' ? 620 : 440);
 
@@ -1096,9 +1180,7 @@
       }
 
       function downloadStoryPng() {
-        var img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = function() {
+        function renderCard(mediaEl) {
           var c = document.createElement('canvas');
           c.width = 1080; c.height = 1920;
           var sc = c.getContext('2d');
@@ -1114,7 +1196,7 @@
           sc.fillText(state.ep.title, 540, 240, 960);
 
           sc.save(); sc.beginPath(); sc.roundRect(70, 300, 940, 540, 34); sc.clip();
-          sc.drawImage(img, 70, 300, 940, 540); sc.restore();
+          sc.drawImage(mediaEl, 70, 300, 940, 540); sc.restore();
           sc.strokeStyle = '#FDBA74'; sc.lineWidth = 6;
           sc.beginPath(); sc.roundRect(70, 300, 940, 540, 34); sc.stroke();
 
@@ -1153,7 +1235,14 @@
           a.download = 'golu-mishi-live-day-' + state.dayNum + '.png';
           a.href = c.toDataURL('image/png');
           a.click();
-        };
+        }
+        if (state.showingVideo && state.activeVideoEl && state.activeVideoEl.readyState >= 2) {
+          renderCard(state.activeVideoEl);
+          return;
+        }
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() { renderCard(img); };
         img.src = state.currentSrc || IMAGES.entryway;
       }
 
@@ -1198,14 +1287,22 @@
       document.getElementById('soundBtn').onclick = function() {
         state.soundOn = !state.soundOn;
         this.textContent = state.soundOn ? '🔊' : '🔇';
+        if (state.activeVideoEl) state.activeVideoEl.muted = !state.soundOn;
         if (state.soundOn) playPop(580);
       };
 
-      document.getElementById('playPauseBtn').onclick = function() {
+      function togglePlayPause() {
         state.playing = !state.playing;
-        this.textContent = state.playing ? '⏸' : '▶';
-        if (state.playing) state.beatStartTs = performance.now();
-      };
+        document.getElementById('playPauseBtn').textContent = state.playing ? '⏸' : '▶';
+        if (state.playing) {
+          state.beatStartTs = performance.now();
+          if (state.showingVideo && state.activeVideoEl) state.activeVideoEl.play().catch(function() {});
+        } else {
+          if (state.showingVideo && state.activeVideoEl) state.activeVideoEl.pause();
+        }
+      }
+
+      document.getElementById('playPauseBtn').onclick = togglePlayPause;
 
       document.getElementById('tapPrev').onclick = function() {
         state.beatIdx = (state.beatIdx - 1 + state.playlist.length) % state.playlist.length;
@@ -1233,9 +1330,7 @@
           spawnBurst('❤️', 8);
           playPop(760);
         } else {
-          state.playing = !state.playing;
-          document.getElementById('playPauseBtn').textContent = state.playing ? '⏸' : '▶';
-          if (state.playing) state.beatStartTs = performance.now();
+          togglePlayPause();
         }
         lastTap = nowMs;
       });
