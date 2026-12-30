@@ -20,6 +20,16 @@ AuraGravity solves everyday Indian document and utility workflows without forcin
 - [AuraLetter — Wax-Sealed Secret 2027 Letter](https://auragravity.in/letter): Send heartfelt or funny wax-sealed digital letters with optional password clue and Story export (`₹0`).
 - [Anon Ask — Anonymous 2026 Confessions](https://auragravity.in/ask): Generate an anonymous confession link for Instagram Stories and export clean reply cards (`₹0`).
 - [Live Brand Cosmos](https://auragravity.in/cosmos): Zero-scroll interactive brand attention arena comparing Apple vs Samsung, Mahindra vs Tata, Porsche vs Ferrari, and generating 9:16 Brand Taste Aura receipts.
+- [AuraKundli — Complete Vedic Janam Kundli & 36-Guna Matching](https://auragravity.in/kundli): **100% Free** 12-section AstroSage-style Vedic Kundli report with Planetary Positions, Lagna Chart, Manglik Dosha, Shani Sade Sati, Vimshottari Mahadasha, Lal Kitab, Varshphal, and 36-Guna Ashtakoota Marriage Matching with printable A4 PDF.
+- [AuraQR — Custom Branded QR Code & Google Review Standee](https://auragravity.in/qr): **100% Free** branded QR generator with custom colors & center logo for WhatsApp, Google Reviews, Instagram, or digital menus, plus printable A4 shop counter standee.
+
+## Architecture Pro Suite (Powered by Design Build Associates)
+
+- [3D Architecture Studio](https://auragravity.in/architect): Interactive 2D CAD ↔ 3D Luxury Villa peel slider, Day/Night lighting switcher, and instant Indian residential construction cost estimator by Ar. Dharm Singh & Ar. Aditya Singh (40+ years experience, Govt. Approved Valuers in Delhi NCR / Ghaziabad / UP).
+- [2D Scale Room & Furniture Blueprint Planner](https://auragravity.in/room): **100% Free** true-to-scale drag-and-drop CAD canvas (feet & meters) with 28+ furniture blocks, live wall clearance dimensions, collision detection, Vastu direction checks, shareable plan links, and HD CAD PNG/PDF export.
+- [Plot Sunlight, Shadow & Passive Cooling Simulator](https://auragravity.in/sunpath): **100% Free** real NOAA solar-geometry simulator across 20+ Indian cities showing Summer vs Winter building shadows, wall-by-wall heat load, passive cooling tips, rooftop solar kW estimate, and shareable simulation links.
+- [Interactive Home Vastu Checker](https://auragravity.in/vastu): **100% Free** 9-direction Vastu Purusha Mandala planner with instant harmony score and remedy report.
+- [House Construction BOQ & Material Estimator](https://auragravity.in/boq): **100% Free** instant Cement, TMT Steel, Bricks, Sand & Labour quantity calculator with printable A4 BOQ quotation PDF.
 
 ## Custom Business Software, CRM, ERP & Websites
 

@@ -62,7 +62,14 @@
           { "@type": "ListItem", "position": 8, "name": "AuraGravity Software Studio — Custom Websites, CRM, ERP & Showroom POS", "url": "https://auragravity.in/software" },
           { "@type": "ListItem", "position": 9, "name": "AuraLetter — Secret Wax-Sealed 2027 Letter", "url": "https://auragravity.in/letter" },
           { "@type": "ListItem", "position": 10, "name": "Anon Ask — Anonymous 2026 Confessions", "url": "https://auragravity.in/ask" },
-          { "@type": "ListItem", "position": 11, "name": "Live Brand Cosmos — Real-Time Brand Battles & Taste Aura", "url": "https://auragravity.in/cosmos" }
+          { "@type": "ListItem", "position": 11, "name": "Live Brand Cosmos — Real-Time Brand Battles & Taste Aura", "url": "https://auragravity.in/cosmos" },
+          { "@type": "ListItem", "position": 12, "name": "AuraKundli — Complete 12-Section Vedic Janam Kundli & 36-Guna Matching", "url": "https://auragravity.in/kundli" },
+          { "@type": "ListItem", "position": 13, "name": "3D Architecture Studio — Design Build Associates", "url": "https://auragravity.in/architect" },
+          { "@type": "ListItem", "position": 14, "name": "2D Scale Room & Furniture Blueprint Planner", "url": "https://auragravity.in/room" },
+          { "@type": "ListItem", "position": 15, "name": "Plot Sunlight, Shadow & Passive Cooling Simulator", "url": "https://auragravity.in/sunpath" },
+          { "@type": "ListItem", "position": 16, "name": "Interactive Home Vastu Checker", "url": "https://auragravity.in/vastu" },
+          { "@type": "ListItem", "position": 17, "name": "House Construction BOQ & Material Estimator", "url": "https://auragravity.in/boq" },
+          { "@type": "ListItem", "position": 18, "name": "Branded QR Code & Google Review Standee Studio", "url": "https://auragravity.in/qr" }
         ]
       },
       {
@@ -1541,6 +1548,46 @@
         width: 100%;
       }
     }
+
+    /* New Year 2027 Spotlight & Pro Suite Cards */
+    .ny-spotlight {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      margin: 18px auto 4px; padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, #FFF7ED 0%, #FEF2F2 100%);
+      border: 1px solid #FDBA74; box-shadow: 0 6px 20px rgba(154, 52, 18, 0.08);
+      font-size: 0.82rem; font-weight: 700; color: #7C2D12;
+    }
+    .ny-spotlight a {
+      color: #FFFFFF; background: #9A3412; padding: 5px 11px; border-radius: 999px;
+      text-decoration: none; font-size: 0.76rem; font-weight: 800; transition: background 0.15s;
+    }
+    .ny-spotlight a:hover { background: #7C2D12; }
+    .ny-spotlight a.ny-alt { background: #0F172A; }
+    .ny-spotlight a.ny-alt:hover { background: #1E293B; }
+
+    .pro-suite-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px;
+    }
+    .pro-tool-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px; border-radius: 18px; background: #FFFFFF;
+      border: 1px solid #E7E0D6; text-decoration: none; color: #1C1917;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pro-tool-card:hover {
+      transform: translateY(-3px); border-color: #9A3412;
+      box-shadow: 0 14px 30px rgba(154, 52, 18, 0.10);
+    }
+    .pro-tool-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .pro-tool-ico { font-size: 1.55rem; line-height: 1; }
+    .pro-tool-tag {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 9px; border-radius: 999px; background: #F4EFE6; color: #9A3412;
+    }
+    .pro-tool-title { font-weight: 800; font-size: 1.04rem; margin-bottom: 5px; color: #0F172A; }
+    .pro-tool-desc { font-size: 0.85rem; color: #57534E; line-height: 1.5; margin-bottom: 12px; }
+    .pro-tool-cta { font-size: 0.8rem; font-weight: 800; color: #9A3412; }
   </style>
 </head>
 <body>
@@ -1556,10 +1603,10 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/sites">🌐 Websites</a>
         <a href="/biodata">💍 Biodata</a>
-        <a href="/invite">💌 E-Invite</a>
+        <a href="/kundli">📜 Kundli</a>
+        <a href="/architect">🏛️ Architecture</a>
         <a href="/invoice">🧾 Invoice</a>
         <a href="/resume">📄 Resume</a>
-        <a href="/software">🏢 Software</a>
       </nav>
 
       <div class="nav-ctas">
@@ -1578,6 +1625,7 @@
       <a href="/boq" class="m-link"><span>🧱 House Construction BOQ &amp; Cost</span><span>Free →</span></a>
       <a href="/vastu" class="m-link"><span>🧭 Home Vastu Checker &amp; Planner</span><span>Free →</span></a>
       <a href="/qr" class="m-link"><span>📱 Branded QR &amp; Google Review Studio</span><span>Free →</span></a>
+      <a href="/kundli" class="m-link"><span>📜 Vedic Janam Kundli &amp; 36-Guna Milan</span><span>12 Reports →</span></a>
       <a href="/biodata" class="m-link"><span>💍 Marriage Biodata Studio</span><span>19 Designs →</span></a>
       <a href="/invite" class="m-link"><span>💌 Wedding &amp; Event E-Invite</span><span>13 Designs →</span></a>
       <a href="/invoice" class="m-link"><span>🧾 UPI-QR Invoice &amp; HRA Receipts</span><span>13 Designs →</span></a>
@@ -1602,7 +1650,7 @@
       <div class="eyebrow-pill">✦ MADE IN INDIA • ZERO SIGNUP • 100% ON-DEVICE PRIVATE</div>
       <h1>Everyday Studios Built Without <em>Paywall Traps.</em></h1>
       <p class="hero-sub">
-        Five fast, focused web studios on <strong>auragravity.in</strong> — create royal Marriage Biodatas and ATS Resumes with instant clean PDFs, seal 2027 letters, collect honest confessions, or vote in the live Brand Cosmos.
+        <strong>18 fast, zero-login studios</strong> on <strong>auragravity.in</strong> — create royal Marriage Biodatas, 1-Page ATS Resumes, 12-Section Vedic Kundlis, 2D Room &amp; Sun-Path Blueprints, UPI-QR Invoices, or seal secret 2027 letters with instant clean exports.
       </p>
 
       <div class="hero-actions">
@@ -1610,31 +1658,41 @@
         <a href="/resume" class="btn btn-sapphire">📄 Build 1-Page ATS Resume</a>
       </div>
 
+      <div class="ny-spotlight">
+        <span>✨ New Year 2027 Eve:</span>
+        <a href="/letter">✉️ Seal a Free 2027 Letter →</a>
+        <a href="/ask" class="ny-alt">👀 2026 Anon Confessions →</a>
+      </div>
+
       <div class="hero-quick-row">
+        <a href="/kundli" class="quick-chip">📜 Free Janam Kundli &amp; Milan</a>
+        <a href="/architect" class="quick-chip">🏛️ 3D Architecture Studio</a>
+        <a href="/room" class="quick-chip">📐 2D Room Planner</a>
+        <a href="/sunpath" class="quick-chip">☀️ Plot Sun-Path Sim</a>
+        <a href="/vastu" class="quick-chip">🧭 Home Vastu Checker</a>
+        <a href="/boq" class="quick-chip">🧱 Construction BOQ</a>
         <a href="/sites" class="quick-chip">🌐 Launch Website (₹99/mo)</a>
-        <a href="/invite" class="quick-chip">💌 Wedding &amp; Event E-Invite</a>
-        <a href="/invoice" class="quick-chip">🧾 UPI-QR Invoice &amp; HRA</a>
-        <a href="/passport" class="quick-chip">📸 Passport Photo</a>
+        <a href="/invite" class="quick-chip">💌 Wedding E-Invite</a>
+        <a href="/invoice" class="quick-chip">🧾 UPI Invoice &amp; HRA</a>
+        <a href="/passport" class="quick-chip">📸 Passport &amp; Exam Photo</a>
         <a href="/pdf" class="quick-chip">📑 Private PDF Studio</a>
         <a href="/carousel" class="quick-chip">🎠 IG/LinkedIn Carousel</a>
-        <a href="/software" class="quick-chip">🏢 Custom Websites, CRM &amp; ERP</a>
-        <a href="/letter" class="quick-chip">✉️ Seal 2027 Letter</a>
-        <a href="/ask" class="quick-chip">👀 Anon Confession Link</a>
-        <a href="/cosmos" class="quick-chip">🪐 Live Brand Cosmos</a>
-        <a href="#gallery" class="quick-chip">🖼️ Preview All Templates ↓</a>
+        <a href="/qr" class="quick-chip">📱 Branded QR Standee</a>
+        <a href="/software" class="quick-chip">🏢 Custom CRM &amp; ERP</a>
+        <a href="#gallery" class="quick-chip">🖼️ Preview Templates ↓</a>
       </div>
 
       <div class="trust-bar">
         <div class="trust-stat">
-          <strong>58+ Curated</strong>
+          <strong>18 Live Studios</strong>
+          <span>Docs, Architecture &amp; Kundli</span>
+        </div>
+        <div class="trust-stat">
+          <strong>58+ Templates</strong>
           <span>Biodata, Invite, Invoice &amp; Resume</span>
         </div>
         <div class="trust-stat">
-          <strong>₹0 Forever</strong>
-          <span>Clean Free Tier Included</span>
-        </div>
-        <div class="trust-stat">
-          <strong>Instant PDF</strong>
+          <strong>₹0 Free Tier</strong>
           <span>Zero Blurred Watermarks</span>
         </div>
         <div class="trust-stat">
@@ -1768,12 +1826,90 @@
     </div>
   </section>
 
-  <!-- ================= INTERACTIVE SOCIAL & COSMOS BENTO ================= -->
-  <section class="section section-alt" id="social">
+  <!-- ================= ARCHITECTURE PRO SUITE, KUNDLI & QR ================= -->
+  <section class="section section-alt" id="pro-suite">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">02 • Social &amp; Interactive Experiences</span>
+          <span class="section-kicker">02 • Architecture Pro Suite, Vedic Kundli &amp; QR</span>
+          <h2 class="section-title">Precision Engines Built for Indian Homes &amp; Families.</h2>
+        </div>
+        <p class="section-sub">Zero-hallucination deterministic tools for homebuyers, architects, families &amp; local businesses — instant CAD PNGs, printable A4 reports, and 1-click shareable links.</p>
+      </div>
+
+      <div class="pro-suite-grid">
+        <a href="/kundli" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">📜</span><span class="pro-tool-tag">12 Reports • Free</span></div>
+            <div class="pro-tool-title">Janam Kundli &amp; 36-Guna Matching</div>
+            <div class="pro-tool-desc">AstroSage-style Vedic Kundli, Manglik Dosha, Shani Sade Sati, Mahadasha &amp; printable A4 PDF.</div>
+          </div>
+          <div class="pro-tool-cta">Generate Kundli PDF →</div>
+        </a>
+
+        <a href="/architect" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">🏛️</span><span class="pro-tool-tag">40+ Yrs Studio</span></div>
+            <div class="pro-tool-title">3D Architecture Studio</div>
+            <div class="pro-tool-desc">2D CAD ↔ 3D Luxury Villa peel slider, Day/Night lighting &amp; instant residential cost estimator.</div>
+          </div>
+          <div class="pro-tool-cta">Explore 3D Studio →</div>
+        </a>
+
+        <a href="/room" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">📐</span><span class="pro-tool-tag">Shareable Link</span></div>
+            <div class="pro-tool-title">2D Scale Room &amp; Furniture Planner</div>
+            <div class="pro-tool-desc">Drag beds, sofas &amp; doors to exact scale, check live clearances, Vastu &amp; download CAD PNG.</div>
+          </div>
+          <div class="pro-tool-cta">Plan Your Room →</div>
+        </a>
+
+        <a href="/sunpath" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">☀️</span><span class="pro-tool-tag">20+ Cities</span></div>
+            <div class="pro-tool-title">Plot Sun-Path &amp; Shadow Simulator</div>
+            <div class="pro-tool-desc">Real NOAA solar geometry for Summer vs. Winter shadows, heat walls, passive cooling &amp; rooftop solar kW.</div>
+          </div>
+          <div class="pro-tool-cta">Simulate Sunlight →</div>
+        </a>
+
+        <a href="/vastu" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">🧭</span><span class="pro-tool-tag">3×3 Mandala</span></div>
+            <div class="pro-tool-title">Interactive Home Vastu Checker</div>
+            <div class="pro-tool-desc">Place Kitchen, Pooja Room, Master Bedroom &amp; Entrance on the 9-direction grid for live Vastu score.</div>
+          </div>
+          <div class="pro-tool-cta">Check Home Vastu →</div>
+        </a>
+
+        <a href="/boq" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">🧱</span><span class="pro-tool-tag">A4 Quotation</span></div>
+            <div class="pro-tool-title">House Construction BOQ Studio</div>
+            <div class="pro-tool-desc">Instant Cement, TMT Steel, Bricks, Sand &amp; Labour quantities + clean printable A4 BOQ PDF.</div>
+          </div>
+          <div class="pro-tool-cta">Calculate BOQ →</div>
+        </a>
+
+        <a href="/qr" class="pro-tool-card">
+          <div>
+            <div class="pro-tool-top"><span class="pro-tool-ico">📱</span><span class="pro-tool-tag">Print Standee</span></div>
+            <div class="pro-tool-title">Branded QR &amp; Google Review Studio</div>
+            <div class="pro-tool-desc">Custom colored QR with center logo for WhatsApp, Google Reviews &amp; Menus + A4 counter standee.</div>
+          </div>
+          <div class="pro-tool-cta">Create Branded QR →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE SOCIAL & COSMOS BENTO ================= -->
+  <section class="section" id="social">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 • Social &amp; Interactive Experiences</span>
           <h2 class="section-title">Share, Seal &amp; Battle Live.</h2>
         </div>
         <p class="section-sub">Built for WhatsApp forwards, Instagram Stories, and real-time internet debates — completely free to create and share.</p>
@@ -1918,7 +2054,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">03 • Real Live Previews</span>
+          <span class="section-kicker">04 • Real Live Previews</span>
           <h2 class="section-title">Inspect Every Detail Before You Start.</h2>
         </div>
 
@@ -2059,7 +2195,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">04 • Honest Architecture &amp; Pricing</span>
+          <span class="section-kicker">05 • Honest Architecture &amp; Pricing</span>
           <h2 class="section-title">Built for Privacy &amp; Speed.</h2>
         </div>
       </div>
@@ -2105,7 +2241,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">05 • Frequently Asked Questions</span>
+          <span class="section-kicker">06 • Frequently Asked Questions</span>
           <h2 class="section-title">Everything You Should Know.</h2>
         </div>
       </div>
@@ -2132,51 +2268,6 @@
   </section>
 
   <!-- ================= EDITORIAL FOOTER ================= -->
-  <!-- New Architecture, BOQ, Vastu & QR Studios -->
-  <section style="max-width:1180px;margin:32px auto;padding:0 20px;">
-    <div style="text-align:center;margin-bottom:20px;">
-      <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412;">New Everyday Studios</div>
-      <h2 style="margin:6px 0 0;font-size:1.65rem;">Architecture, Construction, Vastu &amp; QR Tools</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-      <a href="/architect" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">🏛️</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">3D Architecture Studio</div>
-        <div style="font-size:0.86rem;color:#57534E;">2D CAD ↔ 3D Villa peel slider, Day/Night lighting &amp; cost estimator.</div>
-      </a>
-      <a href="/room" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">📐</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">2D Room &amp; Furniture Planner</div>
-        <div style="font-size:0.86rem;color:#57534E;">Drag-and-drop scaled floor plans with live clearances, Vastu check &amp; CAD PNG.</div>
-      </a>
-      <a href="/sunpath" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">☀️</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Plot Sun-Path &amp; Shadow Sim</div>
-        <div style="font-size:0.86rem;color:#57534E;">Real Indian solar geometry for Summer vs. Winter shadows, heat walls &amp; solar kW.</div>
-      </a>
-      <a href="/boq" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">🧱</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Construction BOQ Studio</div>
-        <div style="font-size:0.86rem;color:#57534E;">Calculate Cement, Steel, Bricks &amp; Labour + print A4 quotation PDF.</div>
-      </a>
-      <a href="/vastu" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">🧭</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Home Vastu Checker</div>
-        <div style="font-size:0.86rem;color:#57534E;">Place rooms on the 9-direction grid, get live score &amp; book visit.</div>
-      </a>
-      <a href="/qr" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">📱</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Branded QR &amp; Review Studio</div>
-        <div style="font-size:0.86rem;color:#57534E;">Custom-colored QR with center logo for WhatsApp &amp; Google Reviews.</div>
-      </a>
-      <a href="/kundli" style="display:block;padding:20px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E0D6;text-decoration:none;color:#1C1917;">
-        <div style="font-size:1.5rem;margin-bottom:6px;">📜</div>
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Janam Kundli &amp; Matching</div>
-        <div style="font-size:0.86rem;color:#57534E;">Complete 12-report Vedic Kundli, 36-Guna Milan &amp; printable PDF.</div>
-      </a>
-    </div>
-  </section>
-
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -2185,44 +2276,49 @@
             <img src="/favicon.svg?v=2" alt="AuraGravity Logo" width="34" height="34" style="width:34px;height:34px;border-radius:10px;box-shadow:0 4px 12px rgba(15,23,42,0.18);display:block;flex-shrink:0;" />
             <div>Aura<span>Gravity</span></div>
           </a>
-          <p>Thoughtful everyday studios crafted in India — clean Marriage Biodatas, 1-Page ATS Resumes, Wax-Sealed Letters, Anonymous Confessions, and the Live Brand Cosmos.</p>
+          <p>18 thoughtful everyday studios crafted in India — Marriage Biodatas, Vedic Kundlis, Architecture &amp; Vastu tools, 1-Page ATS Resumes, UPI Invoices, and Wax-Sealed 2027 Letters.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Document Studios</h4>
+          <h4>Document &amp; Family</h4>
           <ul>
             <li><a href="/biodata">💍 AuraBiodata (19 Templates)</a></li>
             <li><a href="/invite">💌 AuraInvite (13 Templates)</a></li>
-            <li><a href="/invoice">🧾 AuraInvoice (13 Templates)</a></li>
+            <li><a href="/kundli">📜 Janam Kundli &amp; 36-Guna Milan</a></li>
+            <li><a href="/invoice">🧾 AuraInvoice &amp; HRA Receipts</a></li>
             <li><a href="/resume">📄 AuraResume (13 Templates)</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Interactive &amp; Utilities</h4>
+          <h4>Architecture Pro Suite</h4>
           <ul>
-            <li><a href="/passport">📸 Passport &amp; Exam Photo</a></li>
-            <li><a href="/pdf">📑 Private PDF Studio (200KB)</a></li>
-            <li><a href="/carousel">🎠 IG &amp; LinkedIn Carousel</a></li>
-            <li><a href="/letter">💌 Secret 2027 Letter</a></li>
-            <li><a href="/ask">👀 Anonymous 2026 Ask</a></li>
-            <li><a href="/cosmos">🪐 Live Brand Cosmos</a></li>
+            <li><a href="/architect">🏛️ 3D Architecture Studio</a></li>
+            <li><a href="/room">📐 2D Scale Room Planner</a></li>
+            <li><a href="/sunpath">☀️ Plot Sun-Path Simulator</a></li>
+            <li><a href="/vastu">🧭 Home Vastu Checker</a></li>
+            <li><a href="/boq">🧱 Construction BOQ Studio</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Business &amp; Support</h4>
+          <h4>Utilities, Social &amp; Business</h4>
           <ul>
-            <li><a href="/software">🏢 Custom Websites, CRM &amp; ERP</a></li>
+            <li><a href="/sites">🌐 Launch Business Site (₹99/mo)</a></li>
+            <li><a href="/passport">📸 Passport &amp; Exam Photo</a></li>
+            <li><a href="/pdf">📑 Private PDF Studio (200KB)</a></li>
+            <li><a href="/carousel">🎠 IG &amp; LinkedIn Carousel</a></li>
+            <li><a href="/qr">📱 Branded QR &amp; Review Standee</a></li>
+            <li><a href="/letter">✉️ Secret 2027 Wax Letter</a></li>
+            <li><a href="/ask">👀 Anonymous 2026 Ask</a></li>
+            <li><a href="/software">🏢 Custom CRM, ERP &amp; Websites</a></li>
             <li><a href="https://wa.me/917417174025" target="_blank" rel="noopener noreferrer">💬 WhatsApp +91 74171 74025</a></li>
-            <li><a href="tel:+917417174025">📞 Call +91 74171 74025</a></li>
-            <li><a href="/vs/apple-iphone-17-pro-vs-samsung-s26-ultra">⚡ Apple vs Samsung Live Vote</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 AuraGravity (auragravity.in) • All Studios Live</span>
+        <span>© 2026 AuraGravity (auragravity.in) • All 18 Studios Live</span>
         <span>Private • Instant Vector PDF • Made in India</span>
       </div>
     </div>
