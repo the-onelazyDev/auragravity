@@ -747,17 +747,28 @@
   <div class="modal-bg hidden" id="unlockModal">
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeModalBtn">✕</button>
-      <span class="tier-pill tier-pro" style="margin:0 auto">ROYAL PRO INVITES • ₹199 ONE-TIME</span>
+      <span class="tier-pill tier-pro" style="margin:0 auto">ROYAL PRO INVITES • ₹199 ONE-TIME (NO SUBSCRIPTION)</span>
       <h2 style="font-family:var(--display);font-size:24px;font-weight:800">Unlock All 10 Royal Pro E-Invites</h2>
-      <p style="font-size:13px;color:var(--muted)">Scan &amp; pay ₹199 once via any UPI app (<code>amitcse21@okicici</code>), send screenshot on WhatsApp <strong>7417174025</strong>, and paste your instant code below.</p>
+      <div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#7C2D12;background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:8px 10px;">
+        <span>1️⃣ Pay ₹199 UPI</span>
+        <span>→</span>
+        <span>2️⃣ WhatsApp Shot</span>
+        <span>→</span>
+        <span>3️⃣ Paste Code</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">Valid lifetime on <strong>2 devices</strong>. Get your instant unlock code in ~2 mins on WhatsApp <strong>7417174025</strong>.</p>
 
       <div class="qr-box">
         <div id="upiQrMount"></div>
         <strong style="font-size:12.5px">UPI ID: <code>amitcse21@okicici</code> • ₹199</strong>
-        <a href="upi://pay?pa=amitcse21@okicici&pn=AuraGravity&am=199&cu=INR&tn=AuraInvitePro" class="btn-outline" style="font-size:12px;padding:7px 12px">⚡ Tap to Open UPI App (₹199)</a>
+        <a href="upi://pay?pa=amitcse21@okicici&pn=AuraGravity&am=199&cu=INR&tn=AuraInvitePro" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:12px;background:#0F172A;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;">⚡ Tap to Pay ₹199 in UPI App</a>
+        <div style="display:flex;gap:6px;width:100%;margin-top:2px;">
+          <button type="button" class="btn-outline" id="copyInvUpiBtn" style="flex:1;font-size:11.5px;padding:7px 8px;">📋 Copy UPI ID</button>
+          <button type="button" class="btn-outline" id="copyInvPhoneBtn" style="flex:1;font-size:11.5px;padding:7px 8px;">📋 Copy 7417174025</button>
+        </div>
       </div>
 
-      <a href="https://wa.me/917417174025?text=Hi%20AuraGravity%2C%20I%20just%20paid%20%E2%82%B9199%20for%20AuraInvite%20Royal%20Pro.%20Sharing%20screenshot%20for%20my%20AGINV%20unlock%20code!" target="_blank" rel="noopener noreferrer" class="wa-btn">💬 Send ₹199 Screenshot on WhatsApp</a>
+      <a id="waUnlockBtn" href="https://wa.me/917417174025?text=Hi%20AuraGravity%2C%20I%20just%20paid%20%E2%82%B9199%20for%20AuraInvite%20Royal%20Pro.%20Sharing%20screenshot%20for%20my%20AGINV%20unlock%20code!" target="_blank" rel="noopener noreferrer" class="wa-btn">💬 Step 2: Send ₹199 Screenshot on WhatsApp →</a>
 
       <div style="border-top:1px solid var(--border);padding-top:12px">
         <label class="f-lbl" for="unlockCodeInput" style="text-align:left">Already received your code?</label>
@@ -1769,8 +1780,23 @@
         const upiUrl = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=AuraGravity&am=${PAY_AMOUNT}&cu=INR&tn=AuraInvitePro`;
         document.getElementById('upiQrMount').innerHTML = QR.toSvg(upiUrl);
         document.getElementById('unlockMsg').textContent = '';
+        const tplObj = PRO_CATALOG.find((t) => t.id === state.tpl);
+        const tplLabel = tplObj ? tplObj.name : 'All 10 Royal Pro E-Invites';
+        const ref = `AGI-${Math.floor(1000 + Math.random() * 9000)}`;
+        const waMsg = `Hi AuraGravity Team!\nI just paid ₹${PAY_AMOUNT} to ${PAY_UPI_ID} (7417174025) for AuraInvite Royal Pro (${tplLabel}).\nRef: ${ref}\nAttaching payment screenshot below 👇 — please send my AGINV unlock code!`;
+        const waEl = document.getElementById('waUnlockBtn');
+        if (waEl) waEl.href = `https://wa.me/917417174025?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('unlockModal').classList.remove('hidden');
       }
+
+      const copyInvUpiBtn = document.getElementById('copyInvUpiBtn');
+      if (copyInvUpiBtn) copyInvUpiBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(PAY_UPI_ID).then(() => showToast('📋 Copied amitcse21@okicici')).catch(() => {});
+      });
+      const copyInvPhoneBtn = document.getElementById('copyInvPhoneBtn');
+      if (copyInvPhoneBtn) copyInvPhoneBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('7417174025').then(() => showToast('📋 Copied 7417174025')).catch(() => {});
+      });
 
       // ================= EVENT WIRING =================
       document.getElementById('heroStartBtn').addEventListener('click', () => openStudio('classic-ivory'));

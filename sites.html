@@ -961,12 +961,24 @@
         <div class="modal-title">💎 Monthly Plan Checkout &amp; Activation</div>
         <button type="button" class="modal-close" data-close="checkoutModal">✕</button>
       </div>
+      <div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#7C2D12;background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:8px 10px;">
+        <span>1️⃣ Pay via UPI</span>
+        <span>→</span>
+        <span>2️⃣ WhatsApp Shot</span>
+        <span>→</span>
+        <span>3️⃣ Paste Code</span>
+      </div>
       <div class="box-info" id="chkBreakdown"></div>
       <div class="qr-pay-box">
         <strong style="font-size:13px;color:#92400E" id="chkPayTitle">Scan &amp; Pay ₹227 via Any UPI App</strong>
         <div id="chkQrMount"></div>
-        <div style="font-size:12px;font-weight:700">UPI ID: <code>amitcse21@okicici</code></div>
-        <a id="chkWaBtn" target="_blank" rel="noopener" class="nav-btn primary" style="width:100%;text-align:center;padding:10px">💬 Send Payment Screenshot on WhatsApp</a>
+        <div style="font-size:12px;font-weight:700">UPI ID: <code>amitcse21@okicici</code> • GPay / PhonePe / Paytm</div>
+        <a id="chkUpiAppBtn" href="upi://pay?pa=amitcse21@okicici&pn=AuraGravity%20AuraSites&cu=INR" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:11px;background:#0F172A;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;">⚡ Tap to Open UPI App</a>
+        <div style="display:flex;gap:6px;width:100%;">
+          <button type="button" id="chkCopyUpiBtn" class="nav-btn" style="flex:1;justify-content:center;font-size:11.5px;padding:7px;">📋 Copy UPI ID</button>
+          <button type="button" id="chkCopyNumBtn" class="nav-btn" style="flex:1;justify-content:center;font-size:11.5px;padding:7px;">📋 Copy 7417174025</button>
+        </div>
+        <a id="chkWaBtn" target="_blank" rel="noopener" class="nav-btn primary" style="width:100%;text-align:center;padding:10px">💬 Step 2: Send Payment Screenshot on WhatsApp →</a>
       </div>
 
       <div class="box-info" style="display:flex;flex-direction:column;gap:8px">
@@ -1581,13 +1593,25 @@
           <div style="margin-top:4px"><strong>Selected Features:</strong> ${items.map(escapeHtml).join(' • ')}</div>
           <div style="margin-top:4px"><strong>Total:</strong> ₹${monthly}/mo • ${escapeHtml(desc)}</div>
         `;
-        $('chkPayTitle').textContent = `Scan & Pay ₹${payable} via Any UPI App`;
-        $('chkQrMount').innerHTML = QR.toSvg(`upi://pay?pa=amitcse21@okicici&pn=AuraGravity%20AuraSites&am=${payable}&cu=INR`);
+        const upiUrl = `upi://pay?pa=amitcse21@okicici&pn=AuraGravity%20AuraSites&am=${payable}&cu=INR`;
+        $('chkPayTitle').textContent = `Scan QR or Tap to Pay ₹${payable} via UPI`;
+        $('chkQrMount').innerHTML = QR.toSvg(upiUrl);
+        if ($('chkUpiAppBtn')) {
+          $('chkUpiAppBtn').href = upiUrl;
+          $('chkUpiAppBtn').textContent = `⚡ Tap to Pay ₹${payable} in GPay / PhonePe / Paytm`;
+        }
         const waText = `Hi! Paid ₹${payable} for AuraSites (${slug}.auragravity.in) Plan: ${items.join(', ')} (${state.cycleMonths} mo). Sending payment screenshot for activation code.`;
         $('chkWaBtn').href = `https://wa.me/917417174025?text=${encodeURIComponent(waText)}`;
         $('redeemErr').classList.add('hidden'); $('redeemOk').classList.add('hidden');
         $('checkoutModal').classList.remove('hidden');
       }
+
+      if ($('chkCopyUpiBtn')) $('chkCopyUpiBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText('amitcse21@okicici').then(() => showToast('📋 Copied amitcse21@okicici')).catch(() => {});
+      });
+      if ($('chkCopyNumBtn')) $('chkCopyNumBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText('7417174025').then(() => showToast('📋 Copied 7417174025')).catch(() => {});
+      });
 
       // Event Wiring
       $('presetRow').addEventListener('click', (e) => { const b = e.target.closest('[data-preset]'); if (b) loadPreset(b.dataset.preset, true, false); });

@@ -1046,22 +1046,31 @@
       <div class="modal-head">
         <div>
           <div class="modal-title">👑 Unlock All 10 Pro Templates — ₹199</div>
-          <div style="font-size:11.5px;font-weight:700;color:#64748B;margin-top:2px">DB-Verified • Up to 2 Devices • Instant Unlock</div>
+          <div style="font-size:11.5px;font-weight:700;color:#64748B;margin-top:2px">One-Time ₹199 (No Monthly Fee) • Lifetime on 2 Devices • Code in ~2 Mins</div>
         </div>
         <button class="modal-close" id="closeProModalBtn">✕</button>
       </div>
 
+      <div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#1E3A8A;background:#EFF6FF;border:1px solid #93C5FD;border-radius:12px;padding:8px 10px;">
+        <span>1️⃣ Pay ₹199 UPI</span>
+        <span>→</span>
+        <span>2️⃣ Send Screenshot</span>
+        <span>→</span>
+        <span>3️⃣ Paste Code</span>
+      </div>
+
       <div class="qr-box">
         <img class="qr-img" id="upiQrImg" alt="Scan to Pay ₹199 UPI QR" />
-        <div style="font-size:14px;font-weight:800;color:#0F172A">Scan &amp; Pay ₹199 to 7417174025</div>
+        <div style="font-size:14px;font-weight:800;color:#0F172A">Scan QR or Tap to Pay ₹199</div>
         <div style="font-size:11.5px;font-weight:700;color:#475569" id="upiIdDisplay">UPI: amitcse21@okicici • GPay / PhonePe / Paytm</div>
+        <a id="upiPayAppBtn" href="upi://pay?pa=amitcse21@okicici&pn=AuraGravity&am=199&cu=INR&tn=AuraResumePro" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border-radius:12px;background:#0F172A;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;margin:4px 0;">⚡ Tap to Pay ₹199 in GPay / PhonePe / Paytm</a>
         <div class="copy-row">
           <button class="mini-copy-btn" id="copyPayUpiBtn">📋 Copy amitcse21@okicici</button>
           <button class="mini-copy-btn" id="copyPayNumBtn">📋 Copy 7417174025</button>
         </div>
       </div>
 
-      <a class="wa-pay-btn" id="waScreenshotBtn" target="_blank" rel="noopener">💬 Send ₹199 Screenshot on WhatsApp</a>
+      <a class="wa-pay-btn" id="waScreenshotBtn" target="_blank" rel="noopener">💬 Step 2: Send ₹199 Screenshot on WhatsApp →</a>
 
       <div>
         <label class="lbl" style="margin-bottom:4px">Already Paid? Enter Unlock Code From WhatsApp</label>
@@ -1867,6 +1876,8 @@
         const upiUrl = `upi://pay?pa=${encodeURIComponent(PAY_UPI_ID)}&pn=AuraGravity&am=${PAY_AMOUNT}&cu=INR&tn=${encodeURIComponent('AuraResume Pro')}`;
         document.getElementById('upiQrImg').src =
           `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
+        const upiBtn = document.getElementById('upiPayAppBtn');
+        if (upiBtn) upiBtn.href = upiUrl;
         document.getElementById('upiIdDisplay').textContent = `UPI: ${PAY_UPI_ID} • GPay / PhonePe / Paytm`;
         const ref = `AG-${Math.floor(1000 + Math.random() * 9000)}`;
         const tplName = (PRO_MAP[state.tpl] && PRO_MAP[state.tpl].name) || 'All 10 Pro Templates';
